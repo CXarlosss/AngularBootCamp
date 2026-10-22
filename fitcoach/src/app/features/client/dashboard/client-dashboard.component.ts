@@ -281,7 +281,7 @@ export class ClientDashboardComponent implements OnInit {
       this.routine.set(assigned);
 
       if (assigned) {
-        const completedDays = await this.clientRoutineSvc.getCompletedDays(clientId, assigned.routineId);
+        const completedDays = await this.clientRoutineSvc.getCompletedDays(clientId, assigned.routineId, assigned.startDate);
         this.completedDaysList.set(completedDays);
         console.log('[Dashboard] Días completados cargados:', completedDays);
       }

@@ -42,11 +42,11 @@ export const WorkoutStore = signalStore(
     toastSvc = inject(ToastService)
   ) => ({
 
-    async startWorkout(assignedRoutineId: string, routineId: string, clientId: string, dayId: string): Promise<void> {
+    async startWorkout(assignedRoutineId: string, routineId: string, clientId: string, dayId: string, assignedStartDate?: string | Date): Promise<void> {
       // 1. Verificación de seguridad: ¿Ya se marcó este día como completado en la BD o en memoria?
       // Esto evita que al refrescar o volver atrás se reabra un día terminado.
       const localDone = store.history().some(h => h.dayId === dayId && h.assignedRoutineId === assignedRoutineId && h.completed);
-      const isDone = localDone || await svc.isDayCompleted(clientId, dayId);
+      const isDone = localDone || await svc.isDayCompleted(clientId, dayId, assignedStartDate);
       if (isDone) {
         console.log('[WorkoutStore] El día ya está completado. Limpiando sesión...');
         localStorage.removeItem('active_workout');
@@ -373,7 +373,7 @@ export const WorkoutStore = signalStore(
       patchState(store, { history, loading: false });
     },
 
-    async isDayCompleted(clientId: string, dayId: string, assignedRoutineId?: string): Promise<boolean> {
+    async isDayCompleted(clientId: string, dayId: string, assignedRoutineId?: string, assignedStartDate?: string | Date): Promise<boolean> {
       const localDone = store.history().some(h => 
         h.dayId === dayId && 
         h.clientId === clientId && 
@@ -382,7 +382,7 @@ export const WorkoutStore = signalStore(
       );
       if (localDone) return true;
 
-      return await svc.isDayCompleted(clientId, dayId);
+      return await svc.isDayCompleted(clientId, dayId, assignedStartDate);
     },
 
     // Obtener el último peso registrado para este ejercicio en el historial

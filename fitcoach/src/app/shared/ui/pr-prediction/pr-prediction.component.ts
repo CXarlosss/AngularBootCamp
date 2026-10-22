@@ -167,8 +167,9 @@ export class PRPredictionComponent {
 
   readonly historicalPoints = computed(() => {
     const p = this.prediction();
-    if (!p) return [];
-    return this.calculatePoints(p.trendLine.slice(0, p.trendLine.length - p.weeksToPR - 1));
+    if (!p || p.trendLine.length <= 1) return [];
+    // Las entradas antes de la última son los puntos históricos observados
+    return this.calculatePoints(p.trendLine.slice(0, p.trendLine.length - 1));
   });
 
   readonly predictedPoint = computed(() => {
@@ -221,11 +222,12 @@ export class PRPredictionComponent {
     const allWeights = p.trendLine.map((t: any) => t.weight);
     const minWeight = Math.min(...allWeights) * 0.95;
     const maxWeight = Math.max(...allWeights) * 1.05;
-    const range = maxWeight - minWeight || 1;
+    const range = (maxWeight - minWeight) || 1;
+    const divisor = maxWeek > 0 ? maxWeek : 1;
 
     return {
-      x: (week / maxWeek) * 380 + 10,
-      y: 190 - ((weight - minWeight) / range) * 170
+      x: (week / divisor) * 380 + 10,
+      y: 190 - (((weight - minWeight) / range) * 170)
     };
   }
 
@@ -235,7 +237,7 @@ export class PRPredictionComponent {
     const allWeights = p.trendLine.map((t: any) => t.weight);
     const minWeight = Math.min(...allWeights) * 0.95;
     const maxWeight = Math.max(...allWeights) * 1.05;
-    const range = maxWeight - minWeight || 1;
-    return 190 - ((weight - minWeight) / range) * 170;
+    const range = (maxWeight - minWeight) || 1;
+    return 190 - (((weight - minWeight) / range) * 170);
   }
 }

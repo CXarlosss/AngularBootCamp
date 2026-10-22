@@ -54,6 +54,19 @@ export class RoutineService {
   }
 
   async assignToClients(routineId: string, clientIds: string[]): Promise<void> {
+    if (!clientIds || clientIds.length === 0) return;
+
+    // Desactivar rutinas activas anteriores de estos clientes para que la nueva semana/rutina sea la única activa
+    try {
+      await this.sb
+        .from('assigned_routines')
+        .update({ status: 'completed' })
+        .in('client_id', clientIds)
+        .eq('status', 'active');
+    } catch (archiveErr) {
+      console.warn('[RoutineService] Advertencia al archivar rutinas anteriores:', archiveErr);
+    }
+
     const rows = clientIds.map(clientId => ({
       id:         crypto.randomUUID(),
       routine_id: routineId,

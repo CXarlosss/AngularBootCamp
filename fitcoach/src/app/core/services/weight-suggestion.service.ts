@@ -30,22 +30,28 @@ export interface PRPrediction {
 export class WeightSuggestionService {
   private workoutStore = inject(WorkoutStore);
 
-  getSuggestion(exerciseId: string, targetReps: number = 8, exerciseName?: string): WeightSuggestion | null {
+  getSuggestion(exerciseId: string, targetRepsInput: number | string = 8, exerciseName?: string): WeightSuggestion | null {
     const rawLogs = this.workoutStore.allLogsForExercise(exerciseId, exerciseName);
     if (!rawLogs || rawLogs.length < 1) return null; // Need at least last week
 
     const sortedLogs = [...rawLogs].sort((a, b) => b.date.getTime() - a.date.getTime());
     
-    // We want the last session that actually occurred before today, but since we're in "today's workout" 
-    // the most recent log might be today's log if it has data. We'll find the most recent completed log.
-    // For simplicity, let's just take sortedLogs[1] if sortedLogs[0] is today's active session, or just sortedLogs[0] if it's the real last session.
-    // Assuming sortedLogs[0] is the most recent past session if today is empty, or sortedLogs[1] if today has a log.
-    
     // To be safe, we'll grab the last session with actual sets.
     const validLogs = sortedLogs.filter(log => log.sets && log.sets.length > 0);
     if (validLogs.length === 0) return null;
 
-    const lastSession = validLogs[0];
+    const activeLog = this.workoutStore.activeLog();
+    const activeSets = activeLog?.sets.filter(s => 
+      s.exerciseId === exerciseId || (exerciseName && s.exerciseName.trim().toLowerCase() === exerciseName.trim().toLowerCase())
+    ) || [];
+
+    // Si hay una sesión activa con series en curso hoy, la última sesión histórica es la previa
+    const pastLogs = activeSets.length > 0
+      ? validLogs.filter(log => log.date.getTime() !== activeLog?.loggedDate.getTime())
+      : validLogs;
+
+    if (pastLogs.length === 0) return null;
+    const lastSession = pastLogs[0];
     
     const bestLastWeek = lastSession.sets.reduce((best, current) => {
       if (!best) return current;
@@ -56,8 +62,13 @@ export class WeightSuggestionService {
 
     if (!bestLastWeek || !bestLastWeek.weightKg || !bestLastWeek.repsDone) return null;
 
-    const lwWeight = bestLastWeek.weightKg;
-    const lwReps = bestLastWeek.repsDone;
+    const lwWeight = Number(bestLastWeek.weightKg) || 0;
+    const lwReps = Number(bestLastWeek.repsDone) || 0;
+    if (lwWeight <= 0 || lwReps <= 0) return null;
+
+    const targetReps = typeof targetRepsInput === 'string'
+      ? (parseInt(targetRepsInput, 10) || 8)
+      : (Number(targetRepsInput) || 8);
 
     // 1RM Calculation
     const brzycki = lwWeight / (1.0278 - 0.0278 * lwReps);
@@ -99,7 +110,7 @@ export class WeightSuggestionService {
       reasoning = `Estuviste cerca. Mantén el peso e intenta llegar a ${targetReps} reps.`;
       delta = 0;
     } else {
-      suggestedWeight -= 2.5;
+      suggestedWeight = Math.max(0, suggestedWeight - 2.5);
       progressionType = 'deload';
       reasoning = `Faltaron algunas reps. Bajamos un poco el peso para asegurar la técnica.`;
       delta = -2.5;
@@ -115,7 +126,7 @@ export class WeightSuggestionService {
       suggestedWeight,
       suggestedReps,
       reasoning,
-      oneRM,
+      oneRM: isFinite(oneRM) ? oneRM : lwWeight,
       oneRMFormula: 'Brzycki + Epley (Promedio)',
       prPercent,
       personalRecord: prWeight > 0 ? { weight: prWeight, date: prDate.toISOString() } : null
@@ -139,7 +150,7 @@ export class WeightSuggestionService {
     validLogs.forEach(log => {
       const week = Math.floor((log.date.getTime() - startDate) / (7 * 24 * 60 * 60 * 1000));
       const maxWeight = Math.max(...log.sets.map(s => s.weightKg || 0));
-      if (!weeklyData.has(week) || maxWeight > weeklyData.get(week)!) {
+      if (maxWeight > 0 && (!weeklyData.has(week) || maxWeight > weeklyData.get(week)!)) {
         weeklyData.set(week, maxWeight);
       }
     });
@@ -161,8 +172,14 @@ export class WeightSuggestionService {
       sumXX += point.week * point.week;
     });
 
-    const m = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+    const denom = (n * sumXX - sumX * sumX);
+    if (!denom || isNaN(denom) || denom === 0) return null;
+
+    const m = (n * sumXY - sumX * sumY) / denom;
+    if (!isFinite(m) || isNaN(m) || m <= 0) return null;
+
     const b = (sumY - m * sumX) / n;
+    if (!isFinite(b) || isNaN(b)) return null;
 
     // R^2 Calculation
     const meanY = sumY / n;
@@ -172,10 +189,7 @@ export class WeightSuggestionService {
       ssTot += Math.pow(point.weight - meanY, 2);
       ssRes += Math.pow(point.weight - predictedY, 2);
     });
-    const r2 = ssTot === 0 ? 1 : 1 - (ssRes / ssTot);
-
-    // Only predict if slope is positive and R2 is somewhat okay
-    if (m <= 0) return null;
+    const r2 = ssTot === 0 ? 1 : Math.max(0, 1 - (ssRes / ssTot));
 
     const currentPR = Math.max(...trendLine.map(t => t.weight));
     const predictedPR = currentPR + 2.5;
@@ -185,10 +199,23 @@ export class WeightSuggestionService {
     
     // (predictedPR = m * x + b) => x = (predictedPR - b) / m
     const targetWeek = (predictedPR - b) / m;
-    const weeksToPR = Math.max(1, Math.round(targetWeek - currentWeek));
+    if (!isFinite(targetWeek) || isNaN(targetWeek)) return null;
+
+    const rawWeeksToPR = Math.round(targetWeek - currentWeek);
+    const weeksToPR = Math.min(52, Math.max(1, isNaN(rawWeeksToPR) ? 1 : rawWeeksToPR));
 
     const predictedDate = new Date();
     predictedDate.setDate(predictedDate.getDate() + weeksToPR * 7);
+
+    // Sanity check de fecha para evitar RangeError: Invalid time value
+    if (isNaN(predictedDate.getTime())) return null;
+
+    let predictedDateIso: string;
+    try {
+      predictedDateIso = predictedDate.toISOString();
+    } catch {
+      return null;
+    }
 
     let confidenceScore = (r2 * 70) + (Math.min(n, 10) / 10 * 30);
     const confidence = Math.round(Math.max(0, Math.min(100, confidenceScore)));
@@ -202,7 +229,7 @@ export class WeightSuggestionService {
       currentPR,
       predictedPR,
       weeksToPR,
-      predictedDate: predictedDate.toISOString(),
+      predictedDate: predictedDateIso,
       trendLine: fullTrendLine,
       regressionData: { slope: parseFloat(m.toFixed(2)), r2: parseFloat(r2.toFixed(2)) }
     };

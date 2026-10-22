@@ -1,4 +1,4 @@
-import { Component, Input, computed, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, computed, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ExerciseHistoryContext } from '../../../core/services/exercise-history.service';
 
@@ -104,12 +104,20 @@ import { ExerciseHistoryContext } from '../../../core/services/exercise-history.
   styleUrls: ['./weight-comparison.component.css']
 })
 export class WeightComparisonComponent {
-  @Input() history!: ExerciseHistoryContext;
+  private _history = signal<ExerciseHistoryContext | null>(null);
+
+  @Input() set history(val: ExerciseHistoryContext | null) {
+    this._history.set(val);
+  }
+  get history(): ExerciseHistoryContext | null {
+    return this._history();
+  }
 
   sparklinePoints = computed(() => {
-    if (!this.history || !this.history.sparklineData || this.history.sparklineData.length < 2) return null;
+    const h = this._history();
+    if (!h || !h.sparklineData || h.sparklineData.length < 2) return null;
     
-    const data = this.history.sparklineData;
+    const data = h.sparklineData;
     const max = Math.max(...data);
     const min = Math.min(...data);
     const range = max - min || 1; // Prevent division by zero

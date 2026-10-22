@@ -74,14 +74,23 @@ export class ClientRoutineService {
     };
   }
 
-  async getCompletedDays(clientId: string, routineId: string): Promise<string[]> {
+  async getCompletedDays(clientId: string, routineId: string, startDate?: Date | string): Promise<string[]> {
     if (!clientId || !routineId) return [];
     
-    const { data, error } = await this.sb
+    let query = this.sb
       .from('completed_days')
-      .select('day_id')
+      .select('day_id, completed_at')
       .eq('client_id', clientId)
       .eq('routine_id', routineId);
+
+    if (startDate) {
+      const dateStr = typeof startDate === 'string' 
+        ? startDate 
+        : startDate.toISOString().split('T')[0];
+      query = query.gte('completed_at', dateStr);
+    }
+
+    const { data, error } = await query;
 
     if (error) {
       console.error('Error fetching completed days:', error);

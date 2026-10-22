@@ -244,25 +244,38 @@ export class WorkoutService {
     }));
   }
 
-  async isDayCompleted(clientId: string, dayId: string): Promise<boolean> {
-    // 1. Verificación atómica vía RPC (más rápida y segura)
-    const { data: isBlocked, error: rpcError } = await this.sb.rpc('is_day_blocked', {
-      p_client_id: clientId,
-      p_day_id: dayId
-    });
+  async isDayCompleted(clientId: string, dayId: string, assignedStartDate?: string | Date): Promise<boolean> {
+    let startDateStr: string | null = null;
+    if (assignedStartDate) {
+      startDateStr = typeof assignedStartDate === 'string'
+        ? assignedStartDate
+        : assignedStartDate.toISOString().split('T')[0];
+    }
 
-    if (!rpcError && isBlocked) return true;
-
-    // 2. Fallback a tablas manuales por si el RPC falla o no está propagado
-    const { data: completed } = await this.sb
+    // 1. Consulta en completed_days (con filtro de fecha si hay rutina activa actual)
+    let query = this.sb
       .from('completed_days')
-      .select('id')
+      .select('id, completed_at')
       .eq('client_id', clientId)
-      .eq('day_id', dayId)
-      .maybeSingle();
+      .eq('day_id', dayId);
 
+    if (startDateStr) {
+      query = query.gte('completed_at', startDateStr);
+    }
+
+    const { data: completed } = await query.maybeSingle();
     if (completed) return true;
 
+    // 2. Si no hay startDate específica, consultar RPC is_day_blocked
+    if (!startDateStr) {
+      const { data: isBlocked, error: rpcError } = await this.sb.rpc('is_day_blocked', {
+        p_client_id: clientId,
+        p_day_id: dayId
+      });
+      if (!rpcError && isBlocked) return true;
+    }
+
+    // 3. Fallback a workout_logs de hoy
     const today = new Date().toISOString().split('T')[0];
     const { data: logs } = await this.sb
       .from('workout_logs')

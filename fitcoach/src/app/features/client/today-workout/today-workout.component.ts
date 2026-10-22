@@ -381,6 +381,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   activeExerciseIndex = signal(0);
   activeRoutine = signal<AssignedRoutine | null>(null);
   selectedDayId = signal<string | null>(null);
+  completedDaysList = signal<string[]>([]);
   isDayDone     = signal(false);
   isDayBlockedRemotely = signal(false);
   editingSet    = signal<SetLog | null>(null);
@@ -461,16 +462,26 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
 
   todayDay = computed((): RoutineDay | null => {
     const r = this.activeRoutine()?.routine;
-    if (!r) return null;
+    if (!r || !r.days || r.days.length === 0) return null;
 
     const forcedId = this.selectedDayId();
     if (forcedId) {
       return r.days.find(d => d.id === forcedId) ?? r.days[0];
     }
 
+    const completed = this.completedDaysList();
     const jsDay  = new Date().getDay();
     const isoDay = jsDay === 0 ? 7 : jsDay;
-    return r.days.find(d => d.dayNumber === isoDay) ?? r.days[0];
+    const matchCalendarDay = r.days.find(d => d.dayNumber === isoDay);
+
+    // Si coincide con el día de hoy en el calendario y no está completado, lo usamos
+    if (matchCalendarDay && !completed.includes(matchCalendarDay.id)) {
+      return matchCalendarDay;
+    }
+
+    // Si no coincide o ya está completado, tomar el primer día pendiente
+    const firstPending = r.days.find(d => !completed.includes(d.id));
+    return firstPending ?? matchCalendarDay ?? r.days[0];
   });
 
   exerciseStates = computed((): ExerciseState[] => {
@@ -553,10 +564,13 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
       await this.workoutStore.loadHistory(clientId);
 
       if (assigned) {
+        const completedDays = await this.clientRoutineSvc.getCompletedDays(clientId, assigned.routineId, assigned.startDate);
+        this.completedDaysList.set(completedDays);
+
         const day = this.todayDay();
         if (day) {
           console.log('[TodayWorkout] Evaluando día:', day.id);
-          const isDone = await this.workoutStore.isDayCompleted(clientId, day.id, assigned.id);
+          const isDone = await this.workoutStore.isDayCompleted(clientId, day.id, assigned.id, assigned.startDate);
           
           if (isDone) {
             this.isDayDone.set(true);
@@ -565,7 +579,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
             return; // Detener inicialización si ya está hecho
           } else {
             console.log('[TodayWorkout] Iniciando nueva sesión de entrenamiento...');
-            this.workoutStore.startWorkout(assigned.id, assigned.routineId, clientId, day.id);
+            this.workoutStore.startWorkout(assigned.id, assigned.routineId, clientId, day.id, assigned.startDate);
             this.subscribeToDayCompletion(clientId, day.id);
           }
         }
