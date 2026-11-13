@@ -1,4 +1,5 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { ChatStore } from './state/chat.store';
 import { WorkoutEventsService } from './core/services/workout-events.service';
@@ -14,6 +15,7 @@ import { ThemeService } from './core/services/theme.service';
   template: `<router-outlet />`,
 })
 export class App implements OnInit, OnDestroy {
+  private destroyRef   = inject(DestroyRef);
   private chatStore    = inject(ChatStore);
   private events       = inject(WorkoutEventsService);
   private chatService  = inject(ChatService);
@@ -44,16 +46,18 @@ export class App implements OnInit, OnDestroy {
     // 3. REGISTRAR VISIBILITY CHANGE
     document.addEventListener('visibilitychange', this.visibilityHandler);
 
-    // Suscribir el chat a los eventos de workout completado
-    this.events.workoutCompleted$.subscribe(async (event) => {
-      const volume = Math.round(event.totalVolume).toLocaleString('es-ES');
-      await this.chatService.sendMessage(
-        event.clientId,
-        event.coachId,
-        `${event.clientName} completó un entrenamiento — ${event.totalSets} series · ${volume} kg de volumen`,
-        'system'
-      );
-    });
+    // Suscribir el chat a los eventos de workout completado (protegido contra fugas)
+    this.events.workoutCompleted$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(async (event) => {
+        const volume = Math.round(event.totalVolume).toLocaleString('es-ES');
+        await this.chatService.sendMessage(
+          event.clientId,
+          event.coachId,
+          `${event.clientName} completó un entrenamiento — ${event.totalSets} series · ${volume} kg de volumen`,
+          'system'
+        );
+      });
   }
 
   ngOnDestroy() {

@@ -12,6 +12,7 @@ import { RestTimerService } from '../../../core/services/rest-timer.service';
 import { SetLoggerComponent } from '../../../shared/components/set-logger/set-logger.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { HapticService } from '../../../core/services/haptic.service';
+import { WakeLockService } from '../../../core/services/wake-lock.service';
 import { AssignedRoutine, Exercise, RoutineDay } from '../../../core/models/routine.model';
 import { SetLog } from '../../../core/models/workout-log.model';
 import { FormsModule } from '@angular/forms';
@@ -370,6 +371,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   auth         = inject(AuthService);
   timer        = inject(RestTimerService);
   haptic       = inject(HapticService);
+  private wakeLock = inject(WakeLockService);
   router       = inject(Router);
   syncQueue    = inject(SyncQueueService);
   private telemetry    = inject(TelemetryService);
@@ -535,6 +537,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
 
   async ngOnInit(): Promise<void> {
     console.log('[TodayWorkout] ngOnInit INICIO');
+    this.wakeLock.request(); // Mantiene la pantalla viva durante el entrenamiento
     
     // Si no hay perfil, esperamos a que el Signal lo tenga (reactivo)
     const profile = this.auth.profile();
@@ -618,6 +621,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.wakeLock.release(); // Fallback de seguridad al desmontar
     this.timer.stop();
     this.completedDaysHandle?.destroy();
   }
@@ -698,12 +702,12 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
       }
       throw err;
     }
-    this.haptic.trigger('light');
+    this.haptic.trigger('success'); // Feedback físico al completar serie
 
     const completed = this.setsForExercise(exercise.id).length + 1;
     const target = Number(exercise.sets) || 0;
 
-    // Feedback visual y hático al terminar series
+    // Feedback visual y háptico al terminar series
     if (completed >= target) {
       this.haptic.trigger('heavy');
     }
@@ -804,6 +808,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
     });
 
     await this.workoutStore.completeWorkout(label);
+    this.wakeLock.release(); // Liberamos batería intencionadamente
     this.router.navigate(['/client/progress']);
   }
 
@@ -869,6 +874,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
     if (this.totalSets() > 0 && !this.allDone()) {
       if (!confirm('¿Salir? El progreso de esta sesión se perderá.')) return;
     }
+    this.wakeLock.release();
     this.router.navigate(['/client/dashboard']);
   }
 }

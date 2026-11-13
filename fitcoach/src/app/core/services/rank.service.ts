@@ -140,23 +140,27 @@ export class RankService {
         progressXp: data.progress_xp,
       });
     } else {
-      console.log('[RankService] No existe registro, creando uno nuevo para:', id);
-      const { data: newData, error: insError } = await this.sb
-        .from('athlete_ranks')
-        .insert({ client_id: id })
-        .select()
-        .maybeSingle();
+      console.log('[RankService] No existe registro, inicializando vía RPC para:', id);
+      const { data: rankData, error: rpcError } = await this.sb.rpc<
+        'get_or_create_athlete_rank',
+        Record<string, never>,
+        { xpTotal: number; rankLevel: number; daysXp: number; setsXp: number; progressXp: number }
+      >('get_or_create_athlete_rank');
 
-      if (insError) {
-        console.error('[RankService] Error al crear registro de rango:', insError);
+      if (rpcError) {
+        console.error('[RankService] Error al inicializar registro de rango:', rpcError);
         return;
       }
 
-      // Si newData es null (puede pasar por RLS tras insert), inicializamos a mano
-      this.athleteRank.set({
-        xpTotal: 0, rankLevel: 0,
-        daysXp: 0, setsXp: 0, progressXp: 0
-      });
+      this.athleteRank.set(
+        rankData ?? {
+          xpTotal: 0,
+          rankLevel: 0,
+          daysXp: 0,
+          setsXp: 0,
+          progressXp: 0,
+        }
+      );
     }
   }
 
@@ -198,44 +202,46 @@ export class RankService {
     }
 
     const cur = this.athleteRank();
-    if (!cur) {
-      console.error('[RankService] addXP: athleteRank sigue null después de load');
+    const prevFull = cur ? this.calcFullRank(cur.xpTotal) : null;
+
+    const { data, error } = await this.sb.rpc<
+      'increment_athlete_xp',
+      { p_days_xp: number; p_sets_xp: number; p_progress_xp: number },
+      { xpTotal: number; rankLevel: number; daysXp: number; setsXp: number; progressXp: number }
+    >('increment_athlete_xp', {
+      p_days_xp: params.daysXp,
+      p_sets_xp: params.setsXp,
+      p_progress_xp: params.progressXp,
+    });
+
+    if (error) {
+      console.error('[RankService] Error al incrementar XP en backend:', error);
       return;
     }
 
-    const prevFull = this.calcFullRank(cur.xpTotal);
-    const newTotal =
-      cur.xpTotal + params.daysXp + params.setsXp + params.progressXp;
-    const newFull = this.calcFullRank(newTotal);
-    const newLevel = newFull.rank.level;
+    if (data) {
+      const newTotal = data.xpTotal;
+      const newLevel = data.rankLevel;
 
-    const didLevelUp = newFull.rank.level > prevFull.rank.level;
-    const didDivUp = !didLevelUp && newFull.division > prevFull.division;
+      this.athleteRank.set({
+        xpTotal: data.xpTotal,
+        rankLevel: data.rankLevel,
+        daysXp: data.daysXp,
+        setsXp: data.setsXp,
+        progressXp: data.progressXp,
+      });
 
-    await this.sb
-      .from('athlete_ranks')
-      .update({
-        xp_total: newTotal,
-        rank_level: newLevel,
-        days_xp: cur.daysXp + params.daysXp,
-        sets_xp: cur.setsXp + params.setsXp,
-        progress_xp: cur.progressXp + params.progressXp,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('client_id', userId);
+      if (prevFull) {
+        const newFull = this.calcFullRank(newTotal);
+        const didLevelUp = newLevel > prevFull.rank.level;
+        const didDivUp = !didLevelUp && newFull.division > prevFull.division;
 
-    this.athleteRank.set({
-      xpTotal: newTotal,
-      rankLevel: newLevel,
-      daysXp: cur.daysXp + params.daysXp,
-      setsXp: cur.setsXp + params.setsXp,
-      progressXp: cur.progressXp + params.progressXp,
-    });
-
-    if (didLevelUp || didDivUp) {
-      const label = `${newFull.rank.name} ${newFull.divLabel}`;
-      this.rankedUp.set(label);
-      setTimeout(() => this.rankedUp.set(null), 4000);
+        if (didLevelUp || didDivUp) {
+          const label = `${newFull.rank.name} ${newFull.divLabel}`;
+          this.rankedUp.set(label);
+          setTimeout(() => this.rankedUp.set(null), 4000);
+        }
+      }
     }
   }
 }

@@ -59,14 +59,13 @@ export class AuthService {
     if (!data.user) throw new Error('No se pudo crear el usuario');
     console.log('Usuario creado exitosamente:', data.user.id);
 
-    // Actualizar el perfil con rol coach y nombre
-    const { error: pErr } = await this.sb
-      .from('profiles')
-      .update({ full_name: fullName, role: 'coach' })
-      .eq('id', data.user.id);
+    // Actualizar el perfil con rol coach vía RPC segura
+    const { error: pErr } = await this.sb.rpc('complete_coach_onboarding', {
+      p_full_name: fullName,
+    });
     
     if (pErr) {
-      console.error('Error al actualizar perfil:', pErr);
+      console.error('Error al actualizar perfil vía RPC:', pErr);
       throw pErr;
     }
     console.log('Perfil de coach actualizado correctamente');
@@ -91,26 +90,19 @@ export class AuthService {
     inviteCode: string
   ): Promise<void> {
     // 1. Validar código antes de crear la cuenta
-    const coach = await this.validateInviteCode(inviteCode);
+    await this.validateInviteCode(inviteCode);
 
     // 2. Crear cuenta
     const { data, error } = await this.sb.auth.signUp({ email, password });
     if (error) throw error;
     if (!data.user) throw new Error('No se pudo crear el usuario');
 
-    // 3. Actualizar perfil con rol cliente y vincular al coach
-    const { error: pErr } = await this.sb
-      .from('profiles')
-      .update({
-        full_name: fullName,
-        role:      'client',
-        coach_id:  coach.coachId,
-      })
-      .eq('id', data.user.id);
+    // 3. Actualizar perfil con rol cliente y vincular al coach vía RPC segura
+    const { error: pErr } = await this.sb.rpc('complete_client_onboarding', {
+      p_full_name: fullName,
+      p_invite_code: inviteCode.toUpperCase().trim(),
+    });
     if (pErr) throw pErr;
-
-    // 4. (Opcional) Registrar uso del código (sin invalidarlo para otros)
-    // Ya no marcamos el código como 'used_by' para permitir que sea reutilizable.
 
     await this.loadProfile(data.user.id);
     this.router.navigate(['/client/dashboard']);
@@ -131,6 +123,14 @@ export class AuthService {
   }
 
   async logout(): Promise<void> {
+    try {
+      if ('caches' in window) {
+        const cacheNames = await caches.keys();
+        await Promise.all(cacheNames.map((name) => caches.delete(name)));
+      }
+    } catch (e) {
+      console.warn('[AuthService] Error al limpiar caches en logout:', e);
+    }
     await this.sb.auth.signOut();
   }
 
@@ -156,19 +156,22 @@ export class AuthService {
   }
 
   async validateInviteCode(code: string): Promise<{ coachId: string; coachName: string }> {
-    const { data, error } = await this.sb
-      .from('invite_codes')
-      .select('coach_id, used_by, expires_at, profiles!invite_codes_coach_id_fkey(full_name)')
-      .eq('code', code.toUpperCase())
-      .single();
+    const { data, error } = await this.sb.rpc<
+      'validate_invite',
+      { p_code: string },
+      Array<{ coach_id: string; coach_name: string }>
+    >('validate_invite', {
+      p_code: code.toUpperCase().trim(),
+    });
 
-    if (error || !data)    throw new Error('Código de invitación no válido');
-    // Eliminada la restricción 'used_by' para permitir códigos reutilizables
-    if (new Date(data.expires_at) < new Date()) throw new Error('El código ha expirado');
+    if (error || !data || data.length === 0) {
+      throw new Error('Código de invitación no válido o expirado');
+    }
 
+    const row = data[0];
     return {
-      coachId:   data.coach_id,
-      coachName: (data.profiles as any)?.full_name ?? '',
+      coachId:   row.coach_id,
+      coachName: row.coach_name ?? '',
     };
   }
 

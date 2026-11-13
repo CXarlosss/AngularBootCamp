@@ -18,7 +18,7 @@ messaging.onBackgroundMessage((payload) => {
   const notificationOptions = {
     body: payload.notification?.body || 'Tienes una nueva notificación',
     icon: '/assets/icons/icon-192x192.png',
-    badge: '/assets/icons/badge-72x72.png',
+    badge: '/assets/icons/icon-72x72.png',
     tag: payload.data?.deepLink || 'default',
     data: payload.data || {},
     requireInteraction: false,

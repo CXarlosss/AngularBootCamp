@@ -77,9 +77,19 @@ export class FcmService {
     if (!this.messaging) return;
     
     try {
+      let swRegistration: ServiceWorkerRegistration;
+      try {
+        swRegistration = await navigator.serviceWorker.register('/firebase-messaging-sw.js', {
+          scope: '/firebase-cloud-messaging-push-scope'
+        });
+      } catch (swErr) {
+        console.warn('[FCM] Error registrando worker dedicado, usando default:', swErr);
+        swRegistration = await navigator.serviceWorker.ready;
+      }
+
       const currentToken = await getToken(this.messaging, {
         vapidKey: (environment as any).firebase.vapidKey,
-        serviceWorkerRegistration: await navigator.serviceWorker.ready
+        serviceWorkerRegistration: swRegistration
       });
       
       if (currentToken) {

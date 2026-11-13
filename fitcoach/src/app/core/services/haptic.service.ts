@@ -28,6 +28,16 @@ export class HapticService {
     }
   }
 
+  /** Ejecuta una vibración con un patrón numérico personalizado (ej. [200, 100, 300]) */
+  vibrate(pattern: number | number[]): void {
+    if (!this.supportsVibration) return;
+    try {
+      navigator.vibrate(pattern);
+    } catch {
+      // Ignorar fallos en navegadores que no lo soportan o bloquean
+    }
+  }
+
   /** Vibra solo si el dispositivo está en modo "interactivo" (no silencioso) */
   triggerIfAllowed(pattern: HapticPattern): boolean {
     if (!this.supportsVibration) return false;

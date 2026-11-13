@@ -1,13 +1,17 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, NgZone, inject, signal, computed } from '@angular/core';
+import { HapticService } from './haptic.service';
 
 @Injectable({ providedIn: 'root' })
 export class RestTimerService {
+  private ngZone = inject(NgZone);
+  private haptic = inject(HapticService);
+
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private endTime: number | null = null;
 
-  remaining  = signal(0);
-  total      = signal(0);
-  isRunning  = signal(false);
+  remaining = signal(0);
+  total     = signal(0);
+  isRunning = signal(false);
 
   progress = computed(() =>
     this.total() > 0
@@ -21,12 +25,16 @@ export class RestTimerService {
     this.remaining.set(seconds);
     this.isRunning.set(true);
     
-    // Guardamos el momento exacto en el que debería terminar
+    // Guardamos el momento exacto en el que debería terminar (sin drift)
     this.endTime = Date.now() + (seconds * 1000);
 
-    this.intervalId = setInterval(() => {
-      this.updateTimer();
-    }, 200); // Actualizamos más a menudo para suavidad, pero basándonos en el reloj real
+    // Ejecutar el tick fuera de la zona de Angular
+    // Evita 5 ciclos globales de Change Detection por segundo en toda la aplicación
+    this.ngZone.runOutsideAngular(() => {
+      this.intervalId = setInterval(() => {
+        this.updateTimer();
+      }, 200);
+    });
   }
 
   private updateTimer(): void {
@@ -35,14 +43,19 @@ export class RestTimerService {
     const now = Date.now();
     const diff = Math.max(0, Math.ceil((this.endTime - now) / 1000));
 
-    this.remaining.set(diff);
+    // Solo actualizar el Signal si el segundo cambió para minimizar repintados
+    if (this.remaining() !== diff) {
+      this.remaining.set(diff);
+    }
 
     if (diff <= 0) {
       this.finish();
     }
   }
 
-  skip(): void { this.finish(); }
+  skip(): void {
+    this.finish();
+  }
 
   stop(): void {
     if (this.intervalId) {
@@ -56,10 +69,9 @@ export class RestTimerService {
   private finish(): void {
     this.stop();
     this.remaining.set(0);
-    // Vibración en móvil al terminar el descanso
-    if ('vibrate' in navigator) {
-      navigator.vibrate([300, 100, 300]);
-    }
+
+    // Patrón de vibración háptico para finalizar descanso (Largo - corto - largo)
+    this.haptic.vibrate([200, 100, 300]);
   }
 
   formatTime(seconds: number): string {
@@ -68,4 +80,3 @@ export class RestTimerService {
     return `${m}:${s.toString().padStart(2, '0')}`;
   }
 }
-
