@@ -156,19 +156,17 @@ export class AuthService {
   }
 
   async validateInviteCode(code: string): Promise<{ coachId: string; coachName: string }> {
-    const { data, error } = await this.sb.rpc<
-      'validate_invite',
-      { p_code: string },
-      Array<{ coach_id: string; coach_name: string }>
-    >('validate_invite', {
+    const { data, error } = await this.sb.rpc('validate_invite', {
       p_code: code.toUpperCase().trim(),
     });
 
-    if (error || !data || data.length === 0) {
+    const rows = data as Array<{ coach_id: string; coach_name: string }> | null;
+
+    if (error || !rows || rows.length === 0) {
       throw new Error('Código de invitación no válido o expirado');
     }
 
-    const row = data[0];
+    const row = rows[0];
     return {
       coachId:   row.coach_id,
       coachName: row.coach_name ?? '',

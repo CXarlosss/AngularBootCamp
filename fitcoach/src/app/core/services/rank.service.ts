@@ -141,17 +141,14 @@ export class RankService {
       });
     } else {
       console.log('[RankService] No existe registro, inicializando vía RPC para:', id);
-      const { data: rankData, error: rpcError } = await this.sb.rpc<
-        'get_or_create_athlete_rank',
-        Record<string, never>,
-        { xpTotal: number; rankLevel: number; daysXp: number; setsXp: number; progressXp: number }
-      >('get_or_create_athlete_rank');
+      const { data, error: rpcError } = await this.sb.rpc('get_or_create_athlete_rank');
 
       if (rpcError) {
         console.error('[RankService] Error al inicializar registro de rango:', rpcError);
         return;
       }
 
+      const rankData = data as AthleteRank | null;
       this.athleteRank.set(
         rankData ?? {
           xpTotal: 0,
@@ -204,11 +201,7 @@ export class RankService {
     const cur = this.athleteRank();
     const prevFull = cur ? this.calcFullRank(cur.xpTotal) : null;
 
-    const { data, error } = await this.sb.rpc<
-      'increment_athlete_xp',
-      { p_days_xp: number; p_sets_xp: number; p_progress_xp: number },
-      { xpTotal: number; rankLevel: number; daysXp: number; setsXp: number; progressXp: number }
-    >('increment_athlete_xp', {
+    const { data, error } = await this.sb.rpc('increment_athlete_xp', {
       p_days_xp: params.daysXp,
       p_sets_xp: params.setsXp,
       p_progress_xp: params.progressXp,
@@ -219,16 +212,17 @@ export class RankService {
       return;
     }
 
-    if (data) {
-      const newTotal = data.xpTotal;
-      const newLevel = data.rankLevel;
+    const rankData = data as AthleteRank | null;
+    if (rankData) {
+      const newTotal = rankData.xpTotal;
+      const newLevel = rankData.rankLevel;
 
       this.athleteRank.set({
-        xpTotal: data.xpTotal,
-        rankLevel: data.rankLevel,
-        daysXp: data.daysXp,
-        setsXp: data.setsXp,
-        progressXp: data.progressXp,
+        xpTotal: rankData.xpTotal,
+        rankLevel: rankData.rankLevel,
+        daysXp: rankData.daysXp,
+        setsXp: rankData.setsXp,
+        progressXp: rankData.progressXp,
       });
 
       if (prevFull) {

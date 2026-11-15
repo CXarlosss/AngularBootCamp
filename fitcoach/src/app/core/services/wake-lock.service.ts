@@ -28,10 +28,12 @@ export class WakeLockService implements OnDestroy {
     if (typeof navigator !== 'undefined' && 'wakeLock' in navigator) {
       try {
         const lock = await (navigator as any).wakeLock.request('screen');
-        this.wakeLock = lock;
-        this.wakeLock.addEventListener('release', () => {
-          this.wakeLock = null;
-        });
+        if (lock) {
+          this.wakeLock = lock;
+          lock.addEventListener('release', () => {
+            this.wakeLock = null;
+          });
+        }
       } catch (err) {
         console.warn('WakeLock bloqueado o no soportado por el navegador/OS:', err);
       }
