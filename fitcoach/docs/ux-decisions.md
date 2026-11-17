@@ -156,4 +156,42 @@ Definición de capas en `src/styles/tokens.css`:
   - `Regular` (neutro).
 - **Cuadrícula Responsiva de Clientes:** En `CoachClientsComponent`, las tarjetas pasan de un listado vertical rígido a una cuadrícula fluida: 1 columna en móvil, 2 columnas en tablet (≥640px) y 3 columnas en escritorio (≥1024px).
 
+---
+
+## 5. Decisiones de Rediseño de Today Workout & Modularización (Fase 4)
+
+### 5.1 Arquitectura de Pantalla y Zona del Pulgar (Thumb Zone)
+- **`WorkoutThumbLoggerComponent`:**
+  - Se colocó la serie activa grande e interactiva en la zona natural del pulgar en pantalla móvil.
+  - Pre-rellenado automático e instantáneo de la serie anterior («Última vez: X kg × Y reps») con un solo toque.
+  - Botones rápidos de ajuste de peso (`+1`, `+2.5`, `+5`) y repeticiones (`-1`, `+1`, `+2`) para minimizar pulsaciones por serie.
+  - Inputs numéricos con `inputmode="decimal"` y tamaño tipográfico prominente (`24px font-weight: 800 tabular-nums`).
+  - Acción principal «Hecho» con botón de 52px de altura, contraste alto (`#0F6E56` con blanco a 6.2:1) y feedback háptico (`HapticService.trigger('medium')`).
+
+### 5.2 Series Completadas Compactas y Colapsables
+- **`WorkoutCompletedSetsComponent`:**
+  - Sustituyó la lista vertical voluminosa por una cuadrícula compacta de píldoras (`1 · 80kg × 10 · ✓`).
+  - Colapsable automático cuando se superan 3 series completadas para no empujar la serie activa fuera de la vista.
+  - Cada píldora es un control accesible con teclado que abre el modal de edición/borrado.
+
+### 5.3 Temporizador de Descanso No Intrusivo y Accesible
+- **`WorkoutRestTimerComponent`:**
+  - Se desacopló del layout invasivo de pantalla completa hacia un dock persistente flotante en la parte inferior.
+  - Cuenta atrás radial compacta SVG con tipografía tabular.
+  - Controles rápidos: `+15s`, `-15s` y `Saltar descanso`.
+  - **Accesibilidad Acústica (WCAG AA):** Notificación mediante `aria-live="polite"` única y exclusivamente en hitos clave (30s, 10s, 0s), evitando la saturación auditiva de lectores de pantalla en cada segundo.
+
+### 5.4 Modal de Edición Desacoplado
+- **`WorkoutSetEditorModalComponent`:**
+  - Diálogo accesible con atributos `role="dialog"`, `aria-modal="true"` y `aria-labelledby`.
+  - Atajo de teclado para cierre con tecla `Escape` (`@HostListener('document:keydown.escape')`).
+  - Backdrop con control de botón explícito para cerrar con un clic.
+  - Ajuste rápido de peso (±0.5, ±2.5 kg) y repeticiones (±1, ±5 reps).
+  - Botón de eliminación seguro con confirmación y color semántico `--danger`.
+
+### 5.5 Rendimiento & Reducción de CSS Monolítico
+- Se eliminaron más de 300 líneas de CSS duplicado de `today-workout.component.css`, reduciendo el peso del archivo de 18.05 kB a 12.88 kB (-29%).
+- Build y linter pasan con **0 errores**.
+
+
 

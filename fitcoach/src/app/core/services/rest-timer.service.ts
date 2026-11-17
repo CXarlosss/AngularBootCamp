@@ -57,6 +57,19 @@ export class RestTimerService {
     this.finish();
   }
 
+  adjust(deltaSeconds: number): void {
+    if (!this.isRunning() || !this.endTime) return;
+    const newRemaining = Math.max(0, this.remaining() + deltaSeconds);
+    if (newRemaining <= 0) {
+      this.finish();
+      return;
+    }
+    this.remaining.set(newRemaining);
+    this.total.update(t => Math.max(newRemaining, t + deltaSeconds));
+    this.endTime = Date.now() + (newRemaining * 1000);
+    this.haptic.trigger('light');
+  }
+
   stop(): void {
     if (this.intervalId) {
       clearInterval(this.intervalId);
