@@ -22,7 +22,10 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
 
       <!-- Info -->
       <div class="client-info">
-        <span class="client-name">{{ client.full_name || client.name }}</span>
+        <div class="client-name-row">
+          <span class="client-name">{{ client.full_name || client.name }}</span>
+          <span class="status-pill" [class]="statusInfo().class">{{ statusInfo().label }}</span>
+        </div>
         <span class="client-sub">{{ client.activeRoutine ?? 'Sin rutina' }}</span>
       </div>
 
@@ -49,6 +52,43 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
       cursor: pointer;
     }
     .client-card:hover { background: rgba(255,255,255,0.03); }
+
+    .client-card:focus-visible {
+      outline: 2px solid var(--accent, #0F6E56);
+      outline-offset: -2px;
+    }
+
+    .client-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-size: var(--font-size-xs, 0.75rem);
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: var(--radius-full, 9999px);
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
+    .status-active,
+    .status-good {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-vibrant, #10B981);
+    }
+
+    .status-risk {
+      background: rgba(185, 28, 28, 0.15);
+      color: var(--danger, #B91C1C);
+    }
+
+    .status-normal {
+      background: var(--surface-2, rgba(255,255,255,0.06));
+      color: var(--text-subtle, #94a3b8);
+    }
 
     .avatar-wrap { position: relative; flex-shrink: 0; }
 
@@ -119,5 +159,20 @@ export class ClientCardComponent {
       .join('')
       .toUpperCase()
       .slice(0, 2);
+  });
+
+  statusInfo = computed(() => {
+    const c = this.client;
+    if (c.activeToday) {
+      return { status: 'active', label: 'Activo hoy', class: 'status-active' };
+    }
+    const adh = c.adherence ?? 0;
+    if (adh >= 80) {
+      return { status: 'good', label: 'Buen ritmo', class: 'status-good' };
+    }
+    if (adh < 60) {
+      return { status: 'risk', label: 'En riesgo', class: 'status-risk' };
+    }
+    return { status: 'normal', label: 'Regular', class: 'status-normal' };
   });
 }

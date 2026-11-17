@@ -28,18 +28,20 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
         <div class="loading">Cargando...</div>
       }
 
-      @for (client of clients(); track client.id) {
-        <a class="client-card" routerLink="/coach/routine-builder">
-          <div class="client-av">{{ initials(client.fullName) }}</div>
-          <div class="client-info">
-            <span class="client-name">{{ client.fullName }}</span>
-            <span class="client-meta">Cliente activo</span>
-          </div>
-          <span class="btn-routine">
-            Asignar rutina
-          </span>
-        </a>
-      }
+      <div class="clients-grid">
+        @for (client of clients(); track client.id) {
+          <a class="client-card" routerLink="/coach/routine-builder">
+            <div class="client-av">{{ initials(client.fullName) }}</div>
+            <div class="client-info">
+              <span class="client-name">{{ client.fullName }}</span>
+              <span class="client-meta">Cliente activo</span>
+            </div>
+            <span class="btn-routine">
+              Asignar rutina
+            </span>
+          </a>
+        }
+      </div>
 
       @if (!loading() && clients().length === 0) {
         <div class="empty">
@@ -63,10 +65,26 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
     }
     .btn-invite:hover { background: var(--accent-hover, #0b5643); }
     .btn-invite:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
+    .clients-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .clients-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .clients-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
     .client-card {
       display: flex; align-items: center; gap: 12px;
       background: var(--surface, #13151e); border: 1px solid var(--border, rgba(255,255,255,0.06));
-      border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+      border-radius: 12px; padding: 14px 16px;
       text-decoration: none; color: inherit; transition: border-color 0.15s;
     }
     .client-card:hover { border-color: var(--border-hover, rgba(255,255,255,0.16)); }

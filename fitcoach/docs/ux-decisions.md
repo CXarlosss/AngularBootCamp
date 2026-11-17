@@ -126,3 +126,34 @@ Definición de capas en `src/styles/tokens.css`:
 - **Violaciones de control asociado a etiquetas:** Reducidas de 26 a **0**.
 - **Build de producción:** Pasa exitosamente (`npx nx build fitcoach`).
 
+---
+
+## 4. Decisiones de Navegación, Layout Responsivo & Landmarks (Fase 3)
+
+### 4.1 Skip Links y Estructura de Landmarks Semánticos
+- **Skip Links:** Se implementó la clase global `.skip-link` en `src/styles.css` posicionada fuera de pantalla (`top: -9999px`) y revelada con animación suave al recibir foco (`:focus-visible` con anillo blanco de 2px y elevación). Se añadió en `ClientLayoutComponent` y `CoachLayoutComponent`.
+- **Landmarks:**
+  - Se definieron identificadores unívocos en los contenidos principales: `<main id="main-content">` y `<main id="coach-main-content">`.
+  - Se añadieron etiquetas ARIA explícitas a las áreas de navegación: `<nav aria-label="Navegación principal">`, `<nav aria-label="Navegación móvil">` y `<nav aria-label="Navegación del entrenador">`.
+
+### 4.2 Navegación Móvil (< 768px) y Safe Areas
+- **Safe Area Insets:** Se aseguró el soporte de notch y home bar en iPhone/Android mediante `env(safe-area-inset-bottom, 8px)` en `.bottom-nav`.
+- **Indicadores de Estado Activo:**
+  - Para cumplir con el principio de accesibilidad de no depender exclusivamente del color, `.fc-btn-nav.active` combina:
+    1. Elevación del icono (`transform: translateY(-2px)`).
+    2. Barra indicadora física inferior (`::after` de 18px de ancho con esquinas redondeadas).
+    3. Peso tipográfico seminegrita y color de acento semántico.
+- **Iconografía Unificada:** Se reemplazaron todos los SVGs inline de la navegación por `<fc-icon>` (Home, Dumbbell, Trending-up, Message-square, User).
+
+### 4.3 Layout Responsivo Desktop (≥ 768px)
+- **Eliminación del límite artificial de ~440px:** El área central de contenido (`.content-area > *`) en escritorio se amplió a un contenedor fluido con un `max-width: 1040px` y espaciado lateral seguro (`var(--space-4)`).
+- **Aislamiento de la Barra Inferior:** En resoluciones de escritorio, `.bottom-nav` queda estrictamente anulada mediante `display: none !important;`, dejando el protagonismo a la barra lateral (desktop sidebar).
+
+### 4.4 Dashboard del Entrenador & Estado de Clientes
+- **Indicadores de Salud / Riesgo:** Las tarjetas de clientes (`ClientCardComponent`) ahora evalúan y muestran una píldora de estado accesible:
+  - `Activo hoy` / `Buen ritmo` (verde, adherencia ≥80%).
+  - `En riesgo` (rojo/ámbar, adherencia <60% o inactividad prolongada).
+  - `Regular` (neutro).
+- **Cuadrícula Responsiva de Clientes:** En `CoachClientsComponent`, las tarjetas pasan de un listado vertical rígido a una cuadrícula fluida: 1 columna en móvil, 2 columnas en tablet (≥640px) y 3 columnas en escritorio (≥1024px).
+
+

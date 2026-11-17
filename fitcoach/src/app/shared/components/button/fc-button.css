@@ -177,16 +177,28 @@
 }
 
 .fc-btn-nav {
+  position: relative;
   flex-direction: column;
   flex: 1;
   color: var(--text-subtle, #94a3b8);
   font-size: var(--font-size-xs, 0.75rem);
   font-weight: var(--font-weight-medium, 500);
   height: auto;
-  min-height: 44px;
+  min-height: 48px;
   border-radius: var(--radius-sm, 8px);
   width: auto;
-  padding: var(--space-1-5, 6px) var(--space-1, 4px);
+  padding: var(--space-1-5, 6px) var(--space-1, 4px) var(--space-2, 8px);
+}
+
+.fc-btn-nav::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 0;
+  height: 3px;
+  background-color: var(--accent-vibrant, #10B981);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-fast, 150ms) var(--ease-spring);
 }
 
 .fc-btn-nav:hover:not(:disabled) {
@@ -198,13 +210,19 @@
   font-weight: var(--font-weight-semibold, 600);
 }
 
-.fc-btn-nav svg {
+.fc-btn-nav.active::after {
+  width: 18px;
+}
+
+.fc-btn-nav svg,
+.fc-btn-nav fc-icon {
   transition: transform var(--duration-fast, 150ms) var(--ease-spring);
 }
 
-.fc-btn-nav.active svg {
+.fc-btn-nav.active svg,
+.fc-btn-nav.active fc-icon {
   transform: translateY(-2px);
-  stroke: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant, #10B981);
 }
 
 .fc-btn-nav span {

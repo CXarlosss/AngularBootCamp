@@ -296,3 +296,27 @@ input[type=number] {
     display: none !important;
   }
 }
+
+/* ── Skip Link Accesible para navegación por teclado ── */
+.skip-link {
+  position: absolute;
+  top: -9999px;
+  left: var(--space-4, 16px);
+  background: var(--accent, #0F6E56);
+  color: var(--accent-contrast, #ffffff);
+  padding: 12px 20px;
+  border-radius: var(--radius-md, 12px);
+  font-weight: 700;
+  font-size: var(--font-size-sm, 0.8125rem);
+  z-index: 10000;
+  text-decoration: none;
+  box-shadow: var(--shadow-lg);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}

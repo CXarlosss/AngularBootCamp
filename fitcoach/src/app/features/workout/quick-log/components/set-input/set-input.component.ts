@@ -34,7 +34,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
 
       <!-- Quick Weight Adjuster -->
       <div class="quick-section">
-        <label class="section-label" [for]="'weight-input-' + setNumber()">Peso (kg)</label>
+        <label class="section-label" [for]="'weight-input-' + config().setIndex">Peso (kg)</label>
         <div class="quick-buttons">
           @for (inc of quickLog.weightIncrements; track inc) {
             <button 
@@ -52,7 +52,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
         <!-- Input manual con validación visual -->
         <div class="input-wrapper" [class.error]="validation()?.severity === 'error'">
           <input 
-            [id]="'weight-input-' + setNumber()"
+            [id]="'weight-input-' + config().setIndex"
             type="number" 
             [ngModel]="weight()" 
             (ngModelChange)="onWeightInput($event)"
@@ -67,7 +67,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
 
       <!-- Quick Reps Adjuster -->
       <div class="quick-section">
-        <label class="section-label" [for]="'reps-input-' + setNumber()">Reps</label>
+        <label class="section-label" [for]="'reps-input-' + config().setIndex">Reps</label>
         <div class="quick-buttons reps">
           @for (inc of quickLog.repIncrements; track inc) {
             <button 
@@ -82,7 +82,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
         </div>
         <div class="input-wrapper" [class.error]="validation()?.severity === 'error'">
           <input 
-            [id]="'reps-input-' + setNumber()"
+            [id]="'reps-input-' + config().setIndex"
             type="number" 
             [ngModel]="reps()" 
             (ngModelChange)="onRepsInput($event)"
