@@ -267,6 +267,46 @@ $env:OUTPUT_DIR="docs/ux-after"; node tools/capture-baseline.mjs
 ```
 Las capturas se guardarán en `docs/ux-after/`.
 
+---
+
+## 9. Resolución de Puntos de Auditoría y Verificación Técnica
+
+### 9.1 Sistema de Doble Token de Acento (`--accent` vs `--accent-text`)
+Para evitar regresiones de contraste entre fondos oscuros y claros, la arquitectura cromática separa el acento de relleno del acento tipográfico/vectorial:
+1. **`--accent: #0F6E56` (Fondo de Botón Primario):**
+   - Texto blanco (`#ffffff`) sobre `--accent` da un ratio de **6.20:1** (Cumple WCAG 2.2 AA sobradamente).
+2. **`--accent-text` (Texto, Enlaces, Iconos y Bordes Activos):**
+   - **Tema Oscuro:** Se define `--accent-text: #10B981`.
+     - Sobre `#080a0f` (fondo base): **7.81:1** (Cumple WCAG AAA).
+     - Sobre `#11141b` (superficie): **7.20:1** (Cumple WCAG AAA).
+     - Soluciona la caída a 3.19:1 / 2.97:1 que ocurría si se usaba `#0F6E56` como texto en tema oscuro.
+   - **Tema Claro:** Se define `--accent-text: #0F6E56`.
+     - Sobre `#ffffff`: **6.21:1** (Cumple WCAG AA).
+3. **Mapeo Retrocompatible:**
+   - `--c-green-btn: var(--accent);`
+   - `--c-green: var(--accent-text);`
+
+### 9.2 Garantía de Cero Deriva en Servicios Sensibles
+Se confirmó mediante `git diff main -- <path>` la estricta ausencia de modificaciones en la lógica de negocio y sincronización:
+- `src/app/core/services/rank.service.ts`: **0 diff** (identidad 100% con `main`, restaurado `#1D9E75` en metadatos de rango).
+- `src/app/core/auth/auth.service.ts`: **0 diff**.
+- `src/app/core/services/sync-queue.service.ts`: **0 diff**.
+
+### 9.3 Trazabilidad de `workoutCompleted$` y Cola Offline
+- **Emisión Única:** `src/app/state/workout.store.ts` (línea 365) es el **único emisor** en toda la aplicación tras completar el entreno (`events.emit(...)`). No existen emisiones duplicadas ni en `today-workout.component.ts` ni en otros componentes.
+- **Suscripción de Notificación:** `src/app/app.ts` (línea 50) escucha `workoutCompleted$` para disparar el mensaje automatizado de felicitación al coach vía chat.
+- **Flujo Offline:** La sesión se encola en IndexedDB mediante `syncQueue.enqueue('workout_session', payload)` de forma transaccional antes de notificar el evento.
+
+### 9.4 Verificación de Métricas con Comandos Grep
+Ejecución verificada sobre el árbol de archivos:
+- `outline: (none|0)`: **0** ocurrencias.
+- `font-size: (9|10|11)px`: **0** ocurrencias.
+- `(click)` en `div` o `span`: **0** ocurrencias.
+- `:focus-visible`: **13** archivos de estilo con foco personalizado + foco visible global en `styles.css`.
+- `<html lang="es">`: Configurado correctamente en `index.html`.
+- CDN de Chart.js en `index.html`: **0** ocurrencias (eliminado por completo).
+
+
 
 
 
