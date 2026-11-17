@@ -17,6 +17,7 @@ describe('RankService', () => {
       maybeSingle: () => Promise.resolve({ data: null, error: null }),
       rpc: () => Promise.resolve({ data: null, error: null })
     };
+    mockSb.client = mockSb;
 
     mockAuth = {
       user: signal({ id: 'test-user-id' }),

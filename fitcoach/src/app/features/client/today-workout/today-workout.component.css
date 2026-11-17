@@ -463,9 +463,9 @@
 }
 
 .btn-feeling.like.active {
-  background: rgba(16, 185, 129, 0.08) !important;
-  border-color: rgba(16, 185, 129, 0.4) !important;
-  color: #10b981 !important;
+  background: var(--accent-subtle) !important;
+  border-color: var(--accent-text) !important;
+  color: var(--accent-text) !important;
   box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
   text-shadow: 0 0 5px rgba(16, 185, 129, 0.2);
 }
