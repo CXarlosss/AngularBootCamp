@@ -630,15 +630,15 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
     return result.sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 6);
   }
 
-  @ViewChild(SetLoggerComponent) setLogger?: SetLoggerComponent;
+  @ViewChild(WorkoutThumbLoggerComponent) thumbLogger?: WorkoutThumbLoggerComponent;
 
   setActiveExercise(index: number): void {
     this.activeExerciseIndex.set(index);
   }
 
   applySuggestion(suggestion: WeightSuggestion) {
-    if (this.setLogger) {
-      this.setLogger.applyValues(suggestion.suggestedWeight, suggestion.suggestedReps);
+    if (this.thumbLogger) {
+      this.thumbLogger.applyValues(suggestion.suggestedWeight, suggestion.suggestedReps);
     }
     this.haptic.trigger('success');
   }

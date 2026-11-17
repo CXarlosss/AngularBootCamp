@@ -14,8 +14,8 @@ export interface WeightEntry {
   standalone: true,
   imports: [CommonModule, DecimalPipe],
   template: `
-    <div class="chart-wrap">
-      <div class="chart-header">
+    <div class="chart-wrap" role="img" [attr.aria-label]="accessibleLabel()">
+      <div class="chart-header" aria-hidden="true">
         <span class="chart-title">Evolución de peso</span>
         @if (entries.length > 0) {
           <span class="chart-delta" [class.down]="totalDelta() < 0" [class.up]="totalDelta() > 0">
@@ -26,21 +26,38 @@ export interface WeightEntry {
       @if (entries.length < 2) {
         <div class="no-data">Sin suficientes registros de peso</div>
       } @else {
-        <div class="canvas-container">
+        <div class="canvas-container" aria-hidden="true">
           <canvas #chart></canvas>
         </div>
-        <div class="x-labels">
+        <div class="x-labels" aria-hidden="true">
           @for (label of xLabels(); track label.x) {
             <span [style.left.px]="label.x">{{ label.text }}</span>
           }
         </div>
+        <table class="sr-only">
+          <caption>Historial de evolución de peso corporal</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Peso registrado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of entries; track entry.recorded_at) {
+              <tr>
+                <td>{{ formatDate(entry.recorded_at) }}</td>
+                <td>{{ entry.weight_kg }} kg</td>
+              </tr>
+            }
+          </tbody>
+        </table>
       }
     </div>
   `,
   styles: [`
     .chart-wrap { padding: 4px 0 8px; }
     .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .chart-title { font-size: var(--font-size-xs, 0.75rem); color: #666; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+    .chart-title { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle, #94a3b8); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
     .chart-delta { font-size: 13px; font-weight: 700; }
     .chart-delta.down { color: var(--accent-vibrant, #10B981); }
     .chart-delta.up   { color: var(--danger, #B91C1C); }
@@ -49,9 +66,9 @@ export interface WeightEntry {
     canvas { width: 100%; height: 100%; display: block; }
     
     .x-labels { position: relative; height: 20px; margin-top: 8px; }
-    .x-labels span { position: absolute; font-size: var(--font-size-xs, 0.75rem); color: #444; transform: translateX(-50%); font-weight: 600; }
+    .x-labels span { position: absolute; font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted, #64748b); transform: translateX(-50%); font-weight: 600; }
     
-    .no-data { font-size: 13px; color: #444; padding: 32px 0; text-align: center; border: 1px dashed rgba(255,255,255,0.05); border-radius: 12px; }
+    .no-data { font-size: 13px; color: var(--text-muted, #64748b); padding: 32px 0; text-align: center; border: 1px dashed var(--border, rgba(255,255,255,0.08)); border-radius: var(--radius-md, 12px); }
   `]
 })
 export class WeightChartComponent implements AfterViewInit, OnChanges {
@@ -61,6 +78,24 @@ export class WeightChartComponent implements AfterViewInit, OnChanges {
   xLabels = signal<{ x: number; text: string }[]>([]);
   totalDelta = signal(0);
   absDelta = signal(0);
+
+  formatDate(dateStr: string): string {
+    const dt = new Date(dateStr);
+    if (isNaN(dt.getTime())) return dateStr;
+    const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    return `${dt.getDate()} ${months[dt.getMonth()]}`;
+  }
+
+  accessibleLabel(): string {
+    if (this.entries.length < 2) {
+      return 'Gráfico de evolución de peso: sin suficientes registros';
+    }
+    const first = this.entries[0];
+    const last = this.entries[this.entries.length - 1];
+    const delta = this.totalDelta();
+    const direction = delta > 0 ? 'aumento' : delta < 0 ? 'reducción' : 'sin variación';
+    return `Gráfico de evolución de peso corporal desde ${this.formatDate(first.recorded_at)} (${first.weight_kg} kg) hasta ${this.formatDate(last.recorded_at)} (${last.weight_kg} kg). Variación total: ${direction} de ${Math.abs(delta).toFixed(1)} kg.`;
+  }
 
   constructor() {
     // Redraw on window resize
@@ -112,10 +147,14 @@ export class WeightChartComponent implements AfterViewInit, OnChanges {
     // Clear
     ctx.clearRect(0, 0, W, H);
 
+    const computedStyle = getComputedStyle(canvas);
+    const accentColor = computedStyle.getPropertyValue('--accent').trim() || '#0F6E56';
+    const isDark = typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') !== 'light';
+
     // Area Gradient
     const gradient = ctx.createLinearGradient(0, PAD.top, 0, H);
-    gradient.addColorStop(0, 'rgba(29, 158, 117, 0.15)');
-    gradient.addColorStop(1, 'rgba(29, 158, 117, 0)');
+    gradient.addColorStop(0, isDark ? 'rgba(15, 110, 86, 0.28)' : 'rgba(15, 110, 86, 0.15)');
+    gradient.addColorStop(1, 'rgba(15, 110, 86, 0)');
 
     ctx.beginPath();
     ctx.moveTo(toX(0), toY(weights[0]));
@@ -144,7 +183,7 @@ export class WeightChartComponent implements AfterViewInit, OnChanges {
       const cpX = (prevX + x) / 2;
       ctx.bezierCurveTo(cpX, prevY, cpX, y, x, y);
     }
-    ctx.strokeStyle = 'var(--accent, #0F6E56)';
+    ctx.strokeStyle = accentColor;
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -156,11 +195,11 @@ export class WeightChartComponent implements AfterViewInit, OnChanges {
       const y = toY(weights[i]);
       ctx.beginPath();
       ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = 'var(--accent, #0F6E56)';
+      ctx.fillStyle = accentColor;
       ctx.fill();
       ctx.beginPath();
       ctx.arc(x, y, 2, 0, Math.PI * 2);
-      ctx.fillStyle = 'white';
+      ctx.fillStyle = isDark ? '#ffffff' : '#f8fafc';
       ctx.fill();
     };
 

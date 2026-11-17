@@ -10,7 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const distDir = path.resolve(projectRoot, 'dist/fitcoach/browser');
-const outputDir = path.resolve(projectRoot, 'docs/ux-baseline');
+const outputDir = path.resolve(projectRoot, process.env.OUTPUT_DIR || 'docs/ux-baseline');
 
 if (!fs.existsSync(outputDir)) {
   fs.mkdirSync(outputDir, { recursive: true });

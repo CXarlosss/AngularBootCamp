@@ -304,6 +304,9 @@ export class UnlockCelebrationComponent {
   }
 
   private initConfetti() {
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+      return;
+    }
     const canvas = this.canvasRef.nativeElement;
     const ctx = canvas.getContext('2d')!;
     canvas.width = window.innerWidth;

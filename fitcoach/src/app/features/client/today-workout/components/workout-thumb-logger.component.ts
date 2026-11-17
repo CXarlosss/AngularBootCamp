@@ -497,6 +497,11 @@ export class WorkoutThumbLoggerComponent {
     this.reps.update(r => Math.max(1, r + delta));
   }
 
+  applyValues(weight: number, reps: number): void {
+    this.weight.set(weight);
+    this.reps.set(reps);
+  }
+
   onWeightChange(val: number): void {
     this.weight.set(Math.max(0, val));
   }

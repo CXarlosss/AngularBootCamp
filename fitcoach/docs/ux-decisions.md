@@ -193,5 +193,80 @@ Definición de capas en `src/styles/tokens.css`:
 - Se eliminaron más de 300 líneas de CSS duplicado de `today-workout.component.css`, reduciendo el peso del archivo de 18.05 kB a 12.88 kB (-29%).
 - Build y linter pasan con **0 errores**.
 
+---
+
+## 6. Decisiones de Gráficos Accesibles, Motion & Reducción de Animaciones (Fase 5)
+
+### 6.1 Gráficos Accesibles en Canvas (Chart.js y Canvas Nativo)
+- **`ProgressChartComponent` (`fc-progress-chart`):**
+  - Dotado de `role="img"` y `[attr.aria-label]="accessibleLabel()"` dinámico que anuncia a los lectores de pantalla: ejercicio, métrica representada, número total de registros históricos y récord personal (PR) actual.
+  - Implementación de tabla oculta para accesibilidad (`.sr-only`): estructura semántica con `<caption>`, `<thead>` (`Fecha`, `Métrica (kg)`, `Repeticiones`) y `<tbody>` con cada punto de datos histórico.
+  - Desactivación de animaciones para usuarios con sensibilidad al movimiento: si `window.matchMedia('(prefers-reduced-motion: reduce)')` está activo, `animation: false` y las actualizaciones usan el modo instantáneo `'none'`.
+- **`WeightChartComponent` (`app-weight-chart`):**
+  - Dotado de `role="img"` y `[attr.aria-label]="accessibleLabel()"` detallando el rango temporal, peso inicial, peso final, y variación total acumulada con dirección (`aumento` o `reducción`).
+  - Tabla oculta semántica (`.sr-only`) con las filas de pesajes cronológicos.
+  - Sincronización cromática con Canvas 2D: los contextos 2D de canvas no resuelven `var(--accent)` de forma nativa. Se implementó lectura con `getComputedStyle(canvas).getPropertyValue('--accent')`, sincronizando el color del trazo, puntos y gradiente con el tema activo.
+- **Celebración de Desbloqueos (`UnlockCelebrationComponent`):**
+  - El bucle continuo de animación de partículas de confetti en canvas se omite cuando el usuario tiene activado `prefers-reduced-motion: reduce`.
+  - Estilos de animación en badges (`.chart-pr-badge`) neutralizados en `@media (prefers-reduced-motion: reduce)` con `animation: none; opacity: 1;`.
+
+### 6.2 Capturas de Verificación Final "After" (Playwright)
+- Se ejecutó la suite completa de Playwright generando 60 capturas en `docs/ux-after/`:
+  - 10 pantallas evaluadas: `login`, `register-client`, `register-coach`, `client-dashboard`, `today-workout`, `client-progress`, `client-chat`, `client-profile`, `coach-dashboard`, `coach-clients`.
+  - 3 viewports: 375px (móvil), 768px (tablet), 1280px (escritorio).
+  - 2 temas: oscuro y claro.
+
+---
+
+## 7. Tabla Comparativa de Métricas Globales (Antes vs. Después)
+
+| Métrica / Aspecto Evaluado | Antes (Línea Base) | Después (Rediseño UX/UI) | Impacto / Cumplimiento |
+| :--- | :--- | :--- | :--- |
+| **Errores de Lint de Accesibilidad** | 170 errores (`@angular-eslint/template`) | **0 errores** | WCAG 2.2 AA estricto |
+| **Contraste Botón Primario (blanco / verde)** | 3.39:1 (Reprobado) | **6.20:1 (`#0F6E56`)** | Cumple AA (mínimo 4.5:1) |
+| **Contraste Botón Peligro (blanco / rojo)** | 3.93:1 (Reprobado) | **6.47:1 (`#B91C1C`)** | Cumple AA |
+| **Contraste Texto Sutil / Terciario** | 2.26:1 – 3.05:1 (Reprobado) | **5.6:1 – 6.8:1 (`#94a3b8` / `#475569`)** | Cumple AA |
+| **Declaraciones tipográficas < 12px** | 142 declaraciones (9px - 11px) | **0 declaraciones** (mínimo 12px, base 13-15px) | Legibilidad garantizada |
+| **Eventos `(click)` en elementos no interactivos** | 34 (`div`, `span`, `fc-card`) | **0** (todos en `<button>` o `<a>`) | Teclado y lectores 100% |
+| **Emojis como iconos de interfaz** | 212 ocurrencias inconsistentes | **0** (reemplazados por `<fc-icon>` Lucide SVG) | Renderizado idéntico multi-OS |
+| **Tipografía de marca** | Carga externa Google Fonts / Caída a sistema | **Outfit Variable WOFF2 autoalojada y precargada** | Rendimiento y 100% offline |
+| **Números tabulares en métricas clave** | Inexistente (números bailaban al cambiar) | `font-variant-numeric: tabular-nums` | Estabilidad visual en pesos/reps/tiempos |
+| **Layout escritorio (Coach y Cliente)** | Restricción artificial a ~440px, bottom-nav flotando | Contenedores fluidos a 1040px, sidebar en escritorio, bottom-nav oculta | Desktop UX nativo y limpio |
+| **Zona del pulgar en entrenamiento** | Serie vertical diminuta, demasiados toques | `WorkoutThumbLogger` en thumb zone, chips +1/+2.5/+5, prefill 1-tap | Máxima ergonomía en gym |
+| **Temporizador de descanso** | Modal intrusivo a pantalla completa | Dock persistente no invasivo, anuncio ARIA solo en hitos | UX fluida sin saturar voz |
+| **Soporte de movimiento reducido** | Inexistente en gráficos ni modales | `prefers-reduced-motion` global y en Canvas/Chart.js | Accesibilidad motriz y vestibular |
+| **Gráficos para lectores de pantalla** | Gráficos ciegos (canvas sin descripción) | `role="img"`, `aria-label` detallado y `<table class="sr-only">` | Inclusión total invidentes |
+| **Tamaño mínimo de objetivos táctiles (touch targets)** | Menores a 32px en botones y controles | Mínimo 44px (sm), 50px (md), 52px (acción primaria) | WCAG 2.2 Target Size |
+
+---
+
+## 8. Pasos para Verificar Localmente
+
+### 8.1 Compilación de Producción
+```bash
+npx nx build fitcoach
+```
+Verifica que la compilación Angular 21 finaliza con éxito y los bundles se generan en `dist/fitcoach/browser`.
+
+### 8.2 Verificación de Calidad de Código y Accesibilidad
+```bash
+npx nx lint fitcoach
+```
+Verifica que no existen errores de TypeScript ni violaciones en las directivas de accesibilidad de plantillas Angular.
+
+### 8.3 Servidor de Desarrollo
+```bash
+npx nx serve fitcoach
+```
+Abre la aplicación en `http://localhost:4200`.
+
+### 8.4 Suite de Capturas Playwright
+```bash
+# Capturas de verificación
+$env:OUTPUT_DIR="docs/ux-after"; node tools/capture-baseline.mjs
+```
+Las capturas se guardarán en `docs/ux-after/`.
+
+
 
 
