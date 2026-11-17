@@ -1,4 +1,4 @@
-﻿:host {
+:host {
   --color-background-secondary: var(--bg);
   --color-background-primary:   #0f131a;
   --color-border-tertiary:      var(--c-overlay-5);
@@ -336,7 +336,7 @@
   background: none;
 
   &.on {
-    border-color: var(--accent);
+    border-color: var(--accent-text);
     transform: scale(1.12);
     z-index: 5;
     box-shadow: 0 0 16px rgba(59, 130, 246, 0.4);

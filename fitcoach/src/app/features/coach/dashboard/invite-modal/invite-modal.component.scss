@@ -78,7 +78,7 @@
   &:focus {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
-    border-color: var(--accent);
+    border-color: var(--accent-text);
   }
   &::placeholder { color: var(--color-text-secondary); }
 }

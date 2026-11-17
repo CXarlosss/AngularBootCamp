@@ -122,7 +122,7 @@
 .field-group input:focus {
   outline: 2px solid var(--accent) !important;
   outline-offset: 2px !important;
-  border-color: var(--accent) !important;
+  border-color: var(--accent-text) !important;
 }
 
 .field-group input::placeholder {
@@ -201,7 +201,7 @@
   width: 14px;
   height: 14px;
   border: 2px solid var(--border);
-  border-top-color: var(--accent);
+  border-top-color: var(--accent-text);
   border-radius: var(--radius-full);
   animation: spin 0.7s linear infinite;
 }

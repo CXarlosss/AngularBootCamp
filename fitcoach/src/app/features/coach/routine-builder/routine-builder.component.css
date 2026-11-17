@@ -575,7 +575,7 @@
 .client-item:hover { border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.02); }
 
 .client-item.selected {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   background: rgba(29,158,117,0.08);
 }
 

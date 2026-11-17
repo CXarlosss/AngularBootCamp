@@ -159,7 +159,7 @@
   border-color: rgba(29,158,117,0.2);
 }
 
-.invite-kpi:hover { border-color: var(--accent); }
+.invite-kpi:hover { border-color: var(--accent-text); }
 
 .kpi-label {
   font-size: var(--font-size-xs, 0.75rem);

@@ -86,7 +86,7 @@ input[type="number"],
 
 .fc-input:focus-visible,
 .fc-input:focus {
-  border-color: var(--accent, #0F6E56);
+  border-color: var(--accent-text);
   box-shadow: 0 0 0 3px rgba(15, 110, 86, 0.25);
 }
 
@@ -188,7 +188,7 @@ input[type="number"],
 .fc-chip.active {
   background: var(--accent, #0F6E56);
   color: var(--accent-contrast, #ffffff);
-  border-color: var(--accent, #0F6E56);
+  border-color: var(--accent-text);
 }
 
 .glass-card:hover {

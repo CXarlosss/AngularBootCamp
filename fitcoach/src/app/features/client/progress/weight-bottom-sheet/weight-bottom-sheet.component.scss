@@ -156,7 +156,7 @@
   &:focus {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
-    border-color: var(--accent);
+    border-color: var(--accent-text);
     background: rgba(15, 110, 86, 0.05);
   }
 }

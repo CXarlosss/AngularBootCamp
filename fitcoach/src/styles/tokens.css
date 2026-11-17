@@ -106,6 +106,7 @@
   --accent-hover:    #0b5643;
   --accent-active:   #084234;
   --accent-contrast: #ffffff;
+  --accent-text:     #10B981; /* Ratio 7.81:1 sobre #080a0f y 7.20:1 sobre #11141b (Pasa AAA) */
   --accent-vibrant:  #10B981; /* Acento neón de alto impacto para indicadores y badges */
   --accent-subtle:   rgba(16, 185, 129, 0.12);
   --accent-glow:     0 0 20px rgba(16, 185, 129, 0.25);
@@ -155,7 +156,7 @@
   --c-text-3:         var(--text-subtle);
   --c-text-4:         var(--text-subtle);
   --c-text-5:         var(--text-disabled);
-  --c-green:          var(--accent);
+  --c-green:          var(--accent-text);
   --c-green-d:        var(--accent-hover);
   --c-green-btn:      var(--accent);
   --c-green-t:        var(--accent-subtle);
@@ -199,6 +200,7 @@
   --accent-hover:    #0b5643;
   --accent-active:   #084234;
   --accent-contrast: #ffffff;
+  --accent-text:     #0F6E56; /* Ratio 6.21:1 sobre blanco (Pasa AA) */
   --accent-vibrant:  #059669;
   --accent-subtle:   rgba(15, 110, 86, 0.1);
   --accent-glow:     0 0 16px rgba(15, 110, 86, 0.2);
@@ -248,7 +250,7 @@
   --c-text-3:         var(--text-subtle);
   --c-text-4:         var(--text-subtle);
   --c-text-5:         var(--text-disabled);
-  --c-green:          var(--accent);
+  --c-green:          var(--accent-text);
   --c-green-d:        var(--accent-hover);
   --c-green-btn:      var(--accent);
   --c-green-t:        var(--accent-subtle);
