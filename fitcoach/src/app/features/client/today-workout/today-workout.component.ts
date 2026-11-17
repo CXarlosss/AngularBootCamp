@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, ChangeDetectionStrategy, OnInit, OnDestroy, effect, ViewChild } from '@angular/core';
+import { Component, inject, signal, computed, ChangeDetectionStrategy, OnInit, OnDestroy, effect, ViewChild, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -23,6 +23,7 @@ import { WeightComparisonComponent } from '../../../shared/ui/weight-comparison/
 import { WeightSuggestionComponent } from '../../../shared/ui/weight-suggestion/weight-suggestion.component';
 import { PRPredictionComponent } from '../../../shared/ui/pr-prediction/pr-prediction.component';
 import { WeightSuggestionService, WeightSuggestion, PRPrediction } from '../../../core/services/weight-suggestion.service';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 interface ExerciseState {
   exercise:      Exercise;
@@ -35,12 +36,14 @@ interface ExerciseState {
   selector: 'fc-today-workout',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, SetLoggerComponent, SkeletonComponent, WeightComparisonComponent, WeightSuggestionComponent, PRPredictionComponent],
+  imports: [CommonModule, FormsModule, SetLoggerComponent, SkeletonComponent, WeightComparisonComponent, WeightSuggestionComponent, PRPredictionComponent, FcIconComponent],
   template: `
     <div class="workout-screen">
 
       <header class="workout-header">
-        <button class="btn-back" (click)="confirmExit()">←</button>
+        <button type="button" class="btn-back" (click)="confirmExit()" aria-label="Volver">
+          <fc-icon name="arrow-left" [size]="20" aria-hidden="true"></fc-icon>
+        </button>
         <div class="workout-meta">
           <div class="title-row">
             <h1 class="workout-title">{{ todayDay()?.label ?? 'Entrenamiento' }}</h1>
@@ -150,7 +153,7 @@ interface ExerciseState {
           </div>
         } @else if (exerciseStates().length === 0) {
           <div class="empty-state">
-            <div class="empty-illustration">🏋️</div>
+            <fc-icon name="dumbbell" [size]="48" class="empty-illustration" aria-hidden="true"></fc-icon>
             <p>No hay ejercicios para hoy</p>
             <span class="empty-sub">Tu entrenador está preparando algo grande para ti</span>
           </div>
@@ -162,10 +165,14 @@ interface ExerciseState {
               [class.done]="state.isDone"
               [class.future]="!state.isActive && !state.isDone"
             >
-              <div class="ex-card-header" (click)="setActiveExercise(i)">
+              <button
+                type="button"
+                class="ex-card-header"
+                (click)="setActiveExercise(i)"
+                [attr.aria-expanded]="state.isActive && !state.isDone">
                 <div class="ex-done-indicator">
                   @if (state.isDone) {
-                    <span class="check">✓</span>
+                    <fc-icon name="check" [size]="14" class="check" aria-hidden="true"></fc-icon>
                   } @else {
                     <span class="ex-num">{{ i + 1 }}</span>
                   }
@@ -184,15 +191,19 @@ interface ExerciseState {
                   <span class="sets-done">{{ state.completedSets.length }}</span>
                   <span class="sets-total">/{{ state.exercise.sets }}</span>
                 </div>
-              </div>
+              </button>
 
               @if (state.completedSets.length > 0) {
                 <div class="sets-history">
                   @for (set of state.completedSets; track set.id) {
-                    <div class="set-chip" (click)="editSet(set)">
+                    <button
+                      type="button"
+                      class="set-chip"
+                      (click)="editSet(set)"
+                      [attr.aria-label]="'Editar serie ' + set.setNumber + ': ' + set.weightKg + 'kg por ' + set.repsDone + ' reps'">
                       <span class="set-chip-num">S{{ set.setNumber }}</span>
                       <span class="set-chip-val">{{ set.weightKg }}kg×{{ set.repsDone }}</span>
-                    </div>
+                    </button>
                   }
                 </div>
               }
@@ -208,7 +219,8 @@ interface ExerciseState {
                       (click)="toggleFeeling(state.exercise.id, 'like')"
                       title="Me ha gustado"
                     >
-                      👍 Me ha gustado
+                      <fc-icon name="thumbs-up" [size]="14" aria-hidden="true"></fc-icon>
+                      <span>Me ha gustado</span>
                     </button>
                     <button 
                       type="button" 
@@ -217,7 +229,8 @@ interface ExerciseState {
                       (click)="toggleFeeling(state.exercise.id, 'dislike')"
                       title="No me ha gustado"
                     >
-                      👎 No me ha gustado
+                      <fc-icon name="thumbs-down" [size]="14" aria-hidden="true"></fc-icon>
+                      <span>No me ha gustado</span>
                     </button>
                   </div>
 
@@ -234,8 +247,8 @@ interface ExerciseState {
                       [attr.aria-label]="'Nota del ejercicio ' + state.exercise.name"
                     ></textarea>
                     @if (exerciseNotes()[state.exercise.id]) {
-                      <button class="clear-note" (click)="clearNote(state.exercise.id)" aria-label="Borrar nota">
-                        ×
+                      <button type="button" class="clear-note" (click)="clearNote(state.exercise.id)" aria-label="Borrar nota">
+                        <fc-icon name="x" [size]="14" aria-hidden="true"></fc-icon>
                       </button>
                     }
                   </div>
@@ -293,50 +306,53 @@ interface ExerciseState {
     </div>
 
     @if (editingSet(); as set) {
-      <div class="edit-overlay" (click)="editingSet.set(null)">
-        <div class="edit-modal" (click)="$event.stopPropagation()">
+      <div class="edit-overlay">
+        <button type="button" class="edit-backdrop-btn" (click)="editingSet.set(null)" aria-label="Cerrar ventana de edición"></button>
+        <div class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
           <header class="edit-header">
-            <h3>Editar Serie {{ set.setNumber }}</h3>
+            <h3 id="edit-modal-title">Editar Serie {{ set.setNumber }}</h3>
             <p>{{ set.exerciseName }}</p>
           </header>
           
           <div class="edit-body">
             <div class="edit-field">
-              <label>Peso (kg)</label>
+              <label for="edit-weight-input">Peso (kg)</label>
               <div class="edit-stepper">
-                <button (click)="adjustEditWeight(-0.5)">−</button>
+                <button type="button" (click)="adjustEditWeight(-0.5)" aria-label="Disminuir peso 0.5 kg">−</button>
                 <input
+                  id="edit-weight-input"
                   type="number"
                   step="0.5"
                   inputmode="decimal"
                   [ngModel]="editWeight()"
                   (ngModelChange)="editWeight.set(+$event)"
                 >
-                <button (click)="adjustEditWeight(0.5)">+</button>
+                <button type="button" (click)="adjustEditWeight(0.5)" aria-label="Aumentar peso 0.5 kg">+</button>
               </div>
             </div>
             
             <div class="edit-field">
-              <label>Reps</label>
+              <label for="edit-reps-input">Reps</label>
               <div class="edit-stepper">
-                <button (click)="adjustEditReps(-1)">−</button>
+                <button type="button" (click)="adjustEditReps(-1)" aria-label="Disminuir repetición">−</button>
                 <input
+                  id="edit-reps-input"
                   type="number"
                   [ngModel]="editReps()"
                   (ngModelChange)="editReps.set(+$event)"
                 >
-                <button (click)="adjustEditReps(1)">+</button>
+                <button type="button" (click)="adjustEditReps(1)" aria-label="Aumentar repetición">+</button>
               </div>
             </div>
           </div>
 
           <div class="edit-footer">
-            <button class="btn-delete" (click)="deleteSet(set)" title="Eliminar serie">
-              🗑️
+            <button type="button" class="btn-delete" (click)="deleteSet(set)" aria-label="Eliminar serie" title="Eliminar serie">
+              <fc-icon name="trash-2" [size]="18" aria-hidden="true"></fc-icon>
             </button>
             <div class="footer-main-btns">
-              <button class="btn-cancel" (click)="editingSet.set(null)">Cancelar</button>
-              <button class="btn-save" (click)="saveEdit(set)">Guardar</button>
+              <button type="button" class="btn-cancel" (click)="editingSet.set(null)">Cancelar</button>
+              <button type="button" class="btn-save" (click)="saveEdit(set)">Guardar</button>
             </div>
           </div>
         </div>
@@ -345,16 +361,18 @@ interface ExerciseState {
 
     <!-- Capa 3: Modal de bloqueo remoto (Grace Period) -->
     @if (isDayBlockedRemotely()) {
-      <div class="remote-block-overlay">
+      <div class="remote-block-overlay" role="dialog" aria-modal="true" aria-labelledby="remote-block-title">
         <div class="remote-block-modal">
-          <div class="modal-icon">🔒</div>
-          <h2>Entrenamiento Finalizado</h2>
+          <div class="modal-icon">
+            <fc-icon name="lock" [size]="32" aria-hidden="true"></fc-icon>
+          </div>
+          <h2 id="remote-block-title">Entrenamiento Finalizado</h2>
           <p>Esta sesión ha sido marcada como completada desde otro dispositivo.</p>
           <div class="sets-summary">
             <span class="count">{{ workoutStore.activeLog()?.sets?.length || 0 }}</span>
             <span class="label">series registradas hoy</span>
           </div>
-          <button class="btn-primary" (click)="router.navigate(['/client/progress'])">
+          <button type="button" class="btn-primary" (click)="router.navigate(['/client/progress'])">
             Ver mi progreso
           </button>
         </div>
@@ -415,6 +433,13 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   exerciseNotes = signal<Record<string, string | undefined>>({});
 
   protected Math = Math;
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.editingSet()) {
+      this.editingSet.set(null);
+    }
+  }
 
   constructor() {
     // Efecto para auto-scrollear al ejercicio activo

@@ -27,8 +27,9 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
 
         <form (ngSubmit)="onLogin()" #loginForm="ngForm">
           <div class="field-group">
-            <label class="field-label">Email</label>
+            <label class="field-label" for="login-email">Email</label>
             <input
+              id="login-email"
               type="email"
               name="email"
               autocomplete="email"
@@ -39,8 +40,9 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
           </div>
 
           <div class="field-group">
-            <label class="field-label">Contraseña</label>
+            <label class="field-label" for="login-password">Contraseña</label>
             <input
+              id="login-password"
               type="password"
               name="password"
               autocomplete="current-password"

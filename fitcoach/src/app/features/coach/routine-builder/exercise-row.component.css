@@ -38,7 +38,8 @@
   gap: 3px;
 }
 
-.ex-field label {
+.ex-field label,
+.ex-field .field-label {
   font-size: var(--font-size-xs, 0.75rem);
   color: var(--text-subtle);
   text-transform: uppercase;

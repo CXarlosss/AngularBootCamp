@@ -8,11 +8,12 @@ import { QuickLogService } from '../../services/quick-log.service';
 import { ExerciseValidationService } from '../../services/exercise-validation.service';
 import { TelemetryService } from '../../../../../core/services/telemetry.service';
 import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-log.model';
+import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-set-input',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FcIconComponent],
   template: `
     <div class="set-card" [class.completed]="isSaved()">
       <!-- Header: Set number + objetivo -->
@@ -25,13 +26,15 @@ import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-
           Objetivo: {{ config().targetWeight }}kg × {{ config().targetReps }}
         </div>
         @if (isSaved()) {
-          <span class="checkmark">✓</span>
+          <span class="checkmark">
+            <fc-icon name="check" [size]="16" aria-hidden="true"></fc-icon>
+          </span>
         }
       </div>
 
       <!-- Quick Weight Adjuster -->
       <div class="quick-section">
-        <label class="section-label">Peso (kg)</label>
+        <label class="section-label" [for]="'weight-input-' + setNumber()">Peso (kg)</label>
         <div class="quick-buttons">
           @for (inc of quickLog.weightIncrements; track inc) {
             <button 
@@ -49,6 +52,7 @@ import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-
         <!-- Input manual con validación visual -->
         <div class="input-wrapper" [class.error]="validation()?.severity === 'error'">
           <input 
+            [id]="'weight-input-' + setNumber()"
             type="number" 
             [ngModel]="weight()" 
             (ngModelChange)="onWeightInput($event)"
@@ -63,7 +67,7 @@ import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-
 
       <!-- Quick Reps Adjuster -->
       <div class="quick-section">
-        <label class="section-label">Reps</label>
+        <label class="section-label" [for]="'reps-input-' + setNumber()">Reps</label>
         <div class="quick-buttons reps">
           @for (inc of quickLog.repIncrements; track inc) {
             <button 
@@ -78,6 +82,7 @@ import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-
         </div>
         <div class="input-wrapper" [class.error]="validation()?.severity === 'error'">
           <input 
+            [id]="'reps-input-' + setNumber()"
             type="number" 
             [ngModel]="reps()" 
             (ngModelChange)="onRepsInput($event)"
@@ -91,12 +96,16 @@ import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-
 
       <!-- Swipe hint: copiar serie anterior -->
       @if (canCopyPrevious()) {
-        <div class="copy-hint" (click)="copyPreviousSet()">
-          <span class="hint-icon">↔️</span>
+        <button
+          type="button"
+          class="copy-hint"
+          (click)="copyPreviousSet()"
+          [attr.aria-label]="'Copiar serie anterior: ' + quickLog.suggestedWeight() + 'kg por ' + quickLog.suggestedReps() + ' repeticiones'">
+          <fc-icon name="rotate-ccw" [size]="14" class="hint-icon" aria-hidden="true"></fc-icon>
           <span class="hint-text">
             Misma serie anterior: {{ quickLog.suggestedWeight() }}kg × {{ quickLog.suggestedReps() }}
           </span>
-        </div>
+        </button>
       }
 
       <!-- Validación en tiempo real -->
@@ -109,7 +118,7 @@ import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-
       <!-- XP Preview (feedback inmediato) -->
       @if (xpPreview(); as xp) {
         <div class="xp-preview">
-          <span class="xp-icon">⚡</span>
+          <fc-icon name="zap" [size]="14" class="xp-icon" aria-hidden="true"></fc-icon>
           <span class="xp-text">+{{ xp.setXp }} XP esta serie</span>
           <span class="xp-total">Total: {{ xp.sessionTotal }}</span>
         </div>
@@ -238,6 +247,10 @@ import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-
       display: flex;
       align-items: center;
       gap: 8px;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
       background: rgba(76, 175, 80, 0.1);
       border: 1px dashed #4CAF50;
       border-radius: 10px;
@@ -247,6 +260,7 @@ import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-
       transition: background 0.2s;
     }
     .copy-hint:hover { background: rgba(76, 175, 80, 0.2); }
+    .copy-hint:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
     .hint-icon { font-size: 16px; }
     .hint-text { color: #4CAF50; font-size: 13px; font-weight: 500; }
     

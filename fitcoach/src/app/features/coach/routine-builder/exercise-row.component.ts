@@ -20,28 +20,29 @@ import { Exercise } from '../../../core/models/routine.model';
 
       <!-- Series -->
       <div class="ex-field">
-        <label>Series</label>
+        <span class="field-label">Series</span>
         <div class="stepper-sm">
-          <button type="button" (click)="adjust('sets', -1)">−</button>
+          <button type="button" (click)="adjust('sets', -1)" aria-label="Disminuir series">−</button>
           <span>{{ exercise().sets }}</span>
-          <button type="button" (click)="adjust('sets', 1)">+</button>
+          <button type="button" (click)="adjust('sets', 1)" aria-label="Aumentar series">+</button>
         </div>
       </div>
 
       <!-- Reps -->
       <div class="ex-field">
-        <label>Reps</label>
+        <span class="field-label">Reps</span>
         <div class="stepper-sm">
-          <button type="button" (click)="adjust('reps', -1)">−</button>
+          <button type="button" (click)="adjust('reps', -1)" aria-label="Disminuir repeticiones">−</button>
           <span>{{ exercise().reps }}</span>
-          <button type="button" (click)="adjust('reps', 1)">+</button>
+          <button type="button" (click)="adjust('reps', 1)" aria-label="Aumentar repeticiones">+</button>
         </div>
       </div>
 
       <!-- Peso objetivo -->
       <div class="ex-field">
-        <label>Peso obj.</label>
+        <label [for]="'weight-' + exercise().id">Peso obj.</label>
         <input
+          [id]="'weight-' + exercise().id"
           type="number"
           step="2.5"
           min="0"
@@ -55,8 +56,9 @@ import { Exercise } from '../../../core/models/routine.model';
 
       <!-- Descanso -->
       <div class="ex-field">
-        <label>Descanso</label>
+        <label [for]="'rest-' + exercise().id">Descanso</label>
         <select
+          [id]="'rest-' + exercise().id"
           [ngModel]="exercise().restSeconds"
           (ngModelChange)="emit('restSeconds', +$event)"
           class="rest-select"

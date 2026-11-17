@@ -1,27 +1,29 @@
 import {
-  Component, Output, EventEmitter, inject, signal
+  Component, Output, EventEmitter, inject, signal, HostListener
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { InvitationService, Invitation } from '../../../invitations/invitation.service';
+import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-invite-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FcIconComponent],
   template: `
-    <div class="backdrop" (click)="close.emit()"></div>
+    <button type="button" class="backdrop" (click)="close.emit()" aria-label="Cerrar modal"></button>
 
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
       <div class="handle"></div>
 
       @if (!invitation()) {
         <!-- Formulario -->
-        <h2 class="title">Invitar cliente</h2>
+        <h2 class="title" id="invite-modal-title">Invitar cliente</h2>
         <p class="subtitle">Genera un enlace único. El cliente lo abre, se registra y aparece en tu dashboard.</p>
 
-        <label class="field-label">Email del cliente (opcional)</label>
+        <label class="field-label" for="invite-client-email">Email del cliente (opcional)</label>
         <input
+          id="invite-client-email"
           class="field-input"
           type="email"
           [(ngModel)]="email"
@@ -30,45 +32,59 @@ import { InvitationService, Invitation } from '../../../invitations/invitation.s
 
         <p class="field-hint">Si lo añades, el cliente verá su nombre pre-rellenado al registrarse.</p>
 
-        <button class="btn-primary" [disabled]="loading()" (click)="generate()">
+        <button type="button" class="btn-primary" [disabled]="loading()" (click)="generate()">
           {{ loading() ? 'Generando...' : 'Generar invitación' }}
         </button>
 
       } @else {
         <!-- Resultado -->
-        <div class="success-icon">✓</div>
-        <h2 class="title">Invitación lista</h2>
+        <div class="success-icon">
+          <fc-icon name="check" [size]="24" aria-hidden="true"></fc-icon>
+        </div>
+        <h2 class="title" id="invite-modal-title">Invitación lista</h2>
         <p class="subtitle">Caduca en 7 días. Comparte el enlace o el código.</p>
 
         <!-- Enlace -->
-        <div class="copy-row" (click)="copy('url')">
+        <button type="button" class="copy-row" (click)="copy('url')" aria-label="Copiar enlace de registro">
           <div class="copy-content">
             <span class="copy-label">Enlace de registro</span>
             <span class="copy-value">{{ shortUrl() }}</span>
           </div>
-          <span class="copy-btn">{{ copied() === 'url' ? '✓' : 'Copiar' }}</span>
-        </div>
+          <span class="copy-btn">
+            @if (copied() === 'url') {
+              <fc-icon name="check" [size]="14" aria-hidden="true"></fc-icon>
+            } @else {
+              Copiar
+            }
+          </span>
+        </button>
 
         <!-- Código -->
-        <div class="copy-row" (click)="copy('code')">
+        <button type="button" class="copy-row" (click)="copy('code')" aria-label="Copiar código de registro">
           <div class="copy-content">
             <span class="copy-label">Código manual</span>
             <span class="copy-value code">{{ invitation()!.code }}</span>
           </div>
-          <span class="copy-btn">{{ copied() === 'code' ? '✓' : 'Copiar' }}</span>
-        </div>
+          <span class="copy-btn">
+            @if (copied() === 'code') {
+              <fc-icon name="check" [size]="14" aria-hidden="true"></fc-icon>
+            } @else {
+              Copiar
+            }
+          </span>
+        </button>
 
         <!-- Share nativo -->
         @if (canShare()) {
-          <button class="btn-share" (click)="share()">
+          <button type="button" class="btn-share" (click)="share()">
             Compartir por WhatsApp / SMS
           </button>
         }
 
-        <button class="btn-secondary" (click)="reset()">
+        <button type="button" class="btn-secondary" (click)="reset()">
           Generar otra invitación
         </button>
-        <button class="btn-text" (click)="close.emit()">
+        <button type="button" class="btn-text" (click)="close.emit()">
           Cerrar
         </button>
       }
@@ -78,6 +94,11 @@ import { InvitationService, Invitation } from '../../../invitations/invitation.s
 })
 export class InviteModalComponent {
   @Output() close = new EventEmitter<void>();
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.close.emit();
+  }
 
   private svc = inject(InvitationService);
 

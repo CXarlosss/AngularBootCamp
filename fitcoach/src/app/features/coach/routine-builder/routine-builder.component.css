@@ -239,6 +239,58 @@
 
 .day-tab.add-day:hover { background: rgba(29,158,117,0.06); }
 
+.day-tab-wrap {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  overflow: hidden;
+  transition: all 0.15s ease;
+}
+
+.day-tab-wrap.active {
+  background: rgba(29,158,117,0.12);
+  border-color: rgba(29,158,117,0.3);
+  color: var(--accent-vibrant, #10B981);
+}
+
+.day-tab-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.day-tab-btn:focus-visible {
+  outline: 2px solid var(--accent, #0F6E56);
+}
+
+.remove-day-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 8px 8px 8px 0;
+  display: flex;
+  align-items: center;
+  opacity: 0.5;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.remove-day-btn:hover {
+  opacity: 1;
+  color: var(--danger, #ef4444);
+}
+
+.remove-day-btn:focus-visible {
+  outline: 2px solid var(--danger, #ef4444);
+}
+
 .remove-day {
   font-size: 14px;
   opacity: .4;
@@ -461,6 +513,18 @@
   align-items: center;
   justify-content: center;
   z-index: 100;
+}
+
+.modal-backdrop-btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: default;
+  padding: 0;
+  margin: 0;
 }
 
 .modal-box {

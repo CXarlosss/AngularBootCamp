@@ -486,6 +486,15 @@
   border-radius: 12px;
   transition: all .25s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+.day-chip:focus-visible {
+  outline: 2px solid var(--accent, #0F6E56);
+  outline-offset: 2px;
 }
 
 .day-chip-left {

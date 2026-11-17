@@ -28,9 +28,10 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
 
         <!-- Código de invitación — lo primero, bloquea el resto -->
         <div class="field-group">
-          <label class="field-label">Código de invitación</label>
+          <label class="field-label" for="reg-invite-code">Código de invitación</label>
           <div class="code-input-wrap">
             <input
+              id="reg-invite-code"
               type="text"
               placeholder="CARLOS-A3F7"
               maxlength="12"
@@ -65,18 +66,18 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
         <!-- Resto del formulario, solo visible si el código es válido -->
         @if (codeStatus() === 'valid') {
           <div class="field-group">
-            <label class="field-label">Tu nombre</label>
-            <input type="text" placeholder="María López" [(ngModel)]="name" />
+            <label class="field-label" for="reg-client-name">Tu nombre</label>
+            <input id="reg-client-name" type="text" placeholder="María López" [(ngModel)]="name" />
           </div>
 
           <div class="field-group">
-            <label class="field-label">Email</label>
-            <input type="email" placeholder="maria@email.com" [(ngModel)]="email" />
+            <label class="field-label" for="reg-client-email">Email</label>
+            <input id="reg-client-email" type="email" placeholder="maria@email.com" [(ngModel)]="email" />
           </div>
 
           <div class="field-group">
-            <label class="field-label">Contraseña</label>
-            <input type="password" placeholder="Mínimo 8 caracteres" [(ngModel)]="password" />
+            <label class="field-label" for="reg-client-pwd">Contraseña</label>
+            <input id="reg-client-pwd" type="password" placeholder="Mínimo 8 caracteres" [(ngModel)]="password" />
           </div>
 
           <button

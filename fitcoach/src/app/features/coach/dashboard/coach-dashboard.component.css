@@ -45,8 +45,15 @@
   border: none;
   cursor: pointer;
   text-align: left;
+  text-decoration: none;
   width: 100%;
+  box-sizing: border-box;
   transition: background .15s, color .15s;
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid var(--accent, #0F6E56);
+  outline-offset: 2px;
 }
 
 .nav-item svg { width: 15px; height: 15px; flex-shrink: 0; }
@@ -296,6 +303,23 @@
 .invite-actions { display: flex; gap: 5px; }
 
 
+.invite-kpi-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  display: block;
+}
+
+.invite-kpi-btn:focus-visible {
+  outline: 2px solid var(--accent, #0F6E56);
+  outline-offset: 4px;
+}
+
 .quick-action {
   display: flex;
   align-items: center;
@@ -309,6 +333,13 @@
   border-radius: 8px;
   transition: background .15s;
   text-align: left;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.quick-action:focus-visible {
+  outline: 2px solid var(--accent, #0F6E56);
+  outline-offset: 2px;
 }
 
 .quick-action:last-child { border-bottom: none; }

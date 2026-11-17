@@ -27,18 +27,19 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
         }
 
         <div class="field-group">
-          <label class="field-label">Tu nombre completo</label>
-          <input type="text" placeholder="Carlos García" [(ngModel)]="name" />
+          <label class="field-label" for="reg-coach-name">Tu nombre completo</label>
+          <input id="reg-coach-name" type="text" placeholder="Carlos García" [(ngModel)]="name" />
         </div>
 
         <div class="field-group">
-          <label class="field-label">Email profesional</label>
-          <input type="email" placeholder="carlos@tugimnasio.com" [(ngModel)]="email" />
+          <label class="field-label" for="reg-coach-email">Email profesional</label>
+          <input id="reg-coach-email" type="email" placeholder="carlos@tugimnasio.com" [(ngModel)]="email" />
         </div>
 
         <div class="field-group">
-          <label class="field-label">Contraseña</label>
+          <label class="field-label" for="reg-coach-pwd">Contraseña</label>
           <input
+            id="reg-coach-pwd"
             type="password"
             placeholder="Mínimo 8 caracteres"
             [(ngModel)]="password"

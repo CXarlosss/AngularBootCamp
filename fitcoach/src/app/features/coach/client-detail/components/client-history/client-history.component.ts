@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, inject, signal } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { supabase } from '../../../../../core/supabase.client';
+import { FcIconComponent } from '../../../../../../app/shared/components/icon/fc-icon.component';
 
 interface SetLog {
   exercise: string;
@@ -23,7 +24,7 @@ interface SessionLog {
 @Component({
   selector: 'app-client-history',
   standalone: true,
-  imports: [CommonModule, DatePipe],
+  imports: [CommonModule, DatePipe, FcIconComponent],
   template: `
     <div class="history-container">
       @if (loading()) {
@@ -34,14 +35,18 @@ interface SessionLog {
         </div>
       } @else if (!sessions().length) {
         <div class="empty-state">
-          <span class="empty-icon">🏋️</span>
+          <fc-icon name="dumbbell" [size]="32" class="empty-icon" aria-hidden="true"></fc-icon>
           <p>Aún no hay sesiones registradas</p>
         </div>
       } @else {
         @for (session of sessions(); track session.id) {
-          <div class="session-card" (click)="toggleSession(session)">
+          <div class="session-card">
             <!-- Header de sesión -->
-            <div class="session-header">
+            <button
+              type="button"
+              class="session-header"
+              (click)="toggleSession(session)"
+              [attr.aria-expanded]="session.expanded">
               <div class="session-meta">
                 <span class="session-date">
                   {{ session.date | date:'EEE d MMM' }}
@@ -50,11 +55,14 @@ interface SessionLog {
               </div>
               <div class="session-right">
                 @if (session.duration) {
-                  <span class="duration-badge">⏱ {{ session.duration }}min</span>
+                  <span class="duration-badge">
+                    <fc-icon name="timer" [size]="12" aria-hidden="true"></fc-icon>
+                    {{ session.duration }}min
+                  </span>
                 }
-                <span class="expand-icon" [class.open]="session.expanded">›</span>
+                <fc-icon name="chevron-down" [size]="18" class="expand-icon" [class.open]="session.expanded" aria-hidden="true"></fc-icon>
               </div>
-            </div>
+            </button>
 
             <!-- Sets — colapsable -->
             @if (session.expanded) {
@@ -78,7 +86,7 @@ interface SessionLog {
                       @for (set of group.sets; track set.set_number) {
                         @if (set.notes) {
                           <div class="coach-note-item">
-                            <span class="note-icon">💬</span>
+                            <fc-icon name="message-square" [size]="14" class="note-icon" aria-hidden="true"></fc-icon>
                             <span class="note-text">{{ set.notes }}</span>
                           </div>
                         }
@@ -101,7 +109,6 @@ interface SessionLog {
       border-radius: 16px;
       margin-bottom: 12px;
       overflow: hidden;
-      cursor: pointer;
       background: rgba(255,255,255,0.02);
       transition: all 0.2s;
     }
@@ -112,10 +119,22 @@ interface SessionLog {
     }
 
     .session-header {
+      width: 100%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 16px;
+    }
+
+    .session-header:focus-visible {
+      outline: 2px solid var(--accent, #0F6E56);
+      outline-offset: -2px;
     }
 
     .session-meta {

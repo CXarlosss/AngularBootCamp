@@ -1,6 +1,7 @@
-import { Component, Input, OnInit, inject, signal } from '@angular/core';
+import { Component, Input, OnInit, inject, signal, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { supabase } from '../../../../../core/supabase.client';
+import { FcIconComponent } from '../../../../../../app/shared/components/icon/fc-icon.component';
 
 interface PhotoGroup {
   date: string;
@@ -10,12 +11,12 @@ interface PhotoGroup {
 @Component({
   selector: 'app-client-photos',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FcIconComponent],
   template: `
     <div class="photos-container">
       <div class="photos-header">
         <h3 class="section-title">Fotos de Progreso</h3>
-        <button class="btn-compare-mode" 
+        <button type="button" class="btn-compare-mode" 
                 [class.active]="comparisonMode()"
                 (click)="toggleComparisonMode()">
           {{ comparisonMode() ? 'Cancelar Selección' : 'Comparar Fotos' }}
@@ -26,7 +27,7 @@ interface PhotoGroup {
         <div class="comparison-bar" [class.visible]="selectedPhotos().length > 0">
           <p>Seleccionadas: {{ selectedPhotos().length }} / 2</p>
           @if (selectedPhotos().length === 2) {
-            <button class="btn-start-comparison" (click)="showComparison.set(true)">
+            <button type="button" class="btn-start-comparison" (click)="showComparison.set(true)">
               Ver Comparativa
             </button>
           }
@@ -41,7 +42,7 @@ interface PhotoGroup {
         </div>
       } @else if (!groups().length) {
         <div class="empty-state">
-          <span class="empty-icon">📷</span>
+          <fc-icon name="camera" [size]="40" class="empty-icon" aria-hidden="true"></fc-icon>
           <p>Sin fotos de progreso aún</p>
         </div>
       } @else {
@@ -50,20 +51,22 @@ interface PhotoGroup {
             <p class="group-date">{{ group.date | date:'d MMM yyyy' }}</p>
             <div class="photo-grid">
               @for (photo of group.photos; track photo.url) {
-                <div class="photo-slot" 
-                     [class.selectable]="comparisonMode()"
-                     [class.selected]="isPhotoSelected(photo.url)"
-                     (click)="onPhotoClick(photo)">
+                <button
+                  type="button"
+                  class="photo-slot" 
+                  [class.selectable]="comparisonMode()"
+                  [class.selected]="isPhotoSelected(photo.url)"
+                  (click)="onPhotoClick(photo)">
                   <img [src]="photo.url" [alt]="photo.type" loading="lazy" />
                   <span class="photo-label">{{ photo.type }}</span>
                   @if (comparisonMode()) {
                     <div class="selection-indicator">
                       @if (isPhotoSelected(photo.url)) {
-                        <span class="check">✓</span>
+                        <fc-icon name="check" [size]="14" class="check" aria-hidden="true"></fc-icon>
                       }
                     </div>
                   }
-                </div>
+                </button>
               }
             </div>
           </div>
@@ -72,27 +75,30 @@ interface PhotoGroup {
     </div>
 
     @if (lightboxUrl()) {
-      <div class="lightbox" (click)="closeLightbox()">
-        <img [src]="lightboxUrl()!" />
-      </div>
+      <button type="button" class="lightbox" (click)="closeLightbox()" aria-label="Cerrar imagen ampliada">
+        <img [src]="lightboxUrl()!" alt="Foto de progreso ampliada" />
+      </button>
     }
 
     <!-- Modal de Comparativa -->
     @if (showComparison()) {
-      <div class="comparison-overlay" (click)="showComparison.set(false)">
-        <div class="comparison-modal" (click)="$event.stopPropagation()">
+      <div class="comparison-overlay">
+        <button type="button" class="comparison-backdrop" (click)="showComparison.set(false)" aria-label="Cerrar comparativa"></button>
+        <div class="comparison-modal" role="dialog" aria-modal="true" aria-labelledby="comp-title">
           <header class="comp-header">
-            <h3>Comparativa de Progreso</h3>
-            <button class="btn-close" (click)="showComparison.set(false)">✕</button>
+            <h3 id="comp-title">Comparativa de Progreso</h3>
+            <button type="button" class="btn-close" (click)="showComparison.set(false)" aria-label="Cerrar comparativa">
+              <fc-icon name="x" [size]="20" aria-hidden="true"></fc-icon>
+            </button>
           </header>
           <div class="comp-body">
             <div class="comp-item">
               <span class="comp-label">Anterior ({{ selectedPhotos()[0].date | date:'d MMM' }})</span>
-              <img [src]="selectedPhotos()[0].url" />
+              <img [src]="selectedPhotos()[0].url" alt="Foto anterior" />
             </div>
             <div class="comp-item">
               <span class="comp-label">Actual ({{ selectedPhotos()[1].date | date:'d MMM' }})</span>
-              <img [src]="selectedPhotos()[1].url" />
+              <img [src]="selectedPhotos()[1].url" alt="Foto actual" />
             </div>
           </div>
         </div>
@@ -172,22 +178,38 @@ interface PhotoGroup {
     .skeleton-photo { aspect-ratio: 3/4; background: rgba(255,255,255,0.03); border-radius: 12px; animation: pulse 1.5s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
     
-    .empty-state { padding: 60px 20px; text-align: center; color: #444; }
-    .empty-icon { font-size: 40px; display: block; margin-bottom: 12px; }
+    .empty-state { padding: 60px 20px; text-align: center; color: var(--text-subtle); display: flex; flex-direction: column; align-items: center; }
+    .empty-icon { color: var(--text-subtle); margin-bottom: 12px; }
     
-    .lightbox { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.95); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 1000;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      border: none; cursor: default; width: 100vw; height: 100vh;
+    }
     .lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
 
     /* Comparativa */
-    .comparison-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .comparison-modal { background: #111; width: 100%; max-width: 1000px; border-radius: 24px; overflow: hidden; border: 1px solid #333; }
-    .comp-header { padding: 20px 24px; display: flex; justify-content: space-between; border-bottom: 1px solid #222; }
-    .comp-header h3 { margin: 0; color: white; }
-    .btn-close { background: none; border: none; color: #666; font-size: 24px; cursor: pointer; }
+    .comparison-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .comparison-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+      border: none; cursor: default; width: 100vw; height: 100vh;
+    }
+    .comparison-modal {
+      position: relative; z-index: 2001; background: var(--surface, #111);
+      width: 100%; max-width: 1000px; border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--border, #333);
+    }
+    .comp-header { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border, #222); }
+    .comp-header h3 { margin: 0; color: white; font-size: 18px; }
+    .btn-close { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 8px; border-radius: 8px; }
+    .btn-close:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
     .comp-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px; }
     .comp-item { display: flex; flex-direction: column; gap: 12px; }
     .comp-label { color: #888; font-size: 12px; font-weight: 700; text-transform: uppercase; }
-    .comp-item img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; border: 1px solid #333; }
+    .comp-item img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; border: 1px solid var(--border, #333); }
   `]
 })
 export class ClientPhotosComponent implements OnInit {
@@ -198,6 +220,15 @@ export class ClientPhotosComponent implements OnInit {
   loading = signal(true);
   groups = signal<PhotoGroup[]>([]);
   lightboxUrl = signal<string | null>(null);
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.lightboxUrl()) {
+      this.closeLightbox();
+    } else if (this.showComparison()) {
+      this.showComparison.set(false);
+    }
+  }
 
   // Comparativa
   comparisonMode = signal(false);

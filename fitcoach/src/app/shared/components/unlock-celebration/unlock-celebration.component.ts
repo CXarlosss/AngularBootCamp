@@ -1,26 +1,28 @@
 // src/app/shared/components/unlock-celebration/unlock-celebration.component.ts
 
-import { Component, ElementRef, ViewChild, inject, effect, signal } from '@angular/core';
+import { Component, ElementRef, ViewChild, inject, effect, signal, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UnlockCelebrationService } from '../../services/unlock-celebration/unlock-celebration.service';
+import { FcIconComponent } from '../icon/fc-icon.component';
 
 @Component({
   selector: 'app-unlock-celebration',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FcIconComponent],
   template: `
     @if (svc.activeUnlock(); as item) {
-      <div class="uc-overlay" (click)="close()">
+      <div class="uc-overlay">
+        <button type="button" class="uc-backdrop-btn" (click)="close()" aria-label="Cerrar celebración"></button>
         <!-- Canvas para el confetti -->
-        <canvas #confettiCanvas class="uc-canvas"></canvas>
+        <canvas #confettiCanvas class="uc-canvas" aria-hidden="true"></canvas>
 
-        <div class="uc-modal" (click)="$event.stopPropagation()">
+        <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="uc-title">
           <div class="uc-glow" [attr.data-rarity]="item.rarity || 'common'"></div>
           
           <div class="uc-header">
-            <span class="uc-stars">✨✨✨</span>
-            <h2 class="uc-title">¡NUEVO DESBLOQUEO!</h2>
-            <span class="uc-stars">✨✨✨</span>
+            <span class="uc-stars" aria-hidden="true">✨✨✨</span>
+            <h2 class="uc-title" id="uc-title">¡NUEVO DESBLOQUEO!</h2>
+            <span class="uc-stars" aria-hidden="true">✨✨✨</span>
           </div>
 
           <!-- Item Animado -->
@@ -41,10 +43,11 @@ import { UnlockCelebrationService } from '../../services/unlock-celebration/unlo
           </div>
 
           <div class="uc-actions">
-            <button class="uc-btn-primary" (click)="equip()">
-              🎨 Equipar ahora
+            <button type="button" class="uc-btn-primary" (click)="equip()">
+              <fc-icon name="palette" [size]="18" aria-hidden="true"></fc-icon>
+              <span>Equipar ahora</span>
             </button>
-            <button class="uc-btn-ghost" (click)="close()">
+            <button type="button" class="uc-btn-ghost" (click)="close()">
               Ver más tarde
             </button>
           </div>
@@ -73,6 +76,18 @@ import { UnlockCelebrationService } from '../../services/unlock-celebration/unlo
       justify-content: center;
       padding: 20px;
       animation: fadeIn 0.4s ease-out;
+    }
+
+    .uc-backdrop-btn {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+      cursor: default;
+      padding: 0;
+      margin: 0;
     }
 
     .uc-canvas {
@@ -272,6 +287,11 @@ export class UnlockCelebrationComponent {
         this.stopConfetti();
       }
     });
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.close();
   }
 
   close() {

@@ -1,6 +1,6 @@
 import {
   Component, inject, signal, OnInit,
-  ChangeDetectionStrategy, output
+  ChangeDetectionStrategy, output, HostListener
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CoachService } from '../../../core/services/coach.service';
@@ -14,8 +14,9 @@ import { AuthService } from '../../../core/auth/auth.service';
   imports: [CommonModule],
   template: `
     <div class="modal-backdrop">
-      <div class="modal-box">
-        <h3 class="modal-title">Asignar rutina a clientes</h3>
+      <button type="button" class="modal-backdrop-btn" (click)="cancelled.emit()" aria-label="Cerrar modal"></button>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="assign-modal-title">
+        <h3 class="modal-title" id="assign-modal-title">Asignar rutina a clientes</h3>
         <p class="modal-sub">Selecciona uno o varios clientes. La rutina empieza hoy.</p>
 
         <div class="client-list">
@@ -37,8 +38,9 @@ import { AuthService } from '../../../core/auth/auth.service';
         }
 
         <div class="modal-actions">
-          <button class="btn-secondary" (click)="cancelled.emit()">Cancelar</button>
+          <button type="button" class="btn-secondary" (click)="cancelled.emit()">Cancelar</button>
           <button
+            type="button"
             class="btn-primary"
             [disabled]="selected().size === 0"
             (click)="onConfirm()"
@@ -57,6 +59,11 @@ export class AssignModalComponent implements OnInit {
 
   confirmed = output<string[]>();
   cancelled = output<void>();
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.cancelled.emit();
+  }
 
   clients  = signal<Profile[]>([]);
   selected = signal<Set<string>>(new Set());

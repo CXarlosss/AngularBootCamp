@@ -21,10 +21,11 @@ import { HapticService } from '../../../core/services/haptic.service';
 
       <div class="inputs-row">
         <div class="input-group">
-          <label>Peso (kg)</label>
+          <label [for]="'sl-weight-' + setNumber()">Peso (kg)</label>
           <div class="stepper">
-            <button type="button" (click)="adjustWeight(-0.5)">−</button>
+            <button type="button" (click)="adjustWeight(-0.5)" aria-label="Disminuir peso 0.5 kg">−</button>
             <input
+              [id]="'sl-weight-' + setNumber()"
               type="number"
               step="0.5"
               inputmode="decimal"
@@ -32,23 +33,24 @@ import { HapticService } from '../../../core/services/haptic.service';
               [ngModel]="weight()"
               (ngModelChange)="weight.set(+$event)"
             />
-            <button type="button" (click)="adjustWeight(0.5)">+</button>
+            <button type="button" (click)="adjustWeight(0.5)" aria-label="Aumentar peso 0.5 kg">+</button>
           </div>
         </div>
 
         <div class="input-group">
-          <label>Reps</label>
+          <label [for]="'sl-reps-' + setNumber()">Reps</label>
           <div class="stepper">
-            <button type="button" (click)="adjustReps(-1)">−</button>
-            <input type="number" min="1" max="50" [ngModel]="reps()" (ngModelChange)="reps.set(+$event)" />
-            <button type="button" (click)="adjustReps(1)">+</button>
+            <button type="button" (click)="adjustReps(-1)" aria-label="Disminuir repetición">−</button>
+            <input [id]="'sl-reps-' + setNumber()" type="number" min="1" max="50" [ngModel]="reps()" (ngModelChange)="reps.set(+$event)" />
+            <button type="button" (click)="adjustReps(1)" aria-label="Aumentar repetición">+</button>
           </div>
         </div>
       </div>
 
       <div class="input-group notes-group">
-        <label>Notas (opcional)</label>
+        <label [for]="'sl-notes-' + setNumber()">Notas (opcional)</label>
         <textarea
+          [id]="'sl-notes-' + setNumber()"
           class="notes-input"
           rows="2"
           placeholder="¿Cómo te sentiste, algún dolor?"

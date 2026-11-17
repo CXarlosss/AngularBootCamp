@@ -121,3 +121,4 @@ console.log(`Migración completada:`);
 console.log(`- Archivos modificados: ${modifiedFiles}`);
 console.log(`- Declaraciones de font-size < 12px corregidas: ${replacedSmallFonts}`);
 console.log(`- Colores hexadecimales reemplazados por tokens: ${replacedHex}`);
+

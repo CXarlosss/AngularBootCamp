@@ -1,25 +1,26 @@
 import {
   Component, Output, EventEmitter, inject,
-  signal, computed, OnInit, OnDestroy
+  signal, computed, OnInit, OnDestroy, HostListener
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { WeightLogService, WeightEntry } from './weight-log.service';
+import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-weight-bottom-sheet',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FcIconComponent],
   template: `
     <!-- Backdrop -->
-    <div class="backdrop" (click)="discardAndClose()"></div>
+    <button type="button" class="backdrop" (click)="discardAndClose()" aria-label="Cerrar modal"></button>
 
     <!-- Sheet -->
-    <div class="sheet" role="dialog" aria-label="Registrar peso">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="weight-sheet-title">
       <div class="handle"></div>
 
       <div class="sheet-header">
-        <h2 class="sheet-title">Registrar peso</h2>
+        <h2 class="sheet-title" id="weight-sheet-title">Registrar peso</h2>
         <p class="sheet-date">{{ todayLabel }}</p>
       </div>
 
@@ -43,10 +44,10 @@ import { WeightLogService, WeightEntry } from './weight-log.service';
 
       <!-- Steppers -->
       <div class="stepper-grid">
-        <button class="step-btn minus" (click)="adjust(-1)">−<span>1kg</span></button>
-        <button class="step-btn minus" (click)="adjust(-0.1)">−<span>0.1</span></button>
-        <button class="step-btn plus"  (click)="adjust(0.1)">+<span>0.1</span></button>
-        <button class="step-btn plus"  (click)="adjust(1)">+<span>1kg</span></button>
+        <button type="button" class="step-btn minus" (click)="adjust(-1)" aria-label="Restar 1 kilo">−<span>1kg</span></button>
+        <button type="button" class="step-btn minus" (click)="adjust(-0.1)" aria-label="Restar 100 gramos">−<span>0.1</span></button>
+        <button type="button" class="step-btn plus"  (click)="adjust(0.1)" aria-label="Sumar 100 gramos">+<span>0.1</span></button>
+        <button type="button" class="step-btn plus"  (click)="adjust(1)" aria-label="Sumar 1 kilo">+<span>1kg</span></button>
       </div>
 
       <!-- Nota opcional -->
@@ -60,11 +61,19 @@ import { WeightLogService, WeightEntry } from './weight-log.service';
 
       <!-- CTA -->
       <button
+        type="button"
         class="save-btn"
         [class.saved]="saved()"
         [disabled]="saving()"
         (click)="save()">
-        {{ saved() ? '✓ Guardado' : saving() ? 'Guardando...' : 'Guardar peso' }}
+        @if (saved()) {
+          <fc-icon name="check" [size]="18" aria-hidden="true"></fc-icon>
+          <span>Guardado</span>
+        } @else if (saving()) {
+          <span>Guardando...</span>
+        } @else {
+          <span>Guardar peso</span>
+        }
       </button>
     </div>
   `,
@@ -73,6 +82,11 @@ import { WeightLogService, WeightEntry } from './weight-log.service';
 export class WeightBottomSheetComponent implements OnInit, OnDestroy {
   @Output() close   = new EventEmitter<void>();
   @Output() saved$  = new EventEmitter<number>(); // emite el peso guardado
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.discardAndClose();
+  }
 
   private svc = inject(WeightLogService);
 

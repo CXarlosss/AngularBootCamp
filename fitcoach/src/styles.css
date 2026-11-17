@@ -49,6 +49,73 @@ input[type="number"],
   box-shadow: var(--shadow-md);
 }
 
+/* Accesibilidad de Formularios y Campos */
+.fc-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5, 6px);
+  margin-bottom: var(--space-4, 16px);
+  width: 100%;
+}
+
+.fc-label {
+  display: block;
+  font-size: var(--font-size-sm, 0.8125rem);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--text-muted, #94a3b8);
+  margin-bottom: 2px;
+}
+
+.fc-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2-5, 10px) var(--space-3-5, 14px);
+  background: var(--surface, #11141b);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-md, 12px);
+  color: var(--text, #f8fafc);
+  font-family: inherit;
+  font-size: var(--font-size-md, 1rem);
+  box-sizing: border-box;
+  transition: border-color var(--duration-fast, 150ms) ease, box-shadow var(--duration-fast, 150ms) ease;
+}
+
+.fc-input:hover:not(:disabled) {
+  border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
+}
+
+.fc-input:focus-visible,
+.fc-input:focus {
+  outline: none;
+  border-color: var(--accent, #0F6E56);
+  box-shadow: 0 0 0 3px rgba(15, 110, 86, 0.25);
+}
+
+.fc-input[aria-invalid="true"],
+.fc-input.is-invalid {
+  border-color: var(--danger, #B91C1C);
+}
+
+.fc-input[aria-invalid="true"]:focus-visible,
+.fc-input.is-invalid:focus-visible {
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.25);
+}
+
+.fc-input-error {
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--danger, #B91C1C);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  margin-top: 2px;
+}
+
+.fc-input-hint {
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--text-subtle, #94a3b8);
+  margin-top: 2px;
+}
+
 .glass-card {
   background: var(--glass-card);
   backdrop-filter: blur(12px);
@@ -57,6 +124,72 @@ input[type="number"],
   box-shadow: var(--shadow-sm);
   border-radius: var(--radius-lg);
   transition: all var(--duration-fast) var(--ease-spring);
+}
+
+/* Badges y Chips Semánticos Accesibles */
+.fc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  padding: 2px var(--space-2, 8px);
+  border-radius: var(--radius-full, 9999px);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: 1.4;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface-2, #161b26);
+  color: var(--text-muted, #94a3b8);
+}
+
+.fc-badge--accent {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: var(--accent-vibrant, #10b981);
+}
+
+.fc-badge--danger {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.28);
+  color: var(--danger, #ef4444);
+}
+
+.fc-badge--warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.28);
+  color: var(--warning, #f59e0b);
+}
+
+.fc-badge--success {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: var(--success, #10b981);
+}
+
+.fc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5, 6px);
+  padding: var(--space-1, 4px) var(--space-2-5, 10px);
+  border-radius: var(--radius-sm, 8px);
+  font-size: var(--font-size-sm, 0.8125rem);
+  font-weight: var(--font-weight-medium, 500);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface, #11141b);
+  color: var(--text, #f8fafc);
+  min-height: 36px;
+  cursor: pointer;
+  transition: all var(--duration-fast, 150ms) ease;
+}
+
+.fc-chip:hover {
+  background: var(--surface-hover, #1f2430);
+  border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
+}
+
+.fc-chip.active {
+  background: var(--accent, #0F6E56);
+  color: var(--accent-contrast, #ffffff);
+  border-color: var(--accent, #0F6E56);
 }
 
 .glass-card:hover {

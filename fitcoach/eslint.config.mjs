@@ -30,7 +30,7 @@ export default [
         'error',
         {
           type: 'attribute',
-          prefix: 'app',
+          prefix: ['app', 'fc'],
           style: 'camelCase',
         },
       ],
@@ -38,15 +38,27 @@ export default [
         'error',
         {
           type: 'element',
-          prefix: 'app',
+          prefix: ['app', 'fc'],
           style: 'kebab-case',
         },
       ],
+      '@angular-eslint/no-input-rename': 'off',
+      '@angular-eslint/no-output-on-prefix': 'off',
+      '@angular-eslint/no-output-native': 'off',
+      '@angular-eslint/prefer-inject': 'warn',
+      '@angular-eslint/no-empty-lifecycle-method': 'warn',
+      '@typescript-eslint/no-empty-function': 'warn',
+      '@typescript-eslint/no-unused-expressions': 'warn',
+      '@typescript-eslint/no-inferrable-types': 'warn',
+      'no-empty': 'warn',
+      'prefer-const': 'warn',
     },
   },
   {
     files: ['**/*.html'],
     // Override or add rules here
-    rules: {},
+    rules: {
+      '@angular-eslint/template/eqeqeq': 'warn',
+    },
   },
 ];

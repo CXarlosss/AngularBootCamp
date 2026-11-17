@@ -28,45 +28,46 @@ import { NotificationBellComponent } from '../../core/components/notification-be
         </div>
 
         <div class="nav-section">
-          <button class="nav-item" 
-            [class.active]="isActive('/coach/dashboard')"
-            (click)="goTo('/coach/dashboard')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <a class="nav-item" 
+            routerLink="/coach/dashboard"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: false }">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
               <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
             </svg>
-            Dashboard
-          </button>
-          <button class="nav-item" 
-            [class.active]="isActive('/coach/clients')"
-            (click)="goTo('/coach/clients')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-item" 
+            routerLink="/coach/clients"
+            routerLinkActive="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
               <circle cx="9" cy="7" r="4"/>
               <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-            Clientes
-          </button>
-          <button class="nav-item" 
-            [class.active]="isActive('/coach/routine-builder')"
-            (click)="goTo('/coach/routine-builder')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <span>Clientes</span>
+          </a>
+          <a class="nav-item" 
+            routerLink="/coach/routine-builder"
+            routerLinkActive="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <path d="M14 2v6h6M12 18v-6M9 15h6"/>
             </svg>
-            Rutinas
-          </button>
-          <button class="nav-item" 
-            [class.active]="isActive('/coach/inbox')"
-            (click)="goTo('/coach/inbox')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <span>Rutinas</span>
+          </a>
+          <a class="nav-item" 
+            routerLink="/coach/inbox"
+            routerLinkActive="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
             </svg>
-            Mensajes
+            <span>Mensajes</span>
             @if (unreadSvc.totalUnread() > 0) {
-              <span class="nav-badge">{{ unreadSvc.totalUnread() }}</span>
+              <span class="nav-badge" [attr.aria-label]="unreadSvc.totalUnread() + ' mensajes no leídos'">{{ unreadSvc.totalUnread() }}</span>
             }
-          </button>
+          </a>
         </div>
 
         <div class="sidebar-bottom">

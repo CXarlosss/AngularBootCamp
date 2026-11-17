@@ -18,6 +18,7 @@ import { RankService }          from '../../../core/services/rank.service';
 import { RouterModule }         from '@angular/router';
 import { BANNER_COLORS, BANNER_PATTERNS } from '../profile/profile-banner/banner.types';
 import { ProfileBannerComponent } from '../profile/profile-banner/profile-banner.component';
+import { FcIconComponent }      from '../../../shared/components/icon/fc-icon.component';
 
 import { FcmService } from '../../../core/services/fcm.service';
 
@@ -25,7 +26,7 @@ import { FcmService } from '../../../core/services/fcm.service';
   selector: 'fc-client-dashboard',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RankCardComponent, RouterModule, ProfileBannerComponent],
+  imports: [CommonModule, RankCardComponent, RouterModule, ProfileBannerComponent, FcIconComponent],
   template: `
     <div class="client-dash">
 
@@ -54,8 +55,9 @@ import { FcmService } from '../../../core/services/fcm.service';
         <!-- CONTENIDO REAL -->
         <div class="dashboard-banner-wrapper">
           <app-profile-banner [useCurrentUser]="true" size="lg" />
-          <a class="cd-edit-btn banner-edit-btn" routerLink="/client/profile/banner">
-            🎨 Personalizar
+          <a class="cd-edit-btn banner-edit-btn" routerLink="/client/profile/banner" aria-label="Personalizar banner">
+            <fc-icon name="palette" [size]="16" aria-hidden="true"></fc-icon>
+            <span>Personalizar</span>
           </a>
         </div>
 
@@ -66,18 +68,18 @@ import { FcmService } from '../../../core/services/fcm.service';
 
         <!-- HISTORIAL CARD -->
         <div style="margin: 0 16px 20px;">
-          <div class="hc-card" routerLink="/client/history" style="padding: 16px; margin-bottom: 0;">
+          <a class="hc-card" routerLink="/client/history" style="padding: 16px; margin-bottom: 0; display: block; text-decoration: none;">
             <div class="hc-header" style="margin-bottom: 0;">
               <div class="hc-icon-wrap" style="width: 36px; height: 36px;">
-                <span class="hc-icon" style="font-size: 16px;">📋</span>
+                <fc-icon name="clipboard-list" [size]="18" aria-hidden="true"></fc-icon>
               </div>
               <div class="hc-title-group">
                 <h3 class="hc-title">Historial de Entrenamientos</h3>
                 <span class="hc-subtitle">{{ workoutStore.history().length }} entrenamientos completados</span>
               </div>
-              <span class="hc-arrow">→</span>
+              <fc-icon name="arrow-right" [size]="16" class="hc-arrow" aria-hidden="true"></fc-icon>
             </div>
-          </div>
+          </a>
         </div>
 
         @if (routine(); as r) {
@@ -86,11 +88,17 @@ import { FcmService } from '../../../core/services/fcm.service';
               <div class="rc-badge">Rutina activa</div>
 
               <div class="rc-progress" [style.--pct]="progressPercent()">
-                <svg viewBox="0 0 40 40" class="rc-progress-ring">
+                <svg viewBox="0 0 40 40" class="rc-progress-ring" aria-hidden="true">
                   <circle class="ring-track" cx="20" cy="20" r="16" />
                   <circle class="ring-fill" cx="20" cy="20" r="16" />
                 </svg>
-                <span class="rc-progress-label">{{ pendingDaysCount() === 0 ? '✓' : (r.routine?.days?.length ?? 0) - pendingDaysCount() + '/' + r.routine?.days?.length }}</span>
+                <span class="rc-progress-label">
+                  @if (pendingDaysCount() === 0) {
+                    <fc-icon name="check" [size]="16" aria-label="Completada"></fc-icon>
+                  } @else {
+                    {{ (r.routine?.days?.length ?? 0) - pendingDaysCount() + '/' + r.routine?.days?.length }}
+                  }
+                </span>
               </div>
             </div>
 
@@ -101,19 +109,18 @@ import { FcmService } from '../../../core/services/fcm.service';
 
             <div class="rc-days">
               @for (day of routineDaysStatus(); track day.id; let isFirst = $first) {
-                <div
-                  class="day-chip"
-                  [class.interactive]="true"
+                <button
+                  type="button"
+                  class="day-chip interactive"
                   [class.done]="day.isCompleted"
                   [class.next]="!day.isCompleted && isNextPending(day)"
                   (click)="startWorkout(day.id)"
+                  [attr.aria-label]="day.label + (day.isCompleted ? ': completado' : ': ' + day.exercises.length + ' ejercicios')"
                 >
                   <div class="day-chip-left">
                     @if (day.isCompleted) {
                       <span class="day-check">
-                        <svg viewBox="0 0 16 16" width="12" height="12">
-                          <path d="M2 8.5L6 12.5L14 3.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                        <fc-icon name="check" [size]="12" aria-hidden="true"></fc-icon>
                       </span>
                     }
                     <span class="day-label">{{ day.label }}</span>
@@ -124,7 +131,7 @@ import { FcmService } from '../../../core/services/fcm.service';
                   } @else {
                     <span class="day-count">{{ day.exercises.length }} ejercicios</span>
                   }
-                </div>
+                </button>
               }
             </div>
 
@@ -133,7 +140,8 @@ import { FcmService } from '../../../core/services/fcm.service';
                 ¡Semana completada! Tu coach te asignará una nueva rutina pronto.
               </div>
               <button class="btn-start btn-done" disabled>
-                Semana completada 🎉
+                <span>Semana completada</span>
+                <fc-icon name="award" [size]="18" aria-hidden="true"></fc-icon>
               </button>
             } @else {
               <button class="btn-start" (click)="startFirstPendingWorkout()">

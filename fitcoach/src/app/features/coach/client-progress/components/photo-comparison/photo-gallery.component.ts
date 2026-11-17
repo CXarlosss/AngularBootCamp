@@ -21,12 +21,14 @@ export interface PhotoIndexItem {
   template: `
     <div class="photo-grid grid grid-cols-3 gap-2 p-4">
       @for (photo of photos(); track photo.id) {
-        <div 
-          class="photo-cell aspect-[4/5] rounded-lg overflow-hidden relative bg-gray-100"
+        <button 
+          type="button"
+          class="photo-cell aspect-[4/5] rounded-lg overflow-hidden relative bg-gray-100 block w-full p-0 border-0 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-600"
           [class.ring-2]="isSelected(photo)"
           [class.ring-blue-500]="isSelected(photo)"
           [class.ring-offset-2]="isSelected(photo)"
           [attr.data-photo-id]="photo.id"
+          [attr.aria-label]="'Foto del ' + (photo.created_at | date:'dd/MM') + (isSelected(photo) ? ' (seleccionada)' : '')"
           #photoCell
           (click)="toggleSelection(photo)"
         >
@@ -55,7 +57,7 @@ export interface PhotoIndexItem {
               {{ selectionIndex(photo) }}
             </div>
           }
-        </div>
+        </button>
       }
     </div>
     

@@ -52,6 +52,45 @@
   border-radius: var(--radius-md, 12px);
 }
 
+.fc-btn-workout {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 var(--space-4, 16px);
+  border-radius: var(--radius-md, 12px);
+  font-size: var(--font-size-md, 1rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.fc-btn-loading {
+  position: relative;
+  pointer-events: none;
+  cursor: wait;
+  color: transparent !important;
+}
+
+.fc-btn-loading::after {
+  content: '';
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  top: calc(50% - 0.625rem);
+  left: calc(50% - 0.625rem);
+  border: 2px solid var(--accent-contrast, #ffffff);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: fc-spin 0.6s linear infinite;
+}
+
+.fc-btn-secondary.fc-btn-loading::after,
+.fc-btn-ghost.fc-btn-loading::after {
+  border-color: var(--text, #f8fafc);
+  border-right-color: transparent;
+}
+
+@keyframes fc-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* Utilidad para expandir */
 .fc-btn-full {
   width: 100%;

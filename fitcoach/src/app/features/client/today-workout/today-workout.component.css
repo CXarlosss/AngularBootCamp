@@ -185,6 +185,12 @@
 }
 
 .ex-card-header {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -260,6 +266,8 @@
   display: flex;
   gap: 8px;
   border: 1px solid var(--c-overlay-6);
+  font-family: inherit;
+  color: inherit;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -410,6 +418,17 @@
   animation: modalFadeIn 0.3s ease-out;
 }
 
+.edit-backdrop-btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1;
+}
+
 .edit-modal {
   background: #12151c;
   width: 100%;
@@ -419,6 +438,7 @@
   box-shadow: 0 50px 120px rgba(0,0,0,0.9);
   overflow: hidden;
   position: relative;
+  z-index: 2;
   animation: modalSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

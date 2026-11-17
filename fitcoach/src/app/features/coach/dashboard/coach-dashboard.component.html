@@ -39,10 +39,12 @@
     <div class="kpi-value kpi-alert">{{ unreadSvc.totalUnread() }}</div>
     <div class="kpi-hint">pendientes</div>
   </fc-card>
-  <fc-card variant="kpi" class="invite-kpi" (click)="copyCode()">
-    <div class="kpi-label" style="color: var(--accent-vibrant, #10B981)">Código activo</div>
-    <div class="kpi-code">{{ inviteCode() }}</div>
-    <div class="kpi-hint">clic para copiar</div>
+  <fc-card variant="kpi" class="invite-kpi">
+    <button type="button" class="invite-kpi-btn" (click)="copyCode()" aria-label="Copiar código de invitación: {{ inviteCode() }}">
+      <div class="kpi-label" style="color: var(--accent-vibrant, #10B981)">Código activo</div>
+      <div class="kpi-code">{{ inviteCode() }}</div>
+      <div class="kpi-hint">clic para copiar</div>
+    </button>
   </fc-card>
 </div>
 
@@ -51,7 +53,10 @@
   <div class="left-col">
     <fc-card title="Mis clientes">
       <div fcCardActions>
-        <button fcButton variant="ghost" size="sm" (click)="goTo('/coach/clients')">ver todos →</button>
+        <a fcButton variant="ghost" size="sm" routerLink="/coach/clients">
+          <span>ver todos</span>
+          <fc-icon name="arrow-right" [size]="14" aria-hidden="true"></fc-icon>
+        </a>
       </div>
 
       <div class="client-list">
@@ -63,9 +68,9 @@
       @if (clients().length === 0) {
         <div class="empty-panel">
           <p>Aún no tienes clientes vinculados</p>
-          <button fcButton variant="primary" (click)="goTo('/coach/invite-codes')">
+          <a fcButton variant="primary" routerLink="/coach/invite-codes">
             Invitar cliente
-          </button>
+          </a>
         </div>
       }
     </fc-card>
@@ -107,59 +112,49 @@
     <!-- Acciones rápidas -->
     <fc-card title="Acciones">
 
-      <button class="quick-action" (click)="goTo('/coach/routine-builder')">
+      <a class="quick-action" routerLink="/coach/routine-builder">
         <div class="qa-icon qa-green">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M12 5v14M5 12h14"/>
-          </svg>
+          <fc-icon name="plus" [size]="16" aria-hidden="true"></fc-icon>
         </div>
         <div class="qa-text">
           <div class="qa-label">Nueva rutina</div>
           <div class="qa-sub">Constructor</div>
         </div>
-        <span class="qa-arrow">›</span>
-      </button>
+        <fc-icon name="chevron-right" [size]="16" class="qa-arrow" aria-hidden="true"></fc-icon>
+      </a>
 
-      <button class="quick-action" (click)="goTo('/coach/clients')">
+      <a class="quick-action" routerLink="/coach/clients">
         <div class="qa-icon qa-teal">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-          </svg>
+          <fc-icon name="users" [size]="16" aria-hidden="true"></fc-icon>
         </div>
         <div class="qa-text">
           <div class="qa-label">Mis clientes</div>
           <div class="qa-sub">{{ clients().length }} activo{{ clients().length !== 1 ? 's' : '' }}</div>
         </div>
-        <span class="qa-arrow">›</span>
-      </button>
+        <fc-icon name="chevron-right" [size]="16" class="qa-arrow" aria-hidden="true"></fc-icon>
+      </a>
 
-      <button class="quick-action" (click)="goTo('/coach/inbox')">
+      <a class="quick-action" routerLink="/coach/inbox">
         <div class="qa-icon qa-blue">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
+          <fc-icon name="message-square" [size]="16" aria-hidden="true"></fc-icon>
         </div>
         <div class="qa-text">
           <div class="qa-label">Mensajes</div>
           <div class="qa-sub">{{ unreadSvc.totalUnread() > 0 ? unreadSvc.totalUnread() + ' sin leer' : 'Al día' }}</div>
         </div>
-        <span class="qa-arrow">›</span>
-      </button>
+        <fc-icon name="chevron-right" [size]="16" class="qa-arrow" aria-hidden="true"></fc-icon>
+      </a>
 
-      <button class="quick-action" (click)="goTo('/coach/profile')">
+      <a class="quick-action" routerLink="/coach/profile">
         <div class="qa-icon qa-purple">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
+          <fc-icon name="user" [size]="16" aria-hidden="true"></fc-icon>
         </div>
         <div class="qa-text">
           <div class="qa-label">Mi Perfil</div>
           <div class="qa-sub">Personalizar identidad</div>
         </div>
-        <span class="qa-arrow">›</span>
-      </button>
+        <fc-icon name="chevron-right" [size]="16" class="qa-arrow" aria-hidden="true"></fc-icon>
+      </a>
     </fc-card>
   </div>
 </div>

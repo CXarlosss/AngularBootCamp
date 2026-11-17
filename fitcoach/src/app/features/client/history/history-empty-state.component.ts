@@ -1,15 +1,16 @@
 import { Component, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'fc-history-empty-state',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FcIconComponent],
   template: `
     <div class="hes-container">
       <!-- Ilustración SVG animada -->
       <div class="hes-illustration">
-        <svg viewBox="0 0 200 160" class="hes-svg">
+        <svg viewBox="0 0 200 160" class="hes-svg" aria-hidden="true">
           <!-- Pesa -->
           <rect x="60" y="70" width="80" height="12" rx="6" fill="var(--c-text-3, var(--text-subtle))" opacity="0.3"/>
           <rect x="50" y="60" width="16" height="32" rx="4" fill="var(--c-text-3, var(--text-subtle))" opacity="0.3"/>
@@ -40,22 +41,28 @@ import { CommonModule } from '@angular/common';
 
       <div class="hes-benefits">
         <div class="hes-benefit">
-          <span class="hes-benefit-icon">📊</span>
+          <span class="hes-benefit-icon">
+            <fc-icon name="trending-up" [size]="18" aria-hidden="true"></fc-icon>
+          </span>
           <span>Seguimiento de pesos</span>
         </div>
         <div class="hes-benefit">
-          <span class="hes-benefit-icon">🏆</span>
+          <span class="hes-benefit-icon">
+            <fc-icon name="trophy" [size]="18" aria-hidden="true"></fc-icon>
+          </span>
           <span>Detección de PRs</span>
         </div>
         <div class="hes-benefit">
-          <span class="hes-benefit-icon">📈</span>
+          <span class="hes-benefit-icon">
+            <fc-icon name="trending-up" [size]="18" aria-hidden="true"></fc-icon>
+          </span>
           <span>Gráficos de progreso</span>
         </div>
       </div>
 
-      <button class="hes-cta" (click)="startWorkout.emit()">
-        <span class="hes-cta-icon">💪</span>
-        Empezar primer entrenamiento
+      <button type="button" class="hes-cta" (click)="startWorkout.emit()">
+        <fc-icon name="dumbbell" [size]="18" aria-hidden="true"></fc-icon>
+        <span>Empezar primer entrenamiento</span>
       </button>
     </div>
   `,

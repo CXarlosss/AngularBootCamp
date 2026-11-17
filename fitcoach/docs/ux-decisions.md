@@ -99,3 +99,30 @@ Definición de capas en `src/styles/tokens.css`:
   }
   ```
 
+---
+
+## 3. Decisiones de Diseño & Arquitectura de Componentes (Fase 2)
+
+### 3.1 Sistema de Iconos SVG Accesible (`<fc-icon>`)
+- **Implementación:** Componente standalone `src/app/shared/components/icon/fc-icon.component.ts` basado en paths vectoriales de Lucide Icons.
+- **Rendimiento:** Cero overhead de desinfección HTML/Sanitizer en runtime, compilación Ivy nativa con `@switch`, y tamaño en bundle mínimo.
+- **Accesibilidad:** `aria-hidden="true"` por defecto para iconos decorativos. Si se provee `ariaLabel`, el componente aplica automáticamente `role="img"` y `[attr.aria-label]`.
+- **Iconos Soportados:** Más de 50 glifos (`home`, `dumbbell`, `calendar`, `trending-up`, `message-square`, `user`, `users`, `clipboard-list`, `trophy`, `award`, `flame`, `sparkles`, `bell`, `settings`, `check`, `x`, `plus`, `minus`, `chevron-*`, `arrow-*`, `timer`, `trash-2`, `edit`, `lock`, `palette`, etc.).
+- **Eliminación de Emojis:** Sustituidos los emojis de UI en navegación, estados vacíos, cabeceras de entrenamiento, comparativas de peso y widgets.
+
+### 3.2 Interactividad y Semántica WCAG 2.2 AA
+- **Navegación Coach:** El sidebar se refactorizó de `<button (click)="goTo()">` a `<a routerLink routerLinkActive="active" [attr.aria-current]="isActive ? 'page' : null">` asegurando soporte nativo de enlaces, clic medio y lectores de pantalla.
+- **Eventos Click no interactivos:** Se refactorizaron 34 instancias de `(click)` en `div` y `span` hacia elementos `<button type="button">` o enlaces `<a>`.
+- **Modales y Bottom-Sheets:**
+  - Backdrops convertidos a botones accesibles (`<button type="button" class="...-backdrop-btn" aria-label="Cerrar modal">`) permitiendo cierre con un clic o toque y navegación por teclado.
+  - Implementación de atributos ARIA: `role="dialog"`, `aria-modal="true"`, `aria-labelledby`.
+  - Cierre por teclado: adición de `@HostListener('document:keydown.escape')` en todos los diálogos y modales.
+- **Formularios Accesibles:** Todos los campos de login, registro, rutinas y series vinculan formalmente `<label [for]="id">` con el control `<input [id]="id">`.
+
+### 3.3 Métricas de Calidad de Código y Accesibilidad
+- **Errores de Lint de Accesibilidad:** De **170 errores** a **0 errores**.
+- **Violaciones de click en elementos no interactivos:** Reducidas de 34 a **0**.
+- **Violaciones de teclado (`click-events-have-key-events`):** Reducidas de 34 a **0**.
+- **Violaciones de control asociado a etiquetas:** Reducidas de 26 a **0**.
+- **Build de producción:** Pasa exitosamente (`npx nx build fitcoach`).
+

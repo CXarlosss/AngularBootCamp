@@ -1,53 +1,56 @@
-import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { WorkoutLog, SetLog } from '../../../core/models/workout-log.model';
 import { SetEditorComponent } from './set-editor.component';
 import { WorkoutStore } from '../../../state/workout.store';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-workout-detail-modal',
   standalone: true,
-  imports: [CommonModule, SetEditorComponent],
+  imports: [CommonModule, SetEditorComponent, FcIconComponent],
   template: `
-    <div class="modal-backdrop" (click)="close.emit()">
-      <div class="modal-content" (click)="$event.stopPropagation()">
-        <div class="modal-header">
-          <h3>Detalle del Entrenamiento</h3>
-          <button class="close-btn" (click)="close.emit()">×</button>
-        </div>
-        
-        <div class="modal-body">
-          @for (ex of getGroupedSets(); track ex.exerciseId) {
-            <div class="exercise-group">
-              <h4 class="ex-name">{{ ex.exerciseName }}</h4>
-              <div class="sets-list">
-                @for (set of ex.sets; track set.id) {
-                  <!-- Swipe to delete wrapper -->
-                  <div class="set-row-wrapper" 
-                       (touchstart)="onTouchStart($event, set.id)"
-                       (touchmove)="onTouchMove($event, set.id)"
-                       (touchend)="onTouchEnd(set.id)">
-                    
-                    <div class="delete-bg">
-                      <span>Borrar</span>
-                    </div>
-                    
-                    <button class="set-row" 
-                            [style.transform]="'translateX(' + getSwipeOffset(set.id) + 'px)'"
-                            [class.swiping]="swipingId === set.id"
-                            (click)="editSet(set)">
-                      <span class="set-num">Serie {{ set.setNumber }}</span>
-                      <span class="set-val">{{ set.weightKg }} kg</span>
-                      <span class="set-val">{{ set.repsDone }} reps</span>
-                      <span class="edit-icon">✏️</span>
-                    </button>
-                    
+    <button type="button" class="modal-backdrop" (click)="close.emit()" aria-label="Cerrar modal"></button>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-detail-title">
+      <div class="modal-header">
+        <h3 id="modal-detail-title">Detalle del Entrenamiento</h3>
+        <button type="button" class="close-btn" (click)="close.emit()" aria-label="Cerrar modal">
+          <fc-icon name="x" [size]="18" aria-hidden="true"></fc-icon>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        @for (ex of getGroupedSets(); track ex.exerciseId) {
+          <div class="exercise-group">
+            <h4 class="ex-name">{{ ex.exerciseName }}</h4>
+            <div class="sets-list">
+              @for (set of ex.sets; track set.id) {
+                <!-- Swipe to delete wrapper -->
+                <div class="set-row-wrapper" 
+                     (touchstart)="onTouchStart($event, set.id)"
+                     (touchmove)="onTouchMove($event, set.id)"
+                     (touchend)="onTouchEnd(set.id)">
+                  
+                  <div class="delete-bg">
+                    <span>Borrar</span>
                   </div>
-                }
-              </div>
+                  
+                  <button class="set-row" 
+                          type="button"
+                          [style.transform]="'translateX(' + getSwipeOffset(set.id) + 'px)'"
+                          [class.swiping]="swipingId === set.id"
+                          (click)="editSet(set)">
+                    <span class="set-num">Serie {{ set.setNumber }}</span>
+                    <span class="set-val">{{ set.weightKg }} kg</span>
+                    <span class="set-val">{{ set.repsDone }} reps</span>
+                    <fc-icon name="edit" [size]="14" class="edit-icon" aria-hidden="true"></fc-icon>
+                  </button>
+                  
+                </div>
+              }
             </div>
-          }
-        </div>
+          </div>
+        }
       </div>
     </div>
 
@@ -63,15 +66,25 @@ import { WorkoutStore } from '../../../state/workout.store';
     .modal-backdrop {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
       background: rgba(0,0,0,0.8);
       backdrop-filter: blur(4px);
       z-index: 1000;
-      display: flex;
-      align-items: flex-end;
+      border: none;
+      cursor: default;
     }
     .modal-content {
-      background: #0f172a;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1001;
+      background: var(--surface, #0f172a);
+      border: 1px solid var(--border, rgba(255,255,255,0.08));
       width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
       max-height: 85vh;
       border-radius: 24px 24px 0 0;
       display: flex;
@@ -175,6 +188,11 @@ import { WorkoutStore } from '../../../state/workout.store';
 export class WorkoutDetailModalComponent {
   @Input({ required: true }) log!: WorkoutLog;
   @Output() close = new EventEmitter<void>();
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.close.emit();
+  }
 
   store = inject(WorkoutStore);
 
