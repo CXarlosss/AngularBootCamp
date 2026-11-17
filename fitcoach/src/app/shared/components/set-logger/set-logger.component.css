@@ -23,7 +23,7 @@
 }
 
 .prev-hint {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: var(--c-text-4);
   font-weight: 600;
   background: rgba(255, 255, 255, 0.05);
@@ -46,7 +46,7 @@
 }
 
 .input-group label {
-  font-size: 10px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: var(--c-text-4);
   font-weight: 700;
   text-transform: uppercase;

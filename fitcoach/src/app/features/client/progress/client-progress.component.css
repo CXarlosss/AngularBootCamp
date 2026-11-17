@@ -14,7 +14,7 @@
 
 
 .kpi-label {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: var(--c-text-3);
   text-transform: uppercase;
   letter-spacing: .04em;
@@ -29,7 +29,7 @@
 }
 
 .kpi-sub {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: var(--c-text-4);
 }
 
@@ -88,11 +88,11 @@
 
   &.good { opacity: 0.8; }
   &.full { opacity: 1; }
-  &.low  { background: #E24B4A; opacity: 0.6; }
+  &.low  { background: var(--danger, #B91C1C); opacity: 0.6; }
 }
 
-.bar-label { font-size: 10px; color: var(--c-text-4); }
-.bar-pct   { font-size: 9px;  color: var(--c-text-5); }
+.bar-label { font-size: var(--font-size-xs, 0.75rem); color: var(--c-text-4); }
+.bar-pct   { font-size: var(--font-size-xs, 0.75rem);  color: var(--c-text-5); }
 
 /* Peso y Ejercicios Header */
 
@@ -107,7 +107,7 @@
   border: 1px solid var(--c-border);
   color: var(--c-text-2);
   border-radius: 8px;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   padding: 6px 12px;
   cursor: pointer;
   display: flex;
@@ -122,7 +122,7 @@
 }
 
 .chevron {
-  font-size: 8px;
+  font-size: var(--font-size-xs, 0.75rem);
   transition: transform 0.2s;
   opacity: 0.5;
   &.open { transform: rotate(180deg); }
@@ -147,7 +147,7 @@
 
 .dropdown-item {
   padding: 8px 12px;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: var(--c-text-3);
   border-radius: 6px;
   cursor: pointer;
@@ -207,7 +207,7 @@
   }
   
   .sub-empty {
-    font-size: 11px;
+    font-size: var(--font-size-xs, 0.75rem);
     opacity: 0.6;
     display: block;
     margin-top: 4px;
@@ -275,7 +275,7 @@
 }
 
 .history-title {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: var(--c-text-4);
   text-transform: uppercase;
   letter-spacing: .05em;
@@ -316,7 +316,7 @@
 }
 
 .row-date .month {
-  font-size: 9px;
+  font-size: var(--font-size-xs, 0.75rem);
   text-transform: uppercase;
   color: var(--c-text-4);
 }
@@ -341,7 +341,7 @@
 }
 
 .stat-label {
-  font-size: 9px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: var(--c-text-5);
   text-transform: uppercase;
 }
@@ -409,13 +409,13 @@
 
 .hc-subtitle {
   font-size: 12px;
-  color: var(--c-text-3, #5F5E5A);
+  color: var(--c-text-3, var(--text-subtle));
   font-weight: 500;
 }
 
 .hc-arrow {
   font-size: 18px;
-  color: var(--c-text-3, #5F5E5A);
+  color: var(--c-text-3, var(--text-subtle));
   transition: all var(--anim-fast, 0.2s);
 }
 
@@ -586,20 +586,20 @@
   line-height: 1.4;
 }
 .empty-cta {
-  background: var(--c-green, #4ade80);
-  color: #000;
+  background: var(--accent);
+  color: var(--accent-contrast, #ffffff);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm, 8px);
   padding: 10px 20px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+  box-shadow: var(--shadow-sm);
 }
 .empty-cta:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 6px 16px rgba(74, 222, 128, 0.5);
-  background: #22c55e;
+  box-shadow: var(--accent-glow);
+  background: var(--accent-hover);
 }
 
 /* FAB Premium */
@@ -609,9 +609,9 @@
   right: 16px;
   width: 56px;
   height: 56px;
-  border-radius: 28px;
-  background: var(--c-green, #4ade80);
-  color: #000;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--accent-contrast, #ffffff);
   border: none;
   font-size: 32px;
   font-weight: 300;

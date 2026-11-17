@@ -7,7 +7,7 @@
   background: #13151e !important;
   border: 0.5px solid rgba(255,255,255,0.08) !important;
   border-radius: 8px !important;
-  color: #e8e6df !important;
+  color: var(--text-muted) !important;
   font-size: 13px !important;
   padding: 9px 12px !important;
   width: 100% !important;
@@ -18,7 +18,7 @@
 
 .builder-sidebar input:focus,
 .builder-sidebar select:focus {
-  border-color: #1D9E75 !important;
+  border-color: var(--accent-vibrant, #10B981) !important;
 }
 
 .builder-sidebar select {
@@ -35,7 +35,7 @@
   height: 100dvh;
   overflow: hidden;
   background: #0a0c12;
-  color: #e8e6df;
+  color: var(--text-muted);
 }
 
 /* ── Sidebar ── */
@@ -62,9 +62,9 @@
 }
 
 .field-label {
-  font-size: 10px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 500;
-  color: #5F5E5A;
+  color: var(--text-subtle);
   text-transform: uppercase;
   letter-spacing: .06em;
   margin-bottom: 5px;
@@ -76,7 +76,7 @@
   background: #13151e;
   border: 0.5px solid rgba(255,255,255,0.08);
   border-radius: 8px;
-  color: #e8e6df;
+  color: var(--text-muted);
   font-size: 13px;
   padding: 9px 12px;
   margin-bottom: 12px;
@@ -84,7 +84,7 @@
   outline: none;
 }
 
-.field-input:focus { border-color: #1D9E75; }
+.field-input:focus { border-color: var(--accent-vibrant, #10B981); }
 .field-input::placeholder { color: #2C2C2A; }
 
 /* ── Stats box ── */
@@ -114,8 +114,8 @@
 }
 
 .stat-lbl {
-  font-size: 10px;
-  color: #5F5E5A;
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--text-subtle);
 }
 
 /* ── Exercise library ── */
@@ -127,7 +127,7 @@
 }
 
 .library-item {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   padding: 4px 10px;
   border-radius: 99px;
   border: 0.5px solid rgba(255,255,255,0.08);
@@ -139,7 +139,7 @@
 
 .library-item:hover:not(:disabled) {
   background: rgba(29,158,117,0.12);
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
   border-color: transparent;
 }
 
@@ -168,7 +168,7 @@
   transition: background .15s;
 }
 
-.btn-primary:hover { background: #1D9E75; }
+.btn-primary:hover { background: var(--accent, #0F6E56); }
 .btn-primary:disabled { opacity: .4; cursor: not-allowed; }
 
 .btn-secondary {
@@ -183,7 +183,7 @@
   transition: all .15s;
 }
 
-.btn-secondary:hover { background: rgba(255,255,255,0.04); color: #e8e6df; }
+.btn-secondary:hover { background: rgba(255,255,255,0.04); color: var(--text-muted); }
 .btn-secondary:disabled { opacity: .4; cursor: not-allowed; }
 
 /* ── Main area ── */
@@ -212,7 +212,7 @@
   border: 0.5px solid transparent;
   border-bottom: none;
   font-size: 12px;
-  color: #5F5E5A;
+  color: var(--text-subtle);
   background: transparent;
   cursor: pointer;
   white-space: nowrap;
@@ -222,17 +222,17 @@
   transition: all .15s;
 }
 
-.day-tab:hover { color: #e8e6df; background: rgba(255,255,255,0.03); }
+.day-tab:hover { color: var(--text-muted); background: rgba(255,255,255,0.03); }
 
 .day-tab.active {
   background: #13151e;
-  color: #e8e6df;
+  color: var(--text-muted);
   font-weight: 500;
   border-color: rgba(255,255,255,0.06);
 }
 
 .day-tab.add-day {
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
   border-style: dashed;
   border-color: rgba(29,158,117,0.3);
 }
@@ -277,7 +277,7 @@
   transition: border-color .15s;
 }
 
-.day-name-input:focus { border-color: #1D9E75; }
+.day-name-input:focus { border-color: var(--accent-vibrant, #10B981); }
 .day-name-input::placeholder { color: #2C2C2A; }
 
 /* ── Exercise row ── */
@@ -296,7 +296,7 @@
 .exercise-row:hover { border-color: rgba(255,255,255,0.1); }
 
 .ex-index {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: #2C2C2A;
   font-weight: 500;
   text-align: center;
@@ -305,7 +305,7 @@
 .ex-name {
   font-size: 13px;
   font-weight: 500;
-  color: #e8e6df;
+  color: var(--text-muted);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -320,8 +320,8 @@
 }
 
 .ex-field label {
-  font-size: 9px;
-  color: #444441;
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--text-subtle);
   text-transform: uppercase;
   letter-spacing: .05em;
   white-space: nowrap;
@@ -351,13 +351,13 @@
 
 .stepper-sm button:hover {
   background: rgba(29,158,117,0.1);
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
 }
 
 .stepper-sm span {
   font-size: 12px;
   font-weight: 500;
-  color: #e8e6df;
+  color: var(--text-muted);
   min-width: 22px;
   text-align: center;
 }
@@ -367,7 +367,7 @@
   background: #0a0c12;
   border: 0.5px solid rgba(255,255,255,0.08);
   border-radius: 7px;
-  color: #e8e6df;
+  color: var(--text-muted);
   font-size: 12px;
   text-align: center;
   padding: 4px 6px;
@@ -375,19 +375,19 @@
   transition: border-color .15s;
 }
 
-.weight-input:focus { border-color: #1D9E75; }
+.weight-input:focus { border-color: var(--accent-vibrant, #10B981); }
 
 .unit {
-  font-size: 10px;
-  color: #444441;
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--text-subtle);
 }
 
 .rest-select {
   background: #0a0c12;
   border: 0.5px solid rgba(255,255,255,0.08);
   border-radius: 7px;
-  color: #e8e6df;
-  font-size: 11px;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs, 0.75rem);
   padding: 4px 6px;
   outline: none;
   cursor: pointer;
@@ -396,8 +396,8 @@
 .ex-notes {
   background: transparent;
   border: none;
-  color: #5F5E5A;
-  font-size: 11px;
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs, 0.75rem);
   outline: none;
   width: 100%;
   padding: 0;
@@ -417,7 +417,7 @@
   padding: 0;
 }
 
-.ex-remove:hover { color: #E24B4A; }
+.ex-remove:hover { color: var(--danger, #B91C1C); }
 
 /* ── Add exercise row ── */
 .add-exercise-row {
@@ -429,7 +429,7 @@
 .btn-add {
   padding: 0 16px;
   background: rgba(29,158,117,0.1);
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
   border: 0.5px solid rgba(29,158,117,0.2);
   border-radius: 8px;
   font-size: 13px;
@@ -481,7 +481,7 @@
 
 .modal-sub {
   font-size: 12px;
-  color: #5F5E5A;
+  color: var(--text-subtle);
   margin-bottom: 14px;
 }
 
@@ -521,16 +521,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 500;
   flex-shrink: 0;
 }
 
-.client-name { flex: 1; font-size: 13px; color: #e8e6df; }
+.client-name { flex: 1; font-size: 13px; color: var(--text-muted); }
 
 .no-clients {
   text-align: center;
-  color: #444441;
+  color: var(--text-subtle);
   font-size: 13px;
   padding: 24px;
 }

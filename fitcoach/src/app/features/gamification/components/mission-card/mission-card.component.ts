@@ -62,7 +62,7 @@ import { Mission } from '../../services/mission-engine.service';
     .mission-info { flex: 1; }
     .mission-title { margin: 0; font-size: 15px; color: #fff; }
     .mission-difficulty {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       padding: 2px 8px;
       border-radius: 10px;
       font-weight: 600;

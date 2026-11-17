@@ -70,7 +70,7 @@ import { trigger, style, animate, transition } from '@angular/animations';
     }
     .toast-close {
       background: none; border: none;
-      color: #5F5E5A;
+      color: var(--text-subtle);
       font-size: 12px; cursor: pointer;
       padding: 4px; flex-shrink: 0;
     }

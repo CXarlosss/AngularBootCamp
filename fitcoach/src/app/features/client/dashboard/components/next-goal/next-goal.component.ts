@@ -66,14 +66,14 @@ import { RankService } from '../../../../../core/services/rank.service';
     }
 
     .ng-label {
-      font-size: 10px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 800;
       color: var(--c-text-4);
       letter-spacing: 1.5px;
     }
 
     .ng-xp-needed {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
       color: var(--c-green);
     }
@@ -157,7 +157,7 @@ import { RankService } from '../../../../../core/services/rank.service';
     }
 
     .ng-pct {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
       color: var(--c-text-2);
       min-width: 30px;

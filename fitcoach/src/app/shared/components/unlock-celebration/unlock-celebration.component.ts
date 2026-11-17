@@ -182,7 +182,7 @@ import { UnlockCelebrationService } from '../../services/unlock-celebration/unlo
     }
 
     .uc-rarity {
-      font-size: 10px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 800;
       letter-spacing: 1.5px;
       padding: 4px 12px;

@@ -43,7 +43,7 @@ declare const Chart: any;
       background: var(--pr-badge-bg, rgba(251,191,36,0.1));
       border: 1px solid var(--pr-badge-border, rgba(251,191,36,0.2));
       border-radius: 20px;
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
       color: var(--pr-badge-color, #fbbf24);
       backdrop-filter: blur(8px);

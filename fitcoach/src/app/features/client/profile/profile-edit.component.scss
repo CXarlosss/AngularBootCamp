@@ -85,14 +85,14 @@ fc-card.profile-card {
 }
 
 .xp-next {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: var(--c-text-4);
   text-align: center;
   margin-top: 4px;
 }
 
 .section-lbl {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 700;
   color: var(--c-text-4);
   text-transform: uppercase;

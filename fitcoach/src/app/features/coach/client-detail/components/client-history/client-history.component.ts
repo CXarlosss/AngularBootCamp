@@ -144,9 +144,9 @@ interface SessionLog {
     }
 
     .duration-badge {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       background: rgba(29, 158, 117, 0.1);
-      color: #1D9E75;
+      color: var(--accent-vibrant, #10B981);
       padding: 4px 10px;
       border-radius: 20px;
       font-weight: 600;
@@ -161,7 +161,7 @@ interface SessionLog {
 
     .expand-icon.open {
       transform: rotate(90deg);
-      color: #1D9E75;
+      color: var(--accent-vibrant, #10B981);
     }
 
     .sets-table {
@@ -176,7 +176,7 @@ interface SessionLog {
     .sets-header {
       display: grid;
       grid-template-columns: 1fr 80px 100px;
-      font-size: 10px;
+      font-size: var(--font-size-xs, 0.75rem);
       color: #444;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -200,7 +200,7 @@ interface SessionLog {
     .ex-name { color: #ccc; font-weight: 600; }
     .ex-sets { color: #666; font-size: 12px; }
     .ex-best {
-      color: #1D9E75;
+      color: var(--accent-vibrant, #10B981);
       font-size: 12px;
       font-weight: 700;
       text-align: right;

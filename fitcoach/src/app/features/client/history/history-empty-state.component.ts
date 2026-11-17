@@ -11,13 +11,13 @@ import { CommonModule } from '@angular/common';
       <div class="hes-illustration">
         <svg viewBox="0 0 200 160" class="hes-svg">
           <!-- Pesa -->
-          <rect x="60" y="70" width="80" height="12" rx="6" fill="var(--c-text-3, #5F5E5A)" opacity="0.3"/>
-          <rect x="50" y="60" width="16" height="32" rx="4" fill="var(--c-text-3, #5F5E5A)" opacity="0.3"/>
-          <rect x="134" y="60" width="16" height="32" rx="4" fill="var(--c-text-3, #5F5E5A)" opacity="0.3"/>
+          <rect x="60" y="70" width="80" height="12" rx="6" fill="var(--c-text-3, var(--text-subtle))" opacity="0.3"/>
+          <rect x="50" y="60" width="16" height="32" rx="4" fill="var(--c-text-3, var(--text-subtle))" opacity="0.3"/>
+          <rect x="134" y="60" width="16" height="32" rx="4" fill="var(--c-text-3, var(--text-subtle))" opacity="0.3"/>
           <!-- Barra -->
           <rect x="70" y="74" width="60" height="4" rx="2" fill="var(--c-text-2, #9E9C97)" opacity="0.5"/>
           <!-- Partículas flotantes -->
-          <circle cx="40" cy="40" r="3" fill="var(--c-green, #1D9E75)" opacity="0.6">
+          <circle cx="40" cy="40" r="3" fill="var(--c-green, var(--accent, #0F6E56))" opacity="0.6">
             <animate attributeName="cy" values="40;30;40" dur="3s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values="0.6;0.2;0.6" dur="3s" repeatCount="indefinite"/>
           </circle>

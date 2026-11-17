@@ -58,14 +58,14 @@
 }
 
 .ws-confidence {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 600;
   padding: 3px 10px;
   border-radius: var(--radius-full, 999px);
 
   &.conf-high {
     background: rgba(29, 158, 117, 0.12);
-    color: var(--c-green, #1D9E75);
+    color: var(--c-green, var(--accent, #0F6E56));
   }
 
   &.conf-medium {
@@ -75,7 +75,7 @@
 
   &.conf-low {
     background: rgba(255, 255, 255, 0.05);
-    color: var(--c-text-3, #5F5E5A);
+    color: var(--c-text-3, var(--text-subtle));
   }
 }
 
@@ -97,11 +97,11 @@
 
 .ws-label {
   display: block;
-  font-size: 10px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--c-text-3, #5F5E5A);
+  color: var(--c-text-3, var(--text-subtle));
   margin-bottom: 6px;
 }
 
@@ -140,7 +140,7 @@
 
   &.arrow-increase_weight {
     background: rgba(29, 158, 117, 0.15);
-    color: var(--c-green, #1D9E75);
+    color: var(--c-green, var(--accent, #0F6E56));
     border: 1px solid rgba(29, 158, 117, 0.3);
     animation: bounceUp 1.2s ease-in-out infinite;
   }
@@ -154,7 +154,7 @@
 
   &.arrow-maintain {
     background: rgba(255, 255, 255, 0.05);
-    color: var(--c-text-3, #5F5E5A);
+    color: var(--c-text-3, var(--text-subtle));
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
@@ -194,7 +194,7 @@
 
   .ws-metric-label {
     display: block;
-    font-size: 9px;
+    font-size: var(--font-size-xs, 0.75rem);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -221,7 +221,7 @@
   }
 
   .ws-metric-formula {
-    font-size: 9px;
+    font-size: var(--font-size-xs, 0.75rem);
     color: var(--c-text-4, #4a4a4a);
     font-weight: 500;
   }
@@ -237,7 +237,7 @@
 
 .ws-pr-fill {
   height: 100%;
-  background: var(--gradient-green, linear-gradient(90deg, #1D9E75, #147A5C));
+  background: var(--gradient-green, linear-gradient(90deg, var(--accent, #0F6E56), #147A5C));
   border-radius: inherit;
   transition: width 0.8s cubic-bezier(0.19, 1, 0.22, 1);
   min-width: 2px;
@@ -262,7 +262,7 @@
 }
 
 .ws-btn-primary {
-  background: var(--gradient-green, linear-gradient(135deg, #1D9E75, #147A5C));
+  background: var(--gradient-green, linear-gradient(135deg, var(--accent, #0F6E56), #147A5C));
   color: #fff;
   box-shadow: 0 4px 14px var(--c-green-glow, rgba(29,158,117,0.2));
 

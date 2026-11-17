@@ -256,7 +256,7 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
       height: 32px;
       border-radius: 50%;
       background: var(--c-accent-emerald, #10B981);
-      color: #080a0f;
+      color: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -279,7 +279,7 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
     }
 
     .sidebar-user-role {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       color: var(--c-text-3, #94a3b8);
     }
 
@@ -317,9 +317,9 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
     .unread-badge {
       position: absolute;
       top: -6px; right: -8px;
-      background: #E24B4A;
+      background: var(--danger, #B91C1C);
       color: white;
-      font-size: 9px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
       min-width: 16px; height: 16px;
       border-radius: 8px;

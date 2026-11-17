@@ -179,7 +179,7 @@ import { SetInputConfig, ValidationResult, XpPreview } from '../../models/quick-
     .section-label {
       display: block;
       color: #888;
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-bottom: 8px;

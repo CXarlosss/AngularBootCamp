@@ -95,7 +95,7 @@ import { trigger, style, animate, transition } from '@angular/animations';
     }
 
     .toast-msg {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       color: var(--c-text-3);
       margin: 0;
       white-space: nowrap;
@@ -107,7 +107,7 @@ import { trigger, style, animate, transition } from '@angular/animations';
       background: none;
       border: none;
       color: var(--c-text-4);
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       cursor: pointer;
       padding: 2px;
       flex-shrink: 0;

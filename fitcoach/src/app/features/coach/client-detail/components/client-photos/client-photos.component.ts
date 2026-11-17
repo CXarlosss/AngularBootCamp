@@ -115,7 +115,7 @@ interface PhotoGroup {
       cursor: pointer;
       transition: 0.3s;
     }
-    .btn-compare-mode.active { background: #1D9E75; color: white; border-color: #1D9E75; }
+    .btn-compare-mode.active { background: var(--accent, #0F6E56); color: white; border-color: var(--accent-vibrant, #10B981); }
     
     .comparison-bar {
       position: sticky;
@@ -136,7 +136,7 @@ interface PhotoGroup {
     .comparison-bar.visible { transform: translateY(0); }
     .btn-start-comparison {
       background: white;
-      color: #1D9E75;
+      color: var(--accent-vibrant, #10B981);
       border: none;
       padding: 6px 16px;
       border-radius: 8px;
@@ -150,10 +150,10 @@ interface PhotoGroup {
     
     .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
     .photo-slot { position: relative; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: 0.3s; }
-    .photo-slot:hover { transform: scale(1.02); border-color: #1D9E75; }
+    .photo-slot:hover { transform: scale(1.02); border-color: var(--accent-vibrant, #10B981); }
     .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
     
-    .photo-slot.selected { border: 3px solid #1D9E75; }
+    .photo-slot.selected { border: 3px solid var(--accent, #0F6E56); }
     .selection-indicator {
       position: absolute;
       top: 8px; right: 8px;
@@ -163,10 +163,10 @@ interface PhotoGroup {
       border: 2px solid white;
       display: flex; align-items: center; justify-content: center;
     }
-    .photo-slot.selected .selection-indicator { background: #1D9E75; border-color: #1D9E75; }
+    .photo-slot.selected .selection-indicator { background: var(--accent, #0F6E56); border-color: var(--accent-vibrant, #10B981); }
     .selection-indicator .check { color: white; font-weight: 900; font-size: 14px; }
 
-    .photo-label { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.6); color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; }
+    .photo-label { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.6); color: white; padding: 2px 8px; border-radius: 4px; font-size: var(--font-size-xs, 0.75rem); font-weight: 600; text-transform: uppercase; }
     
     .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
     .skeleton-photo { aspect-ratio: 3/4; background: rgba(255,255,255,0.03); border-radius: 12px; animation: pulse 1.5s infinite; }

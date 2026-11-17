@@ -186,8 +186,8 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
       display: flex;
       flex-direction: column;
       height: 100vh;
-      background: #080a0f;
-      color: #e8e6df;
+      background: var(--bg);
+      color: var(--text-muted);
       padding: 16px 20px 80px;
       overflow-y: auto;
     }
@@ -203,7 +203,7 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
     .back-btn {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #e8e6df;
+      color: var(--text-muted);
       width: 40px;
       height: 40px;
       border-radius: 50%;
@@ -266,7 +266,7 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
       left: 18px;
       background: #1e1b4b;
       border: 1px solid #4338ca;
-      font-size: 9px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -401,7 +401,7 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
     }
 
     .lock-icon {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       color: #94a3b8;
     }
 
@@ -423,7 +423,7 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
     }
 
     .rarity-badge {
-      font-size: 8px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -454,13 +454,13 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
     }
 
     .progress-text {
-      font-size: 9px;
+      font-size: var(--font-size-xs, 0.75rem);
       color: #64748b;
       font-weight: 600;
     }
 
     .unlocked-badge {
-      font-size: 9px;
+      font-size: var(--font-size-xs, 0.75rem);
       color: #10b981;
       font-weight: 700;
     }
@@ -523,7 +523,7 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
     }
 
     .rarity-pill {
-      font-size: 8px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -544,7 +544,7 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
       flex-direction: column;
       gap: 2px;
       margin-top: 6px;
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       color: #fbbf24;
       font-weight: 600;
     }
@@ -555,12 +555,12 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
       gap: 4px;
       color: #f3f4f6;
       opacity: 0.85;
-      font-size: 10px;
+      font-size: var(--font-size-xs, 0.75rem);
     }
 
     .unlocked-requirement {
       margin-top: 6px;
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       color: #10b981;
       font-weight: 700;
     }

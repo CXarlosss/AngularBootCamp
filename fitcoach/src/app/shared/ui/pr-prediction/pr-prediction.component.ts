@@ -67,7 +67,7 @@ import { PRPrediction } from '../../../core/services/weight-suggestion.service';
             <path 
               [attr.d]="trendLinePath()"
               fill="none"
-              stroke="var(--c-green, #1D9E75)"
+              stroke="var(--c-green, var(--accent, #0F6E56))"
               stroke-width="2"
               stroke-dasharray="6,4"
               stroke-linecap="round"
@@ -95,7 +95,7 @@ import { PRPrediction } from '../../../core/services/weight-suggestion.service';
                 [attr.cx]="point.x"
                 [attr.cy]="point.y"
                 r="5"
-                fill="var(--c-green, #1D9E75)"
+                fill="var(--c-green, var(--accent, #0F6E56))"
                 stroke="#fff"
                 stroke-width="2"
               />
@@ -123,8 +123,8 @@ import { PRPrediction } from '../../../core/services/weight-suggestion.service';
             <!-- Gradiente -->
             <defs>
               <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="var(--c-green, #1D9E75)" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="var(--c-green, #1D9E75)" stop-opacity="0"/>
+                <stop offset="0%" stop-color="var(--c-green, var(--accent, #0F6E56))" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="var(--c-green, var(--accent, #0F6E56))" stop-opacity="0"/>
               </linearGradient>
             </defs>
           </svg>

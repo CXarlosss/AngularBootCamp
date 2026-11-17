@@ -184,7 +184,7 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
 
     .rank-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      margin: 6px 0 0; font-size: 11px; font-weight: 700;
+      margin: 6px 0 0; font-size: var(--font-size-xs, 0.75rem); font-weight: 700;
       color: rgba(255,255,255,.9);
       border: 1px solid rgba(255,255,255,.08);
       padding: 3px 10px; border-radius: 12px; backdrop-filter: blur(8px);
@@ -201,7 +201,7 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
     }
 
     .bio {
-      margin: 8px 0 0; font-size: 11px; color: rgba(255,255,255,.75);
+      margin: 8px 0 0; font-size: var(--font-size-xs, 0.75rem); color: rgba(255,255,255,.75);
       line-height: 1.4; max-width: 340px;
       display: -webkit-box; -webkit-line-clamp: 2;
       -webkit-box-orient: vertical; overflow: hidden;
@@ -209,7 +209,7 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
     }
 
     .banner-goal {
-      font-size: 11px; color: rgba(255,255,255,.8); margin: 6px 0 0;
+      font-size: var(--font-size-xs, 0.75rem); color: rgba(255,255,255,.8); margin: 6px 0 0;
       display: flex; align-items: center; gap: 4px;
       text-shadow: 0 1px 3px rgba(0,0,0,.5);
     }
@@ -222,7 +222,7 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
-    .xp-label { font-size: 8px; font-weight: 700; color: rgba(255,255,255,.55); letter-spacing: 1px; }
+    .xp-label { font-size: var(--font-size-xs, 0.75rem); font-weight: 700; color: rgba(255,255,255,.7); letter-spacing: 0.05em; }
     .xp-num   { font-size: 13px; font-weight: 800; }
 
     /* ── Patrones ─────────────────────────────────────────────────────────── */

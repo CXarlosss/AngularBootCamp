@@ -107,7 +107,7 @@
   .xp-labels {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: var(--font-size-xs, 0.75rem);
     font-weight: 600;
     color: var(--c-overlay-50);
     margin-bottom: 8px;
@@ -149,7 +149,7 @@
   }
 
   .stat-lbl {
-    font-size: 9px;
+    font-size: var(--font-size-xs, 0.75rem);
     font-weight: 600;
     color: var(--c-overlay-40);
     text-transform: uppercase;
@@ -231,7 +231,7 @@
 }
 
 .status-pill {
-  font-size: 10px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 800;
   padding: 4px 10px;
   border-radius: 20px;
@@ -294,7 +294,7 @@
   }
 
   span {
-    font-size: 11px;
+    font-size: var(--font-size-xs, 0.75rem);
     color: var(--c-overlay-40);
   }
 }

@@ -193,7 +193,7 @@ import { AuthService } from '../../../../core/auth/auth.service';
     }
 
     .rp-label {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 500;
       color: var(--c-text-3);
       text-transform: uppercase;
@@ -229,7 +229,7 @@ import { AuthService } from '../../../../core/auth/auth.service';
     .rp-next-preview:hover { opacity: 0.8; }
 
     .rp-next-label {
-      font-size: 10px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
       color: var(--c-text-3);
       text-transform: uppercase;
@@ -386,7 +386,7 @@ import { AuthService } from '../../../../core/auth/auth.service';
     }
 
     .rp-quote-author {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
       color: var(--c-text-3);
       text-transform: uppercase;
@@ -498,7 +498,7 @@ import { AuthService } from '../../../../core/auth/auth.service';
     }
 
     .rp-kpi-label {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
       color: var(--c-text-3);
       text-transform: uppercase;

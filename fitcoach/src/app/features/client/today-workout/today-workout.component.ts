@@ -94,7 +94,7 @@ interface ExerciseState {
               fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="2.5"/>
             <circle cx="22" cy="22" r="19"
               fill="none"
-              stroke="#1D9E75"
+              stroke="var(--accent, #0F6E56)"
               stroke-width="3"
               [attr.stroke-dasharray]="(overallProgress() / 100 * 119.38) + ' 119.38'"
               stroke-dashoffset="29.84"
@@ -118,7 +118,7 @@ interface ExerciseState {
                 <circle cx="50" cy="50" r="48" fill="none"
                   stroke="rgba(255,255,255,0.04)" stroke-width="4"/>
                 <circle cx="50" cy="50" r="48" fill="none"
-                  stroke="#1D9E75" stroke-width="4"
+                  stroke="var(--accent, #0F6E56)" stroke-width="4"
                   [attr.stroke-dasharray]="(301.59 - (timer.progress() * 3.0159)) + ' 301.59'"
                   stroke-dashoffset="75.4"
                   stroke-linecap="round"

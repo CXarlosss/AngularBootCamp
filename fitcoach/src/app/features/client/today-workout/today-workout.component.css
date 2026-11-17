@@ -1,5 +1,5 @@
 .workout-screen {
-  background: radial-gradient(circle at 50% 0%, #1a1f2b 0%, #080a0f 100%);
+  background: radial-gradient(circle at 50% 0%, #1a1f2b 0%, var(--bg) 100%);
   min-height: 100dvh;
   color: #f1f5f9;
   display: flex;
@@ -65,9 +65,9 @@
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 800;
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
 }
 .ring-text.complete { font-size: 18px; }
 
@@ -162,7 +162,7 @@
 }
 
 .exercise-card.active {
-  background: linear-gradient(165deg, #1a1f2b 0%, #11141b 100%) !important;
+  background: linear-gradient(165deg, #1a1f2b 0%, var(--surface) 100%) !important;
   border-color: rgba(29, 158, 117, 0.4) !important;
   box-shadow: 
     0 30px 60px rgba(0,0,0,0.5), 
@@ -222,27 +222,27 @@
 }
 
 .exercise-card.active .ex-done-indicator {
-  background: #1D9E75;
+  background: var(--accent, #0F6E56);
   color: #fff;
-  border-color: #1D9E75;
+  border-color: var(--accent-vibrant, #10B981);
   box-shadow: 0 8px 16px rgba(29, 158, 117, 0.3);
 }
 
 .exercise-card.done .ex-done-indicator {
   background: rgba(29, 158, 117, 0.1);
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
   border-color: transparent;
 }
 
 .ex-card-meta { flex: 1; min-width: 0; }
 .ex-card-name { font-size: 18px; font-weight: 700; margin: 0; color: #fff; letter-spacing: -0.01em; }
-.exercise-card.active .ex-card-name { color: #1D9E75; }
+.exercise-card.active .ex-card-name { color: var(--accent-vibrant, #10B981); }
 
 .ex-card-target { font-size: 13px; color: var(--c-overlay-30); margin-top: 4px; font-weight: 500; }
 .exercise-card.active .ex-card-target { color: var(--c-overlay-50); }
 
 .ex-sets-summary { font-size: 14px; font-weight: 800; padding-right: 4px; }
-.sets-done  { color: #1D9E75; }
+.sets-done  { color: var(--accent-vibrant, #10B981); }
 .sets-total { color: var(--c-overlay-20); }
 
 /* â”€â”€ History chips â”€â”€ */
@@ -277,7 +277,7 @@
 }
 
 .set-chip-num { color: var(--c-overlay-30); }
-.set-chip-val { color: #1D9E75; }
+.set-chip-val { color: var(--accent-vibrant, #10B981); }
 
 /* â”€â”€ Set Logger Section â”€â”€ */
 .set-logger-wrap {
@@ -329,7 +329,7 @@
 .cs-sep   { opacity: 0.1; }
 
 .btn-complete {
-  background: linear-gradient(135deg, #1D9E75 0%, #158062 100%);
+  background: linear-gradient(135deg, var(--accent, #0F6E56) 0%, #158062 100%);
   color: #fff;
   border: none;
   padding: 20px;
@@ -454,7 +454,7 @@
 }
 
 .edit-field label {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 800;
   color: var(--c-green);
   text-transform: uppercase;
@@ -585,7 +585,7 @@
   flex: 1.6;
   height: 52px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #1D9E75 0%, #0f7a5a 100%);
+  background: linear-gradient(135deg, var(--accent, #0F6E56) 0%, #0f7a5a 100%);
   color: #fff;
   border: none !important;
   font-size: 15px;
@@ -676,7 +676,7 @@
 .sets-summary .count {
   font-size: 40px;
   font-weight: 900;
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
 }
 
 .sets-summary .label {
@@ -691,7 +691,7 @@
   width: 100%;
   padding: 20px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #1D9E75 0%, #158062 100%);
+  background: linear-gradient(135deg, var(--accent, #0F6E56) 0%, #158062 100%);
   color: #fff;
   border: none;
   font-size: 16px;
@@ -856,7 +856,7 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -875,7 +875,7 @@
 .status-badge.online {
   background: rgba(29, 158, 117, 0.08);
   border: 1px solid rgba(29, 158, 117, 0.2);
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
 }
 
 .status-badge.offline {
@@ -914,8 +914,8 @@
   opacity: 0.4;
 }
 
-.pulse-dot.green { background: #1D9E75; }
-.pulse-dot.green::after { background: #1D9E75; }
+.pulse-dot.green { background: var(--accent, #0F6E56); }
+.pulse-dot.green::after { background: var(--accent, #0F6E56); }
 
 .pulse-dot.amber { background: #d97706; }
 .pulse-dot.amber::after { background: #d97706; }
@@ -947,7 +947,7 @@
 .badge-count {
   background: #d97706;
   color: #fff;
-  font-size: 9px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 900;
   padding: 1px 5px;
   border-radius: 8px;
@@ -967,7 +967,7 @@
   font-size: 13px;
   font-weight: 800;
   text-transform: uppercase;
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
   margin: 0 0 14px 0;
   letter-spacing: 0.05em;
   display: flex;
@@ -1015,7 +1015,7 @@
 }
 
 .lh-month {
-  font-size: 10px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 800;
   text-transform: uppercase;
   color: var(--c-overlay-30);
@@ -1032,11 +1032,11 @@
 .lh-val {
   font-size: 13px;
   font-weight: 800;
-  color: #1D9E75;
+  color: var(--accent-vibrant, #10B981);
 }
 
 .lh-lbl {
-  font-size: 9px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 700;
   color: var(--c-overlay-25);
   text-transform: uppercase;

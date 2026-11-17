@@ -145,7 +145,7 @@ import { FcmService } from '../../../core/services/fcm.service';
           <div class="empty-card">
             <div class="empty-icon">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
-                stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round">
+                stroke="var(--accent, #0F6E56)" stroke-width="1.5" stroke-linecap="round">
                 <path d="M18 20V10M12 20V4M6 20v-6"/>
               </svg>
             </div>

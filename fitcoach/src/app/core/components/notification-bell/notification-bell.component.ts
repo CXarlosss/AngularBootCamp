@@ -69,8 +69,8 @@ import { NotificationService } from '../../services/notification.service';
     .bell-badge {
       position: absolute; top: -4px; right: -4px;
       min-width: 18px; height: 18px;
-      background: #E24B4A; color: #fff;
-      font-size: 10px; font-weight: 500;
+      background: var(--danger, #B91C1C); color: #fff;
+      font-size: var(--font-size-xs, 0.75rem); font-weight: 500;
       border-radius: 9px; display: flex;
       align-items: center; justify-content: center;
       padding: 0 4px;
@@ -97,7 +97,7 @@ import { NotificationService } from '../../services/notification.service';
       flex-shrink: 0;
     }
     .panel-title { font-size: 13px; font-weight: 500; color: #fff; }
-    .mark-all { font-size: 11px; color: #1D9E75; background: none; border: none; cursor: pointer; }
+    .mark-all { font-size: var(--font-size-xs, 0.75rem); color: var(--accent-vibrant, #10B981); background: none; border: none; cursor: pointer; }
     .notif-list { overflow-y: auto; flex: 1; }
     .notif-item {
       display: flex; gap: 10px; align-items: flex-start;
@@ -111,11 +111,11 @@ import { NotificationService } from '../../services/notification.service';
     .notif-body { flex: 1; min-width: 0; }
     .notif-title { font-size: 13px; font-weight: 500; color: #fff; margin: 0 0 2px; }
     .notif-msg   { font-size: 12px; color: #888780; margin: 0 0 4px; }
-    .notif-time  { font-size: 11px; color: #5F5E5A; margin: 0; }
-    .unread-dot  { width: 8px; height: 8px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; margin-top: 5px; }
+    .notif-time  { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); margin: 0; }
+    .unread-dot  { width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #0F6E56); flex-shrink: 0; margin-top: 5px; }
     .empty-notifs {
       display: flex; flex-direction: column; align-items: center;
-      gap: 8px; padding: 32px; color: #5F5E5A;
+      gap: 8px; padding: 32px; color: var(--text-subtle);
       font-size: 13px;
       span { font-size: 28px; }
     }

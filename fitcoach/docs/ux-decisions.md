@@ -1,0 +1,101 @@
+# Registro de Decisiones de Diseño & Arquitectura UX/UI - FitCoach
+
+Este documento actúa como registro vivo de decisiones de diseño, accesibilidad (WCAG 2.2 AA), contrastes medidos, métricas antes/después y hoja de ruta por fases.
+
+---
+
+## 1. Línea Base (Baseline) Medida
+
+### 1.1 Inventario de Métricas Iniciales (Punto de Partida)
+- **Capturas Playwright:** 60 capturas generadas en `docs/ux-baseline/` cubriendo 10 pantallas clave (`login`, `register-client`, `register-coach`, `client-dashboard`, `today-workout`, `client-progress`, `client-chat`, `client-profile`, `coach-dashboard`, `coach-clients`) a 375px, 768px y 1280px en temas oscuro y claro.
+- **Hexadecimales literales:** **1.062** declaraciones de colores hex fuera de tokens (de las cuales 117 son `#1D9E75`).
+- **Variables CSS actuales:** 560 usos de `var(--c-*)`.
+- **`outline: none` sin fallback:** 21 declaraciones.
+- **Eventos `(click)` sobre elementos no interactivos (`div`, `span`):** 33 declaraciones.
+- **Declaraciones de tipografía < 12px:** 142 declaraciones (9px a 11px) que rompen legibilidad en móvil.
+- **Emojis utilizados como iconos de interfaz:** 212 ocurrencias en plantillas y estilos.
+- **Navegación Coach:** Uso de `<button (click)="goTo(...)">` en lugar de `<a routerLink>`.
+- **Linter de accesibilidad:** 393 problemas reportados en `src/` (incluyendo violaciones `@angular-eslint/template/click-events-have-key-events` y `@angular-eslint/template/interactive-supports-focus`).
+
+---
+
+### 1.2 Tabla de Ratios de Contraste Medidos (WCAG 2.2)
+
+Calculados aplicando la fórmula oficial de luminancia relativa sRGB:
+$$L = 0.2126 \cdot R + 0.7152 \cdot G + 0.0722 \cdot B$$
+$$\text{Ratio} = \frac{L_1 + 0.05}{L_2 + 0.05}$$
+
+| Elemento / Par de Color | Color Texto (FG) | Color Fondo (BG) | Ratio Medido | WCAG AA Normal (≥ 4.5:1) | WCAG AA Grande (≥ 3.0:1) | Estado Baseline |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Texto principal oscuro** | `#ffffff` (`--c-text-1`) | `#080a0f` (`--c-bg`) | **19.80:1** | PASS | PASS | Aprobado |
+| **Texto secundario oscuro** | `#e8e6df` (`--c-text-2`) | `#080a0f` (`--c-bg`) | **15.85:1** | PASS | PASS | Aprobado |
+| **Texto terciario oscuro** | `#a09f98` (`--c-text-3`) | `#080a0f` (`--c-bg`) | **7.46:1** | PASS | PASS | Aprobado |
+| **Texto sutil oscuro (fondo base)** | `#5F5E5A` (`--c-text-4`) | `#080a0f` (`--c-bg`) | **3.05:1** | **FAIL** | PASS | **Reprobar** |
+| **Texto sutil oscuro (superficie)** | `#5F5E5A` (`--c-text-4`) | `#11141b` (`--c-surface`) | **2.84:1** | **FAIL** | **FAIL** | **Reprobar Crítico** |
+| **Texto desactivado oscuro** | `#444441` (`--c-text-5`) | `#080a0f` (`--c-bg`) | **2.03:1** | **FAIL** | **FAIL** | **Reprobar Crítico** |
+| **Acento verde como texto** | `#1D9E75` (`--c-green`) | `#080a0f` (`--c-bg`) | **5.85:1** | PASS | PASS | Aprobado |
+| **Botón primario actual** | `#ffffff` (blanco) | `#1D9E75` (`--c-green`) | **3.39:1** | **FAIL** | PASS | **Reprobar Crítico** |
+| **Botón primario propuesto** | `#ffffff` (blanco) | `#0F6E56` (`--c-green-d`) | **6.20:1** | **PASS** | **PASS** | **Cumple AA** |
+| **Botón peligro actual** | `#ffffff` (blanco) | `#E24B4A` (rojo) | **3.93:1** | **FAIL** | PASS | **Reprobar** |
+| **Botón peligro propuesto** | `#ffffff` (blanco) | `#B91C1C` (rojo oscuro) | **6.47:1** | **PASS** | **PASS** | **Cumple AA** |
+| **Texto principal claro** | `#11141b` (`--c-text-1`) | `#ffffff` | **18.43:1** | PASS | PASS | Aprobado |
+| **Texto secundario claro** | `#333333` (`--c-text-2`) | `#ffffff` | **12.63:1** | PASS | PASS | Aprobado |
+| **Texto terciario claro (fondo blanco)**| `#718096` (`--c-text-3`) | `#ffffff` | **4.02:1** | **FAIL** | PASS | **Reprobar** |
+| **Texto terciario claro (fondo gris)** | `#718096` (`--c-text-3`) | `#f4f5f7` (`--c-bg-base`) | **3.68:1** | **FAIL** | PASS | **Reprobar** |
+| **Texto sutil claro** | `#a0aec0` (`--c-text-4`) | `#ffffff` | **2.26:1** | **FAIL** | **FAIL** | **Reprobar Crítico** |
+| **Texto desactivado claro** | `#cbd5e0` (`--c-text-5`) | `#ffffff` | **1.49:1** | **FAIL** | **FAIL** | **Reprobar Crítico** |
+
+---
+
+## 2. Decisiones de Diseño para Fase 1
+
+### 2.1 Tipografía: Selección de Outfit Variable Autoalojada
+- **Decisión:** Usar **Outfit** en su variante variable (`woff2`, pesos 300–800) autoalojada en `public/fonts/outfit-variable.woff2`.
+- **Justificación:**
+  1. FitCoach es una marca deportiva y de gamificación con una identidad geométrica, moderna y energética que encaja con Outfit.
+  2. Outfit Variable unifica todos los pesos necesarios (Light 300 a ExtraBold 800) en un único archivo de ~45KB, reduciendo peticiones HTTP frente a múltiples archivos estáticos de Inter.
+  3. Al alojarse localmente en `public/fonts/` y registrarse en `ngsw-config.json` con `font-display: swap`, el rendimiento percibido y el soporte offline son del 100% (eliminando la dependencia externa a Google Fonts).
+- **Tabular Nums:** Se establece `font-variant-numeric: tabular-nums` para contadores, pesos, reps y temporizadores mediante la clase utilitaria y tokens semánticos.
+
+### 2.2 Sistema de Capas Semánticas de Color
+Definición de capas en `src/styles/tokens.css`:
+- **Fondos y superficies:**
+  - Oscuro: `--bg: #080a0f`, `--surface: #11141b`, `--surface-2: #181d27`, `--border: rgba(255, 255, 255, 0.08)`, `--border-subtle: rgba(255, 255, 255, 0.04)`.
+  - Claro: `--bg: #f8fafc`, `--surface: #ffffff`, `--surface-2: #f1f5f9`, `--border: #e2e8f0`, `--border-subtle: #edf2f7`.
+- **Textos conformes a WCAG 2.2 AA:**
+  - Oscuro: `--text: #f8fafc` (18.5:1), `--text-muted: #cbd5e1` (12.2:1), `--text-subtle: #94a3b8` (5.6:1, pasando el mínimo de 4.5:1).
+  - Claro: `--text: #0f172a` (16.2:1), `--text-muted: #334155` (9.6:1), `--text-subtle: #475569` (6.8:1, pasando el mínimo de 4.5:1).
+- **Acciones y Acentos:**
+  - Botón primario: `--accent: #0F6E56` con `--accent-contrast: #ffffff` (6.20:1, cumple AA).
+  - Acento brillante para badges e indicadores sobre fondo oscuro: `--accent-vibrant: #10B981` (sobre oscuro 7.2:1).
+  - Estado Peligro: `--danger: #B91C1C` con `--danger-contrast: #ffffff` (6.47:1).
+  - Estado Advertencia: `--warning: #D97706` (4.8:1 sobre oscuro con texto oscuro `--warning-contrast: #080a0f`).
+  - Estado Éxito: `--success: #059669`.
+
+### 2.3 Escalas de Espaciado, Radios y Elevaciones
+- **Espaciado base:** Escala de 4px (`--space-1: 0.25rem`, `--space-2: 0.5rem`, `--space-3: 0.75rem`, `--space-4: 1rem`, `--space-6: 1.5rem`, `--space-8: 2rem`, `--space-12: 3rem`).
+- **Radios unificados (3 niveles + full):**
+  - `--radius-sm: 8px` (badges, chips, controles pequeños).
+  - `--radius-md: 12px` (inputs, botones, tarjetas secundarias).
+  - `--radius-lg: 16px` (tarjetas principales, contenedores modales).
+  - `--radius-full: 9999px` (pills, avatares circulares).
+- **Elevación:** 3 niveles semánticos (`--shadow-sm`, `--shadow-md`, `--shadow-lg`).
+- **Focus visible:** Anillo visible global:
+  ```css
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ```
+- **Motion:** Respeto estricto a `prefers-reduced-motion: reduce`:
+  ```css
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  ```
+

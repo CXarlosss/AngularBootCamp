@@ -1,5 +1,5 @@
 ﻿:host {
-  --color-background-secondary: #080a0f;
+  --color-background-secondary: var(--bg);
   --color-background-primary:   #0f131a;
   --color-border-tertiary:      var(--c-overlay-5);
   --color-border-secondary:     var(--c-overlay-10);
@@ -47,7 +47,7 @@
 }
 
 .coach-badge {
-  font-size: 9px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 800;
   text-transform: uppercase;
   color: #fbbf24;
@@ -137,7 +137,7 @@
   backdrop-filter: blur(12px);
   border-radius: 20px;
   padding: 5px 12px;
-  font-size: 10px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: #fff;
   font-weight: 600;
   pointer-events: none;
@@ -218,7 +218,7 @@
     color: var(--color-text-secondary);
     padding: 6px 12px;
     border-radius: 12px;
-    font-size: 11px;
+    font-size: var(--font-size-xs, 0.75rem);
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -255,7 +255,7 @@
 .locked-indicator {
   color: #fbbf24;
   font-weight: 700;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
 }
 
 // â”€â”€â”€ Colores â€” Swatches â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -304,14 +304,14 @@
 }
 
 .swatch-check {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: #fff;
   font-weight: 900;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 .swatch-lock {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   opacity: 0.9;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
@@ -475,7 +475,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
 }
 
 .lock-overlay   { background: rgba(8, 10, 15, 0.6); }
@@ -520,7 +520,7 @@
     margin: 0;
   }
   p {
-    font-size: 11px;
+    font-size: var(--font-size-xs, 0.75rem);
     color: #94a3b8;
     margin: 2px 0 0;
   }
@@ -576,7 +576,7 @@
 }
 
 .progress-percentage-text {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 700;
   color: #fbbf24;
   min-width: 32px;

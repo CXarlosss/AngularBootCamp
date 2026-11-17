@@ -48,14 +48,14 @@
 }
 
 .prp-confidence {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 600;
   padding: 3px 10px;
   border-radius: var(--radius-full, 999px);
 
   &.high {
     background: rgba(29, 158, 117, 0.12);
-    color: var(--c-green, #1D9E75);
+    color: var(--c-green, var(--accent, #0F6E56));
   }
   &.medium {
     background: rgba(251, 191, 36, 0.1);
@@ -84,7 +84,7 @@
 
   .prp-stat-label {
     display: block;
-    font-size: 9px;
+    font-size: var(--font-size-xs, 0.75rem);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -107,7 +107,7 @@
 
   &.arrow {
     font-size: 20px;
-    color: var(--c-text-3, #5F5E5A);
+    color: var(--c-text-3, var(--text-subtle));
   }
   &.highlight {
     background: rgba(251, 191, 36, 0.05);
@@ -147,7 +147,7 @@
   padding: 0 10px;
 
   span {
-    font-size: 9px;
+    font-size: var(--font-size-xs, 0.75rem);
     color: var(--c-text-4, #4a4a4a);
     font-weight: 600;
     text-transform: uppercase;
@@ -165,8 +165,8 @@
 }
 
 .prp-reg-item {
-  font-size: 11px;
-  color: var(--c-text-3, #5F5E5A);
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--c-text-3, var(--text-subtle));
   font-weight: 600;
 }
 

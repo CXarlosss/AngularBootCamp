@@ -32,7 +32,7 @@
 
 .hes-description {
   font-size: 14px;
-  color: var(--c-text-3, #5F5E5A);
+  color: var(--c-text-3, var(--text-subtle));
   line-height: 1.6;
   max-width: 320px;
   margin: 0 0 28px;
@@ -80,7 +80,7 @@
   justify-content: center;
   gap: 10px;
   padding: 16px 28px;
-  background: var(--gradient-green, linear-gradient(135deg, #1D9E75, #147A5C));
+  background: var(--gradient-green, linear-gradient(135deg, var(--accent, #0F6E56), #147A5C));
   color: #fff;
   border: none;
   border-radius: var(--radius-xl, 16px);

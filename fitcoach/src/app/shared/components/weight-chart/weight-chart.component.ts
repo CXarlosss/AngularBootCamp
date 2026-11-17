@@ -40,16 +40,16 @@ export interface WeightEntry {
   styles: [`
     .chart-wrap { padding: 4px 0 8px; }
     .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .chart-title { font-size: 11px; color: #666; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+    .chart-title { font-size: var(--font-size-xs, 0.75rem); color: #666; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
     .chart-delta { font-size: 13px; font-weight: 700; }
-    .chart-delta.down { color: #1D9E75; }
-    .chart-delta.up   { color: #E24B4A; }
+    .chart-delta.down { color: var(--accent-vibrant, #10B981); }
+    .chart-delta.up   { color: var(--danger, #B91C1C); }
     
     .canvas-container { position: relative; height: 100px; width: 100%; }
     canvas { width: 100%; height: 100%; display: block; }
     
     .x-labels { position: relative; height: 20px; margin-top: 8px; }
-    .x-labels span { position: absolute; font-size: 10px; color: #444; transform: translateX(-50%); font-weight: 600; }
+    .x-labels span { position: absolute; font-size: var(--font-size-xs, 0.75rem); color: #444; transform: translateX(-50%); font-weight: 600; }
     
     .no-data { font-size: 13px; color: #444; padding: 32px 0; text-align: center; border: 1px dashed rgba(255,255,255,0.05); border-radius: 12px; }
   `]
@@ -144,7 +144,7 @@ export class WeightChartComponent implements AfterViewInit, OnChanges {
       const cpX = (prevX + x) / 2;
       ctx.bezierCurveTo(cpX, prevY, cpX, y, x, y);
     }
-    ctx.strokeStyle = '#1D9E75';
+    ctx.strokeStyle = 'var(--accent, #0F6E56)';
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -156,7 +156,7 @@ export class WeightChartComponent implements AfterViewInit, OnChanges {
       const y = toY(weights[i]);
       ctx.beginPath();
       ctx.arc(x, y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#1D9E75';
+      ctx.fillStyle = 'var(--accent, #0F6E56)';
       ctx.fill();
       ctx.beginPath();
       ctx.arc(x, y, 2, 0, Math.PI * 2);

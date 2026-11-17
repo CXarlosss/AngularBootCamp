@@ -31,7 +31,7 @@
 
 .sparkline-path {
   fill: none;
-  stroke: #1D9E75;
+  stroke: var(--accent-vibrant, #10B981);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
