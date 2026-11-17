@@ -37,7 +37,7 @@
   height: 36px;
   border-radius: 12px;
   background: linear-gradient(135deg, var(--c-green) 0%, var(--c-green-d) 100%);
-  color: #fff;
+  color: var(--text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -333,7 +333,7 @@
 .greeting-name {
   font-size: 26px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
   margin-bottom: 6px;
   letter-spacing: -0.02em;
 }
@@ -493,7 +493,7 @@
 }
 
 .day-chip:focus-visible {
-  outline: 2px solid var(--accent, #0F6E56);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -554,7 +554,7 @@
   margin-top: auto;
   padding: 16px;
   background: linear-gradient(135deg, var(--c-green) 0%, var(--c-green-d) 100%);
-  color: #fff;
+  color: var(--text);
   border: none;
   border-radius: 18px;
   font-size: 16px;
@@ -674,7 +674,7 @@
 .hc-title {
   font-size: 15px;
   font-weight: 700;
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   margin: 0 0 2px;
   letter-spacing: -0.01em;
 }
@@ -692,7 +692,7 @@
 }
 
 .hc-card:hover .hc-arrow {
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   transform: translateX(4px);
 }
 

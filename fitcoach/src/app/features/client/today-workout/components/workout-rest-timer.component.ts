@@ -29,7 +29,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
               <circle
                 cx="22" cy="22" r="19"
                 fill="none"
-                stroke="var(--accent-vibrant, #10B981)"
+                stroke="var(--accent-vibrant)"
                 stroke-width="3"
                 [attr.stroke-dasharray]="circumference"
                 [attr.stroke-dashoffset]="dashOffset()"
@@ -93,7 +93,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       background: rgba(18, 22, 31, 0.96);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--accent, #0F6E56);
+      border: 1px solid var(--accent);
       border-radius: var(--radius-lg, 16px);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), var(--accent-glow);
       padding: 14px 18px;
@@ -145,7 +145,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       position: absolute;
       font-size: 14px;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text);
       letter-spacing: -0.02em;
     }
 
@@ -159,13 +159,13 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .timer-label {
       font-size: 13px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text);
       white-space: nowrap;
     }
 
     .timer-sub {
       font-size: var(--font-size-xs, 0.75rem);
-      color: var(--text-subtle, #94a3b8);
+      color: var(--text-subtle);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -199,19 +199,19 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .timer-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
     .timer-btn.adjust {
       background: var(--surface-2, rgba(255, 255, 255, 0.08));
-      color: var(--text-muted, #cbd5e1);
+      color: var(--text-muted);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
     }
 
     .timer-btn.adjust:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      color: var(--text);
     }
 
     .timer-btn.adjust:disabled {
@@ -220,15 +220,15 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .timer-btn.skip {
-      background: var(--accent, #0F6E56);
-      color: var(--accent-contrast, #ffffff);
+      background: var(--accent);
+      color: var(--accent-contrast);
       border: none;
       box-shadow: 0 4px 12px rgba(15, 110, 86, 0.3);
       padding: 0 12px;
     }
 
     .timer-btn.skip:hover {
-      background: var(--accent-hover, #0b5643);
+      background: var(--accent-hover);
     }
 
     @media (max-width: 480px) {

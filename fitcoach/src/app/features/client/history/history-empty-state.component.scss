@@ -25,7 +25,7 @@
 .hes-title {
   font-size: 22px;
   font-weight: 800;
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   margin: 0 0 10px;
   letter-spacing: -0.02em;
 }
@@ -57,7 +57,7 @@
   border: 1px solid var(--c-border, var(--c-overlay-6));
   border-radius: var(--radius-xl, 16px);
   font-size: 13px;
-  color: var(--c-text-2, #9E9C97);
+  color: var(--c-text-2);
   font-weight: 600;
   transition: all var(--anim-fast, 0.2s);
 
@@ -80,8 +80,8 @@
   justify-content: center;
   gap: 10px;
   padding: 16px 28px;
-  background: var(--gradient-green, linear-gradient(135deg, var(--accent, #0F6E56), #147A5C));
-  color: #fff;
+  background: var(--gradient-green, linear-gradient(135deg, var(--accent), #147A5C));
+  color: var(--text);
   border: none;
   border-radius: var(--radius-xl, 16px);
   font-size: 15px;

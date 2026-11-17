@@ -71,7 +71,7 @@ interface ChartTableRow {
       border-radius: 20px;
       font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
-      color: var(--pr-badge-color, #fbbf24);
+      color: var(--pr-badge-color);
       backdrop-filter: blur(8px);
       animation: prBadgeEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       animation-delay: 0.8s;

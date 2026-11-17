@@ -91,12 +91,14 @@
   width: 100%;
   background: none;
   border: none;
-  color: #fff;
+  color: var(--text);
   font-size: 18px;
   font-weight: 700;
   text-align: center;
-  outline: none;
   padding: 0;
+}
+.stepper input:focus-visible {
+  outline: 2px solid var(--accent);
 }
 
 /* Quitar flechas del input number nativo */
@@ -115,11 +117,10 @@
   background: #0d1117;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
-  color: #fff;
+  color: var(--text);
   font-size: 14px;
   padding: 12px;
   resize: vertical;
-  outline: none;
   transition: border-color 0.2s;
   font-family: inherit;
   box-sizing: border-box;
@@ -128,12 +129,15 @@
 .notes-input:focus {
   border-color: var(--c-green);
 }
+.notes-input:focus-visible {
+  outline: 2px solid var(--accent);
+}
 
 .log-btn {
   width: 100%;
   padding: 16px;
   background: var(--c-green);
-  color: #fff;
+  color: var(--text);
   border: none;
   border-radius: 16px;
   font-size: 15px;

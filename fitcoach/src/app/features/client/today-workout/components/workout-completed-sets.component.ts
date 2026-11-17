@@ -66,7 +66,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .sets-title {
       font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
-      color: var(--text-subtle, #94a3b8);
+      color: var(--text-subtle);
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -77,7 +77,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       gap: 4px;
       background: transparent;
       border: none;
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
       font-family: inherit;
       font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
@@ -87,7 +87,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .toggle-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
     }
 
     .chips-list {
@@ -106,10 +106,10 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
-      background: var(--surface, #11141b);
+      background: var(--surface);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
       border-radius: var(--radius-sm, 8px);
-      color: #ffffff;
+      color: var(--text);
       font-family: inherit;
       font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
@@ -119,7 +119,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
 
     .set-chip-btn:hover {
       background: var(--surface-hover, rgba(255, 255, 255, 0.08));
-      border-color: var(--accent-vibrant, #10B981);
+      border-color: var(--accent-vibrant);
       transform: translateY(-1px);
     }
 
@@ -128,12 +128,12 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .set-chip-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
     .set-index {
-      color: var(--text-subtle, #94a3b8);
+      color: var(--text-subtle);
     }
 
     .set-sep {
@@ -141,12 +141,12 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .set-metric {
-      color: #ffffff;
+      color: var(--text);
       font-weight: 700;
     }
 
     .set-check {
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
       font-weight: 800;
     }
   `]

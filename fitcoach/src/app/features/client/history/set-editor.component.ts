@@ -76,13 +76,13 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
     }
     .editor-content {
       pointer-events: all;
-      background: var(--surface-2, #1e293b);
+      background: var(--surface-2);
       border: 1px solid var(--border, rgba(255,255,255,0.1));
       width: 100%;
       max-width: 400px;
       border-radius: var(--radius-lg, 24px);
       padding: 24px;
-      color: var(--text, #fff);
+      color: var(--text);
       box-shadow: var(--shadow-lg);
     }
     h3 {
@@ -92,7 +92,7 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
     }
     .subtitle {
       font-size: 14px;
-      color: var(--text-muted, #94a3b8);
+      color: var(--text-muted);
       margin: 0 0 24px;
     }
     .inputs-grid {
@@ -106,13 +106,13 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
     label {
       display: block;
       font-size: 12px;
-      color: var(--text-muted, #94a3b8);
+      color: var(--text-muted);
       margin-bottom: 8px;
       font-weight: 500;
     }
     .stepper {
       display: flex;
-      background: var(--surface, #0f172a);
+      background: var(--surface);
       border: 1px solid var(--border, rgba(255,255,255,0.1));
       border-radius: var(--radius-md, 12px);
       overflow: hidden;
@@ -123,7 +123,7 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
       min-width: 44px;
       background: none;
       border: none;
-      color: var(--text, #fff);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -134,19 +134,22 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
       background: rgba(255,255,255,0.05);
     }
     .stepper button:focus-visible {
-      outline: 2px inset var(--accent, #0F6E56);
+      outline: 2px inset var(--accent);
     }
     .stepper input {
       flex: 1;
       width: 100%;
       background: none;
       border: none;
-      color: var(--text, #fff);
+      color: var(--text);
       text-align: center;
       font-size: 18px;
       font-weight: 600;
-      outline: none;
       font-variant-numeric: tabular-nums;
+    }
+    .value-box input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     .actions {
       display: flex;
@@ -163,24 +166,24 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
       transition: all 0.2s;
     }
     .cancel-btn {
-      background: var(--surface, #334155);
-      color: var(--text, #fff);
+      background: var(--surface);
+      color: var(--text);
     }
     .cancel-btn:hover {
-      background: var(--surface-hover, #475569);
+      background: var(--surface-hover);
     }
     .cancel-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
     }
     .save-btn {
-      background: var(--accent, #0F6E56);
-      color: var(--accent-contrast, #fff);
+      background: var(--accent);
+      color: var(--accent-contrast);
     }
     .save-btn:hover {
-      background: var(--accent-hover, #0b5643);
+      background: var(--accent-hover);
     }
     .save-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
     }
   `]
 })

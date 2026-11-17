@@ -73,7 +73,7 @@ export const CoachClientStore = signalStore(
         datasets: [{
           label: '% Adherencia',
           data: adh.map((a: any) => a.rate).reverse(),
-          backgroundColor: adh.map((a: any) => a.rate >= 80 ? '#22c55e' : a.rate >= 50 ? '#eab308' : '#ef4444'),
+          backgroundColor: adh.map((a: any) => a.rate >= 80 ? '#22c55e' : a.rate >= 50 ? '#eab308' : 'var(--danger)'),
           borderRadius: 4
         }]
       };

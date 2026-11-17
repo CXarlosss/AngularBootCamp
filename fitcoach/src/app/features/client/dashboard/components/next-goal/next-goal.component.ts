@@ -63,7 +63,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
     }
 
     .ng-card:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 

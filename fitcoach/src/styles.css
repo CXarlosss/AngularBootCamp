@@ -86,7 +86,6 @@ input[type="number"],
 
 .fc-input:focus-visible,
 .fc-input:focus {
-  outline: none;
   border-color: var(--accent, #0F6E56);
   box-shadow: 0 0 0 3px rgba(15, 110, 86, 0.25);
 }

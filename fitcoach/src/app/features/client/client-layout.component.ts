@@ -200,10 +200,10 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--text);
     }
     .sidebar-logo span {
-      color: var(--c-accent-emerald, #10B981);
+      color: var(--c-accent-emerald);
     }
 
     .sidebar-nav {
@@ -219,7 +219,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       gap: 12px;
       padding: 10px 14px;
       border-radius: 12px;
-      color: var(--c-text-3, #94a3b8);
+      color: var(--c-text-3);
       font-size: 14px;
       font-weight: 500;
       text-decoration: none;
@@ -228,24 +228,24 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
 
     .sidebar-link:hover {
       background: var(--c-glass-card-hover, rgba(255, 255, 255, 0.05));
-      color: #ffffff;
+      color: var(--text);
     }
 
     .sidebar-link:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: -2px;
     }
 
     .sidebar-link.active {
       background: rgba(16, 185, 129, 0.12);
-      color: var(--c-accent-emerald, #10B981);
+      color: var(--c-accent-emerald);
       font-weight: 600;
     }
 
     .sidebar-link.active svg,
     .sidebar-link.active fc-icon {
-      stroke: var(--c-accent-emerald, #10B981);
-      color: var(--c-accent-emerald, #10B981);
+      stroke: var(--c-accent-emerald);
+      color: var(--c-accent-emerald);
     }
 
     .sidebar-footer {
@@ -265,7 +265,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--c-accent-emerald, #10B981);
+      background: var(--c-accent-emerald);
       color: var(--bg);
       display: flex;
       align-items: center;
@@ -282,7 +282,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
     .sidebar-user-name {
       font-size: 13px;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -290,7 +290,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
 
     .sidebar-user-role {
       font-size: var(--font-size-xs, 0.75rem);
-      color: var(--c-text-3, #94a3b8);
+      color: var(--c-text-3);
     }
 
     /* Área central (Lienzo) */
@@ -327,7 +327,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
     .unread-badge {
       position: absolute;
       top: -6px; right: -8px;
-      background: var(--danger, #B91C1C);
+      background: var(--danger);
       color: white;
       font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
@@ -342,7 +342,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       position: absolute;
       top: -2px; right: -2px;
       width: 8px; height: 8px;
-      background: var(--c-accent-emerald, #10B981);
+      background: var(--c-accent-emerald);
       border-radius: 50%;
       box-shadow: 0 0 0 2px var(--c-bg-base);
     }

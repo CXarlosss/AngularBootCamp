@@ -84,7 +84,7 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      color: #fff;
+      color: var(--text);
       display: flex;
       align-items: center;
       padding: 16px 20px;
@@ -166,7 +166,7 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
     .avatar-placeholder {
       width: 100%; height: 100%;
       background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
-      color: #fff; display: flex; align-items: center; justify-content: center;
+      color: var(--text); display: flex; align-items: center; justify-content: center;
       font-weight: 700; border-radius: 50%;
       border: 1px solid rgba(255,255,255,.15);
       box-shadow: inset 0 2px 4px rgba(0,0,0,.25);

@@ -67,7 +67,7 @@ import { PRPrediction } from '../../../core/services/weight-suggestion.service';
             <path 
               [attr.d]="trendLinePath()"
               fill="none"
-              stroke="var(--c-green, var(--accent, #0F6E56))"
+              stroke="var(--c-green, var(--accent))"
               stroke-width="2"
               stroke-dasharray="6,4"
               stroke-linecap="round"
@@ -77,14 +77,14 @@ import { PRPrediction } from '../../../core/services/weight-suggestion.service';
             <line 
               [attr.x1]="0" [attr.y1]="prY()"
               [attr.x2]="400" [attr.y2]="prY()"
-              stroke="var(--c-gold, #fbbf24)"
+              stroke="var(--c-gold)"
               stroke-width="1"
               stroke-dasharray="4,4"
               opacity="0.6"
             />
             <text 
               [attr.x]="380" [attr.y]="prY() - 6"
-              fill="var(--c-gold, #fbbf24)"
+              fill="var(--c-gold)"
               font-size="10"
               text-anchor="end"
             >PR {{ p.currentPR }}kg</text>
@@ -95,7 +95,7 @@ import { PRPrediction } from '../../../core/services/weight-suggestion.service';
                 [attr.cx]="point.x"
                 [attr.cy]="point.y"
                 r="5"
-                fill="var(--c-green, var(--accent, #0F6E56))"
+                fill="var(--c-green, var(--accent))"
                 stroke="#fff"
                 stroke-width="2"
               />
@@ -107,13 +107,13 @@ import { PRPrediction } from '../../../core/services/weight-suggestion.service';
                 [attr.cx]="pp.x"
                 [attr.cy]="pp.y"
                 r="7"
-                fill="var(--c-gold, #fbbf24)"
+                fill="var(--c-gold)"
                 stroke="#fff"
                 stroke-width="2"
               />
               <text 
                 [attr.x]="pp.x" [attr.y]="pp.y - 12"
-                fill="var(--c-gold, #fbbf24)"
+                fill="var(--c-gold)"
                 font-size="11"
                 font-weight="bold"
                 text-anchor="middle"
@@ -123,8 +123,8 @@ import { PRPrediction } from '../../../core/services/weight-suggestion.service';
             <!-- Gradiente -->
             <defs>
               <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="var(--c-green, var(--accent, #0F6E56))" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="var(--c-green, var(--accent, #0F6E56))" stop-opacity="0"/>
+                <stop offset="0%" stop-color="var(--c-green, var(--accent))" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="var(--c-green, var(--accent))" stop-opacity="0"/>
               </linearGradient>
             </defs>
           </svg>

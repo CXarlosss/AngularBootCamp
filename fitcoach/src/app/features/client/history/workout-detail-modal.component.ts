@@ -80,7 +80,7 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
       left: 0;
       right: 0;
       z-index: 1001;
-      background: var(--surface, #0f172a);
+      background: var(--surface);
       border: 1px solid var(--border, rgba(255,255,255,0.08));
       width: 100%;
       max-width: 600px;
@@ -138,7 +138,7 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
       position: relative;
       overflow: hidden;
       border-radius: 12px;
-      background: #ef4444; /* Rojo de fondo para el delete */
+      background: var(--danger); /* Rojo de fondo para el delete */
     }
     .delete-bg {
       position: absolute;

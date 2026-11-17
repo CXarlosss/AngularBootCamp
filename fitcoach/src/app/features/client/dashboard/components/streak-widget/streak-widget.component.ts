@@ -78,7 +78,7 @@ import { CommonModule } from '@angular/common';
       transition: all 0.3s;
     }
     .sw-flame.lit {
-      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      background: linear-gradient(90deg, #f59e0b, var(--danger));
       box-shadow: 0 0 8px rgba(245,158,11,0.3);
       border-color: transparent;
     }
@@ -92,7 +92,7 @@ import { CommonModule } from '@angular/common';
       padding: 12px;
       border-radius: 14px;
       border: none;
-      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      background: linear-gradient(135deg, var(--danger), #f59e0b);
       color: white;
       font-size: 13px;
       font-weight: 700;

@@ -52,7 +52,7 @@
 .ws-header-text h3 {
   font-size: 15px;
   font-weight: 700;
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   margin: 0 0 4px;
   letter-spacing: -0.01em;
 }
@@ -65,12 +65,12 @@
 
   &.conf-high {
     background: rgba(29, 158, 117, 0.12);
-    color: var(--c-green, var(--accent, #0F6E56));
+    color: var(--c-green, var(--accent));
   }
 
   &.conf-medium {
     background: rgba(251, 191, 36, 0.1);
-    color: var(--c-gold, #fbbf24);
+    color: var(--c-gold);
   }
 
   &.conf-low {
@@ -108,14 +108,14 @@
 .ws-value {
   font-size: 16px;
   font-weight: 700;
-  color: var(--c-text-2, #9E9C97);
+  color: var(--c-text-2);
   font-variant-numeric: tabular-nums;
 }
 
 .ws-suggested-weight {
   font-size: 28px;
   font-weight: 800;
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   letter-spacing: -0.02em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -124,7 +124,7 @@
 .ws-suggested-reps {
   font-size: 14px;
   font-weight: 600;
-  color: var(--c-text-2, #9E9C97);
+  color: var(--c-text-2);
 }
 
 .ws-arrow {
@@ -140,7 +140,7 @@
 
   &.arrow-increase_weight {
     background: rgba(29, 158, 117, 0.15);
-    color: var(--c-green, var(--accent, #0F6E56));
+    color: var(--c-green, var(--accent));
     border: 1px solid rgba(29, 158, 117, 0.3);
     animation: bounceUp 1.2s ease-in-out infinite;
   }
@@ -160,7 +160,7 @@
 
   &.arrow-deload {
     background: rgba(230, 57, 70, 0.1);
-    color: var(--c-fire, #E63946);
+    color: var(--c-fire);
     border: 1px solid rgba(230, 57, 70, 0.2);
   }
 }
@@ -172,7 +172,7 @@
 
 .ws-reasoning {
   font-size: 13px;
-  color: var(--c-text-2, #9E9C97);
+  color: var(--c-text-2);
   margin: 0 0 16px;
   line-height: 1.5;
   padding: 0 4px;
@@ -198,7 +198,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--c-text-4, #4a4a4a);
+    color: var(--c-text-4);
     margin-bottom: 6px;
   }
 
@@ -206,23 +206,23 @@
     display: block;
     font-size: 18px;
     font-weight: 800;
-    color: var(--c-text-1, #fff);
+    color: var(--c-text-1);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
 
     &.pr-high {
-      color: var(--c-gold, #fbbf24);
+      color: var(--c-gold);
       animation: glowPulse 2s ease-in-out infinite;
     }
 
     &.pr {
-      color: var(--c-gold, #fbbf24);
+      color: var(--c-gold);
     }
   }
 
   .ws-metric-formula {
     font-size: var(--font-size-xs, 0.75rem);
-    color: var(--c-text-4, #4a4a4a);
+    color: var(--c-text-4);
     font-weight: 500;
   }
 }
@@ -237,7 +237,7 @@
 
 .ws-pr-fill {
   height: 100%;
-  background: var(--gradient-green, linear-gradient(90deg, var(--accent, #0F6E56), #147A5C));
+  background: var(--gradient-green, linear-gradient(90deg, var(--accent), #147A5C));
   border-radius: inherit;
   transition: width 0.8s cubic-bezier(0.19, 1, 0.22, 1);
   min-width: 2px;
@@ -262,8 +262,8 @@
 }
 
 .ws-btn-primary {
-  background: var(--gradient-green, linear-gradient(135deg, var(--accent, #0F6E56), #147A5C));
-  color: #fff;
+  background: var(--gradient-green, linear-gradient(135deg, var(--accent), #147A5C));
+  color: var(--text);
   box-shadow: 0 4px 14px var(--c-green-glow, rgba(29,158,117,0.2));
 
   &:hover {
@@ -278,13 +278,13 @@
 
 .ws-btn-secondary {
   background: var(--c-surface, rgba(255,255,255,0.03));
-  color: var(--c-text-2, #9E9C97);
+  color: var(--c-text-2);
   border: 1px solid var(--c-border, rgba(255,255,255,0.06));
 
   &:hover {
     background: var(--c-overlay-04, rgba(255,255,255,0.04));
     border-color: var(--c-border-hover, rgba(255,255,255,0.12));
-    color: var(--c-text-1, #fff);
+    color: var(--c-text-1);
   }
 
   &:active {

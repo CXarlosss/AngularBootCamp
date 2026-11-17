@@ -313,7 +313,7 @@ export class UnlockCelebrationComponent {
     canvas.height = window.innerHeight;
 
     this.particles = [];
-    const colors = ['#10b981', '#3b82f6', '#8b5cf6', '#fbbf24', '#ef4444'];
+    const colors = ['#10b981', '#3b82f6', '#8b5cf6', '#fbbf24', 'var(--danger)'];
 
     for (let i = 0; i < 100; i++) {
       this.particles.push({

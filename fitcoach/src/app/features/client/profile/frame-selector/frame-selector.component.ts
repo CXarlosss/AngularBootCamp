@@ -304,13 +304,13 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
 
     .tab-btn:hover {
       background: rgba(255, 255, 255, 0.06);
-      color: #fff;
+      color: var(--text);
     }
 
     .tab-btn.active {
       background: #3b82f6;
       border-color: #3b82f6;
-      color: #fff;
+      color: var(--text);
       box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
     }
 
@@ -568,7 +568,7 @@ import { FrameCelebrationService } from '../../../../core/services/frame-celebra
     .equip-btn {
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       border: none;
-      color: #fff;
+      color: var(--text);
       padding: 10px 18px;
       border-radius: 12px;
       font-size: 13px;

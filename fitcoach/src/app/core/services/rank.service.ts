@@ -41,7 +41,7 @@ export const RANKS: RankDef[] = [
   { id: 'legionary', level:1, emoji:'🛡️', name:'Legionario',
     title:'Rango II · Legión Romana',
     quote:'"Forjado en el campo de batalla"',
-    color:'var(--accent, #0F6E56)', xpBase:500,   xpStep:375  },
+    color:'var(--accent)', xpBase:500,   xpStep:375  },
   { id: 'centurion', level:2, emoji:'🏛️', name:'Centurión',
     title:'Rango III · Cien guerreros',
     quote:'"Líder nato, disciplina de hierro"',

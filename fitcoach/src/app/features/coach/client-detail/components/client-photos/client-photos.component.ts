@@ -108,7 +108,7 @@ interface PhotoGroup {
   styles: [`
     .photos-container { padding: 16px; position: relative; }
     .photos-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .section-title { font-size: 18px; font-weight: 800; color: #fff; margin: 0; }
+    .section-title { font-size: 18px; font-weight: 800; color: var(--text); margin: 0; }
     
     .btn-compare-mode {
       background: rgba(255, 255, 255, 0.05);
@@ -121,7 +121,7 @@ interface PhotoGroup {
       cursor: pointer;
       transition: 0.3s;
     }
-    .btn-compare-mode.active { background: var(--accent, #0F6E56); color: white; border-color: var(--accent-vibrant, #10B981); }
+    .btn-compare-mode.active { background: var(--accent); color: white; border-color: var(--accent-vibrant); }
     
     .comparison-bar {
       position: sticky;
@@ -142,7 +142,7 @@ interface PhotoGroup {
     .comparison-bar.visible { transform: translateY(0); }
     .btn-start-comparison {
       background: white;
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
       border: none;
       padding: 6px 16px;
       border-radius: 8px;
@@ -156,10 +156,10 @@ interface PhotoGroup {
     
     .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
     .photo-slot { position: relative; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: 0.3s; }
-    .photo-slot:hover { transform: scale(1.02); border-color: var(--accent-vibrant, #10B981); }
+    .photo-slot:hover { transform: scale(1.02); border-color: var(--accent-vibrant); }
     .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
     
-    .photo-slot.selected { border: 3px solid var(--accent, #0F6E56); }
+    .photo-slot.selected { border: 3px solid var(--accent); }
     .selection-indicator {
       position: absolute;
       top: 8px; right: 8px;
@@ -169,7 +169,7 @@ interface PhotoGroup {
       border: 2px solid white;
       display: flex; align-items: center; justify-content: center;
     }
-    .photo-slot.selected .selection-indicator { background: var(--accent, #0F6E56); border-color: var(--accent-vibrant, #10B981); }
+    .photo-slot.selected .selection-indicator { background: var(--accent); border-color: var(--accent-vibrant); }
     .selection-indicator .check { color: white; font-weight: 900; font-size: 14px; }
 
     .photo-label { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.6); color: white; padding: 2px 8px; border-radius: 4px; font-size: var(--font-size-xs, 0.75rem); font-weight: 600; text-transform: uppercase; }
@@ -198,18 +198,18 @@ interface PhotoGroup {
       border: none; cursor: default; width: 100vw; height: 100vh;
     }
     .comparison-modal {
-      position: relative; z-index: 2001; background: var(--surface, #111);
+      position: relative; z-index: 2001; background: var(--surface);
       width: 100%; max-width: 1000px; border-radius: 24px; overflow: hidden;
-      border: 1px solid var(--border, #333);
+      border: 1px solid var(--border);
     }
-    .comp-header { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border, #222); }
+    .comp-header { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
     .comp-header h3 { margin: 0; color: white; font-size: 18px; }
     .btn-close { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 8px; border-radius: 8px; }
-    .btn-close:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
+    .btn-close:focus-visible { outline: 2px solid var(--accent); }
     .comp-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px; }
     .comp-item { display: flex; flex-direction: column; gap: 12px; }
     .comp-label { color: #888; font-size: 12px; font-weight: 700; text-transform: uppercase; }
-    .comp-item img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; border: 1px solid var(--border, #333); }
+    .comp-item img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
   `]
 })
 export class ClientPhotosComponent implements OnInit {

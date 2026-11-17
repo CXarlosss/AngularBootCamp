@@ -57,18 +57,18 @@ export interface WeightEntry {
   styles: [`
     .chart-wrap { padding: 4px 0 8px; }
     .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .chart-title { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle, #94a3b8); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+    .chart-title { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
     .chart-delta { font-size: 13px; font-weight: 700; }
-    .chart-delta.down { color: var(--accent-vibrant, #10B981); }
-    .chart-delta.up   { color: var(--danger, #B91C1C); }
+    .chart-delta.down { color: var(--accent-vibrant); }
+    .chart-delta.up   { color: var(--danger); }
     
     .canvas-container { position: relative; height: 100px; width: 100%; }
     canvas { width: 100%; height: 100%; display: block; }
     
     .x-labels { position: relative; height: 20px; margin-top: 8px; }
-    .x-labels span { position: absolute; font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted, #64748b); transform: translateX(-50%); font-weight: 600; }
+    .x-labels span { position: absolute; font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted); transform: translateX(-50%); font-weight: 600; }
     
-    .no-data { font-size: 13px; color: var(--text-muted, #64748b); padding: 32px 0; text-align: center; border: 1px dashed var(--border, rgba(255,255,255,0.08)); border-radius: var(--radius-md, 12px); }
+    .no-data { font-size: 13px; color: var(--text-muted); padding: 32px 0; text-align: center; border: 1px dashed var(--border, rgba(255,255,255,0.08)); border-radius: var(--radius-md, 12px); }
   `]
 })
 export class WeightChartComponent implements AfterViewInit, OnChanges {
@@ -148,7 +148,7 @@ export class WeightChartComponent implements AfterViewInit, OnChanges {
     ctx.clearRect(0, 0, W, H);
 
     const computedStyle = getComputedStyle(canvas);
-    const accentColor = computedStyle.getPropertyValue('--accent').trim() || '#0F6E56';
+    const accentColor = computedStyle.getPropertyValue('--accent').trim() || 'var(--accent)';
     const isDark = typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') !== 'light';
 
     // Area Gradient

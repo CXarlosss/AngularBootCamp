@@ -114,7 +114,7 @@ import { FcIconComponent } from '../icon/fc-icon.component';
     .toast-close {
       background: none;
       border: none;
-      color: var(--text-subtle, #94a3b8);
+      color: var(--text-subtle);
       cursor: pointer;
       min-width: 44px;
       min-height: 44px;
@@ -125,8 +125,8 @@ import { FcIconComponent } from '../icon/fc-icon.component';
       border-radius: var(--radius-sm, 8px);
       transition: color var(--duration-fast, 150ms) ease;
     }
-    .toast-close:hover { color: var(--text, #fff); }
-    .toast-close:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
+    .toast-close:hover { color: var(--text); }
+    .toast-close:focus-visible { outline: 2px solid var(--accent); }
   `]
 })
 export class ToastContainerComponent {

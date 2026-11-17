@@ -40,7 +40,7 @@
   width: 48px; height: 48px;
   border-radius: 50%;
   background: #0d2d1e;
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
   font-size: 22px;
   display: flex; align-items: center; justify-content: center;
   margin: 0 auto 12px;
@@ -72,9 +72,14 @@
   padding: 12px 14px;
   font-size: 15px; font-family: inherit;
   color: var(--color-text-primary);
-  outline: none; margin-bottom: 6px;
+  margin-bottom: 6px;
 
-  &:focus { border-color: var(--accent-vibrant, #10B981); }
+  &:focus-visible,
+  &:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
   &::placeholder { color: var(--color-text-secondary); }
 }
 
@@ -91,9 +96,9 @@
   margin-bottom: 10px; cursor: pointer;
   transition: border-color .15s, background .15s;
 
-  &:hover { border-color: var(--accent-vibrant, #10B981); background: rgba(29, 158, 117, 0.05); }
+  &:hover { border-color: var(--accent-vibrant); background: rgba(29, 158, 117, 0.05); }
   &:active { background: rgba(29, 158, 117, 0.1); }
-  &:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
+  &:focus-visible { outline: 2px solid var(--accent); }
 }
 
 .copy-content { display: flex; flex-direction: column; gap: 2px; }
@@ -110,19 +115,19 @@
   &.code {
     font-family: var(--font-mono);
     font-size: 20px; font-weight: 500;
-    color: var(--accent-vibrant, #10B981); letter-spacing: 2px;
+    color: var(--accent-vibrant); letter-spacing: 2px;
   }
 }
 
 .copy-btn {
-  font-size: 12px; color: var(--accent-vibrant, #10B981);
+  font-size: 12px; color: var(--accent-vibrant);
   font-weight: 500; flex-shrink: 0;
   margin-left: 12px;
 }
 
 .btn-primary {
   width: 100%; padding: 15px;
-  background: var(--accent, #0F6E56); color: #fff;
+  background: var(--accent); color: var(--text);
   border: none; border-radius: 14px;
   font-size: 16px; font-weight: 500;
   cursor: pointer; font-family: inherit;
@@ -133,8 +138,8 @@
 
 .btn-share {
   width: 100%; padding: 13px;
-  background: #0d2d1e; color: var(--accent-vibrant, #10B981);
-  border: 0.5px solid var(--accent, #0F6E56);
+  background: #0d2d1e; color: var(--accent-vibrant);
+  border: 0.5px solid var(--accent);
   border-radius: 14px; font-size: 15px;
   font-weight: 500; cursor: pointer;
   font-family: inherit; margin-top: 10px;

@@ -54,7 +54,7 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
     .client-card:hover { background: rgba(255,255,255,0.03); }
 
     .client-card:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: -2px;
     }
 
@@ -77,17 +77,17 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
     .status-active,
     .status-good {
       background: rgba(16, 185, 129, 0.15);
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
     }
 
     .status-risk {
       background: rgba(185, 28, 28, 0.15);
-      color: var(--danger, #B91C1C);
+      color: var(--danger);
     }
 
     .status-normal {
       background: var(--surface-2, rgba(255,255,255,0.06));
-      color: var(--text-subtle, #94a3b8);
+      color: var(--text-subtle);
     }
 
     .avatar-wrap { position: relative; flex-shrink: 0; }
@@ -103,16 +103,16 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
     }
     .avatar.active {
       background: #0d2d1e;
-      color: var(--accent-vibrant, #10B981);
-      border-color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
+      border-color: var(--accent-vibrant);
     }
 
     .unread-badge {
       position: absolute;
       top: -3px; right: -3px;
       min-width: 18px; height: 18px;
-      background: var(--danger, #B91C1C);
-      color: #fff;
+      background: var(--danger);
+      color: var(--text);
       font-size: var(--font-size-xs, 0.75rem);
       font-weight: 500;
       border-radius: 9px;
@@ -139,8 +139,8 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
       display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
     }
     .adherence { font-size: 14px; font-weight: 500; }
-    .adherence.high { color: var(--accent-vibrant, #10B981); }
-    .adherence.low  { color: var(--danger, #B91C1C); }
+    .adherence.high { color: var(--accent-vibrant); }
+    .adherence.low  { color: var(--danger); }
     .last-active { font-size: var(--font-size-xs, 0.75rem); color: #444; }
   `]
 })

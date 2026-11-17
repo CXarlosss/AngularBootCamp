@@ -112,7 +112,7 @@ interface ExerciseState {
               fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="2.5"/>
             <circle cx="22" cy="22" r="19"
               fill="none"
-              stroke="var(--accent, #0F6E56)"
+              stroke="var(--accent)"
               stroke-width="3"
               [attr.stroke-dasharray]="(overallProgress() / 100 * 119.38) + ' 119.38'"
               stroke-dashoffset="29.84"

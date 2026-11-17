@@ -203,13 +203,13 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .edit-header h3 {
       font-size: 18px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text);
       margin: 0;
     }
 
     .edit-subtitle {
       font-size: var(--font-size-xs, 0.75rem);
-      color: var(--text-subtle, #94a3b8);
+      color: var(--text-subtle);
       margin-top: 4px;
       margin-bottom: 0;
     }
@@ -224,7 +224,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .field-label {
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-muted, #cbd5e1);
+      color: var(--text-muted);
       margin-bottom: 8px;
       display: block;
     }
@@ -240,9 +240,9 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       height: 44px;
       padding: 0 8px;
       border-radius: var(--radius-md, 12px);
-      background: var(--surface-2, #181d27);
+      background: var(--surface-2);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-      color: #ffffff;
+      color: var(--text);
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
@@ -258,7 +258,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .stepper-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -270,14 +270,14 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
       border-radius: var(--radius-md, 12px);
-      color: #ffffff;
+      color: var(--text);
       font-family: inherit;
       font-size: 18px;
       font-weight: 800;
     }
 
     .stepper-input:focus {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       border-color: transparent;
     }
 
@@ -296,7 +296,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       border-radius: var(--radius-md, 12px);
       border: 1px solid rgba(185, 28, 28, 0.4);
       background: rgba(185, 28, 28, 0.1);
-      color: var(--danger, #B91C1C);
+      color: var(--danger);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -305,12 +305,12 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .btn-delete:hover {
-      background: var(--danger, #B91C1C);
-      color: #ffffff;
+      background: var(--danger);
+      color: var(--text);
     }
 
     .btn-delete:focus-visible {
-      outline: 2px solid var(--danger, #B91C1C);
+      outline: 2px solid var(--danger);
       outline-offset: 2px;
     }
 
@@ -326,7 +326,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       border-radius: var(--radius-md, 12px);
       background: transparent;
       border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-      color: var(--text-muted, #cbd5e1);
+      color: var(--text-muted);
       font-family: inherit;
       font-weight: 600;
       font-size: 14px;
@@ -336,16 +336,16 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
 
     .btn-cancel:hover {
       background: rgba(255, 255, 255, 0.05);
-      color: #ffffff;
+      color: var(--text);
     }
 
     .btn-save {
       height: 44px;
       padding: 0 20px;
       border-radius: var(--radius-md, 12px);
-      background: var(--accent, #0F6E56);
+      background: var(--accent);
       border: none;
-      color: #ffffff;
+      color: var(--text);
       font-family: inherit;
       font-weight: 700;
       font-size: 14px;
@@ -354,7 +354,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .btn-save:hover {
-      background: var(--accent-hover, #0b5643);
+      background: var(--accent-hover);
     }
 
     .btn-save:active {
@@ -363,7 +363,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
 
     .btn-save:focus-visible,
     .btn-cancel:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
   `]

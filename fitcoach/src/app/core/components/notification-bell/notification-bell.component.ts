@@ -78,29 +78,29 @@ import { FcIconComponent, FcIconName } from '../../../shared/components/icon/fc-
     .bell-btn {
       width: 40px; height: 40px; border-radius: 50%;
       border: 1px solid var(--border, rgba(255,255,255,0.1));
-      background: var(--surface, #13151e);
-      color: var(--text, #f8fafc);
+      background: var(--surface);
+      color: var(--text);
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; position: relative;
       transition: background var(--duration-fast, 150ms) ease, border-color var(--duration-fast, 150ms) ease;
     }
     .bell-btn:hover {
-      background: var(--surface-hover, #1f2430);
+      background: var(--surface-hover);
       border-color: var(--border-hover, rgba(255,255,255,0.16));
     }
     .bell-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
     .bell-badge {
       position: absolute; top: -4px; right: -4px;
       min-width: 18px; height: 18px;
-      background: var(--danger, #B91C1C); color: #fff;
+      background: var(--danger); color: var(--text);
       font-size: var(--font-size-xs, 0.75rem); font-weight: 600;
       border-radius: var(--radius-full, 9999px); display: flex;
       align-items: center; justify-content: center;
       padding: 0 4px;
-      border: 2px solid var(--bg, #080a0f);
+      border: 2px solid var(--bg);
       animation: pop .2s ease-out;
     }
     .panel-backdrop {
@@ -111,7 +111,7 @@ import { FcIconComponent, FcIconName } from '../../../shared/components/icon/fc-
     .notif-panel {
       position: absolute; right: 0; top: 48px;
       width: 320px; max-height: 420px;
-      background: var(--surface, #13151e);
+      background: var(--surface);
       border: 1px solid var(--border, rgba(255,255,255,0.1));
       border-radius: var(--radius-lg, 16px);
       box-shadow: var(--shadow-lg, 0 8px 32px rgba(0,0,0,.3));
@@ -124,14 +124,14 @@ import { FcIconComponent, FcIconName } from '../../../shared/components/icon/fc-
       border-bottom: 1px solid var(--border, rgba(255,255,255,0.05));
       flex-shrink: 0;
     }
-    .panel-title { font-size: var(--font-size-sm, 0.8125rem); font-weight: 600; color: var(--text, #fff); }
+    .panel-title { font-size: var(--font-size-sm, 0.8125rem); font-weight: 600; color: var(--text); }
     .mark-all {
       font-size: var(--font-size-xs, 0.75rem);
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
       background: none; border: none; cursor: pointer;
       padding: 4px; border-radius: 4px;
     }
-    .mark-all:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
+    .mark-all:focus-visible { outline: 2px solid var(--accent); }
     .notif-list { overflow-y: auto; flex: 1; }
     .notif-item {
       display: flex; gap: 10px; align-items: flex-start;
@@ -143,16 +143,16 @@ import { FcIconComponent, FcIconName } from '../../../shared/components/icon/fc-
     }
     .notif-item:hover { background: rgba(255,255,255,0.04); }
     .notif-item.unread { background: rgba(16, 185, 129, 0.08); }
-    .notif-item:focus-visible { outline: 2px inset var(--accent, #0F6E56); }
-    .notif-icon { color: var(--accent-vibrant, #10B981); flex-shrink: 0; margin-top: 2px; }
+    .notif-item:focus-visible { outline: 2px inset var(--accent); }
+    .notif-icon { color: var(--accent-vibrant); flex-shrink: 0; margin-top: 2px; }
     .notif-body { flex: 1; min-width: 0; }
-    .notif-title { font-size: var(--font-size-sm, 0.8125rem); font-weight: 500; color: var(--text, #fff); margin: 0 0 2px; }
-    .notif-msg   { font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted, #94a3b8); margin: 0 0 4px; }
-    .notif-time  { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle, #64748b); margin: 0; }
-    .unread-dot  { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-vibrant, #10B981); flex-shrink: 0; margin-top: 5px; }
+    .notif-title { font-size: var(--font-size-sm, 0.8125rem); font-weight: 500; color: var(--text); margin: 0 0 2px; }
+    .notif-msg   { font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted); margin: 0 0 4px; }
+    .notif-time  { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); margin: 0; }
+    .unread-dot  { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-vibrant); flex-shrink: 0; margin-top: 5px; }
     .empty-notifs {
       display: flex; flex-direction: column; align-items: center;
-      gap: 8px; padding: 32px; color: var(--text-subtle, #64748b);
+      gap: 8px; padding: 32px; color: var(--text-subtle);
       font-size: var(--font-size-sm, 0.8125rem);
     }
     @keyframes pop { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }

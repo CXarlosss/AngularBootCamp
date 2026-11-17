@@ -56,15 +56,15 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
   styles: [`
     .clients-page { padding: 24px; background: #0f1117; min-height: 100vh; color: var(--text-muted); }
     .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-    .page-title { font-size: 20px; font-weight: 500; color: #fff; margin: 0; }
+    .page-title { font-size: 20px; font-weight: 500; color: var(--text); margin: 0; }
     .btn-invite {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; background: var(--accent, #0F6E56); color: #fff;
+      padding: 8px 14px; background: var(--accent); color: var(--text);
       border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500;
       transition: background 0.15s;
     }
-    .btn-invite:hover { background: var(--accent-hover, #0b5643); }
-    .btn-invite:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
+    .btn-invite:hover { background: var(--accent-hover); }
+    .btn-invite:focus-visible { outline: 2px solid var(--accent); }
     .clients-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -83,22 +83,22 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
     }
     .client-card {
       display: flex; align-items: center; gap: 12px;
-      background: var(--surface, #13151e); border: 1px solid var(--border, rgba(255,255,255,0.06));
+      background: var(--surface); border: 1px solid var(--border, rgba(255,255,255,0.06));
       border-radius: 12px; padding: 14px 16px;
       text-decoration: none; color: inherit; transition: border-color 0.15s;
     }
     .client-card:hover { border-color: var(--border-hover, rgba(255,255,255,0.16)); }
-    .client-card:focus-visible { outline: 2px solid var(--accent, #0F6E56); outline-offset: 2px; }
+    .client-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .client-av {
       width: 40px; height: 40px; border-radius: 50%;
-      background: var(--surface-2, #1f2430); display: flex; align-items: center; justify-content: center;
-      font-weight: 600; font-size: 14px; color: var(--accent-vibrant, #10B981);
+      background: var(--surface-2); display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 14px; color: var(--accent-vibrant);
     }
     .client-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-    .client-name { font-size: 14px; font-weight: 500; color: var(--text, #fff); }
-    .client-meta { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle, #94a3b8); }
+    .client-name { font-size: 14px; font-weight: 500; color: var(--text); }
+    .client-meta { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); }
     .btn-routine {
-      padding: 6px 12px; background: var(--surface-2, #1f2430); color: var(--text-muted, #cbd5e1);
+      padding: 6px 12px; background: var(--surface-2); color: var(--text-muted);
       border-radius: 6px; font-size: var(--font-size-xs, 0.75rem); font-weight: 500;
       border: 1px solid var(--border, rgba(255,255,255,0.08));
     }

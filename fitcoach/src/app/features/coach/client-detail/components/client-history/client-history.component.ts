@@ -133,7 +133,7 @@ interface SessionLog {
     }
 
     .session-header:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: -2px;
     }
 
@@ -165,7 +165,7 @@ interface SessionLog {
     .duration-badge {
       font-size: var(--font-size-xs, 0.75rem);
       background: rgba(29, 158, 117, 0.1);
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
       padding: 4px 10px;
       border-radius: 20px;
       font-weight: 600;
@@ -180,7 +180,7 @@ interface SessionLog {
 
     .expand-icon.open {
       transform: rotate(90deg);
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
     }
 
     .sets-table {
@@ -219,7 +219,7 @@ interface SessionLog {
     .ex-name { color: #ccc; font-weight: 600; }
     .ex-sets { color: #666; font-size: 12px; }
     .ex-best {
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
       font-size: 12px;
       font-weight: 700;
       text-align: right;

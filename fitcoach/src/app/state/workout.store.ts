@@ -358,6 +358,19 @@ export const WorkoutStore = signalStore(
         console.error('[WorkoutStore] Error encolando la sesión de entrenamiento:', e);
       }
 
+      // 5. Emitir evento para notificar al coach por chat
+      if (profile.coachId) {
+        const volume = completed.sets
+          .reduce((s, set) => s + (set.weightKg ?? 0) * (set.repsDone ?? 0), 0);
+        events.emit({
+          clientId:    profile.id,
+          coachId:     profile.coachId,
+          clientName:  profile.fullName,
+          totalSets:   completed.sets.length,
+          totalVolume: volume,
+        });
+      }
+
       console.log('[WorkoutStore] completeWorkout FIN (Encolado y guardado en local)');
       patchState(store, {
         activeLog: null,

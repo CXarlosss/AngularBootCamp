@@ -25,7 +25,7 @@
 .btn-back {
   background: var(--c-overlay-3);
   border: 1px solid var(--c-overlay-8);
-  color: #fff;
+  color: var(--text);
   width: 44px;
   height: 44px;
   border-radius: 14px;
@@ -44,7 +44,7 @@
   font-size: 22px; 
   font-weight: 900; 
   margin: 0; 
-  color: #fff; 
+  color: var(--text); 
   letter-spacing: -0.03em;
   white-space: nowrap; 
   overflow: hidden; 
@@ -67,7 +67,7 @@
   transform: translate(-50%, -50%);
   font-size: var(--font-size-xs, 0.75rem);
   font-weight: 800;
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
 }
 .ring-text.complete { font-size: 18px; }
 
@@ -155,27 +155,27 @@
 }
 
 .exercise-card.active .ex-done-indicator {
-  background: var(--accent, #0F6E56);
-  color: #fff;
-  border-color: var(--accent-vibrant, #10B981);
+  background: var(--accent);
+  color: var(--text);
+  border-color: var(--accent-vibrant);
   box-shadow: 0 8px 16px rgba(29, 158, 117, 0.3);
 }
 
 .exercise-card.done .ex-done-indicator {
   background: rgba(29, 158, 117, 0.1);
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
   border-color: transparent;
 }
 
 .ex-card-meta { flex: 1; min-width: 0; }
-.ex-card-name { font-size: 18px; font-weight: 700; margin: 0; color: #fff; letter-spacing: -0.01em; }
-.exercise-card.active .ex-card-name { color: var(--accent-vibrant, #10B981); }
+.ex-card-name { font-size: 18px; font-weight: 700; margin: 0; color: var(--text); letter-spacing: -0.01em; }
+.exercise-card.active .ex-card-name { color: var(--accent-vibrant); }
 
 .ex-card-target { font-size: 13px; color: var(--c-overlay-30); margin-top: 4px; font-weight: 500; }
 .exercise-card.active .ex-card-target { color: var(--c-overlay-50); }
 
 .ex-sets-summary { font-size: 14px; font-weight: 800; padding-right: 4px; }
-.sets-done  { color: var(--accent-vibrant, #10B981); }
+.sets-done  { color: var(--accent-vibrant); }
 .sets-total { color: var(--c-overlay-20); }
 
 /* â”€â”€ History chips â”€â”€ */
@@ -212,7 +212,7 @@
 }
 
 .set-chip-num { color: var(--c-overlay-30); }
-.set-chip-val { color: var(--accent-vibrant, #10B981); }
+.set-chip-val { color: var(--accent-vibrant); }
 
 /* â”€â”€ Set Logger Section â”€â”€ */
 .set-logger-wrap {
@@ -260,12 +260,12 @@
   font-weight: 600;
 }
 
-.cs-value { color: #fff; font-weight: 800; }
+.cs-value { color: var(--text); font-weight: 800; }
 .cs-sep   { opacity: 0.1; }
 
 .btn-complete {
-  background: linear-gradient(135deg, var(--accent, #0F6E56) 0%, #158062 100%);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, #158062 100%);
+  color: var(--text);
   border: none;
   padding: 20px;
   border-radius: 24px;
@@ -300,7 +300,7 @@
 .empty-state p {
   font-size: 20px;
   font-weight: 800;
-  color: #fff;
+  color: var(--text);
   margin-bottom: 12px;
   letter-spacing: -0.01em;
 }
@@ -316,7 +316,7 @@
 .btn-back-dash {
   background: var(--c-overlay-3);
   border: 1px solid var(--c-overlay-8);
-  color: #fff;
+  color: var(--text);
   padding: 16px 32px;
   border-radius: 18px;
   font-size: 15px;
@@ -367,7 +367,7 @@
   font-size: 28px;
   font-weight: 900;
   margin: 0 0 12px;
-  color: #fff;
+  color: var(--text);
   letter-spacing: -0.03em;
 }
 
@@ -392,7 +392,7 @@
 .sets-summary .count {
   font-size: 40px;
   font-weight: 900;
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
 }
 
 .sets-summary .label {
@@ -407,8 +407,8 @@
   width: 100%;
   padding: 20px;
   border-radius: 20px;
-  background: linear-gradient(135deg, var(--accent, #0F6E56) 0%, #158062 100%);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, #158062 100%);
+  color: var(--text);
   border: none;
   font-size: 16px;
   font-weight: 800;
@@ -473,7 +473,7 @@
 .btn-feeling.dislike.active {
   background: rgba(239, 68, 68, 0.08) !important;
   border-color: rgba(239, 68, 68, 0.4) !important;
-  color: #ef4444 !important;
+  color: var(--danger) !important;
   box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
   text-shadow: 0 0 5px rgba(239, 68, 68, 0.2);
 }
@@ -513,7 +513,6 @@
   min-height: 20px;
   max-height: 120px;
   overflow-y: auto;
-  outline: none;
   transition: color 0.2s;
 }
 
@@ -523,7 +522,7 @@
 }
 
 .note-textarea:focus {
-  color: #fff;
+  color: var(--text);
 }
 
 .clear-note {
@@ -545,7 +544,7 @@
 .clear-note:hover {
   background: rgba(239, 68, 68, 0.15);
   border-color: rgba(239, 68, 68, 0.25);
-  color: #ef4444;
+  color: var(--danger);
   transform: scale(1.08);
 }
 
@@ -591,7 +590,7 @@
 .status-badge.online {
   background: rgba(29, 158, 117, 0.08);
   border: 1px solid rgba(29, 158, 117, 0.2);
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
 }
 
 .status-badge.offline {
@@ -630,8 +629,8 @@
   opacity: 0.4;
 }
 
-.pulse-dot.green { background: var(--accent, #0F6E56); }
-.pulse-dot.green::after { background: var(--accent, #0F6E56); }
+.pulse-dot.green { background: var(--accent); }
+.pulse-dot.green::after { background: var(--accent); }
 
 .pulse-dot.amber { background: #d97706; }
 .pulse-dot.amber::after { background: #d97706; }
@@ -662,7 +661,7 @@
 
 .badge-count {
   background: #d97706;
-  color: #fff;
+  color: var(--text);
   font-size: var(--font-size-xs, 0.75rem);
   font-weight: 900;
   padding: 1px 5px;
@@ -683,7 +682,7 @@
   font-size: 13px;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
   margin: 0 0 14px 0;
   letter-spacing: 0.05em;
   display: flex;
@@ -727,7 +726,7 @@
 .lh-day {
   font-size: 16px;
   font-weight: 900;
-  color: #fff;
+  color: var(--text);
 }
 
 .lh-month {
@@ -748,7 +747,7 @@
 .lh-val {
   font-size: 13px;
   font-weight: 800;
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
 }
 
 .lh-lbl {

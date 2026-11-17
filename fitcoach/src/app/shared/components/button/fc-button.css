@@ -75,7 +75,7 @@
   height: 1.25rem;
   top: calc(50% - 0.625rem);
   left: calc(50% - 0.625rem);
-  border: 2px solid var(--accent-contrast, #ffffff);
+  border: 2px solid var(--accent-contrast);
   border-right-color: transparent;
   border-radius: 50%;
   animation: fc-spin 0.6s linear infinite;
@@ -83,7 +83,7 @@
 
 .fc-btn-secondary.fc-btn-loading::after,
 .fc-btn-ghost.fc-btn-loading::after {
-  border-color: var(--text, #f8fafc);
+  border-color: var(--text);
   border-right-color: transparent;
 }
 
@@ -123,38 +123,38 @@
 .fc-btn-danger:focus-visible,
 .fc-btn-nav:focus-visible,
 .fc-btn:focus-visible {
-  outline: 2px solid var(--accent, #0F6E56);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 /* --- VARIANTES --- */
 .fc-btn-primary {
-  background-color: var(--accent, #0F6E56);
-  color: var(--accent-contrast, #ffffff);
+  background-color: var(--accent);
+  color: var(--accent-contrast);
   border: 1px solid transparent;
   box-shadow: var(--shadow-sm);
   font-weight: var(--font-weight-semibold, 600);
 }
 
 .fc-btn-primary:hover:not(:disabled) {
-  background-color: var(--accent-hover, #0b5643);
+  background-color: var(--accent-hover);
   box-shadow: var(--accent-glow), var(--shadow-sm);
 }
 
 .fc-btn-secondary {
   background-color: var(--surface-2, var(--surface-2));
-  color: var(--text, #f8fafc);
+  color: var(--text);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
 }
 
 .fc-btn-secondary:hover:not(:disabled) {
-  background-color: var(--surface-hover, #1f2430);
+  background-color: var(--surface-hover);
   border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
 }
 
 .fc-btn-ghost {
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  color: var(--text-muted, #cbd5e1);
+  color: var(--text-muted);
   background: var(--glass-card, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -162,25 +162,25 @@
 
 .fc-btn-ghost:hover:not(:disabled) {
   background: var(--glass-card-hover, rgba(255, 255, 255, 0.04));
-  color: var(--text, #f8fafc);
+  color: var(--text);
   border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
 }
 
 .fc-btn-danger {
-  background-color: var(--danger, #B91C1C);
-  color: var(--danger-contrast, #ffffff);
+  background-color: var(--danger);
+  color: var(--danger-contrast);
   border: 1px solid transparent;
 }
 
 .fc-btn-danger:hover:not(:disabled) {
-  background-color: var(--danger-hover, #991B1B);
+  background-color: var(--danger-hover);
 }
 
 .fc-btn-nav {
   position: relative;
   flex-direction: column;
   flex: 1;
-  color: var(--text-subtle, #94a3b8);
+  color: var(--text-subtle);
   font-size: var(--font-size-xs, 0.75rem);
   font-weight: var(--font-weight-medium, 500);
   height: auto;
@@ -196,17 +196,17 @@
   bottom: 2px;
   width: 0;
   height: 3px;
-  background-color: var(--accent-vibrant, #10B981);
+  background-color: var(--accent-vibrant);
   border-radius: var(--radius-full);
   transition: width var(--duration-fast, 150ms) var(--ease-spring);
 }
 
 .fc-btn-nav:hover:not(:disabled) {
-  color: var(--text, #f8fafc);
+  color: var(--text);
 }
 
 .fc-btn-nav.active {
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
   font-weight: var(--font-weight-semibold, 600);
 }
 
@@ -222,7 +222,7 @@
 .fc-btn-nav.active svg,
 .fc-btn-nav.active fc-icon {
   transform: translateY(-2px);
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
 }
 
 .fc-btn-nav span {
@@ -231,7 +231,7 @@
 }
 
 .fc-btn-nav.active span {
-  color: var(--accent-vibrant, #10B981);
+  color: var(--accent-vibrant);
 }
 
 /* --- MODIFICADORES --- */

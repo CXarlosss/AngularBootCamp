@@ -164,7 +164,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
   `,
   styles: [`
     .thumb-logger-container {
-      background: var(--surface, #11141b);
+      background: var(--surface);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
       border-radius: var(--radius-lg, 16px);
       padding: 18px 20px;
@@ -191,7 +191,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .set-pill {
       font-size: 13px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text);
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid rgba(16, 185, 129, 0.3);
       padding: 3px 10px;
@@ -201,7 +201,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .set-target {
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-subtle, #94a3b8);
+      color: var(--text-subtle);
     }
 
     .prefill-btn {
@@ -209,10 +209,10 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
-      background: var(--surface-2, #181d27);
+      background: var(--surface-2);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
       border-radius: var(--radius-full);
-      color: var(--text-muted, #cbd5e1);
+      color: var(--text-muted);
       font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
       cursor: pointer;
@@ -221,11 +221,11 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
 
     .prefill-btn:hover {
       background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      color: var(--text);
     }
 
     .prefill-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -243,7 +243,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .control-card {
-      background: var(--surface-2, #181d27);
+      background: var(--surface-2);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.06));
       border-radius: var(--radius-md, 12px);
       padding: 12px 14px;
@@ -262,7 +262,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .control-label {
       font-size: 13px;
       font-weight: 700;
-      color: var(--text-muted, #cbd5e1);
+      color: var(--text-muted);
     }
 
     .quick-chips {
@@ -274,13 +274,13 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .chip-btn {
       height: 24px;
       padding: 0 6px;
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
       font-family: inherit;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      color: var(--text-muted, #cbd5e1);
+      color: var(--text-muted);
       cursor: pointer;
       transition: background 0.1s;
     }
@@ -288,12 +288,12 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .chip-btn.highlight {
       background: rgba(16, 185, 129, 0.12);
       border-color: rgba(16, 185, 129, 0.25);
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
     }
 
     .chip-btn:hover {
       background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
+      color: var(--text);
     }
 
     .main-input-wrap {
@@ -308,7 +308,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       border-radius: var(--radius-md, 12px);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-      color: #ffffff;
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -322,7 +322,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .stepper-action-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -334,14 +334,14 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
       border-radius: var(--radius-md, 12px);
-      color: #ffffff;
+      color: var(--text);
       font-family: inherit;
       font-size: 24px;
       font-weight: 800;
     }
 
     .logger-input:focus {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       border-color: transparent;
     }
 
@@ -360,7 +360,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       background: rgba(0, 0, 0, 0.25);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
       border-radius: var(--radius-md, 12px);
-      color: #ffffff;
+      color: var(--text);
       font-family: inherit;
       font-size: 13px;
       padding: 10px 14px;
@@ -368,7 +368,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .notes-textarea:focus {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
     }
 
     /* Footer con Botón Hecho grande accesible con el pulgar */
@@ -384,7 +384,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       border-radius: var(--radius-md, 12px);
       background: transparent;
       border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-      color: var(--text-subtle, #94a3b8);
+      color: var(--text-subtle);
       font-family: inherit;
       font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
@@ -398,16 +398,16 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .notes-toggle-btn.active,
     .notes-toggle-btn:hover {
       background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
+      color: var(--text);
     }
 
     .btn-hecho {
       flex: 1;
       height: 52px;
       border-radius: var(--radius-md, 12px);
-      background: var(--accent, #0F6E56);
+      background: var(--accent);
       border: none;
-      color: var(--accent-contrast, #ffffff);
+      color: var(--accent-contrast);
       font-family: inherit;
       font-size: 16px;
       font-weight: 800;
@@ -422,7 +422,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .btn-hecho:hover:not(:disabled) {
-      background: var(--accent-hover, #0b5643);
+      background: var(--accent-hover);
       transform: translateY(-1px);
     }
 
@@ -438,7 +438,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
 
     .btn-hecho:focus-visible,
     .notes-toggle-btn:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
   `]

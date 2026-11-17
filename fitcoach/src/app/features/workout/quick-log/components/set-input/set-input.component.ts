@@ -168,7 +168,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
     .set-number { display: flex; align-items: center; gap: 4px; }
     .badge {
       background: #4CAF50;
-      color: #fff;
+      color: var(--text);
       width: 28px; height: 28px;
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
@@ -205,7 +205,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
       border: none;
       border-radius: 10px;
       background: #2d2d44;
-      color: #fff;
+      color: var(--text);
       font-weight: 600;
       font-size: 13px;
       cursor: pointer;
@@ -214,7 +214,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
     }
     .quick-btn:active:not(:disabled) { transform: scale(0.92); background: #3d3d5c; }
     .quick-btn.negative { background: #3d2d2d; color: #ff6b6b; }
-    .quick-btn.primary { background: #4CAF50; color: #fff; }
+    .quick-btn.primary { background: #4CAF50; color: var(--text); }
     .quick-btn:disabled { opacity: 0.3; cursor: not-allowed; }
     .quick-btn.small { padding: 8px 4px; font-size: 12px; }
     
@@ -234,13 +234,13 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
       flex: 1;
       background: transparent;
       border: none;
-      color: #fff;
+      color: var(--text);
       font-size: 22px;
       font-weight: 700;
       padding: 12px 0;
       width: 100%;
     }
-    .main-input:focus { outline: none; }
+    .main-input:focus-visible { outline: 2px solid var(--accent); }
     .unit { color: #888; font-size: 14px; margin-left: 8px; }
     
     .copy-hint {
@@ -260,7 +260,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
       transition: background 0.2s;
     }
     .copy-hint:hover { background: rgba(76, 175, 80, 0.2); }
-    .copy-hint:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
+    .copy-hint:focus-visible { outline: 2px solid var(--accent); }
     .hint-icon { font-size: 16px; }
     .hint-text { color: #4CAF50; font-size: 13px; font-weight: 500; }
     
@@ -300,7 +300,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
     }
     .save-btn {
       background: #4CAF50;
-      color: #fff;
+      color: var(--text);
     }
     .save-btn:hover:not(:disabled) { background: #45a049; }
     .save-btn:disabled { background: #2d2d44; color: #666; cursor: not-allowed; }

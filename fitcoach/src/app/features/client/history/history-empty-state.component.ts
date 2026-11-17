@@ -16,16 +16,16 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
           <rect x="50" y="60" width="16" height="32" rx="4" fill="var(--c-text-3, var(--text-subtle))" opacity="0.3"/>
           <rect x="134" y="60" width="16" height="32" rx="4" fill="var(--c-text-3, var(--text-subtle))" opacity="0.3"/>
           <!-- Barra -->
-          <rect x="70" y="74" width="60" height="4" rx="2" fill="var(--c-text-2, #9E9C97)" opacity="0.5"/>
+          <rect x="70" y="74" width="60" height="4" rx="2" fill="var(--c-text-2)" opacity="0.5"/>
           <!-- Partículas flotantes -->
-          <circle cx="40" cy="40" r="3" fill="var(--c-green, var(--accent, #0F6E56))" opacity="0.6">
+          <circle cx="40" cy="40" r="3" fill="var(--c-green, var(--accent))" opacity="0.6">
             <animate attributeName="cy" values="40;30;40" dur="3s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values="0.6;0.2;0.6" dur="3s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="160" cy="50" r="2" fill="var(--c-gold, #fbbf24)" opacity="0.5">
+          <circle cx="160" cy="50" r="2" fill="var(--c-gold)" opacity="0.5">
             <animate attributeName="cy" values="50;40;50" dur="2.5s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="100" cy="30" r="2.5" fill="var(--c-fire, #E63946)" opacity="0.4">
+          <circle cx="100" cy="30" r="2.5" fill="var(--c-fire)" opacity="0.4">
             <animate attributeName="cy" values="30;25;30" dur="2s" repeatCount="indefinite"/>
           </circle>
           <!-- Línea de base -->

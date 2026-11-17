@@ -60,7 +60,7 @@ import { Mission } from '../../services/mission-engine.service';
     }
     .mission-icon { font-size: 28px; }
     .mission-info { flex: 1; }
-    .mission-title { margin: 0; font-size: 15px; color: #fff; }
+    .mission-title { margin: 0; font-size: 15px; color: var(--text); }
     .mission-difficulty {
       font-size: var(--font-size-xs, 0.75rem);
       padding: 2px 8px;
@@ -101,7 +101,7 @@ import { Mission } from '../../services/mission-engine.service';
       transform: translate(-50%, -50%);
       font-size: 12px;
       font-weight: 600;
-      color: #fff;
+      color: var(--text);
       text-shadow: 0 1px 2px rgba(0,0,0,0.5);
     }
     

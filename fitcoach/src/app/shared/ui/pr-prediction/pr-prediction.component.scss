@@ -42,7 +42,7 @@
 .prp-header-text h3 {
   font-size: 15px;
   font-weight: 700;
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   margin: 0 0 4px;
   letter-spacing: -0.01em;
 }
@@ -55,15 +55,15 @@
 
   &.high {
     background: rgba(29, 158, 117, 0.12);
-    color: var(--c-green, var(--accent, #0F6E56));
+    color: var(--c-green, var(--accent));
   }
   &.medium {
     background: rgba(251, 191, 36, 0.1);
-    color: var(--c-gold, #fbbf24);
+    color: var(--c-gold);
   }
   &.low {
     background: rgba(230, 57, 70, 0.1);
-    color: var(--c-fire, #E63946);
+    color: var(--c-fire);
   }
 }
 
@@ -88,19 +88,19 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--c-text-4, #4a4a4a);
+    color: var(--c-text-4);
     margin-bottom: 4px;
   }
 
   .prp-stat-value {
     font-size: 18px;
     font-weight: 800;
-    color: var(--c-text-1, #fff);
+    color: var(--c-text-1);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
 
     &.gold {
-      color: var(--c-gold, #fbbf24);
+      color: var(--c-gold);
       animation: glowPulse 2s ease-in-out infinite;
     }
   }
@@ -123,7 +123,7 @@
   gap: 8px;
   margin-bottom: 16px;
   font-size: 12px;
-  color: var(--c-text-2, #9E9C97);
+  color: var(--c-text-2);
   font-weight: 600;
 }
 
@@ -148,7 +148,7 @@
 
   span {
     font-size: var(--font-size-xs, 0.75rem);
-    color: var(--c-text-4, #4a4a4a);
+    color: var(--c-text-4);
     font-weight: 600;
     text-transform: uppercase;
   }
@@ -181,10 +181,10 @@
 .prp-motivation-text {
   font-size: 13px;
   font-weight: 700;
-  color: var(--c-text-2, #9E9C97);
+  color: var(--c-text-2);
 
   &.urgent {
-    color: var(--c-fire, #E63946);
+    color: var(--c-fire);
     animation: glowPulse 1.5s ease-in-out infinite;
   }
 }

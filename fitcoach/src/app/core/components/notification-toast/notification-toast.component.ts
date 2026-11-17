@@ -64,7 +64,7 @@ import { FcIconComponent, FcIconName } from '../../../shared/components/icon/fc-
     }
     .toast {
       display: flex; align-items: center; gap: 8px;
-      background: var(--surface-2, #161b26);
+      background: var(--surface-2);
       border: 1px solid var(--border, rgba(255,255,255,0.1));
       border-radius: var(--radius-md, 14px); padding: 6px 10px;
       box-shadow: var(--shadow-lg, 0 8px 32px rgba(0,0,0,.3));
@@ -77,35 +77,35 @@ import { FcIconComponent, FcIconName } from '../../../shared/components/icon/fc-
       color: inherit; cursor: pointer; border-radius: 8px;
     }
     .toast-action:focus-visible {
-      outline: 2px solid var(--accent, #0F6E56);
+      outline: 2px solid var(--accent);
     }
     .toast-icon {
-      color: var(--accent-vibrant, #10B981);
+      color: var(--accent-vibrant);
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
     .toast-body { flex: 1; min-width: 0; }
     .toast-title {
       font-size: var(--font-size-sm, 0.8125rem); font-weight: 600;
-      color: var(--text, #fff);
+      color: var(--text);
       margin: 0 0 2px; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis;
     }
     .toast-msg {
-      font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted, #94a3b8);
+      font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted);
       margin: 0; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis;
     }
     .toast-close {
       background: none; border: none;
-      color: var(--text-subtle, #64748b);
+      color: var(--text-subtle);
       cursor: pointer; padding: 8px;
       min-width: 44px; min-height: 44px;
       display: flex; align-items: center; justify-content: center;
       border-radius: 8px;
     }
-    .toast-close:hover { color: var(--text, #fff); }
-    .toast-close:focus-visible { outline: 2px solid var(--accent, #0F6E56); }
+    .toast-close:hover { color: var(--text); }
+    .toast-close:focus-visible { outline: 2px solid var(--accent); }
   `]
 })
 export class NotificationToastComponent {

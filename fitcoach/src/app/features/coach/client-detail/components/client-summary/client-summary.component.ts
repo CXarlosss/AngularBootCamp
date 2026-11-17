@@ -103,7 +103,7 @@ import { FcCardComponent } from '../../../../../shared/components/card/fc-card.c
     .value-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
     .value { font-size: 28px; font-weight: 800; color: white; }
     .delta { font-size: 13px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.1); }
-    .pos { color: var(--accent-vibrant, #10B981); background: rgba(29, 158, 117, 0.1); }
+    .pos { color: var(--accent-vibrant); background: rgba(29, 158, 117, 0.1); }
     .neg { color: #E74C3C; background: rgba(231, 76, 60, 0.1); }
     .sub { color: #666; font-size: 12px; }
 
@@ -120,9 +120,9 @@ import { FcCardComponent } from '../../../../../shared/components/card/fc-card.c
     .day-label { font-size: 12px; color: #666; font-weight: 600; }
     .dot { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
     
-    .done .dot { background: var(--accent, #0F6E56); border-color: var(--accent-vibrant, #10B981); box-shadow: 0 0 12px rgba(29, 158, 117, 0.3); }
+    .done .dot { background: var(--accent); border-color: var(--accent-vibrant); box-shadow: 0 0 12px rgba(29, 158, 117, 0.3); }
     .missed .dot { background: rgba(231, 76, 60, 0.2); border-color: rgba(231, 76, 60, 0.3); }
-    .done .day-label { color: var(--accent-vibrant, #10B981); }
+    .done .day-label { color: var(--accent-vibrant); }
 
     .lifts-list { display: flex; flex-direction: column; gap: 12px; }
     .lift-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 12px; }
