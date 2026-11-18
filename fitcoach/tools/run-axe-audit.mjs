@@ -177,6 +177,18 @@ const mockWeightLogs = [
   { id: 'wl-3', client_id: 'client-123', weight_kg: 78.5, recorded_at: new Date().toISOString() }
 ];
 
+const mockWorkoutLogs = [
+  { id: 'wl-1', client_id: 'client-123', logged_date: new Date(Date.now() - 14 * 86400000).toISOString(), completed: true, created_at: new Date(Date.now() - 14 * 86400000).toISOString() },
+  { id: 'wl-2', client_id: 'client-123', logged_date: new Date(Date.now() - 7 * 86400000).toISOString(), completed: true, created_at: new Date(Date.now() - 7 * 86400000).toISOString() },
+  { id: 'wl-3', client_id: 'client-123', logged_date: new Date().toISOString(), completed: true, created_at: new Date().toISOString() }
+];
+
+const mockCompletedDays = [
+  { id: 'cd-1', client_id: 'client-123', user_id: 'client-123', completed_at: new Date().toISOString() },
+  { id: 'cd-2', client_id: 'client-123', user_id: 'client-123', completed_at: new Date(Date.now() - 7 * 86400000).toISOString() },
+  { id: 'cd-3', client_id: 'client-123', user_id: 'client-123', completed_at: new Date(Date.now() - 14 * 86400000).toISOString() }
+];
+
 async function createMockContext(browser, role, theme) {
   const context = await browser.newContext({
     viewport: { width: 375, height: 812 },
@@ -224,8 +236,13 @@ async function createMockContext(browser, role, theme) {
     if (url.includes('/rest/v1/weight_logs')) {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockWeightLogs) });
     }
-    if (url.includes('/rest/v1/workout_logs') || url.includes('/rest/v1/completed_days')) {
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([]) });
+    if (url.includes('/rest/v1/workout_logs')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockWorkoutLogs) });
+    }
+    if (url.includes('/rest/v1/completed_days')) {
+      const isSingle = route.request().headers()['accept']?.includes('application/vnd.pgrst.object+json');
+      const body = isSingle ? mockCompletedDays[0] : mockCompletedDays;
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
     }
     if (url.includes('/rest/v1/messages')) {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([]) });
@@ -333,15 +350,91 @@ async function runAudit() {
         await page.goto(`http://localhost:${PORT}${target.path}`, { waitUntil: 'networkidle' });
         await page.waitForTimeout(1500);
 
-        // 3. Si la pantalla espera un <canvas> con gráfica, verificar que tenga dimensiones > 0
+        // 3. Si la pantalla espera un <canvas> con gráfica, verificar que tenga dimensiones > 0 Y píxeles reales dibujados
         if (target.expectCanvas) {
           try {
             await page.waitForFunction(() => {
               const canvases = Array.from(document.querySelectorAll('canvas'));
               return canvases.length > 0 && canvases.some(c => c.clientWidth > 0 && c.clientHeight > 0);
             }, { timeout: 5000 });
+
+            // Verificar píxeles reales mediante getImageData
+            const pixelCheck = await page.evaluate(() => {
+              const canvases = Array.from(document.querySelectorAll('canvas'));
+              return canvases.map((canvas, i) => {
+                const w = canvas.width;
+                const h = canvas.height;
+                if (w === 0 || h === 0) return { index: i, hasPixels: false, drawnPixels: 0, w, h };
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return { index: i, hasPixels: false, drawnPixels: 0, error: 'no-context' };
+                try {
+                  const data = ctx.getImageData(0, 0, w, h).data;
+                  let painted = 0;
+                  for (let p = 0; p < data.length; p += 4) {
+                    if (data[p + 3] > 0) { // Alpha channel > 0
+                      painted++;
+                      if (painted > 100) break;
+                    }
+                  }
+                  return { index: i, hasPixels: painted > 100, drawnPixels: painted, w, h };
+                } catch (e) {
+                  return { index: i, hasPixels: false, error: e.message };
+                }
+              });
+            });
+
+            const allValid = pixelCheck.length > 0 && pixelCheck.every(c => c.hasPixels);
+            if (!allValid) {
+              const msg = `Canvas sin píxeles dibujados en ${target.name} (${theme}): ${JSON.stringify(pixelCheck)}`;
+              pageErrors.push(`[CANVAS_EMPTY] ${msg}`);
+              console.error(`   ❌ ${msg}`);
+            } else {
+              console.log(`   🎨 Verificación de píxeles superada en ${target.name} (${theme}): ${pixelCheck.length} canvas con trazos reales.`);
+            }
+
+            // Si es /client/progress, probar los tres modos interactivos del selector de métricas
+            if (target.path === '/client/progress') {
+              const modes = [
+                { label: 'Carga Máx', name: 'maxWeight' },
+                { label: 'Volumen Total', name: 'totalVol' },
+                { label: '1RM Estimado', name: 'estimated1RM' }
+              ];
+              for (const mode of modes) {
+                const btn = page.locator(`.metric-btn:has-text("${mode.label}")`).first();
+                if (await btn.isVisible()) {
+                  await btn.click();
+                  await page.waitForTimeout(400);
+
+                  const modePixelCheck = await page.evaluate(() => {
+                    const canvas = document.querySelector('fc-progress-chart canvas');
+                    if (!canvas) return { hasPixels: false, reason: 'canvas-not-found' };
+                    const w = canvas.width;
+                    const h = canvas.height;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return { hasPixels: false, reason: 'no-context' };
+                    const data = ctx.getImageData(0, 0, w, h).data;
+                    let painted = 0;
+                    for (let p = 0; p < data.length; p += 4) {
+                      if (data[p + 3] > 0) {
+                        painted++;
+                        if (painted > 100) break;
+                      }
+                    }
+                    return { hasPixels: painted > 100, drawnPixels: painted, w, h };
+                  });
+
+                  if (!modePixelCheck.hasPixels) {
+                    const err = `Fallo de renderizado en modo "${mode.label}": ${JSON.stringify(modePixelCheck)}`;
+                    pageErrors.push(`[CHART_MODE_FAIL] ${err}`);
+                    console.error(`   ❌ ${err}`);
+                  } else {
+                    console.log(`   ✅ Modo "${mode.label}" verificado: gráfica re-renderizada con píxeles reales.`);
+                  }
+                }
+              }
+            }
           } catch (e) {
-            console.warn(`   ⚠️ Aviso: <canvas> no detectado o dimensiones <= 0 en ${target.name} (${theme})`);
+            console.warn(`   ⚠️ Aviso: Error verificando canvas en ${target.name} (${theme}): ${e.message}`);
           }
         }
 
@@ -390,6 +483,17 @@ async function runAudit() {
               console.log(`      HTML: ${n.html}`);
               console.log(`      Target: ${n.target.join(' ')}`);
               console.log(`      Failure: ${n.failureSummary ? n.failureSummary.replace(/\n/g, ' ') : ''}`);
+            });
+          });
+        }
+
+        if (incomplete > 0) {
+          axeResults.incomplete.forEach(inc => {
+            console.log(`   -> [INCOMPLETE] ${inc.id}: ${inc.description} (${inc.nodes.length} nodos)`);
+            inc.nodes.forEach(n => {
+              console.log(`      HTML: ${n.html}`);
+              console.log(`      Target: ${n.target.join(' ')}`);
+              console.log(`      Reason: ${n.failureSummary ? n.failureSummary.replace(/\n/g, ' ') : ''}`);
             });
           });
         }

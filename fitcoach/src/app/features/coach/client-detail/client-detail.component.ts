@@ -14,6 +14,11 @@ import { supabase } from '../../../core/supabase.client';
 
 type Tab = 'summary' | 'progress' | 'photos' | 'history' | 'identity';
 
+export function computeClientInitials(name: string | null | undefined): string {
+  if (!name || name === 'Cargando...') return '';
+  return name.trim().split(/\s+/).filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2);
+}
+
 @Component({
   selector: 'app-client-detail',
   standalone: true,
@@ -166,11 +171,7 @@ export class ClientDetailComponent implements OnInit {
     { key: 'identity', label: 'Identidad' },
   ];
 
-  clientInitials = computed(() => {
-    const name = this.clientName();
-    if (!name || name === 'Cargando...') return '';
-    return name.split(' ').filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2);
-  });
+  clientInitials = computed(() => computeClientInitials(this.clientName()));
 
   ngOnInit() {
     // Usamos 'clientId' como está en coach.routes.ts actual
@@ -185,7 +186,7 @@ export class ClientDetailComponent implements OnInit {
   }
 
   async loadClientInfo(id: string) {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('profiles')
       .select('full_name')
       .eq('id', id)
@@ -194,7 +195,7 @@ export class ClientDetailComponent implements OnInit {
     if (data?.full_name) {
       this.clientName.set(data.full_name);
     } else {
-      this.clientName.set('Atleta');
+      this.clientName.set('Atleta no encontrado');
     }
 
     // Consultar rutina activa (simplificado)

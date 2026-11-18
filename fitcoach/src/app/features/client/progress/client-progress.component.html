@@ -246,7 +246,7 @@
 
   <!-- FAB -->
   @if (!loading()) {
-    <button class="fab-premium" (click)="sheetOpen.set(true)" aria-label="Registrar peso">+</button>
+    <button class="fab-premium" (click)="sheetOpen.set(true)" aria-label="Registrar peso"><span aria-hidden="true">+</span></button>
   }
 
   @if (sheetOpen()) {
