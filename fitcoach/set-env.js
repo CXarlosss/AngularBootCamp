@@ -6,6 +6,20 @@ const targetPathDev = path.join(__dirname, './src/environments/environment.ts');
 const envDirectory = path.join(__dirname, './src/environments');
 const targetSwPath = path.join(__dirname, './public/firebase-messaging-sw.js');
 
+const requiredFirebaseVars = [
+  'FIREBASE_API_KEY',
+  'FIREBASE_AUTH_DOMAIN',
+  'FIREBASE_PROJECT_ID',
+  'FIREBASE_STORAGE_BUCKET',
+  'FIREBASE_MESSAGING_SENDER_ID',
+  'FIREBASE_APP_ID',
+  'FIREBASE_VAPID_KEY'
+];
+const missingVars = requiredFirebaseVars.filter((v) => !process.env[v]);
+if (missingVars.length > 0) {
+  console.warn(`[set-env] AVISO: Variables Firebase no configuradas en entorno (${missingVars.join(', ')}). Se usarán valores simulados para completar el build.`);
+}
+
 const envConfigFile = `
 export const environment = {
   production: true,
