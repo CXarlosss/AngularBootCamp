@@ -99,39 +99,39 @@ import { FcCardComponent } from '../../../../../shared/components/card/fc-card.c
   styles: [`
     .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 16px; }
     
-    .label { color: #888; font-size: 13px; font-weight: 500; display: block; margin-bottom: 8px; }
+    .label { color: var(--text-muted); font-size: 13px; font-weight: 500; display: block; margin-bottom: 8px; }
     .value-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-    .value { font-size: 28px; font-weight: 800; color: white; }
-    .delta { font-size: 13px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.1); }
-    .pos { color: var(--accent-vibrant); background: rgba(29, 158, 117, 0.1); }
-    .neg { color: #E74C3C; background: rgba(231, 76, 60, 0.1); }
-    .sub { color: #666; font-size: 12px; }
+    .value { font-size: 28px; font-weight: 800; color: var(--text); }
+    .delta { font-size: 13px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+    .pos { color: var(--accent-text); background: var(--accent-subtle); border-color: rgba(16, 185, 129, 0.3); }
+    .neg { color: var(--danger-text); background: var(--danger-subtle); border-color: rgba(239, 68, 68, 0.3); }
+    .sub { color: var(--text-muted); font-size: 12px; }
 
     fc-card.alert { border-color: rgba(231, 76, 60, 0.3); background: rgba(231, 76, 60, 0.05); }
     .alert-tag { background: #E74C3C; color: white; padding: 2px 8px; border-radius: 6px; font-size: var(--font-size-xs, 0.75rem); font-weight: 800; margin-left: 8px; }
     .alert .value { color: #E74C3C; }
-    .alert .label { color: rgba(231, 76, 60, 0.6); }
+    .alert .label { color: rgba(231, 76, 60, 0.8); }
 
     fc-card.chart-section, fc-card.calendar-section, fc-card.lifts-section { grid-column: span 2; }
-    h3 { margin: 0 0 16px 0; font-size: 16px; font-weight: 700; color: #ccc; }
+    h3 { margin: 0 0 16px 0; font-size: 16px; font-weight: 700; color: var(--text); }
 
     .week-row { display: flex; justify-content: space-between; }
     .day-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .day-label { font-size: 12px; color: #666; font-weight: 600; }
-    .dot { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
+    .day-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .dot { width: 32px; height: 32px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); transition: 0.3s; }
     
-    .done .dot { background: var(--accent); border-color: var(--accent-vibrant); box-shadow: 0 0 12px rgba(29, 158, 117, 0.3); }
+    .done .dot { background: var(--accent); border-color: var(--accent-text); box-shadow: 0 0 12px rgba(16, 185, 129, 0.3); }
     .missed .dot { background: rgba(231, 76, 60, 0.2); border-color: rgba(231, 76, 60, 0.3); }
-    .done .day-label { color: var(--accent-vibrant); }
+    .done .day-label { color: var(--accent-text); }
 
     .lifts-list { display: flex; flex-direction: column; gap: 12px; }
-    .lift-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 12px; }
+    .lift-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
     .lift-info { display: flex; flex-direction: column; }
-    .name { font-weight: 600; color: white; }
-    .meta { font-size: var(--font-size-xs, 0.75rem); color: #666; }
+    .name { font-weight: 600; color: var(--text); }
+    .meta { font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted); }
     .lift-val { text-align: right; }
-    .weight { font-weight: 800; color: white; display: block; }
-    .unit { font-size: 14px; color: #888; margin-left: 4px; }
+    .weight { font-weight: 800; color: var(--text); display: block; }
+    .unit { font-size: 14px; color: var(--text-muted); margin-left: 4px; }
   `]
 })
 export class ClientSummaryComponent {

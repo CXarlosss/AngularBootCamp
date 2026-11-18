@@ -2,11 +2,8 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
 import AxeBuilder from '@axe-core/playwright';
-
-const require = createRequire('C:/Users/Carlos/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/');
-const { chromium } = require('playwright');
+import { chromium } from 'playwright';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -147,6 +144,39 @@ const mockActiveWorkout = {
   ]
 };
 
+const mockSetLogs = [
+  {
+    id: 'sl-1',
+    exercise_name: 'Press de Banca con Barra',
+    weight_kg: 75,
+    reps_done: 10,
+    completed_at: new Date(Date.now() - 14 * 86400000).toISOString(),
+    workout_logs: { client_id: 'client-123', logged_date: new Date(Date.now() - 14 * 86400000).toISOString() }
+  },
+  {
+    id: 'sl-2',
+    exercise_name: 'Press de Banca con Barra',
+    weight_kg: 80,
+    reps_done: 8,
+    completed_at: new Date(Date.now() - 7 * 86400000).toISOString(),
+    workout_logs: { client_id: 'client-123', logged_date: new Date(Date.now() - 7 * 86400000).toISOString() }
+  },
+  {
+    id: 'sl-3',
+    exercise_name: 'Press de Banca con Barra',
+    weight_kg: 85,
+    reps_done: 6,
+    completed_at: new Date().toISOString(),
+    workout_logs: { client_id: 'client-123', logged_date: new Date().toISOString() }
+  }
+];
+
+const mockWeightLogs = [
+  { id: 'wl-1', client_id: 'client-123', weight_kg: 80.0, recorded_at: new Date(Date.now() - 14 * 86400000).toISOString() },
+  { id: 'wl-2', client_id: 'client-123', weight_kg: 79.2, recorded_at: new Date(Date.now() - 7 * 86400000).toISOString() },
+  { id: 'wl-3', client_id: 'client-123', weight_kg: 78.5, recorded_at: new Date().toISOString() }
+];
+
 async function createMockContext(browser, role, theme) {
   const context = await browser.newContext({
     viewport: { width: 375, height: 812 },
@@ -164,10 +194,23 @@ async function createMockContext(browser, role, theme) {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(user) });
     }
     if (url.includes('/rest/v1/profiles')) {
-      if (role === 'coach' && url.includes('coach_id=eq.')) {
-        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([mockClientProfile]) });
+      const isSingle = route.request().headers()['accept']?.includes('application/vnd.pgrst.object+json');
+      if (role === 'coach') {
+        if (url.includes('id=eq.client-123')) {
+          const body = isSingle ? mockClientProfile : [mockClientProfile];
+          return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+        }
+        if (url.includes('coach_id=eq.')) {
+          return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([mockClientProfile]) });
+        }
       }
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(profile) });
+      const body = isSingle ? profile : [profile];
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+    }
+    if (url.includes('/rest/v1/client_routines')) {
+      const isSingle = route.request().headers()['accept']?.includes('application/vnd.pgrst.object+json');
+      const body = isSingle ? { routines: { name: 'Rutina Hipertrofia Fuerza - 4 Días' } } : [{ routines: { name: 'Rutina Hipertrofia Fuerza - 4 Días' } }];
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
     }
     if (url.includes('/rest/v1/assigned_routines')) {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([mockAssignedRoutine]) });
@@ -175,10 +218,13 @@ async function createMockContext(browser, role, theme) {
     if (url.includes('/rest/v1/athlete_ranks')) {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockRank) });
     }
-    if (url.includes('/rest/v1/workout_logs') || url.includes('/rest/v1/completed_days')) {
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([]) });
+    if (url.includes('/rest/v1/set_logs')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockSetLogs) });
     }
     if (url.includes('/rest/v1/weight_logs')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockWeightLogs) });
+    }
+    if (url.includes('/rest/v1/workout_logs') || url.includes('/rest/v1/completed_days')) {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([]) });
     }
     if (url.includes('/rest/v1/messages')) {
@@ -230,31 +276,74 @@ async function createMockContext(browser, role, theme) {
 }
 
 const auditTargets = [
-  { name: 'Login', path: '/auth/login', role: null },
-  { name: 'Client Dashboard', path: '/client/dashboard', role: 'client' },
-  { name: 'Today Workout', path: '/client/workout', role: 'client' },
-  { name: 'Chat', path: '/client/chat', role: 'client' },
-  { name: 'Profile', path: '/client/profile', role: 'client' },
-  { name: 'Coach Dashboard', path: '/coach/dashboard', role: 'coach' },
+  { name: 'Login', path: '/auth/login', role: null, expectCanvas: false },
+  { name: 'Client Dashboard', path: '/client/dashboard', role: 'client', expectCanvas: false },
+  { name: 'Today Workout', path: '/client/workout', role: 'client', expectCanvas: false },
+  { name: 'Chat', path: '/client/chat', role: 'client', expectCanvas: false },
+  { name: 'Profile', path: '/client/profile', role: 'client', expectCanvas: false },
+  { name: 'Client Progress', path: '/client/progress', role: 'client', expectCanvas: true },
+  { name: 'Coach Dashboard', path: '/coach/dashboard', role: 'coach', expectCanvas: false },
+  { name: 'Coach Client Detail', path: '/coach/clients/client-123', role: 'coach', expectCanvas: true }
 ];
 
 async function runAudit() {
   const PORT = 8088;
   const server = await startServer(PORT);
   console.log(`=== Servidor HTTP iniciado en http://localhost:${PORT} ===`);
-  console.log('=== Iniciando Auditoría Axe-core sobre Build de Producción Servido ===\n');
+  console.log('=== Iniciando Auditoría Axe-core + Error Sentinel sobre Build de Producción ===\n');
 
   const browser = await chromium.launch({ headless: true });
   const results = [];
+  let totalConsoleErrors = 0;
+  let totalAxeViolations = 0;
 
   for (const target of auditTargets) {
     for (const theme of ['dark', 'light']) {
       const context = await createMockContext(browser, target.role, theme);
       const page = await context.newPage();
 
+      const pageErrors = [];
+
+      // 1. Escuchar excepciones no capturadas
+      page.on('pageerror', (err) => {
+        const errorMsg = `[UNCAUGHT] ${err.name}: ${err.message}`;
+        pageErrors.push(errorMsg);
+        console.error(`   ❌ ERROR NO CAPTURADO en ${target.name} (${theme}): ${err.message}`);
+      });
+
+      // 2. Escuchar console.error
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') {
+          const text = msg.text();
+          // Ignorar avisos irrelevantes de favicon y view transitions abortadas
+          if (
+            !text.includes('favicon.ico') &&
+            !text.includes('AbortError') &&
+            !text.includes('Transition was skipped') &&
+            !text.includes('Transition was aborted')
+          ) {
+            const errorMsg = `[CONSOLE.ERROR] ${text}`;
+            pageErrors.push(errorMsg);
+            console.error(`   ⚠️ CONSOLE.ERROR en ${target.name} (${theme}): ${text}`);
+          }
+        }
+      });
+
       try {
         await page.goto(`http://localhost:${PORT}${target.path}`, { waitUntil: 'networkidle' });
         await page.waitForTimeout(1500);
+
+        // 3. Si la pantalla espera un <canvas> con gráfica, verificar que tenga dimensiones > 0
+        if (target.expectCanvas) {
+          try {
+            await page.waitForFunction(() => {
+              const canvases = Array.from(document.querySelectorAll('canvas'));
+              return canvases.length > 0 && canvases.some(c => c.clientWidth > 0 && c.clientHeight > 0);
+            }, { timeout: 5000 });
+          } catch (e) {
+            console.warn(`   ⚠️ Aviso: <canvas> no detectado o dimensiones <= 0 en ${target.name} (${theme})`);
+          }
+        }
 
         const currentUrl = page.url();
         const currentTitle = await page.title();
@@ -269,8 +358,9 @@ async function runAudit() {
         const incomplete = axeResults.incomplete.length;
         const critical = violations.filter(v => v.impact === 'critical').length;
         const serious = violations.filter(v => v.impact === 'serious').length;
-        const moderate = violations.filter(v => v.impact === 'moderate').length;
-        const minor = violations.filter(v => v.impact === 'minor').length;
+
+        totalConsoleErrors += pageErrors.length;
+        totalAxeViolations += violations.length;
 
         results.push({
           target: target.name,
@@ -283,28 +373,30 @@ async function runAudit() {
           incomplete,
           critical,
           serious,
-          moderate,
-          minor,
-          total: violations.length,
-          violations: violations.map(v => ({ id: v.id, impact: v.impact, description: v.description, nodes: v.nodes.length })),
-          incompleteList: axeResults.incomplete.map(i => ({ id: i.id, description: i.description }))
+          violationsCount: violations.length,
+          consoleErrorsCount: pageErrors.length,
+          consoleErrors: pageErrors,
+          violations: violations.map(v => ({ id: v.id, impact: v.impact, description: v.description, nodes: v.nodes.length }))
         });
 
         const statusLabel = isAuthRedirect ? ' [REDIRECTED TO LOGIN!]' : '';
-        console.log(`[${theme.toUpperCase()}] ${target.name.padEnd(17)} | URL: ${currentUrl.padEnd(38)} | Passes: ${String(passes).padStart(3)} | Incomplete: ${String(incomplete).padStart(2)} | Violations: ${violations.length}${statusLabel}`);
+        const errorLabel = pageErrors.length > 0 ? ` [${pageErrors.length} ERRORS]` : '';
+        console.log(`[${theme.toUpperCase()}] ${target.name.padEnd(20)} | Passes: ${String(passes).padStart(3)} | Incomplete: ${String(incomplete).padStart(2)} | Violations: ${violations.length} | Console Errors: ${pageErrors.length}${statusLabel}${errorLabel}`);
 
         if (violations.length > 0) {
           violations.forEach(v => {
             console.log(`   -> [${v.impact ? v.impact.toUpperCase() : 'UNKNOWN'}] ${v.id}: ${v.description} (${v.nodes.length} nodos)`);
             v.nodes.forEach(n => {
-              console.log(`      Selector: ${n.target.join(' ')}`);
-              console.log(`      HTML: ${n.html.slice(0, 150)}`);
-              console.log(`      Summary: ${n.failureSummary}`);
+              console.log(`      HTML: ${n.html}`);
+              console.log(`      Target: ${n.target.join(' ')}`);
+              console.log(`      Failure: ${n.failureSummary ? n.failureSummary.replace(/\n/g, ' ') : ''}`);
             });
           });
         }
       } catch (err) {
         console.error(`Error auditing ${target.name} (${theme}):`, err.message);
+        pageErrors.push(`[AUDIT_FAILED] ${err.message}`);
+        totalConsoleErrors++;
       } finally {
         await context.close();
       }
@@ -313,7 +405,32 @@ async function runAudit() {
 
   await browser.close();
   server.close();
-  console.log('\n=== Auditoría Axe-core Completada con Éxito ===');
+
+  // 4. Tabla resumen final
+  console.log('\n========================================================================================================');
+  console.log('                                  RESUMEN FINAL DE AUDITORÍA Y CENTINELA');
+  console.log('========================================================================================================');
+  console.log('| Pantalla             | Ruta                     | Tema  | Passes | Incomplete | Violations | Console Errs |');
+  console.log('|----------------------|--------------------------|-------|--------|------------|------------|--------------|');
+  for (const r of results) {
+    const pName = r.target.padEnd(20);
+    const pPath = r.path.padEnd(24);
+    const pTheme = r.theme.padEnd(5);
+    const pPass = String(r.passes).padStart(6);
+    const pInc = String(r.incomplete).padStart(10);
+    const pViol = String(r.violationsCount).padStart(10);
+    const pErr = String(r.consoleErrorsCount).padStart(12);
+    console.log(`| ${pName} | ${pPath} | ${pTheme} | ${pPass} | ${pInc} | ${pViol} | ${pErr} |`);
+  }
+  console.log('========================================================================================================\n');
+
+  if (totalConsoleErrors > 0) {
+    console.error(`❌ FALLO: Se detectaron ${totalConsoleErrors} excepciones o console.error no controlados.`);
+    process.exitCode = 1;
+  } else {
+    console.log(`✅ ÉXITO: 0 excepciones JavaScript y 0 console.error detectados en todas las pantallas auditadas.`);
+  }
+
   return results;
 }
 

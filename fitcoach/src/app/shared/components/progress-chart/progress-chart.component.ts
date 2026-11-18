@@ -5,12 +5,30 @@ import {
   NgZone, inject, signal
 } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import Chart from 'chart.js/auto';
+import {
+  Chart,
+  LineElement,
+  PointElement,
+  LineController,
+  CategoryScale,
+  LinearScale,
+  Filler,
+  Tooltip
+} from 'chart.js';
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { ExerciseProgress } from '../../../state/progress.store';
 import { ChartThemeService } from '../../../core/services/chart-theme.service';
 
-Chart.register(annotationPlugin);
+Chart.register(
+  LineElement,
+  PointElement,
+  LineController,
+  CategoryScale,
+  LinearScale,
+  Filler,
+  Tooltip,
+  annotationPlugin
+);
 
 interface ChartTableRow {
   date: string;

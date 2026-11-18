@@ -86,16 +86,16 @@ export class ChartThemeService {
       pointHoverBorderWidth: 3,
       gridColor: 'rgba(0, 0, 0, 0.06)',
       gridBorderColor: 'rgba(0, 0, 0, 0.08)',
-      tickColor: '#475569',
+      tickColor: '#334155',
       tooltipBg: 'rgba(255, 255, 255, 0.95)',
       tooltipBorder: 'rgba(0, 0, 0, 0.08)',
       tooltipText: '#1e293b',
-      tooltipTitle: '#d97706',
+      tooltipTitle: '#b45309',
       areaGradientStart: 'rgba(5, 150, 105, 0.15)',
       areaGradientEnd: 'rgba(5, 150, 105, 0.01)',
-      prLineColor: '#d97706',
-      prLabelColor: '#d97706',
-      prLabelBg: 'rgba(217, 119, 6, 0.10)',
+      prLineColor: '#b45309',
+      prLabelColor: '#ffffff',
+      prLabelBg: '#b45309',
     };
   }
 

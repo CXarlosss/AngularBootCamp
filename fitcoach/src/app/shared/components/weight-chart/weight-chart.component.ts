@@ -59,8 +59,8 @@ export interface WeightEntry {
     .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .chart-title { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
     .chart-delta { font-size: 13px; font-weight: 700; }
-    .chart-delta.down { color: var(--accent-vibrant); }
-    .chart-delta.up   { color: var(--danger); }
+    .chart-delta.down { color: var(--accent-text); }
+    .chart-delta.up   { color: var(--danger-text, var(--danger)); }
     
     .canvas-container { position: relative; height: 100px; width: 100%; }
     canvas { width: 100%; height: 100%; display: block; }

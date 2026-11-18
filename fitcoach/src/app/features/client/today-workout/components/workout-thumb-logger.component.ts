@@ -154,7 +154,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
           class="btn-hecho"
           [disabled]="weight() <= 0 || reps() <= 0"
           (click)="logSet()"
-          aria-label="Registrar serie completada"
+          aria-label="Hecho, registrar serie completada"
         >
           <fc-icon name="check" [size]="20" aria-hidden="true"></fc-icon>
           <span>Hecho</span>
@@ -306,9 +306,9 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .chip-btn.highlight {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.25);
-      color: var(--accent-vibrant);
+      background: var(--accent-subtle, rgba(16, 185, 129, 0.12));
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--accent-text);
     }
 
     .chip-btn:hover {
