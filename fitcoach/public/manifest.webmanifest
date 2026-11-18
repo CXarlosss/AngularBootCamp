@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/web-manifest-combined.json",
-  "id": "/?source=pwa",
+  "id": "/",
   "name": "FitCoach · Tu Entrenador y Gamificación",
   "short_name": "FitCoach",
   "description": "Tu entrenador personal y seguimiento de entrenamientos gamificado",
@@ -20,7 +20,7 @@
   ],
   "orientation": "any",
   "scope": "/",
-  "start_url": "/",
+  "start_url": "/?source=pwa",
   "icons": [
     {
       "src": "assets/icons/icon-72x72.png",

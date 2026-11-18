@@ -30,7 +30,10 @@ async function checkPwa() {
   console.log(` - background_color:   ${manifest.background_color}`);
   console.log(` - orientation:        ${manifest.orientation}`);
   console.log(` - display:            ${manifest.display}`);
+  console.log(` - start_url:          ${manifest.start_url}`);
 
+  if (manifest.id !== '/') throw new Error('id debe ser "/"');
+  if (manifest.start_url !== '/?source=pwa') throw new Error('start_url debe ser "/?source=pwa"');
   if (manifest.lang !== 'es') throw new Error('lang debe ser "es"');
   if (manifest.theme_color !== '#080a0f') throw new Error('theme_color debe ser #080a0f');
   if (manifest.background_color !== '#080a0f') throw new Error('background_color debe ser #080a0f');
