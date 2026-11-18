@@ -49,4 +49,8 @@ Thumbs.db
 src/environments/environment.ts
 src/environments/environment.prod.ts
 
+# Capturas de auditoría visual
+docs/ux-after/
+docs/ux-baseline/
+
 .vercel
