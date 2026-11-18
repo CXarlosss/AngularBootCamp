@@ -54,6 +54,20 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       border-radius: var(--radius-md, 12px);
       padding: 12px 14px;
       margin: 12px 0;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    @media (max-width: 380px) {
+      .completed-sets-card {
+        padding: 10px;
+        margin: 8px 0;
+      }
+      .set-chip-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
     }
 
     .sets-header {

@@ -3,9 +3,12 @@
   -webkit-backdrop-filter: var(--glass-blur, blur(12px));
   backdrop-filter: var(--glass-blur, blur(12px));
   border: 1px solid var(--c-border, rgba(255,255,255,0.06));
-  border-radius: var(--radius-2xl, 20px);
-  padding: 20px;
-  margin: 16px 0;
+  border-radius: var(--radius-xl, 16px);
+  padding: 16px;
+  margin: 12px 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   animation: fadeInUp 0.5s var(--anim-smooth, cubic-bezier(0.19,1,0.22,1)) forwards;
   transition: all var(--anim-fast, 0.2s);
 
@@ -302,10 +305,15 @@
   50% { text-shadow: 0 0 12px rgba(251, 191, 36, 0.4); }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 580px) {
+  .ws-card {
+    padding: 12px;
+    margin: 8px 0;
+  }
   .ws-main {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
+    padding: 12px;
   }
   .ws-arrow {
     transform: rotate(90deg);
@@ -313,6 +321,15 @@
   }
   .ws-metrics {
     grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ws-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ws-btn-primary, .ws-btn-secondary {
+    width: 100%;
+    height: 42px;
   }
 }
 

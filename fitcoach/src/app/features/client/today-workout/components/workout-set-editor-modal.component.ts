@@ -180,13 +180,14 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .edit-modal {
       background: #12151c;
       width: 100%;
-      max-width: 400px;
+      max-width: min(400px, calc(100vw - 24px));
       border-radius: var(--radius-lg, 16px);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
       box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
       overflow: hidden;
       position: relative;
       z-index: 2;
+      box-sizing: border-box;
       animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -196,7 +197,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .edit-header {
-      padding: 20px 24px 16px;
+      padding: 16px 20px 12px;
       border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
     }
 
@@ -215,10 +216,11 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .edit-body {
-      padding: 20px 24px;
+      padding: 16px 20px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
+      box-sizing: border-box;
     }
 
     .field-label {
@@ -233,24 +235,27 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       display: flex;
       align-items: center;
       gap: 6px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .stepper-btn {
-      min-width: 44px;
+      min-width: 40px;
       height: 44px;
-      padding: 0 8px;
+      padding: 0 6px;
       border-radius: var(--radius-md, 12px);
       background: var(--surface-2);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
       color: var(--text);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
     }
 
     .stepper-btn:active {
@@ -365,6 +370,36 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .btn-cancel:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
+    }
+
+    @media (max-width: 380px) {
+      .edit-header {
+        padding: 14px 16px 10px;
+      }
+      .edit-body {
+        padding: 14px 16px;
+        gap: 14px;
+      }
+      .stepper-row {
+        gap: 4px;
+      }
+      .stepper-btn {
+        min-width: 34px;
+        height: 40px;
+        padding: 0 4px;
+        font-size: 11px;
+      }
+      .stepper-input {
+        height: 40px;
+        font-size: 16px;
+      }
+      .edit-footer {
+        padding: 14px 16px 16px;
+      }
+      .btn-cancel, .btn-save {
+        padding: 0 12px;
+        font-size: 13px;
+      }
     }
   `]
 })

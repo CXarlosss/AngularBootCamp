@@ -167,18 +167,21 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       background: var(--surface);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
       border-radius: var(--radius-lg, 16px);
-      padding: 18px 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       box-shadow: var(--shadow-sm);
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
     }
 
     .logger-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -217,6 +220,14 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .prefill-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .prefill-btn:hover {
@@ -233,12 +244,15 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .steppers-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 580px) {
       .steppers-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
       }
     }
 
@@ -246,29 +260,35 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       background: var(--surface-2);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.06));
       border-radius: var(--radius-md, 12px);
-      padding: 12px 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
     }
 
     .control-label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .control-label {
       font-size: 13px;
       font-weight: 700;
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .quick-chips {
       display: flex;
       align-items: center;
       gap: 4px;
+      flex-wrap: wrap;
     }
 
     .chip-btn {
@@ -300,10 +320,12 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       display: flex;
       align-items: center;
       gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .stepper-action-btn {
-      width: 44px;
+      width: 46px;
       height: 48px;
       border-radius: var(--radius-md, 12px);
       background: rgba(255, 255, 255, 0.04);
@@ -330,14 +352,16 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       flex: 1;
       height: 48px;
       min-width: 0;
+      width: 100%;
       text-align: center;
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
       border-radius: var(--radius-md, 12px);
       color: var(--text);
       font-family: inherit;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
+      box-sizing: border-box;
     }
 
     .logger-input:focus {
@@ -375,12 +399,14 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .action-footer {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .notes-toggle-btn {
-      height: 52px;
-      padding: 0 14px;
+      height: 48px;
+      padding: 0 12px;
       border-radius: var(--radius-md, 12px);
       background: transparent;
       border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
@@ -393,6 +419,8 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       gap: 6px;
       cursor: pointer;
       transition: all 0.15s;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .notes-toggle-btn.active,
@@ -403,13 +431,14 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
 
     .btn-hecho {
       flex: 1;
-      height: 52px;
+      height: 48px;
+      min-width: 0;
       border-radius: var(--radius-md, 12px);
       background: var(--accent);
       border: none;
       color: var(--accent-contrast);
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.02em;
       display: inline-flex;
@@ -419,6 +448,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(15, 110, 86, 0.35);
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
     }
 
     .btn-hecho:hover:not(:disabled) {
@@ -440,6 +470,32 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .notes-toggle-btn:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
+    }
+
+    @media (max-width: 400px) {
+      .thumb-logger-container {
+        padding: 12px 10px;
+        gap: 10px;
+      }
+      .stepper-action-btn {
+        width: 40px;
+        height: 44px;
+      }
+      .logger-input {
+        height: 44px;
+        font-size: 20px;
+      }
+      .btn-hecho, .notes-toggle-btn {
+        height: 44px;
+      }
+      .notes-toggle-btn span {
+        display: none;
+      }
+      .notes-toggle-btn {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+      }
     }
   `]
 })
