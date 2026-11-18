@@ -6,20 +6,25 @@
   flex-direction: column;
   padding-bottom: calc(220px + env(safe-area-inset-bottom, 0px));
   font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .workout-header {
-  padding: 30px 24px;
+  padding: 20px 16px;
   background: rgba(8, 10, 15, 0.85);
   backdrop-filter: blur(25px);
   -webkit-backdrop-filter: blur(25px);
   border-bottom: 1px solid var(--c-overlay-8);
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   z-index: 100;
   position: sticky;
   top: 0;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .btn-back {
@@ -73,43 +78,48 @@
 
 /* ── Exercises List ── */
 .exercises-list {
-  padding: 24px 20px;
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .exercise-card {
   background: var(--c-overlay-2);
   border: 1px solid var(--c-overlay-5);
-  border-radius: 32px;
+  border-radius: 24px;
   overflow: hidden;
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   scroll-margin-top: 170px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .exercise-card.active {
   background: linear-gradient(165deg, #1a1f2b 0%, var(--surface) 100%) !important;
-  border-color: rgba(29, 158, 117, 0.4) !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
   box-shadow: 
-    0 30px 60px rgba(0,0,0,0.5), 
-    0 0 0 1px rgba(29, 158, 117, 0.2),
-    inset 0 0 40px rgba(29, 158, 117, 0.05) !important;
-  transform: scale(1.03);
-  z-index: 10;
+    0 20px 40px rgba(0,0,0,0.5), 
+    0 0 0 1.5px var(--accent) !important;
+  transform: none !important;
+  z-index: 5;
 }
 
 .exercise-card.done {
   opacity: 0.6;
   filter: grayscale(0.5);
-  transform: scale(0.97);
+  transform: scale(0.98);
   background: var(--c-overlay-1);
 }
 
 .exercise-card.future {
-  opacity: 0.4;
-  transform: scale(0.95);
+  opacity: 0.5;
+  transform: scale(0.98);
 }
 
 .ex-card-header {
@@ -122,9 +132,10 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 24px;
+  padding: 18px 20px;
   cursor: pointer;
   transition: background 0.2s ease;
+  box-sizing: border-box;
 }
 
 /* Cabecera del ejercicio activo */
@@ -133,8 +144,8 @@
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--c-glass-border, rgba(255, 255, 255, 0.08));
-  border-top-left-radius: 24px;
-  border-top-right-radius: 24px;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
 }
 
 .ex-done-indicator {
@@ -211,11 +222,14 @@
 .set-chip-num { color: var(--c-overlay-30); }
 .set-chip-val { color: var(--accent-vibrant); }
 
-/* â”€â”€ Set Logger Section â”€â”€ */
+/* ── Set Logger Section ── */
 .set-logger-wrap {
   background: rgba(0, 0, 0, 0.2);
   border-top: 1px solid var(--c-overlay-3);
-  padding: 24px;
+  padding: 16px 14px;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
 }
 
 .coach-note {
@@ -223,7 +237,7 @@
   color: #8BA89D;
   background: rgba(29, 158, 117, 0.05);
   margin: 0;
-  padding: 16px 24px;
+  padding: 14px 18px;
   border-top: 1px solid var(--c-overlay-3);
   font-style: italic;
   font-weight: 500;
@@ -418,36 +432,43 @@
   transform: scale(0.96);
 }
 
-/* â”€â”€ Exercise Notes (Sleek Glassmorphic Design) â”€â”€ */
+/* ── Exercise Notes (Sleek Glassmorphic Design) ── */
 .exercise-note-container {
-  margin: -12px 0 20px;
+  margin: -4px 0 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .feeling-selector {
   display: flex;
-  gap: 10px;
-  padding: 0 24px;
+  gap: 8px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .btn-feeling {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 14px;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 12px;
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   background: var(--c-overlay-2);
   border: 1px solid var(--c-overlay-6);
   color: var(--c-overlay-50);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: inherit;
+  box-sizing: border-box;
 }
 
 .btn-feeling:hover {
@@ -478,14 +499,15 @@
 .exercise-note {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 24px;
-  padding: 10px 14px;
+  gap: 8px;
+  margin: 0 16px;
+  padding: 8px 12px;
   background: var(--c-overlay-1);
-  border-radius: 16px;
+  border-radius: 14px;
   border: 1px dashed var(--c-overlay-6);
-  opacity: 0.5;
+  opacity: 0.6;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
 }
 
 .exercise-note:focus-within, 
@@ -762,6 +784,97 @@
   font-style: italic;
   margin: 4px 0;
 }
+
+/* ── Media Queries Responsive para Móvil (Pantalla de Entreno y Series) ── */
+@media (max-width: 600px) {
+  .workout-header {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .workout-title {
+    font-size: 19px;
+  }
+
+  .exercises-list {
+    padding: 16px 12px;
+    gap: 16px;
+  }
+
+  .exercise-card {
+    border-radius: 20px;
+  }
+
+  .ex-card-header {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .ex-card-name {
+    font-size: 16px;
+  }
+
+  .set-logger-wrap {
+    padding: 12px 10px;
+  }
+
+  .complete-banner {
+    padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 8px));
+  }
+
+  .btn-complete {
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .exercises-list {
+    padding: 12px 8px;
+    gap: 12px;
+  }
+
+  .exercise-card {
+    border-radius: 16px;
+  }
+
+  .ex-card-header {
+    padding: 14px 10px;
+    gap: 8px;
+  }
+
+  .ex-done-indicator {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .ex-card-name {
+    font-size: 15px;
+  }
+
+  .set-logger-wrap {
+    padding: 10px 6px;
+  }
+
+  .feeling-selector {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .btn-feeling {
+    padding: 7px 6px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+
+  .exercise-note {
+    margin: 0 8px;
+    padding: 6px 10px;
+  }
+}
+
 
 
 

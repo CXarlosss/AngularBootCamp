@@ -101,6 +101,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      box-sizing: border-box;
       animation: timerSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -237,6 +238,19 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       }
       .rest-timer-dock {
         padding: 10px 14px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .rest-timer-dock {
+        left: 8px;
+        right: 8px;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .timer-btn {
+        padding: 0 6px;
+        min-width: 32px;
       }
     }
   `]
