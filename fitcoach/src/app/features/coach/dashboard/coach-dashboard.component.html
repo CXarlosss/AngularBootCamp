@@ -40,8 +40,8 @@
     <div class="kpi-hint">pendientes</div>
   </fc-card>
   <fc-card variant="kpi" class="invite-kpi">
-    <button type="button" class="invite-kpi-btn" (click)="copyCode()" aria-label="Copiar código de invitación: {{ inviteCode() }}">
-      <div class="kpi-label" style="color: var(--accent-vibrant, #10B981)">Código activo</div>
+    <button type="button" class="invite-kpi-btn" (click)="copyCode()" aria-label="Código activo: {{ inviteCode() }}, clic para copiar código de invitación">
+      <div class="kpi-label" style="color: var(--accent-text)">Código activo</div>
       <div class="kpi-code">{{ inviteCode() }}</div>
       <div class="kpi-hint">clic para copiar</div>
     </button>

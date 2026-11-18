@@ -82,7 +82,7 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
 
     .status-risk {
       background: rgba(185, 28, 28, 0.15);
-      color: var(--danger);
+      color: var(--danger-text, #F87171);
     }
 
     .status-normal {
@@ -98,13 +98,13 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
       background: rgba(255,255,255,0.05);
       display: flex; align-items: center; justify-content: center;
       font-size: 14px; font-weight: 500;
-      color: #888;
+      color: var(--text-subtle);
       border: 0.5px solid rgba(255,255,255,0.1);
     }
     .avatar.active {
-      background: #0d2d1e;
-      color: var(--accent-vibrant);
-      border-color: var(--accent-vibrant);
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-text);
+      border-color: var(--accent-text);
     }
 
     .unread-badge {
@@ -132,16 +132,16 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
       flex: 1;
       display: flex; flex-direction: column; gap: 2px;
     }
-    .client-name { font-size: 14px; font-weight: 500; color: white; }
-    .client-sub  { font-size: 12px; color: #666; }
+    .client-name { font-size: 14px; font-weight: 500; color: var(--text); }
+    .client-sub  { font-size: 12px; color: var(--text-subtle); }
 
     .client-right {
       display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
     }
     .adherence { font-size: 14px; font-weight: 500; }
-    .adherence.high { color: var(--accent-vibrant); }
-    .adherence.low  { color: var(--danger); }
-    .last-active { font-size: var(--font-size-xs, 0.75rem); color: #444; }
+    .adherence.high { color: var(--accent-text); }
+    .adherence.low  { color: var(--danger-text, #F87171); }
+    .last-active { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); }
   `]
 })
 export class ClientCardComponent {

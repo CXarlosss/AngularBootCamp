@@ -115,6 +115,7 @@
   --danger:          #B91C1C; /* Ratio 6.47:1 con blanco */
   --danger-hover:    #991B1B;
   --danger-contrast: #ffffff;
+  --danger-text:     #F87171; /* Ratio 5.85:1 sobre #080a0f */
   --danger-subtle:   rgba(239, 68, 68, 0.12);
 
   --warning:         #D97706; /* Ratio 4.8:1 con texto oscuro #080a0f */
@@ -209,6 +210,7 @@
   --danger:          #B91C1C;
   --danger-hover:    #991B1B;
   --danger-contrast: #ffffff;
+  --danger-text:     #B91C1C; /* Ratio 6.47:1 sobre blanco */
   --danger-subtle:   rgba(239, 68, 68, 0.1);
 
   --warning:         #B45309;

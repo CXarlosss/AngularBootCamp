@@ -379,14 +379,14 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   }
 
   constructor() {
-    // Efecto para auto-scrollear al ejercicio activo
+    // Efecto para auto-scrollear al ejercicio activo al cambiar de ejercicio
     effect(() => {
       const index = this.activeExerciseIndex();
-      // Pequeño delay para dejar que Angular renderice la expansión de la card
+      if (index === 0) return; // En carga inicial no desplazar la pantalla
       setTimeout(() => {
         const activeCard = document.querySelector('.exercise-card.active');
         if (activeCard) {
-          activeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }, 100);
     });

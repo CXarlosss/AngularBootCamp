@@ -24,7 +24,7 @@
   letter-spacing: -.02em;
 }
 
-.sidebar-logo span { color: var(--accent-vibrant); }
+.sidebar-logo span { color: var(--accent-text); }
 
 .nav-section {
   display: flex;
@@ -58,7 +58,7 @@
 
 .nav-item svg { width: 15px; height: 15px; flex-shrink: 0; }
 .nav-item:hover  { background: rgba(255,255,255,0.05); color: var(--text-muted); }
-.nav-item.active { background: rgba(29,158,117,0.12); color: var(--accent-vibrant); }
+.nav-item.active { background: rgba(29,158,117,0.12); color: var(--accent-text); }
 
 .nav-badge {
   margin-left: auto;
@@ -270,8 +270,8 @@
 .right-col { display: flex; flex-direction: column; gap: 10px; }
 
 .invite-card {
-  background: #0d1f17;
-  border: 0.5px solid var(--accent);
+  background: var(--accent-subtle, rgba(29, 158, 117, 0.1));
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px;
 }
@@ -279,7 +279,7 @@
 .invite-label {
   font-size: var(--font-size-xs, 0.75rem);
   font-weight: 500;
-  color: var(--accent-vibrant);
+  color: var(--accent-text);
   text-transform: uppercase;
   letter-spacing: .07em;
   margin-bottom: 6px;
@@ -289,14 +289,14 @@
   font-family: monospace;
   font-size: 16px;
   font-weight: 500;
-  color: var(--accent-vibrant);
+  color: var(--accent-text);
   letter-spacing: .1em;
   margin-bottom: 4px;
 }
 
 .invite-sub {
   font-size: var(--font-size-xs, 0.75rem);
-  color: var(--text-subtle);
+  color: var(--text-muted);
   margin-bottom: 10px;
 }
 

@@ -35,7 +35,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
               type="button"
               class="set-chip-btn"
               (click)="editSet.emit(set)"
-              [attr.aria-label]="'Editar serie ' + set.setNumber + ': ' + set.weightKg + 'kg por ' + set.repsDone + ' reps'"
+              [attr.aria-label]="set.setNumber + ' · ' + set.weightKg + 'kg × ' + set.repsDone + ' ✓, editar serie'"
             >
               <span class="set-index">{{ set.setNumber }}</span>
               <span class="set-sep">·</span>
@@ -102,10 +102,13 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .set-chip-btn {
+      min-height: 38px;
+      min-width: 44px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 8px 12px;
       background: var(--surface);
       border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
       border-radius: var(--radius-sm, 8px);

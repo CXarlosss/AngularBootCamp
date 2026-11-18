@@ -20,7 +20,7 @@
   --c-text-5:         var(--text-disabled);
 
   /* Acciones & Acentos Conformes */
-  --c-green:          var(--accent);
+  --c-green:          var(--accent-text);
   --c-green-d:        var(--accent-hover);
   --c-green-btn:      var(--accent);
   --c-green-t:        var(--accent-subtle);
@@ -77,7 +77,7 @@
   --c-text-5:         var(--text-disabled);
 
   /* Acciones & Acentos Conformes */
-  --c-green:          var(--accent);
+  --c-green:          var(--accent-text);
   --c-green-d:        var(--accent-hover);
   --c-green-btn:      var(--accent);
   --c-green-t:        var(--accent-subtle);

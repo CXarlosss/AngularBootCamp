@@ -24,7 +24,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
             type="button"
             class="prefill-btn"
             (click)="prefillFromPrevious()"
-            aria-label="Cargar valores de la serie anterior: {{ prev.weightKg }} kg por {{ prev.repsDone }} reps"
+            aria-label="Última vez: {{ prev.weightKg }}kg × {{ prev.repsDone }}, cargar valores de serie anterior"
           >
             <fc-icon name="rotate-ccw" [size]="13" aria-hidden="true"></fc-icon>
             <span>Última vez: {{ prev.weightKg }}kg × {{ prev.repsDone }}</span>
