@@ -57,6 +57,7 @@
     "happy-dom": "^21.0.4",
     "nx": "22.6.5",
     "prettier": "~3.6.2",
+    "sharp": "^0.35.5",
     "tslib": "^2.3.0",
     "typescript": "~5.9.2",
     "typescript-eslint": "^8.40.0",

@@ -8,11 +8,14 @@
       "resources": {
         "files": [
           "/favicon.ico",
+          "/favicon.svg",
+          "/apple-touch-icon.png",
           "/index.html",
           "/manifest.webmanifest",
           "/*.css",
           "/*.js",
-          "/fonts/**"
+          "/fonts/**",
+          "!/firebase-messaging-sw.js"
         ]
       }
     },
@@ -28,5 +31,11 @@
         ]
       }
     }
+  ],
+  "navigationUrls": [
+    "/**",
+    "!/**/*.*",
+    "!/firebase-messaging-sw.js",
+    "!/firebase-cloud-messaging-push-scope/**"
   ]
 }

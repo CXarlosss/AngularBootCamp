@@ -1,14 +1,26 @@
 {
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "id": "/",
   "name": "FitCoach · Tu Entrenador y Gamificación",
   "short_name": "FitCoach",
   "description": "Tu entrenador personal y seguimiento de entrenamientos gamificado",
   "lang": "es",
+  "dir": "ltr",
+  "categories": [
+    "health",
+    "fitness",
+    "sports"
+  ],
   "theme_color": "#080a0f",
   "background_color": "#080a0f",
   "display": "standalone",
-  "orientation": "portrait",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "orientation": "any",
   "scope": "/",
-  "start_url": "/",
+  "start_url": "/?source=pwa",
   "icons": [
     {
       "src": "assets/icons/icon-72x72.png",
@@ -59,13 +71,13 @@
       "purpose": "any"
     },
     {
-      "src": "assets/icons/icon-192x192.png",
+      "src": "assets/icons/icon-maskable-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "assets/icons/icon-512x512.png",
+      "src": "assets/icons/icon-maskable-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -77,14 +89,49 @@
       "short_name": "Entreno",
       "description": "Comienza tu entrenamiento del día",
       "url": "/client/workout",
-      "icons": [{ "src": "assets/icons/icon-192x192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "assets/icons/icon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Chat con tu entrenador",
       "short_name": "Chat",
-      "description": "Habla con tu coach",
+      "description": "Habla con tu coach en tiempo real",
       "url": "/client/chat",
-      "icons": [{ "src": "assets/icons/icon-192x192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "assets/icons/icon-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/screenshot-narrow-1.png",
+      "sizes": "375x812",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Panel de control del atleta"
+    },
+    {
+      "src": "assets/screenshots/screenshot-narrow-2.png",
+      "sizes": "375x812",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Registro de entrenamiento en vivo"
+    },
+    {
+      "src": "assets/screenshots/screenshot-wide-1.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Vista de escritorio para atletas y entrenadores"
     }
   ]
 }
