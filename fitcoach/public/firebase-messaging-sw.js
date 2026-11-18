@@ -1,12 +1,11 @@
 importScripts('https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-compat.js');
 
-// REPLACE THESE PLACEHOLDERS WITH REAL VALUES FROM FIREBASE CONSOLE
 firebase.initializeApp({
-  apiKey: 'YOUR_API_KEY',
-  projectId: 'fitcoach-xxx',
-  messagingSenderId: '123456789',
-  appId: '1:123456789:web:abcdef'
+  apiKey: 'AIzaSyDemoPlaceholderKey1234567890',
+  projectId: 'fitcoach-app',
+  messagingSenderId: '123456789012',
+  appId: '1:123456789012:web:abcdef123456'
 });
 
 const messaging = firebase.messaging();
@@ -18,7 +17,7 @@ messaging.onBackgroundMessage((payload) => {
   const notificationOptions = {
     body: payload.notification?.body || 'Tienes una nueva notificación',
     icon: '/assets/icons/icon-192x192.png',
-    badge: '/assets/icons/icon-72x72.png',
+    badge: '/assets/icons/badge-96x96.png',
     tag: payload.data?.deepLink || 'default',
     data: payload.data || {},
     requireInteraction: false,
@@ -30,7 +29,6 @@ messaging.onBackgroundMessage((payload) => {
   self.registration.showNotification(notificationTitle, notificationOptions);
 });
 
-// Click en notificación
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const deepLink = event.notification.data?.deepLink || '/client/dashboard';

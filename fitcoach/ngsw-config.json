@@ -8,10 +8,14 @@
       "resources": {
         "files": [
           "/favicon.ico",
+          "/favicon.svg",
+          "/apple-touch-icon.png",
           "/index.html",
           "/manifest.webmanifest",
           "/*.css",
-          "/*.js"
+          "/*.js",
+          "!/firebase-messaging-sw.js",
+          "/fonts/**"
         ]
       }
     },
@@ -22,9 +26,16 @@
       "resources": {
         "files": [
           "/assets/**",
+          "/fonts/**",
           "/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|apple-touch-icon|png|otf|ttf|woff|woff2)"
         ]
       }
     }
+  ],
+  "navigationUrls": [
+    "/**",
+    "!/**/*.*",
+    "!/firebase-messaging-sw.js",
+    "!/firebase-cloud-messaging-push-scope/**"
   ]
 }
