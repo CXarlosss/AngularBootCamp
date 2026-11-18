@@ -12,6 +12,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/auth/auth.routes').then(m => m.AUTH_ROUTES),
   },
   {
+    path: 'offline',
+    loadComponent: () => import('./features/offline/offline-fallback.component').then(m => m.OfflineFallbackComponent),
+  },
+  {
     path: 'coach',
     canActivate: [authGuard, coachGuard],
     loadChildren: () => import('./features/coach/coach.routes').then(m => m.COACH_ROUTES),

@@ -8,11 +8,16 @@ import { TelemetryService } from './core/services/telemetry.service';
 import { SyncQueueService } from './core/services/sync-queue.service';
 import { ThemeService } from './core/services/theme.service';
 
+import { PwaPromptComponent } from './shared/components/pwa-prompt/pwa-prompt.component';
+
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  template: `<router-outlet />`,
+  imports: [RouterOutlet, PwaPromptComponent],
+  template: `
+    <router-outlet />
+    <app-pwa-prompt />
+  `,
 })
 export class App implements OnInit, OnDestroy {
   private destroyRef   = inject(DestroyRef);
