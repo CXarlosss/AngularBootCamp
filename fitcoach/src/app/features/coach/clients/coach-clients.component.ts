@@ -3,69 +3,107 @@ import {
   ChangeDetectionStrategy, OnInit
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CoachService } from '../../../core/services/coach.service';
 import { AuthService }  from '../../../core/auth/auth.service';
 import { Profile }      from '../../../core/models/profile.model';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'fc-coach-clients',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule, FcIconComponent],
   template: `
     <div class="clients-page">
       <div class="page-header">
         <h1 class="page-title">Mis clientes</h1>
-        <button class="btn-invite" (click)="router.navigate(['/coach/invite-codes'])">
-          + Invitar cliente
-        </button>
+        <a class="btn-invite" routerLink="/coach/invite-codes">
+          <fc-icon name="plus" [size]="16" aria-hidden="true"></fc-icon>
+          <span>Invitar cliente</span>
+        </a>
       </div>
 
       @if (loading()) {
         <div class="loading">Cargando...</div>
       }
 
-      @for (client of clients(); track client.id) {
-        <div class="client-card" (click)="router.navigate(['/coach/routine-builder'])">
-          <div class="client-av">{{ initials(client.fullName) }}</div>
-          <div class="client-info">
-            <span class="client-name">{{ client.fullName }}</span>
-            <span class="client-meta">Cliente activo</span>
-          </div>
-          <button class="btn-routine"
-            (click)="$event.stopPropagation(); router.navigate(['/coach/routine-builder'])">
-            Asignar rutina
-          </button>
-        </div>
-      }
+      <div class="clients-grid">
+        @for (client of clients(); track client.id) {
+          <a class="client-card" routerLink="/coach/routine-builder">
+            <div class="client-av">{{ initials(client.fullName) }}</div>
+            <div class="client-info">
+              <span class="client-name">{{ client.fullName }}</span>
+              <span class="client-meta">Cliente activo</span>
+            </div>
+            <span class="btn-routine">
+              Asignar rutina
+            </span>
+          </a>
+        }
+      </div>
 
       @if (!loading() && clients().length === 0) {
         <div class="empty">
           <p>Aún no tienes clientes vinculados.</p>
-          <button class="btn-invite" (click)="router.navigate(['/coach/invite-codes'])">
+          <a class="btn-invite" routerLink="/coach/invite-codes">
             Compartir código de invitación
-          </button>
+          </a>
         </div>
       }
     </div>
   `,
   styles: [`
-    .clients-page { padding: 24px; background: #0f1117; min-height: 100vh; color: #e8e6df; }
+    .clients-page { padding: 24px; background: #0f1117; min-height: 100vh; color: var(--text-muted); }
     .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-    .page-title { font-size: 20px; font-weight: 500; color: #fff; }
-    .btn-invite { padding: 8px 16px; background: #0F6E56; color: #9FE1CB; border: none; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; }
-    .client-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #1a1d27; border: 0.5px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: border-color .15s; }
-    .client-card:hover { border-color: rgba(255,255,255,0.2); }
-    .client-av { width: 40px; height: 40px; border-radius: 50%; background: #0F6E56; color: #9FE1CB; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+    .page-title { font-size: 20px; font-weight: 500; color: var(--text); margin: 0; }
+    .btn-invite {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; background: var(--accent); color: var(--text);
+      border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500;
+      transition: background 0.15s;
+    }
+    .btn-invite:hover { background: var(--accent-hover); }
+    .btn-invite:focus-visible { outline: 2px solid var(--accent); }
+    .clients-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .clients-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .clients-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .client-card {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border, rgba(255,255,255,0.06));
+      border-radius: 12px; padding: 14px 16px;
+      text-decoration: none; color: inherit; transition: border-color 0.15s;
+    }
+    .client-card:hover { border-color: var(--border-hover, rgba(255,255,255,0.16)); }
+    .client-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .client-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--surface-2); display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 14px; color: var(--accent-vibrant);
+    }
     .client-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-    .client-name { font-size: 14px; font-weight: 500; color: #e8e6df; }
-    .client-meta { font-size: 12px; color: #5F5E5A; }
-    .btn-routine { padding: 7px 14px; background: rgba(29,158,117,0.15); color: #1D9E75; border: none; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer; }
-    .empty { text-align: center; padding: 48px; color: #5F5E5A; }
-    .empty p { margin-bottom: 16px; }
-    .loading { color: #5F5E5A; padding: 24px; }
-  `],
+    .client-name { font-size: 14px; font-weight: 500; color: var(--text); }
+    .client-meta { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); }
+    .btn-routine {
+      padding: 6px 12px; background: var(--surface-2); color: var(--text-muted);
+      border-radius: 6px; font-size: var(--font-size-xs, 0.75rem); font-weight: 500;
+      border: 1px solid var(--border, rgba(255,255,255,0.08));
+    }
+    .empty, .loading { text-align: center; padding: 48px 0; color: var(--text-subtle); }
+  `]
 })
 export class CoachClientsComponent {
   router     = inject(Router);

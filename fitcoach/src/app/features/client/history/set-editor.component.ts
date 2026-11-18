@@ -1,43 +1,53 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SetLog } from '../../../core/models/workout-log.model';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-set-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FcIconComponent],
   template: `
-    <div class="editor-backdrop" (click)="close.emit()">
-      <div class="editor-content" (click)="$event.stopPropagation()">
-        <h3>Editar Serie {{ set.setNumber }}</h3>
+    <button type="button" class="editor-backdrop" (click)="close.emit()" aria-label="Cerrar editor"></button>
+    <div class="editor-wrap">
+      <div class="editor-content" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+        <h3 id="editor-title">Editar Serie {{ set.setNumber }}</h3>
         <p class="subtitle">{{ set.exerciseName }}</p>
         
         <div class="inputs-grid">
           <!-- Peso -->
           <div class="input-group">
-            <label>Peso (kg)</label>
+            <label id="label-weight" for="editor-weight">Peso (kg)</label>
             <div class="stepper">
-              <button (click)="weight = weight - 1">-</button>
-              <input type="number" [(ngModel)]="weight" />
-              <button (click)="weight = weight + 1">+</button>
+              <button type="button" (click)="weight = Math.max(0, weight - 1)" aria-label="Disminuir peso 1 kg">
+                <fc-icon name="minus" [size]="16" aria-hidden="true"></fc-icon>
+              </button>
+              <input id="editor-weight" type="number" [(ngModel)]="weight" aria-labelledby="label-weight" inputmode="decimal" />
+              <button type="button" (click)="weight = weight + 1" aria-label="Aumentar peso 1 kg">
+                <fc-icon name="plus" [size]="16" aria-hidden="true"></fc-icon>
+              </button>
             </div>
           </div>
           
           <!-- Reps -->
           <div class="input-group">
-            <label>Repeticiones</label>
+            <label id="label-reps" for="editor-reps">Repeticiones</label>
             <div class="stepper">
-              <button (click)="reps = reps - 1">-</button>
-              <input type="number" [(ngModel)]="reps" />
-              <button (click)="reps = reps + 1">+</button>
+              <button type="button" (click)="reps = Math.max(0, reps - 1)" aria-label="Disminuir 1 repetición">
+                <fc-icon name="minus" [size]="16" aria-hidden="true"></fc-icon>
+              </button>
+              <input id="editor-reps" type="number" [(ngModel)]="reps" aria-labelledby="label-reps" inputmode="numeric" />
+              <button type="button" (click)="reps = reps + 1" aria-label="Aumentar 1 repetición">
+                <fc-icon name="plus" [size]="16" aria-hidden="true"></fc-icon>
+              </button>
             </div>
           </div>
         </div>
         
         <div class="actions">
-          <button class="cancel-btn" (click)="close.emit()">Cancelar</button>
-          <button class="save-btn" (click)="saveSet()">Guardar</button>
+          <button type="button" class="cancel-btn" (click)="close.emit()">Cancelar</button>
+          <button type="button" class="save-btn" (click)="saveSet()">Guardar</button>
         </div>
       </div>
     </div>
@@ -46,117 +56,150 @@ import { SetLog } from '../../../core/models/workout-log.model';
     .editor-backdrop {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
       background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(4px);
       z-index: 2000;
+      border: none;
+      cursor: default;
+    }
+    .editor-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 2001;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      pointer-events: none;
     }
     .editor-content {
-      background: #1e293b;
+      pointer-events: all;
+      background: var(--surface-2);
+      border: 1px solid var(--border, rgba(255,255,255,0.1));
       width: 100%;
       max-width: 400px;
-      border-radius: 24px;
+      border-radius: var(--radius-lg, 24px);
       padding: 24px;
-      border: 1px solid rgba(255,255,255,0.1);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      color: var(--text);
+      box-shadow: var(--shadow-lg);
     }
     h3 {
-      margin: 0;
-      color: white;
-      font-size: 20px;
-      text-align: center;
+      font-size: 18px;
+      margin: 0 0 4px;
+      font-weight: 600;
     }
     .subtitle {
-      color: #94a3b8;
-      text-align: center;
-      margin: 4px 0 24px 0;
       font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 24px;
     }
     .inputs-grid {
       display: flex;
-      flex-direction: column;
-      gap: 20px;
+      gap: 16px;
       margin-bottom: 24px;
     }
-    .input-group label {
+    .input-group {
+      flex: 1;
+    }
+    label {
       display: block;
-      color: #cbd5e1;
+      font-size: 12px;
+      color: var(--text-muted);
       margin-bottom: 8px;
-      font-weight: 600;
-      font-size: 14px;
+      font-weight: 500;
     }
     .stepper {
       display: flex;
-      background: #0f172a;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.05);
+      background: var(--surface);
+      border: 1px solid var(--border, rgba(255,255,255,0.1));
+      border-radius: var(--radius-md, 12px);
       overflow: hidden;
-      height: 64px;
+      height: 48px;
     }
     .stepper button {
-      width: 64px;
+      width: 44px;
+      min-width: 44px;
       background: none;
       border: none;
-      color: #3b82f6;
-      font-size: 28px;
-      cursor: pointer;
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
     }
-    .stepper button:active {
+    .stepper button:hover {
       background: rgba(255,255,255,0.05);
+    }
+    .stepper button:focus-visible {
+      outline: 2px inset var(--accent);
     }
     .stepper input {
       flex: 1;
+      width: 100%;
       background: none;
       border: none;
-      color: white;
-      font-size: 24px;
-      font-weight: bold;
+      color: var(--text);
       text-align: center;
-      width: 100%;
-      outline: none;
-      -moz-appearance: textfield;
+      font-size: 18px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
-    .stepper input::-webkit-outer-spin-button,
-    .stepper input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+    .value-box input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
-    
     .actions {
       display: flex;
       gap: 12px;
     }
     .actions button {
       flex: 1;
-      height: 52px;
-      border-radius: 12px;
-      font-weight: bold;
-      font-size: 16px;
-      border: none;
+      min-height: 48px;
+      border-radius: var(--radius-md, 12px);
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
+      border: none;
+      transition: all 0.2s;
     }
     .cancel-btn {
-      background: rgba(255,255,255,0.05);
-      color: white;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .cancel-btn:hover {
+      background: var(--surface-hover);
+    }
+    .cancel-btn:focus-visible {
+      outline: 2px solid var(--accent);
     }
     .save-btn {
-      background: #3b82f6;
-      color: white;
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .save-btn:hover {
+      background: var(--accent-hover);
+    }
+    .save-btn:focus-visible {
+      outline: 2px solid var(--accent);
     }
   `]
 })
 export class SetEditorComponent implements OnInit {
   @Input({ required: true }) set!: SetLog;
-  @Output() save = new EventEmitter<{weightKg: number, repsDone: number}>();
+  @Output() save = new EventEmitter<{ weightKg: number, repsDone: number }>();
   @Output() close = new EventEmitter<void>();
 
   weight = 0;
   reps = 0;
+  Math = Math;
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.close.emit();
+  }
 
   ngOnInit() {
     this.weight = this.set.weightKg;
@@ -165,8 +208,8 @@ export class SetEditorComponent implements OnInit {
 
   saveSet() {
     this.save.emit({
-      weightKg: this.weight,
-      repsDone: this.reps
+      weightKg: Number(this.weight),
+      repsDone: Number(this.reps)
     });
   }
 }

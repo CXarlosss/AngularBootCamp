@@ -1,4 +1,4 @@
-import { Component, input, output, signal, computed, effect } from '@angular/core';
+import { Component, input, output, signal, computed, effect, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OnboardingStep } from '../../../core/services/onboarding.service';
 
@@ -8,12 +8,15 @@ import { OnboardingStep } from '../../../core/services/onboarding.service';
   imports: [CommonModule],
   template: `
     @if (visible()) {
-      <div class="fixed inset-0 z-[70] flex flex-col justify-end sm:justify-center items-center bg-black/60 backdrop-blur-sm transition-opacity duration-300" (click)="onBackdropClick($event)">
+      <div class="fixed inset-0 z-[70] flex flex-col justify-end sm:justify-center items-center backdrop-blur-sm transition-opacity duration-300">
+        <button type="button" class="absolute inset-0 bg-black/60 w-full h-full border-0 cursor-default" (click)="onDismiss()" aria-label="Cerrar tutorial"></button>
         
         <!-- Tooltip / Card -->
         <div 
-          class="bg-white rounded-2xl shadow-2xl mx-4 mb-8 sm:mb-0 max-w-sm w-full p-6 transform transition-all duration-300 animate-in fade-in slide-in-from-bottom-4"
-          (click)="$event.stopPropagation()"
+          class="relative z-10 bg-white rounded-2xl shadow-2xl mx-4 mb-8 sm:mb-0 max-w-sm w-full p-6 transform transition-all duration-300 animate-in fade-in slide-in-from-bottom-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="onboarding-step-title"
         >
           <!-- Indicador de paso -->
           <div class="flex gap-1.5 mb-4">
@@ -26,7 +29,7 @@ import { OnboardingStep } from '../../../core/services/onboarding.service';
           </div>
           
           <!-- Contenido -->
-          <h3 class="text-lg font-bold text-gray-900 mb-2">{{ currentTitle() }}</h3>
+          <h3 id="onboarding-step-title" class="text-lg font-bold text-gray-900 mb-2">{{ currentTitle() }}</h3>
           <p class="text-sm text-gray-600 mb-6 leading-relaxed">{{ currentDescription() }}</p>
           
           <!-- Acciones -->
@@ -104,6 +107,11 @@ export class OnboardingOverlayComponent {
     const currentIndex = this.allSteps.indexOf(this.step());
     const stepIndex = this.allSteps.indexOf(s);
     return stepIndex <= currentIndex;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.onDismiss();
   }
 
   prev() {

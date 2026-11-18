@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NotificationService } from '../../services/notification.service';
 import { trigger, style, animate, transition } from '@angular/animations';
+import { FcIconComponent, FcIconName } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-notification-toast',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FcIconComponent],
   animations: [
     trigger('toast', [
       transition(':enter', [
@@ -23,20 +24,32 @@ import { trigger, style, animate, transition } from '@angular/animations';
   ],
   template: `
     @if (svc.activeToast(); as toast) {
-      <div
+      <aside
         class="toast"
         [@toast]
-        (click)="onTap(toast)"
-        role="alert">
-        <span class="toast-icon">{{ iconFor(toast.type) }}</span>
-        <div class="toast-body">
-          <p class="toast-title">{{ toast.title }}</p>
-          <p class="toast-msg">{{ toast.body }}</p>
-        </div>
-        <button class="toast-close" (click)="$event.stopPropagation(); svc.dismissToast()">
-          ✕
+        role="status"
+        aria-live="polite">
+        <button
+          type="button"
+          class="toast-action"
+          (click)="onTap(toast)"
+          [attr.aria-label]="toast.title + ': ' + toast.body">
+          <span class="toast-icon">
+            <fc-icon [name]="iconFor(toast.type)" [size]="20" aria-hidden="true"></fc-icon>
+          </span>
+          <div class="toast-body">
+            <p class="toast-title">{{ toast.title }}</p>
+            <p class="toast-msg">{{ toast.body }}</p>
+          </div>
         </button>
-      </div>
+        <button
+          type="button"
+          class="toast-close"
+          (click)="svc.dismissToast()"
+          aria-label="Cerrar notificación">
+          <fc-icon name="x" [size]="18" aria-hidden="true"></fc-icon>
+        </button>
+      </aside>
     }
   `,
   styles: [`
@@ -44,56 +57,73 @@ import { trigger, style, animate, transition } from '@angular/animations';
       position: fixed;
       top: calc(env(safe-area-inset-top, 0px) + 12px);
       left: 12px; right: 12px;
+      max-width: 480px;
+      margin: 0 auto;
       z-index: 9999;
       pointer-events: none;
     }
     .toast {
-      display: flex; align-items: center; gap: 12px;
-      background: #13151e;
-      border: 0.5px solid rgba(255,255,255,0.1);
-      border-radius: 14px; padding: 12px 14px;
-      box-shadow: 0 4px 24px rgba(0,0,0,.12);
-      cursor: pointer; pointer-events: all;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border, rgba(255,255,255,0.1));
+      border-radius: var(--radius-md, 14px); padding: 6px 10px;
+      box-shadow: var(--shadow-lg, 0 8px 32px rgba(0,0,0,.3));
+      pointer-events: all;
     }
-    .toast-icon { font-size: 22px; flex-shrink: 0; }
+    .toast-action {
+      display: flex; align-items: center; gap: 12px;
+      background: transparent; border: none; text-align: left;
+      flex: 1; min-width: 0; padding: 6px;
+      color: inherit; cursor: pointer; border-radius: 8px;
+    }
+    .toast-action:focus-visible {
+      outline: 2px solid var(--accent);
+    }
+    .toast-icon {
+      color: var(--accent-vibrant);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
     .toast-body { flex: 1; min-width: 0; }
     .toast-title {
-      font-size: 13px; font-weight: 500;
-      color: #fff;
+      font-size: var(--font-size-sm, 0.8125rem); font-weight: 600;
+      color: var(--text);
       margin: 0 0 2px; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis;
     }
     .toast-msg {
-      font-size: 12px; color: #888780;
+      font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted);
       margin: 0; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis;
     }
     .toast-close {
       background: none; border: none;
-      color: #5F5E5A;
-      font-size: 12px; cursor: pointer;
-      padding: 4px; flex-shrink: 0;
+      color: var(--text-subtle);
+      cursor: pointer; padding: 8px;
+      min-width: 44px; min-height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
     }
+    .toast-close:hover { color: var(--text); }
+    .toast-close:focus-visible { outline: 2px solid var(--accent); }
   `]
 })
 export class NotificationToastComponent {
   readonly svc = inject(NotificationService);
   private router = inject(Router);
 
-  iconFor(type: string): string {
-    const icons: Record<string, string> = {
-      workout_completed: '🏋️',
-      routine_assigned:  '📋',
-      new_message:       '💬',
-      coach_feedback:    '⭐',
+  iconFor(type: string): FcIconName {
+    const icons: Record<string, FcIconName> = {
+      workout_completed: 'dumbbell',
+      routine_assigned:  'clipboard-list',
+      new_message:       'message-square',
+      coach_feedback:    'award',
     };
-    return icons[type] ?? '🔔';
+    return icons[type] ?? 'bell';
   }
 
-  onTap(toast: any): void {
-    this.svc.markRead(toast.id);
+  onTap(toast: any) {
     this.svc.dismissToast();
-    // Navegar según tipo
     const routes: Record<string, string> = {
       workout_completed: '/coach/dashboard',
       routine_assigned:  '/client/dashboard',

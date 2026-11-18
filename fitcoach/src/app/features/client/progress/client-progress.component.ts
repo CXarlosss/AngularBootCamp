@@ -9,6 +9,7 @@ import { ProgressChartComponent } from '../../../shared/components/progress-char
 import { AuthService } from '../../../core/auth/auth.service';
 import { FcCardComponent, FcCardActionsDirective } from '../../../shared/components/card/fc-card.component';
 import { FcButtonDirective } from '../../../shared/components/button/fc-button.directive';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -23,6 +24,7 @@ import { RouterModule } from '@angular/router';
     FcCardComponent,
     FcCardActionsDirective,
     FcButtonDirective,
+    FcIconComponent,
     RouterModule
   ],
   templateUrl: './client-progress.component.html',

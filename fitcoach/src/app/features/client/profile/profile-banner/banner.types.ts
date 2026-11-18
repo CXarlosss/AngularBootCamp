@@ -108,7 +108,7 @@ export const BANNER_COLORS: BannerColor[] = [
   // ── NIVEL 5 — Zeus ────────────────────────────────────────────────────────
   {
     id: 'c6', label: 'Carmesí Infernal',
-    gradient: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 40%, #3b0000 100%)',
+    gradient: 'linear-gradient(135deg, var(--danger) 0%, #b91c1c 40%, #3b0000 100%)',
     locked: true, req: 'Zeus', reqType: 'rank', reqValue: 5
   },
 

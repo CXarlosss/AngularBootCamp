@@ -2,11 +2,12 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ToastService, Toast } from '../../services/toast/toast.service';
 import { trigger, style, animate, transition } from '@angular/animations';
+import { FcIconComponent } from '../icon/fc-icon.component';
 
 @Component({
   selector: 'app-toast-container',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FcIconComponent],
   animations: [
     trigger('toast', [
       transition(':enter', [
@@ -21,21 +22,28 @@ import { trigger, style, animate, transition } from '@angular/animations';
     ])
   ],
   template: `
-    <div class="toast-wrap">
+    <div class="toast-wrap" role="region" aria-label="Notificaciones del sistema">
       @for (toast of svc.toasts(); track toast.id) {
-        <div
+        <aside
           class="toast toast-{{ toast.type }}"
           [@toast]
-          (click)="svc.dismiss(toast.id)">
-          <span class="toast-emoji">{{ toast.emoji }}</span>
+          role="status"
+          aria-live="polite">
+          <span class="toast-emoji" aria-hidden="true">{{ toast.emoji }}</span>
           <div class="toast-body">
             <p class="toast-title">{{ toast.title }}</p>
             @if (toast.message) {
               <p class="toast-msg">{{ toast.message }}</p>
             }
           </div>
-          <button class="toast-close" (click)="$event.stopPropagation(); svc.dismiss(toast.id)">✕</button>
-        </div>
+          <button
+            type="button"
+            class="toast-close"
+            (click)="svc.dismiss(toast.id)"
+            aria-label="Cerrar notificación">
+            <fc-icon name="x" [size]="18" aria-hidden="true"></fc-icon>
+          </button>
+        </aside>
       }
     </div>
   `,
@@ -95,7 +103,7 @@ import { trigger, style, animate, transition } from '@angular/animations';
     }
 
     .toast-msg {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       color: var(--c-text-3);
       margin: 0;
       white-space: nowrap;
@@ -106,14 +114,19 @@ import { trigger, style, animate, transition } from '@angular/animations';
     .toast-close {
       background: none;
       border: none;
-      color: var(--c-text-4);
-      font-size: 11px;
+      color: var(--text-subtle);
       cursor: pointer;
-      padding: 2px;
+      min-width: 44px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      opacity: .6;
-      &:hover { opacity: 1; }
+      border-radius: var(--radius-sm, 8px);
+      transition: color var(--duration-fast, 150ms) ease;
     }
+    .toast-close:hover { color: var(--text); }
+    .toast-close:focus-visible { outline: 2px solid var(--accent); }
   `]
 })
 export class ToastContainerComponent {

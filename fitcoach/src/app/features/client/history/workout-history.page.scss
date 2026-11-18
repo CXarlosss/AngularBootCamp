@@ -5,8 +5,8 @@
 .history-page {
   padding: 16px 20px;
   min-height: 100vh;
-  background: var(--bg-main, #080a0f);
-  color: var(--c-text-1, #fff);
+  background: var(--bg-main, var(--bg));
+  color: var(--c-text-1);
 }
 
 .header {
@@ -105,25 +105,25 @@
 .hc-title {
   font-size: 15px;
   font-weight: 700;
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   margin: 0 0 2px;
   letter-spacing: -0.01em;
 }
 
 .hc-subtitle {
   font-size: 12px;
-  color: var(--c-text-3, #5F5E5A);
+  color: var(--c-text-3, var(--text-subtle));
   font-weight: 500;
 }
 
 .hc-arrow {
   font-size: 18px;
-  color: var(--c-text-3, #5F5E5A);
+  color: var(--c-text-3, var(--text-subtle));
   transition: all var(--anim-fast, 0.2s);
 }
 
 .hc-card:hover .hc-arrow {
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   transform: translateX(4px);
 }
 
@@ -143,14 +143,14 @@
   display: block;
   font-size: 14px;
   font-weight: 700;
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   font-variant-numeric: tabular-nums;
   margin-bottom: 2px;
 }
 
 .hc-stat-label {
-  font-size: 9px;
-  color: var(--c-text-4, #4a4a4a);
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--c-text-4);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -186,7 +186,7 @@
   width: 24px;
   height: 24px;
   border: 2px solid var(--c-border, var(--c-overlay-6));
-  border-top-color: var(--c-green, #1D9E75);
+  border-top-color: var(--c-green, var(--accent));
   border-radius: 50%;
   animation: ptrSpin 0.8s linear infinite;
 }
@@ -194,7 +194,7 @@
 .ptr-text {
   margin-left: 10px;
   font-size: 12px;
-  color: var(--c-text-3, #5F5E5A);
+  color: var(--c-text-3, var(--text-subtle));
   font-weight: 600;
 }
 
@@ -218,7 +218,7 @@
 .loading {
   text-align: center;
   padding: 40px;
-  color: var(--c-text-3, #5F5E5A);
+  color: var(--c-text-3, var(--text-subtle));
 }
 
 @keyframes fadeInUp {

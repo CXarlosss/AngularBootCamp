@@ -11,7 +11,8 @@
           "/index.html",
           "/manifest.webmanifest",
           "/*.css",
-          "/*.js"
+          "/*.js",
+          "/fonts/**"
         ]
       }
     },
@@ -22,6 +23,7 @@
       "resources": {
         "files": [
           "/assets/**",
+          "/fonts/**",
           "/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|apple-touch-icon|png|otf|ttf|woff|woff2)"
         ]
       }

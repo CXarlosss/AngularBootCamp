@@ -18,14 +18,15 @@
   margin: 0;
   font-size: 13px;
   font-weight: 700;
-  color: #10b981;
+  color: var(--accent-text);
   letter-spacing: 0.5px;
 }
 
 .rankup-sub {
   margin: 0;
-  font-size: 11px;
-  color: rgba(16, 185, 129, 0.8);
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--accent-text);
+  opacity: 0.85;
 }
 
 .rank-card {
@@ -91,7 +92,7 @@
 }
 
 .div-badge {
-  font-size: 10px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 800;
   padding: 1px 6px;
   border-radius: 6px;
@@ -101,7 +102,7 @@
 
 .rank-title {
   margin: 0 0 8px;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.4);
   text-transform: uppercase;
@@ -135,7 +136,7 @@
 }
 
 .xp-nxt {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.3);
 }
@@ -159,7 +160,7 @@
 
 .xp-hint {
   margin: 0 0 16px;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   color: rgba(255, 255, 255, 0.3);
   text-align: center;
   font-style: italic;
@@ -170,7 +171,7 @@
   justify-content: space-between;
   padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.4);
 }

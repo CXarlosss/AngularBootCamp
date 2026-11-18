@@ -1,105 +1,128 @@
 import { Component, Input, computed, signal, ChangeDetectionStrategy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { ExerciseHistoryContext } from '../../../core/services/exercise-history.service';
+import { FcIconComponent } from '../../components/icon/fc-icon.component';
 
 @Component({
   selector: 'fc-weight-comparison',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, DatePipe, FcIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="weight-comparison-container" *ngIf="history && (history.thisWeek || history.lastWeek)">
-      
-      <!-- Sparkline 4 weeks -->
-      <div class="sparkline-section" *ngIf="sparklinePoints()">
-        <svg viewBox="0 0 100 30" class="sparkline-svg" preserveAspectRatio="none">
-          <path [attr.d]="sparklinePoints()" class="sparkline-path" />
-          <path [attr.d]="sparklineArea()" class="sparkline-area" />
-        </svg>
-      </div>
-
-      <!-- Progression Badge -->
-      <div class="progression-badge" [ngClass]="getProgressionClass()">
-        <span class="progression-icon">{{ getProgressionIcon() }}</span>
-        <span class="progression-text">{{ getProgressionText() }}</span>
-      </div>
-
-      <!-- Side by Side Comparison -->
-      <div class="comparison-grid">
+    @if (history && (history.thisWeek || history.lastWeek)) {
+      <div class="weight-comparison-container">
         
-        <!-- Last Week -->
-        <div class="comparison-col" [class.dimmed]="!history.lastWeek">
-          <h4 class="col-title">Anterior</h4>
-          <span class="col-date">{{ history.lastWeek?.weekLabel || '--' }}</span>
-          
-          <div class="sets-list">
-            @for (set of history.lastWeek?.sets; track set.id; let i = $index) {
-              <div class="set-row">
-                <span class="set-num">S{{ i + 1 }}</span>
-                <span class="set-val">{{ set.weightKg }}kg × {{ set.repsDone }}</span>
-              </div>
-            } @empty {
-              <div class="set-row empty">-</div>
+        <!-- Sparkline 4 weeks -->
+        @if (sparklinePoints()) {
+          <div class="sparkline-section">
+            <svg viewBox="0 0 100 30" class="sparkline-svg" preserveAspectRatio="none">
+              <path [attr.d]="sparklinePoints()" class="sparkline-path" />
+              <path [attr.d]="sparklineArea()" class="sparkline-area" />
+            </svg>
+          </div>
+        }
+
+        <!-- Progression Badge -->
+        <div class="progression-badge" [ngClass]="getProgressionClass()">
+          <span class="progression-icon">
+            @if (history.progressionKg > 0) {
+              <fc-icon name="trending-up" [size]="14" aria-hidden="true"></fc-icon>
+            } @else if (history.progressionKg < 0) {
+              <fc-icon name="arrow-right" [size]="14" aria-hidden="true"></fc-icon>
+            } @else {
+              <fc-icon name="arrow-right" [size]="14" aria-hidden="true"></fc-icon>
             }
-          </div>
-
-          <div class="col-footer">
-            <div class="footer-metric">
-              <span class="icon">🏋️</span> Máx: {{ history.lastWeek?.maxWeight || 0 }}kg
-            </div>
-            <div class="footer-metric">
-              <span class="icon">📦</span> Vol: {{ history.lastWeek?.totalVolume || 0 }}kg
-            </div>
-          </div>
+          </span>
+          <span class="progression-text">{{ getProgressionText() }}</span>
         </div>
 
-        <!-- Divider -->
-        <div class="comparison-divider"></div>
-
-        <!-- This Week -->
-        <div class="comparison-col active">
-          <h4 class="col-title highlight">Actual</h4>
-          <span class="col-date">{{ history.thisWeek?.weekLabel || '--' }}</span>
+        <!-- Side by Side Comparison -->
+        <div class="comparison-grid">
           
-          <div class="sets-list">
-            @for (set of history.thisWeek?.sets; track set.id; let i = $index) {
-              <div class="set-row" [class.is-pr]="isSetPR(set)">
-                <span class="set-num">S{{ i + 1 }}</span>
-                <span class="set-val">{{ set.weightKg }}kg × {{ set.repsDone }}</span>
-                <span class="pr-star" *ngIf="isSetPR(set)">⭐</span>
+          <!-- Last Week -->
+          <div class="comparison-col" [class.dimmed]="!history.lastWeek">
+            <h4 class="col-title">Anterior</h4>
+            <span class="col-date">{{ history.lastWeek?.weekLabel || '--' }}</span>
+            
+            <div class="sets-list">
+              @for (set of history.lastWeek?.sets; track set.id; let i = $index) {
+                <div class="set-row">
+                  <span class="set-num">S{{ i + 1 }}</span>
+                  <span class="set-val">{{ set.weightKg }}kg × {{ set.repsDone }}</span>
+                </div>
+              } @empty {
+                <div class="set-row empty">-</div>
+              }
+            </div>
+
+            <div class="col-footer">
+              <div class="footer-metric">
+                <fc-icon name="dumbbell" [size]="13" aria-hidden="true"></fc-icon> Máx: {{ history.lastWeek?.maxWeight || 0 }}kg
               </div>
-            } @empty {
-              <div class="set-row empty">-</div>
-            }
+              <div class="footer-metric">
+                <fc-icon name="clipboard-list" [size]="13" aria-hidden="true"></fc-icon> Vol: {{ history.lastWeek?.totalVolume || 0 }}kg
+              </div>
+            </div>
           </div>
 
-          <div class="col-footer highlight">
-            <div class="footer-metric">
-              <span class="icon">🏋️</span> Máx: {{ history.thisWeek?.maxWeight || 0 }}kg
+          <!-- Divider -->
+          <div class="comparison-divider"></div>
+
+          <!-- This Week -->
+          <div class="comparison-col active">
+            <h4 class="col-title highlight">Actual</h4>
+            <span class="col-date">{{ history.thisWeek?.weekLabel || '--' }}</span>
+            
+            <div class="sets-list">
+              @for (set of history.thisWeek?.sets; track set.id; let i = $index) {
+                <div class="set-row" [class.is-pr]="isSetPR(set)">
+                  <span class="set-num">S{{ i + 1 }}</span>
+                  <span class="set-val">{{ set.weightKg }}kg × {{ set.repsDone }}</span>
+                  @if (isSetPR(set)) {
+                    <span class="pr-star">
+                      <fc-icon name="sparkles" [size]="13" aria-hidden="true"></fc-icon>
+                    </span>
+                  }
+                </div>
+              } @empty {
+                <div class="set-row empty">-</div>
+              }
             </div>
-            <div class="footer-metric">
-              <span class="icon">📦</span> Vol: {{ history.thisWeek?.totalVolume || 0 }}kg
+
+            <div class="col-footer highlight">
+              <div class="footer-metric">
+                <fc-icon name="dumbbell" [size]="13" aria-hidden="true"></fc-icon> Máx: {{ history.thisWeek?.maxWeight || 0 }}kg
+              </div>
+              <div class="footer-metric">
+                <fc-icon name="clipboard-list" [size]="13" aria-hidden="true"></fc-icon> Vol: {{ history.thisWeek?.totalVolume || 0 }}kg
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- PR Badge -->
-      <div class="pr-badge" *ngIf="history.pr">
-        <div class="pr-content">
-          <span class="crown">👑</span>
-          <div class="pr-details">
-            <span class="pr-title">Récord Personal</span>
-            <span class="pr-value">{{ history.pr.weight }}kg × {{ history.pr.reps }} <span class="pr-date">({{ history.pr.date | date:'dd MMM' }})</span></span>
+        <!-- PR Badge -->
+        @if (history.pr) {
+          <div class="pr-badge">
+            <div class="pr-content">
+              <span class="crown">
+                <fc-icon name="award" [size]="18" aria-hidden="true"></fc-icon>
+              </span>
+              <div class="pr-details">
+                <span class="pr-title">Récord Personal</span>
+                <span class="pr-value">{{ history.pr.weight }}kg × {{ history.pr.reps }} <span class="pr-date">({{ history.pr.date | date:'dd MMM' }})</span></span>
+              </div>
+            </div>
           </div>
-        </div>
+        }
+        
+        <!-- Motivational Feedback -->
+        @if (history.progressionKg > 0) {
+          <div class="feedback-banner">
+            <fc-icon name="flame" [size]="16" aria-hidden="true"></fc-icon> ¡Has subido {{ history.progressionKg }}kg respecto a tu última sesión!
+          </div>
+        }
       </div>
-      
-      <!-- Motivational Feedback -->
-      <div class="feedback-banner" *ngIf="history.progressionKg > 0">
-        🚀 ¡Has subido {{ history.progressionKg }}kg respecto a tu última sesión!
-      </div>
-    </div>
+    }
   `,
   styleUrls: ['./weight-comparison.component.css']
 })

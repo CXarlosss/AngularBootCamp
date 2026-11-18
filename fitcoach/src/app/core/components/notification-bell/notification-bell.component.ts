@@ -1,29 +1,42 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NotificationService } from '../../services/notification.service';
+import { FcIconComponent, FcIconName } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-notification-bell',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FcIconComponent],
   template: `
-    <button class="bell-btn" (click)="togglePanel()">
-      <span class="bell-icon">🔔</span>
+    <button
+      type="button"
+      class="bell-btn"
+      (click)="togglePanel()"
+      aria-label="Notificaciones"
+      [attr.aria-expanded]="open()"
+      aria-haspopup="true">
+      <fc-icon name="bell" [size]="18" aria-hidden="true"></fc-icon>
       @if (svc.unreadCount() > 0) {
-        <span class="bell-badge">
+        <span class="bell-badge" aria-label="{{ svc.unreadCount() }} notificaciones sin leer">
           {{ svc.unreadCount() > 9 ? '9+' : svc.unreadCount() }}
         </span>
       }
     </button>
 
     @if (open()) {
-      <div class="panel-backdrop" (click)="togglePanel()"></div>
-      <div class="notif-panel">
+      <button
+        type="button"
+        class="panel-backdrop"
+        (click)="togglePanel()"
+        aria-label="Cerrar panel de notificaciones">
+      </button>
+
+      <div class="notif-panel" role="region" aria-label="Panel de notificaciones">
         <div class="panel-header">
           <span class="panel-title">Notificaciones</span>
           @if (svc.unreadCount() > 0) {
-            <button class="mark-all" (click)="svc.markAllRead()">
+            <button type="button" class="mark-all" (click)="svc.markAllRead()">
               Marcar todas leídas
             </button>
           }
@@ -31,26 +44,29 @@ import { NotificationService } from '../../services/notification.service';
 
         @if (!svc.notifications().length) {
           <div class="empty-notifs">
-            <span>🔔</span>
+            <fc-icon name="bell" [size]="28" aria-hidden="true"></fc-icon>
             <p>Sin notificaciones</p>
           </div>
         } @else {
-          <div class="notif-list">
+          <div class="notif-list" role="feed">
             @for (n of svc.notifications(); track n.id) {
-              <div
+              <button
+                type="button"
                 class="notif-item"
                 [class.unread]="!n.read_at"
                 (click)="onNotifClick(n)">
-                <span class="notif-icon">{{ iconFor(n.type) }}</span>
+                <span class="notif-icon">
+                  <fc-icon [name]="iconFor(n.type)" [size]="18" aria-hidden="true"></fc-icon>
+                </span>
                 <div class="notif-body">
                   <p class="notif-title">{{ n.title }}</p>
                   <p class="notif-msg">{{ n.body }}</p>
                   <p class="notif-time">{{ timeAgo(n.created_at) }}</p>
                 </div>
                 @if (!n.read_at) {
-                  <span class="unread-dot"></span>
+                  <span class="unread-dot" aria-label="No leída"></span>
                 }
-              </div>
+              </button>
             }
           </div>
         }
@@ -58,66 +74,86 @@ import { NotificationService } from '../../services/notification.service';
     }
   `,
   styles: [`
-    :host { position: relative; }
+    :host { position: relative; display: inline-block; }
     .bell-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 0.5px solid rgba(255,255,255,0.1);
-      background: #13151e;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border, rgba(255,255,255,0.1));
+      background: var(--surface);
+      color: var(--text);
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; position: relative; font-size: 16px;
+      cursor: pointer; position: relative;
+      transition: background var(--duration-fast, 150ms) ease, border-color var(--duration-fast, 150ms) ease;
+    }
+    .bell-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover, rgba(255,255,255,0.16));
+    }
+    .bell-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     .bell-badge {
       position: absolute; top: -4px; right: -4px;
       min-width: 18px; height: 18px;
-      background: #E24B4A; color: #fff;
-      font-size: 10px; font-weight: 500;
-      border-radius: 9px; display: flex;
+      background: var(--danger); color: var(--text);
+      font-size: var(--font-size-xs, 0.75rem); font-weight: 600;
+      border-radius: var(--radius-full, 9999px); display: flex;
       align-items: center; justify-content: center;
       padding: 0 4px;
-      border: 2px solid #0d0f18;
+      border: 2px solid var(--bg);
       animation: pop .2s ease-out;
     }
     .panel-backdrop {
       position: fixed; inset: 0; z-index: 200;
+      background: transparent; border: none; cursor: default;
+      width: 100vw; height: 100vh;
     }
     .notif-panel {
-      position: absolute; right: 0; top: 44px;
+      position: absolute; right: 0; top: 48px;
       width: 320px; max-height: 420px;
-      background: #13151e;
-      border: 0.5px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(0,0,0,.3);
+      background: var(--surface);
+      border: 1px solid var(--border, rgba(255,255,255,0.1));
+      border-radius: var(--radius-lg, 16px);
+      box-shadow: var(--shadow-lg, 0 8px 32px rgba(0,0,0,.3));
       z-index: 201; overflow: hidden;
       display: flex; flex-direction: column;
     }
     .panel-header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px 16px;
-      border-bottom: 0.5px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid var(--border, rgba(255,255,255,0.05));
       flex-shrink: 0;
     }
-    .panel-title { font-size: 13px; font-weight: 500; color: #fff; }
-    .mark-all { font-size: 11px; color: #1D9E75; background: none; border: none; cursor: pointer; }
+    .panel-title { font-size: var(--font-size-sm, 0.8125rem); font-weight: 600; color: var(--text); }
+    .mark-all {
+      font-size: var(--font-size-xs, 0.75rem);
+      color: var(--accent-vibrant);
+      background: none; border: none; cursor: pointer;
+      padding: 4px; border-radius: 4px;
+    }
+    .mark-all:focus-visible { outline: 2px solid var(--accent); }
     .notif-list { overflow-y: auto; flex: 1; }
     .notif-item {
       display: flex; gap: 10px; align-items: flex-start;
-      padding: 12px 16px;
-      border-bottom: 0.5px solid rgba(255,255,255,0.03);
+      padding: 12px 16px; width: 100%; text-align: left;
+      background: none; border: none;
+      border-bottom: 1px solid var(--border, rgba(255,255,255,0.03));
       cursor: pointer; transition: background .1s;
-      &:hover { background: rgba(255,255,255,0.02); }
-      &.unread { background: rgba(29,158,117,0.05); }
+      box-sizing: border-box;
     }
-    .notif-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .notif-item:hover { background: rgba(255,255,255,0.04); }
+    .notif-item.unread { background: rgba(16, 185, 129, 0.08); }
+    .notif-item:focus-visible { outline: 2px inset var(--accent); }
+    .notif-icon { color: var(--accent-vibrant); flex-shrink: 0; margin-top: 2px; }
     .notif-body { flex: 1; min-width: 0; }
-    .notif-title { font-size: 13px; font-weight: 500; color: #fff; margin: 0 0 2px; }
-    .notif-msg   { font-size: 12px; color: #888780; margin: 0 0 4px; }
-    .notif-time  { font-size: 11px; color: #5F5E5A; margin: 0; }
-    .unread-dot  { width: 8px; height: 8px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; margin-top: 5px; }
+    .notif-title { font-size: var(--font-size-sm, 0.8125rem); font-weight: 500; color: var(--text); margin: 0 0 2px; }
+    .notif-msg   { font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted); margin: 0 0 4px; }
+    .notif-time  { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); margin: 0; }
+    .unread-dot  { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-vibrant); flex-shrink: 0; margin-top: 5px; }
     .empty-notifs {
       display: flex; flex-direction: column; align-items: center;
-      gap: 8px; padding: 32px; color: #5F5E5A;
-      font-size: 13px;
-      span { font-size: 28px; }
+      gap: 8px; padding: 32px; color: var(--text-subtle);
+      font-size: var(--font-size-sm, 0.8125rem);
     }
     @keyframes pop { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
   `]
@@ -127,16 +163,23 @@ export class NotificationBellComponent {
   private router = inject(Router);
   open = signal(false);
 
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.open()) {
+      this.open.set(false);
+    }
+  }
+
   togglePanel() { this.open.update(v => !v); }
 
-  iconFor(type: string): string {
-    const icons: Record<string, string> = {
-      workout_completed: '🏋️',
-      routine_assigned:  '📋',
-      new_message:       '💬',
-      coach_feedback:    '⭐',
+  iconFor(type: string): FcIconName {
+    const icons: Record<string, FcIconName> = {
+      workout_completed: 'dumbbell',
+      routine_assigned:  'clipboard-list',
+      new_message:       'message-square',
+      coach_feedback:    'award',
     };
-    return icons[type] ?? '🔔';
+    return icons[type] ?? 'bell';
   }
 
   onNotifClick(n: any) {

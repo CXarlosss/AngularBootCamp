@@ -9,12 +9,13 @@ import { RoutineStore } from '../../../state/routine.store';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ExerciseRowComponent } from './exercise-row.component';
 import { AssignModalComponent } from './assign-modal.component';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'fc-routine-builder',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, ExerciseRowComponent, AssignModalComponent],
+  imports: [CommonModule, FormsModule, ExerciseRowComponent, AssignModalComponent, FcIconComponent],
   template: `
     <div class="builder-layout">
 
@@ -22,8 +23,9 @@ import { AssignModalComponent } from './assign-modal.component';
       <aside class="builder-sidebar">
         <h2 class="section-title">Nueva rutina</h2>
 
-        <label class="field-label">Nombre</label>
+        <label class="field-label" for="routine-name">Nombre</label>
         <input
+          id="routine-name"
           type="text"
           placeholder="Ej: Fuerza 4 días"
           [value]="store.draft()?.name ?? ''"
@@ -31,8 +33,9 @@ import { AssignModalComponent } from './assign-modal.component';
           class="field-input"
         />
 
-        <label class="field-label">Objetivo</label>
+        <label class="field-label" for="routine-goal">Objetivo</label>
         <select
+          id="routine-goal"
           [value]="store.draft()?.goal ?? 'hypertrophy'"
           (change)="store.updateDraftField('goal', $any($event.target).value)"
           class="field-input"
@@ -55,8 +58,9 @@ import { AssignModalComponent } from './assign-modal.component';
         </div>
 
         <!-- Biblioteca de ejercicios rápida -->
-        <label class="field-label" style="margin-top: 1rem">Biblioteca</label>
+        <label class="field-label" for="routine-lib-search" style="margin-top: 1rem">Biblioteca</label>
         <input
+          id="routine-lib-search"
           type="text"
           placeholder="Buscar ejercicio..."
           [ngModel]="exerciseSearch()"
@@ -98,21 +102,29 @@ import { AssignModalComponent } from './assign-modal.component';
       <main class="builder-main">
 
         <!-- Tabs de días -->
-        <div class="days-tabs">
+        <div class="days-tabs" role="tablist">
           @for (day of store.draft()?.days ?? []; track day.id; let i = $index) {
-            <button
-              class="day-tab"
-              [class.active]="store.activeDayIndex() === i"
-              (click)="store.setActiveDay(i)"
-            >
-              {{ day.label }}
-              <span
-                class="remove-day"
-                (click)="$event.stopPropagation(); store.removeDay(day.id)"
-              >×</span>
-            </button>
+            <div class="day-tab-wrap" [class.active]="store.activeDayIndex() === i">
+              <button
+                type="button"
+                role="tab"
+                class="day-tab-btn"
+                [attr.aria-selected]="store.activeDayIndex() === i"
+                (click)="store.setActiveDay(i)"
+              >
+                {{ day.label }}
+              </button>
+              <button
+                type="button"
+                class="remove-day-btn"
+                (click)="store.removeDay(day.id)"
+                aria-label="Eliminar día {{ day.label }}"
+              >
+                <fc-icon name="x" [size]="14" aria-hidden="true"></fc-icon>
+              </button>
+            </div>
           }
-          <button class="day-tab add-day" (click)="store.addDay()">
+          <button type="button" class="day-tab add-day" (click)="store.addDay()">
             + Añadir día
           </button>
         </div>

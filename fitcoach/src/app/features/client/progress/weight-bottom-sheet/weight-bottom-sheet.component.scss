@@ -1,4 +1,4 @@
-﻿:host {
+:host {
   position: fixed;
   inset: 0;
   z-index: 300;
@@ -10,6 +10,12 @@
 .backdrop {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  cursor: default;
+  padding: 0;
+  margin: 0;
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(4px);
   animation: fade-in 0.2s ease;
@@ -17,7 +23,7 @@
 
 .sheet {
   position: relative;
-  background: #11141b;
+  background: var(--surface);
   border-radius: 32px 32px 0 0;
   padding: 12px 24px calc(env(safe-area-inset-bottom, 0px) + 32px);
   animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -41,7 +47,7 @@
 .sheet-title {
   font-size: 20px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
   margin: 0 0 4px;
   letter-spacing: -0.02em;
 }
@@ -64,7 +70,7 @@
 .weight-display {
   font-size: 84px;
   font-weight: 800;
-  color: #fff;
+  color: var(--text);
   letter-spacing: -4px;
   line-height: 1;
   text-shadow: 0 0 40px var(--c-overlay-5);
@@ -90,8 +96,8 @@
   margin-left: 6px;
   padding: 2px 8px;
   border-radius: 6px;
-  &.loss { background: rgba(29, 158, 117, 0.15); color: #1D9E75; }
-  &.gain { background: rgba(226, 75, 74, 0.15); color: #E24B4A; }
+  &.loss { background: rgba(29, 158, 117, 0.15); color: var(--accent-vibrant); }
+  &.gain { background: rgba(226, 75, 74, 0.15); color: var(--danger); }
 }
 
 .stepper-grid {
@@ -113,21 +119,21 @@
   background: var(--c-overlay-3);
   font-size: 22px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: inherit;
 
-  span { font-size: 11px; font-weight: 600; color: var(--c-overlay-30); text-transform: uppercase; }
+  span { font-size: var(--font-size-xs, 0.75rem); font-weight: 600; color: var(--c-overlay-30); text-transform: uppercase; }
 
   &:active { transform: scale(0.92); background: var(--c-overlay-8); }
 
   &.plus {
     background: rgba(29, 158, 117, 0.1);
     border-color: rgba(29, 158, 117, 0.2);
-    color: #1D9E75;
+    color: var(--accent-vibrant);
 
-    span { color: #1D9E75; opacity: 0.8; }
+    span { color: var(--accent-vibrant); opacity: 0.8; }
     &:active { background: rgba(29, 158, 117, 0.2); }
   }
 }
@@ -138,23 +144,28 @@
   border-radius: 18px;
   padding: 16px;
   font-size: 15px;
-  color: #fff;
+  color: var(--text);
   background: var(--c-overlay-2);
-  outline: none;
   font-family: inherit;
   resize: none;
   margin-bottom: 24px;
   transition: all 0.3s;
 
   &::placeholder { color: var(--c-overlay-20); }
-  &:focus { border-color: #1D9E75; background: rgba(29, 158, 117, 0.03); }
+  &:focus-visible,
+  &:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent-text);
+    background: rgba(15, 110, 86, 0.05);
+  }
 }
 
 .save-btn {
   width: 100%;
   padding: 18px;
-  background: #1D9E75;
-  color: #fff;
+  background: var(--accent);
+  color: var(--text);
   border: none;
   border-radius: 20px;
   font-size: 17px;
@@ -167,7 +178,7 @@
   &:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(29, 158, 117, 0.3); }
   &:active:not(:disabled) { transform: translateY(0); }
   &:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
-  &.saved { background: #0F6E56; }
+  &.saved { background: var(--accent); }
 }
 
 @keyframes slide-up {

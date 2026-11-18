@@ -42,28 +42,28 @@
 .prp-header-text h3 {
   font-size: 15px;
   font-weight: 700;
-  color: var(--c-text-1, #fff);
+  color: var(--c-text-1);
   margin: 0 0 4px;
   letter-spacing: -0.01em;
 }
 
 .prp-confidence {
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   font-weight: 600;
   padding: 3px 10px;
   border-radius: var(--radius-full, 999px);
 
   &.high {
     background: rgba(29, 158, 117, 0.12);
-    color: var(--c-green, #1D9E75);
+    color: var(--c-green, var(--accent));
   }
   &.medium {
     background: rgba(251, 191, 36, 0.1);
-    color: var(--c-gold, #fbbf24);
+    color: var(--c-gold);
   }
   &.low {
     background: rgba(230, 57, 70, 0.1);
-    color: var(--c-fire, #E63946);
+    color: var(--c-fire);
   }
 }
 
@@ -84,30 +84,30 @@
 
   .prp-stat-label {
     display: block;
-    font-size: 9px;
+    font-size: var(--font-size-xs, 0.75rem);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--c-text-4, #4a4a4a);
+    color: var(--c-text-4);
     margin-bottom: 4px;
   }
 
   .prp-stat-value {
     font-size: 18px;
     font-weight: 800;
-    color: var(--c-text-1, #fff);
+    color: var(--c-text-1);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
 
     &.gold {
-      color: var(--c-gold, #fbbf24);
+      color: var(--c-gold);
       animation: glowPulse 2s ease-in-out infinite;
     }
   }
 
   &.arrow {
     font-size: 20px;
-    color: var(--c-text-3, #5F5E5A);
+    color: var(--c-text-3, var(--text-subtle));
   }
   &.highlight {
     background: rgba(251, 191, 36, 0.05);
@@ -123,7 +123,7 @@
   gap: 8px;
   margin-bottom: 16px;
   font-size: 12px;
-  color: var(--c-text-2, #9E9C97);
+  color: var(--c-text-2);
   font-weight: 600;
 }
 
@@ -147,8 +147,8 @@
   padding: 0 10px;
 
   span {
-    font-size: 9px;
-    color: var(--c-text-4, #4a4a4a);
+    font-size: var(--font-size-xs, 0.75rem);
+    color: var(--c-text-4);
     font-weight: 600;
     text-transform: uppercase;
   }
@@ -165,8 +165,8 @@
 }
 
 .prp-reg-item {
-  font-size: 11px;
-  color: var(--c-text-3, #5F5E5A);
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--c-text-3, var(--text-subtle));
   font-weight: 600;
 }
 
@@ -181,10 +181,10 @@
 .prp-motivation-text {
   font-size: 13px;
   font-weight: 700;
-  color: var(--c-text-2, #9E9C97);
+  color: var(--c-text-2);
 
   &.urgent {
-    color: var(--c-fire, #E63946);
+    color: var(--c-fire);
     animation: glowPulse 1.5s ease-in-out infinite;
   }
 }

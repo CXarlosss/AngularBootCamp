@@ -42,14 +42,14 @@ import { Mission } from '../../services/mission-engine.service';
   `,
   styles: [`
     .mission-card {
-      background: #1e1e2e;
-      border-radius: 16px;
+      background: var(--surface, #1e1e2e);
+      border-radius: var(--radius-lg, 16px);
       padding: 16px;
-      border: 2px solid #2d2d44;
+      border: 1px solid var(--border);
       transition: all 0.2s;
       margin-bottom: 12px;
     }
-    .mission-card.completed { border-color: #4CAF50; }
+    .mission-card.completed { border-color: var(--accent-text, #059669); }
     .mission-card.claimed { opacity: 0.6; }
     
     .mission-header {
@@ -60,39 +60,39 @@ import { Mission } from '../../services/mission-engine.service';
     }
     .mission-icon { font-size: 28px; }
     .mission-info { flex: 1; }
-    .mission-title { margin: 0; font-size: 15px; color: #fff; }
+    .mission-title { margin: 0; font-size: 15px; color: var(--text); }
     .mission-difficulty {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       padding: 2px 8px;
-      border-radius: 10px;
+      border-radius: var(--radius-full, 9999px);
       font-weight: 600;
     }
-    .diff-1 { background: #2d442d; color: #4CAF50; }
-    .diff-2 { background: #443d2d; color: #FF9800; }
-    .diff-3 { background: #442d2d; color: #f44336; }
+    .diff-1 { background: var(--accent-subtle, rgba(16, 185, 129, 0.12)); color: var(--accent-text, #10B981); }
+    .diff-2 { background: rgba(217, 119, 6, 0.12); color: var(--warning, #d97706); }
+    .diff-3 { background: rgba(185, 28, 28, 0.12); color: var(--danger, #dc2626); }
     
     .xp-reward {
-      background: rgba(255, 193, 7, 0.15);
-      color: #ffc107;
+      background: rgba(251, 191, 36, 0.15);
+      color: #d97706;
       padding: 6px 12px;
-      border-radius: 20px;
+      border-radius: var(--radius-full, 20px);
       font-size: 13px;
       font-weight: 700;
     }
     
-    .mission-desc { color: #aaa; font-size: 13px; margin: 0 0 12px 0; }
+    .mission-desc { color: var(--text-muted, #94a3b8); font-size: 13px; margin: 0 0 12px 0; }
     
     .progress-container {
-      background: #2d2d44;
-      border-radius: 10px;
+      background: var(--surface-2);
+      border-radius: var(--radius-sm, 10px);
       height: 28px;
       position: relative;
       overflow: hidden;
     }
     .progress-bar {
-      background: linear-gradient(90deg, #4CAF50, #8BC34A);
+      background: linear-gradient(90deg, var(--accent, #0F6E56), var(--accent-text, #10B981));
       height: 100%;
-      border-radius: 10px;
+      border-radius: var(--radius-sm, 10px);
       transition: width 0.5s ease;
     }
     .progress-text {
@@ -101,7 +101,7 @@ import { Mission } from '../../services/mission-engine.service';
       transform: translate(-50%, -50%);
       font-size: 12px;
       font-weight: 600;
-      color: #fff;
+      color: var(--text);
       text-shadow: 0 1px 2px rgba(0,0,0,0.5);
     }
     
@@ -124,7 +124,7 @@ import { Mission } from '../../services/mission-engine.service';
       display: block;
       text-align: center;
       margin-top: 12px;
-      color: #4CAF50;
+      color: var(--accent-text, #10B981);
       font-size: 13px;
       font-weight: 600;
     }

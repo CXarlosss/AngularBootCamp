@@ -22,7 +22,10 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
 
       <!-- Info -->
       <div class="client-info">
-        <span class="client-name">{{ client.full_name || client.name }}</span>
+        <div class="client-name-row">
+          <span class="client-name">{{ client.full_name || client.name }}</span>
+          <span class="status-pill" [class]="statusInfo().class">{{ statusInfo().label }}</span>
+        </div>
         <span class="client-sub">{{ client.activeRoutine ?? 'Sin rutina' }}</span>
       </div>
 
@@ -50,6 +53,43 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
     }
     .client-card:hover { background: rgba(255,255,255,0.03); }
 
+    .client-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .client-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-size: var(--font-size-xs, 0.75rem);
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: var(--radius-full, 9999px);
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
+    .status-active,
+    .status-good {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-vibrant);
+    }
+
+    .status-risk {
+      background: rgba(185, 28, 28, 0.15);
+      color: var(--danger-text, #F87171);
+    }
+
+    .status-normal {
+      background: var(--surface-2, rgba(255,255,255,0.06));
+      color: var(--text-subtle);
+    }
+
     .avatar-wrap { position: relative; flex-shrink: 0; }
 
     .avatar {
@@ -58,27 +98,27 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
       background: rgba(255,255,255,0.05);
       display: flex; align-items: center; justify-content: center;
       font-size: 14px; font-weight: 500;
-      color: #888;
+      color: var(--text-subtle);
       border: 0.5px solid rgba(255,255,255,0.1);
     }
     .avatar.active {
-      background: #0d2d1e;
-      color: #1D9E75;
-      border-color: #1D9E75;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-text);
+      border-color: var(--accent-text);
     }
 
     .unread-badge {
       position: absolute;
       top: -3px; right: -3px;
       min-width: 18px; height: 18px;
-      background: #E24B4A;
-      color: #fff;
-      font-size: 10px;
+      background: var(--danger);
+      color: var(--text);
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 500;
       border-radius: 9px;
       display: flex; align-items: center; justify-content: center;
       padding: 0 4px;
-      border: 2px solid #000;
+      border: 2px solid var(--border);
       animation: pop 0.2s ease-out;
     }
 
@@ -92,16 +132,16 @@ import { UnreadMessagesService } from '../../../../messages/unread-messages.serv
       flex: 1;
       display: flex; flex-direction: column; gap: 2px;
     }
-    .client-name { font-size: 14px; font-weight: 500; color: white; }
-    .client-sub  { font-size: 12px; color: #666; }
+    .client-name { font-size: 14px; font-weight: 500; color: var(--text); }
+    .client-sub  { font-size: 12px; color: var(--text-subtle); }
 
     .client-right {
       display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
     }
     .adherence { font-size: 14px; font-weight: 500; }
-    .adherence.high { color: #1D9E75; }
-    .adherence.low  { color: #E24B4A; }
-    .last-active { font-size: 11px; color: #444; }
+    .adherence.high { color: var(--accent-text); }
+    .adherence.low  { color: var(--danger-text, #F87171); }
+    .last-active { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); }
   `]
 })
 export class ClientCardComponent {
@@ -119,5 +159,20 @@ export class ClientCardComponent {
       .join('')
       .toUpperCase()
       .slice(0, 2);
+  });
+
+  statusInfo = computed(() => {
+    const c = this.client;
+    if (c.activeToday) {
+      return { status: 'active', label: 'Activo hoy', class: 'status-active' };
+    }
+    const adh = c.adherence ?? 0;
+    if (adh >= 80) {
+      return { status: 'good', label: 'Buen ritmo', class: 'status-good' };
+    }
+    if (adh < 60) {
+      return { status: 'risk', label: 'En riesgo', class: 'status-risk' };
+    }
+    return { status: 'normal', label: 'Regular', class: 'status-normal' };
   });
 }

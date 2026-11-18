@@ -9,17 +9,19 @@ import { UnreadMessagesService } from '../messages/unread-messages.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { NotificationToastComponent } from '../../core/components/notification-toast/notification-toast.component';
 import { NotificationBellComponent } from '../../core/components/notification-bell/notification-bell.component';
+import { FcIconComponent } from '../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'fc-coach-layout',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterModule, NotificationToastComponent, NotificationBellComponent],
+  imports: [CommonModule, RouterModule, NotificationToastComponent, NotificationBellComponent, FcIconComponent],
   template: `
+    <a href="#coach-main-content" class="skip-link">Saltar al contenido principal</a>
     <app-notification-toast />
     <div class="dash-layout">
       <!-- ── Sidebar ── -->
-      <nav class="sidebar">
+      <nav class="sidebar" aria-label="Navegación del entrenador">
         <div class="sidebar-logo">Fit<span>Coach</span></div>
         
         <!-- Campana de notificaciones en sidebar para coach -->
@@ -28,45 +30,34 @@ import { NotificationBellComponent } from '../../core/components/notification-be
         </div>
 
         <div class="nav-section">
-          <button class="nav-item" 
-            [class.active]="isActive('/coach/dashboard')"
-            (click)="goTo('/coach/dashboard')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-              <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
-            </svg>
-            Dashboard
-          </button>
-          <button class="nav-item" 
-            [class.active]="isActive('/coach/clients')"
-            (click)="goTo('/coach/clients')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-            Clientes
-          </button>
-          <button class="nav-item" 
-            [class.active]="isActive('/coach/routine-builder')"
-            (click)="goTo('/coach/routine-builder')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <path d="M14 2v6h6M12 18v-6M9 15h6"/>
-            </svg>
-            Rutinas
-          </button>
-          <button class="nav-item" 
-            [class.active]="isActive('/coach/inbox')"
-            (click)="goTo('/coach/inbox')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-            Mensajes
+          <a class="nav-item" 
+            routerLink="/coach/dashboard"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: false }">
+            <fc-icon name="layout-dashboard" [size]="20" aria-hidden="true"></fc-icon>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-item" 
+            routerLink="/coach/clients"
+            routerLinkActive="active">
+            <fc-icon name="users" [size]="20" aria-hidden="true"></fc-icon>
+            <span>Clientes</span>
+          </a>
+          <a class="nav-item" 
+            routerLink="/coach/routine-builder"
+            routerLinkActive="active">
+            <fc-icon name="clipboard-list" [size]="20" aria-hidden="true"></fc-icon>
+            <span>Rutinas</span>
+          </a>
+          <a class="nav-item" 
+            routerLink="/coach/inbox"
+            routerLinkActive="active">
+            <fc-icon name="message-square" [size]="20" aria-hidden="true"></fc-icon>
+            <span>Mensajes</span>
             @if (unreadSvc.totalUnread() > 0) {
-              <span class="nav-badge">{{ unreadSvc.totalUnread() }}</span>
+              <span class="nav-badge" [attr.aria-label]="unreadSvc.totalUnread() + ' mensajes no leídos'">{{ unreadSvc.totalUnread() }}</span>
             }
-          </button>
+          </a>
         </div>
 
         <div class="sidebar-bottom">
@@ -81,7 +72,7 @@ import { NotificationBellComponent } from '../../core/components/notification-be
       </nav>
 
       <!-- ── Main content ── -->
-      <main class="dash-main">
+      <main class="dash-main" id="coach-main-content">
         <router-outlet />
       </main>
     </div>

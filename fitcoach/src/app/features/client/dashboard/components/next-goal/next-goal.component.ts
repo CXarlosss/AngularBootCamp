@@ -3,15 +3,19 @@
 import { Component, inject, computed, signal, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RankService } from '../../../../../core/services/rank.service';
+import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-next-goal',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FcIconComponent],
   template: `
-    <div class="ng-card" (click)="onAction.emit()">
+    <button type="button" class="ng-card" (click)="onAction.emit()">
       <div class="ng-header">
-        <span class="ng-label">🎯 PRÓXIMO OBJETIVO</span>
+        <span class="ng-label">
+          <fc-icon name="target" [size]="14" aria-hidden="true"></fc-icon>
+          PRÓXIMO OBJETIVO
+        </span>
         <span class="ng-xp-needed">Faltan {{ xpRemaining() | number }} XP</span>
       </div>
 
@@ -35,14 +39,17 @@ import { RankService } from '../../../../../core/services/rank.service';
           </div>
         </div>
         
-        <div class="ng-arrow">→</div>
+        <fc-icon name="arrow-right" [size]="18" class="ng-arrow" aria-hidden="true"></fc-icon>
       </div>
-    </div>
+    </button>
   `,
   styles: [`
     :host { display: block; }
 
     .ng-card {
+      width: 100%;
+      text-align: left;
+      display: block;
       background: var(--c-surface);
       border: 1px solid var(--c-border);
       border-radius: 24px;
@@ -51,6 +58,13 @@ import { RankService } from '../../../../../core/services/rank.service';
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
       overflow: hidden;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .ng-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .ng-card:hover {
@@ -66,14 +80,14 @@ import { RankService } from '../../../../../core/services/rank.service';
     }
 
     .ng-label {
-      font-size: 10px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 800;
       color: var(--c-text-4);
       letter-spacing: 1.5px;
     }
 
     .ng-xp-needed {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
       color: var(--c-green);
     }
@@ -157,7 +171,7 @@ import { RankService } from '../../../../../core/services/rank.service';
     }
 
     .ng-pct {
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
       color: var(--c-text-2);
       min-width: 30px;

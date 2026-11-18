@@ -7,7 +7,7 @@
   position: relative;
   overflow: hidden;
   backdrop-filter: blur(10px);
-  color: #fff;
+  color: var(--text);
   font-family: 'Inter', system-ui, sans-serif;
   animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -31,7 +31,7 @@
 
 .sparkline-path {
   fill: none;
-  stroke: #1D9E75;
+  stroke: var(--accent-vibrant);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;

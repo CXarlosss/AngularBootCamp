@@ -105,36 +105,36 @@ type Tab = 'summary' | 'progress' | 'photos' | 'history' | 'identity';
     </div>
   `,
   styles: [`
-    .detail-screen { min-height: 100vh; background: #080a0f; color: white; padding-bottom: 40px; }
+    .detail-screen { min-height: 100vh; background: var(--bg); color: white; padding-bottom: 40px; }
 
     /* Topbar */
     .topbar { display: flex; align-items: center; padding: 16px; gap: 12px; position: sticky; top: 0; background: rgba(8,10,15,0.8); backdrop-filter: blur(10px); z-index: 10; }
     .back-btn { background: none; border: none; color: #888; cursor: pointer; padding: 4px; }
-    .avatar { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #1D9E75, #158062); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: white; }
+    .avatar { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), #158062); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: white; }
     .client-info { flex: 1; }
     .client-info h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
     .sub { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #666; margin-top: 2px; }
     .dot-sep { opacity: 0.3; }
-    .badge { padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); font-weight: 600; font-size: 10px; text-transform: uppercase; }
-    .badge.active { background: rgba(29, 158, 117, 0.1); color: #1D9E75; }
+    .badge { padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); font-weight: 600; font-size: var(--font-size-xs, 0.75rem); text-transform: uppercase; }
+    .badge.active { background: rgba(29, 158, 117, 0.1); color: var(--accent-vibrant); }
 
     .actions { display: flex; gap: 8px; }
     .icon-btn { background: rgba(255,255,255,0.05); border: none; color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
-    .chat-btn:hover { background: rgba(29, 158, 117, 0.2); color: #1D9E75; }
+    .chat-btn:hover { background: rgba(29, 158, 117, 0.2); color: var(--accent-vibrant); }
 
     /* Tabs */
     .tab-row { display: flex; padding: 4px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); overflow-x: auto; scrollbar-width: none; }
     .tab-row::-webkit-scrollbar { display: none; }
     .tab { background: none; border: none; color: #555; padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; position: relative; white-space: nowrap; transition: 0.2s; }
-    .tab.active { color: #1D9E75; }
-    .tab.active::after { content: ''; position: absolute; bottom: 0; left: 16px; right: 16px; height: 3px; background: #1D9E75; border-radius: 3px 3px 0 0; }
+    .tab.active { color: var(--accent-vibrant); }
+    .tab.active::after { content: ''; position: absolute; bottom: 0; left: 16px; right: 16px; height: 3px; background: var(--accent); border-radius: 3px 3px 0 0; }
 
     /* Content */
     .tab-content { min-height: 300px; position: relative; }
     .tab-content.loading { opacity: 0.5; }
     
     .loader-wrap { position: absolute; top: 100px; left: 0; right: 0; display: flex; justify-content: center; }
-    .loader { width: 30px; height: 30px; border: 3px solid rgba(255,255,255,0.1); border-top-color: #1D9E75; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .loader { width: 30px; height: 30px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--accent-vibrant); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .placeholder-view { padding: 80px 40px; text-align: center; color: #444; display: flex; flex-direction: column; align-items: center; gap: 16px; }

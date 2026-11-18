@@ -10,6 +10,7 @@ import { ToastContainerComponent } from '../../shared/components/toast-container
 import { UnlockCelebrationComponent } from '../../shared/components/unlock-celebration/unlock-celebration.component';
 import { RankChangeDetectorService } from '../../core/services/rank-change-detector.service';
 import { FcButtonDirective } from '../../shared/components/button/fc-button.directive';
+import { FcIconComponent } from '../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'fc-client-layout',
@@ -21,9 +22,11 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
     NotificationToastComponent,
     ToastContainerComponent,
     UnlockCelebrationComponent,
-    FcButtonDirective
+    FcButtonDirective,
+    FcIconComponent
   ],
   template: `
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
     <div class="app-layout">
       <!-- Capas de feedback (Z-Index alto pero no bloqueantes) -->
       <app-notification-toast />
@@ -36,27 +39,27 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
           <div class="sidebar-logo">Fit<span>Coach</span></div>
         </div>
 
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Navegación principal">
           <a routerLink="/client/dashboard" routerLinkActive="active" class="sidebar-link">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <fc-icon name="home" [size]="20" aria-hidden="true"></fc-icon>
             <span>Inicio</span>
           </a>
 
           <a routerLink="/client/workout" routerLinkActive="active" class="sidebar-link">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 5v14M18 5v14M2 9h4M18 9h4M2 15h4M18 15h4"/></svg>
+            <fc-icon name="dumbbell" [size]="20" aria-hidden="true"></fc-icon>
             <span>Entreno</span>
           </a>
 
           <a routerLink="/client/progress" routerLinkActive="active" class="sidebar-link">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            <fc-icon name="trending-up" [size]="20" aria-hidden="true"></fc-icon>
             <span>Progreso</span>
           </a>
 
           <a routerLink="/client/chat" routerLinkActive="active" class="sidebar-link">
             <div class="icon-wrap">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <fc-icon name="message-square" [size]="20" aria-hidden="true"></fc-icon>
               @if (unreadSvc.totalUnread() > 0) {
-                <span class="unread-badge">{{ unreadSvc.totalUnread() }}</span>
+                <span class="unread-badge" [attr.aria-label]="unreadSvc.totalUnread() + ' mensajes no leídos'">{{ unreadSvc.totalUnread() }}</span>
               }
             </div>
             <span>Chat</span>
@@ -64,9 +67,9 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
 
           <a routerLink="/client/profile" routerLinkActive="active" class="sidebar-link">
             <div class="icon-wrap">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <fc-icon name="user" [size]="20" aria-hidden="true"></fc-icon>
               @if (!profileSvc.profile()?.profile_completed) {
-                <span class="nav-badge-dot"></span>
+                <span class="nav-badge-dot" aria-label="Perfil incompleto"></span>
               }
             </div>
             <span>Perfil</span>
@@ -87,19 +90,19 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
       </aside>
 
       <!-- Área central (Lienzo) -->
-      <main class="content-area">
+      <main class="content-area" id="main-content">
         <router-outlet></router-outlet>
       </main>
 
       <!-- Bottom Nav (Móvil <768px) -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Navegación móvil">
         <a 
           fcButton variant="nav" 
           routerLink="/client/dashboard"
           routerLinkActive="active"
           (click)="triggerHapticFeedback()"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <fc-icon name="home" [size]="20" aria-hidden="true"></fc-icon>
           <span>Inicio</span>
         </a>
 
@@ -109,7 +112,7 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
           routerLinkActive="active"
           (click)="triggerHapticFeedback()"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 5v14M18 5v14M2 9h4M18 9h4M2 15h4M18 15h4"/></svg>
+          <fc-icon name="dumbbell" [size]="20" aria-hidden="true"></fc-icon>
           <span>Entreno</span>
         </a>
 
@@ -119,7 +122,7 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
           routerLinkActive="active"
           (click)="triggerHapticFeedback()"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <fc-icon name="trending-up" [size]="20" aria-hidden="true"></fc-icon>
           <span>Progreso</span>
         </a>
 
@@ -130,9 +133,9 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
           (click)="triggerHapticFeedback()"
         >
           <div class="icon-wrap">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <fc-icon name="message-square" [size]="20" aria-hidden="true"></fc-icon>
             @if (unreadSvc.totalUnread() > 0) {
-              <span class="unread-badge">{{ unreadSvc.totalUnread() }}</span>
+              <span class="unread-badge" [attr.aria-label]="unreadSvc.totalUnread() + ' mensajes no leídos'">{{ unreadSvc.totalUnread() }}</span>
             }
           </div>
           <span>Chat</span>
@@ -145,9 +148,9 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
           (click)="triggerHapticFeedback()"
         >
           <div class="icon-wrap">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <fc-icon name="user" [size]="20" aria-hidden="true"></fc-icon>
             @if (!profileSvc.profile()?.profile_completed) {
-              <span class="nav-badge-dot"></span>
+              <span class="nav-badge-dot" aria-label="Perfil incompleto"></span>
             }
           </div>
           <span>Perfil</span>
@@ -197,10 +200,10 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--text);
     }
     .sidebar-logo span {
-      color: var(--c-accent-emerald, #10B981);
+      color: var(--c-accent-emerald);
     }
 
     .sidebar-nav {
@@ -216,7 +219,7 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
       gap: 12px;
       padding: 10px 14px;
       border-radius: 12px;
-      color: var(--c-text-3, #94a3b8);
+      color: var(--c-text-3);
       font-size: 14px;
       font-weight: 500;
       text-decoration: none;
@@ -225,17 +228,24 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
 
     .sidebar-link:hover {
       background: var(--c-glass-card-hover, rgba(255, 255, 255, 0.05));
-      color: #ffffff;
+      color: var(--text);
+    }
+
+    .sidebar-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
     }
 
     .sidebar-link.active {
       background: rgba(16, 185, 129, 0.12);
-      color: var(--c-accent-emerald, #10B981);
+      color: var(--c-accent-emerald);
       font-weight: 600;
     }
 
-    .sidebar-link.active svg {
-      stroke: var(--c-accent-emerald, #10B981);
+    .sidebar-link.active svg,
+    .sidebar-link.active fc-icon {
+      stroke: var(--c-accent-emerald);
+      color: var(--c-accent-emerald);
     }
 
     .sidebar-footer {
@@ -255,8 +265,8 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--c-accent-emerald, #10B981);
-      color: #080a0f;
+      background: var(--c-accent-emerald);
+      color: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -272,15 +282,15 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
     .sidebar-user-name {
       font-size: 13px;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .sidebar-user-role {
-      font-size: 11px;
-      color: var(--c-text-3, #94a3b8);
+      font-size: var(--font-size-xs, 0.75rem);
+      color: var(--c-text-3);
     }
 
     /* Área central (Lienzo) */
@@ -317,9 +327,9 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
     .unread-badge {
       position: absolute;
       top: -6px; right: -8px;
-      background: #E24B4A;
+      background: var(--danger);
       color: white;
-      font-size: 9px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 600;
       min-width: 16px; height: 16px;
       border-radius: 8px;
@@ -332,7 +342,7 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
       position: absolute;
       top: -2px; right: -2px;
       width: 8px; height: 8px;
-      background: var(--c-accent-emerald, #10B981);
+      background: var(--c-accent-emerald);
       border-radius: 50%;
       box-shadow: 0 0 0 2px var(--c-bg-base);
     }
@@ -350,9 +360,11 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
       }
       
       .content-area > * {
-        max-width: 860px;
+        max-width: 1040px;
         width: 100%;
         margin: 0 auto;
+        padding-left: var(--space-4, 16px);
+        padding-right: var(--space-4, 16px);
       }
     }
   `]

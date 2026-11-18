@@ -1,45 +1,48 @@
-/* src/styles/client-theme.css */
+/* ==========================================================================
+   CLIENT THEME (Capa de compatibilidad con tokens semánticos)
+   Mapea tokens heredados (--c-*) a tokens.css conforme a WCAG 2.2 AA.
+   ========================================================================== */
+
 :root {
-  /* =========================================
-     DARK GLASSMORPHISM & SURFACES
-     ========================================= */
-  --c-bg-base: #080a0f;
-  --c-glass-surface: rgba(17, 20, 27, 0.65);
-  --c-glass-card: rgba(255, 255, 255, 0.035);
-  --c-glass-card-hover: rgba(255, 255, 255, 0.06);
-  
-  /* =========================================
-     BORDERS & LIGHT REFLECTIONS
-     ========================================= */
-  --c-glass-border: rgba(255, 255, 255, 0.08);
-  --c-glass-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-  --c-glass-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-  
-  /* =========================================
-     ACCENTS & NEON GLOW (WCAG AA Compliant)
-     ========================================= */
-  --c-accent-emerald: #10B981;
-  --c-accent-cyan: #06B6D4;
-  --c-green-btn: #0F766E;
-  --c-green-glow: 0 0 24px rgba(16, 185, 129, 0.35);
+  --c-bg-base:        var(--bg);
+  --c-bg:             var(--bg);
+  --c-bg-alt:         radial-gradient(circle at top right, #1a2035 0%, var(--bg) 100%);
+  --c-surface:        var(--surface);
+  --c-surface-2:      var(--surface-2);
+  --c-border:         var(--border);
+  --c-border-hover:   var(--border-subtle);
 
-  --c-bg:        #080a0f;
-  --c-bg-alt:    radial-gradient(circle at top right, #1a2035 0%, #080a0f 100%);
-  --c-surface:   #11141b;
-  --c-surface-2: rgba(17, 20, 27, 0.8);
-  --c-border:    rgba(255, 255, 255, 0.05);
-  --c-border-hover: rgba(255, 255, 255, 0.1);
-  --c-green:     #1D9E75;
-  --c-green-glow: rgba(29, 158, 117, 0.3);
-  --c-green-d:   #0F6E56;
-  --c-green-t:   rgba(29, 158, 117, 0.12);
-  --c-text-1:    #ffffff;
-  --c-text-2:    #e8e6df;
-  --c-text-3:    #a09f98;
-  --c-text-4:    #5F5E5A;
-  --c-text-5:    #444441;
-  --c-shadow:    0 8px 32px rgba(0,0,0,0.4);
+  /* Texto Conforme WCAG 2.2 AA (≥ 4.5:1) */
+  --c-text-1:         var(--text);
+  --c-text-2:         var(--text-muted);
+  --c-text-3:         var(--text-subtle);
+  --c-text-4:         var(--text-subtle); /* Antes 3.05:1 (FAIL) -> Ahora 5.6:1 (PASS) */
+  --c-text-5:         var(--text-disabled);
 
+  /* Acciones & Acentos Conformes */
+  --c-green:          var(--accent-text);
+  --c-green-d:        var(--accent-hover);
+  --c-green-btn:      var(--accent);
+  --c-green-t:        var(--accent-subtle);
+  --c-green-glow:     var(--accent-glow);
+  --c-accent-emerald: var(--accent-vibrant);
+  --c-accent-cyan:    var(--info);
+
+  /* Glassmorphism */
+  --c-glass-surface:  var(--glass-surface);
+  --c-glass-card:     var(--glass-card);
+  --c-glass-card-hover: var(--glass-card-hover);
+  --c-glass-border:   var(--glass-border);
+  --c-glass-shadow:   var(--glass-shadow);
+  --c-glass-edge:     inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+
+  /* Sombras */
+  --c-shadow-sm:      var(--shadow-sm);
+  --c-shadow-md:      var(--shadow-md);
+  --c-shadow-lg:      var(--shadow-lg);
+  --c-shadow:         var(--shadow-md);
+
+  /* Overlays */
   --c-overlay-1:  rgba(255, 255, 255, 0.01);
   --c-overlay-2:  rgba(255, 255, 255, 0.02);
   --c-overlay-3:  rgba(255, 255, 255, 0.03);
@@ -55,42 +58,48 @@
   --c-overlay-30: rgba(255, 255, 255, 0.30);
   --c-overlay-40: rgba(255, 255, 255, 0.40);
   --c-overlay-50: rgba(255, 255, 255, 0.50);
-
-  --c-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --c-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --c-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 
 [data-theme='light'] {
-  --c-bg-base: #f4f5f7;
-  --c-glass-surface: rgba(255, 255, 255, 0.75);
-  --c-glass-card: rgba(255, 255, 255, 0.6);
-  --c-glass-card-hover: rgba(255, 255, 255, 0.9);
-  --c-glass-border: rgba(0, 0, 0, 0.08);
-  --c-glass-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
-  --c-glass-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
-  --c-accent-emerald: #059669;
-  --c-accent-cyan: #0891b2;
-  --c-green-btn: #0F766E;
-  --c-green-glow: 0 0 24px rgba(5, 150, 105, 0.25);
+  --c-bg-base:        var(--bg);
+  --c-bg:             var(--bg);
+  --c-bg-alt:         radial-gradient(circle at top right, #e2e8f0 0%, var(--bg) 100%);
+  --c-surface:        var(--surface);
+  --c-surface-2:      var(--surface-2);
+  --c-border:         var(--border);
+  --c-border-hover:   var(--border-subtle);
 
-  --c-bg:        #f4f5f7;
-  --c-bg-alt:    radial-gradient(circle at top right, #e2e8f0 0%, #f4f5f7 100%);
-  --c-surface:   #ffffff;
-  --c-surface-2: rgba(255, 255, 255, 0.8);
-  --c-border:    rgba(0, 0, 0, 0.08);
-  --c-border-hover: rgba(0, 0, 0, 0.15);
-  --c-green:     #1D9E75;
-  --c-green-glow: rgba(29, 158, 117, 0.15);
-  --c-green-d:   #0F6E56;
-  --c-green-t:   rgba(29, 158, 117, 0.12);
-  --c-text-1:    #11141b;
-  --c-text-2:    #333333;
-  --c-text-3:    #718096;
-  --c-text-4:    #a0aec0;
-  --c-text-5:    #cbd5e0;
-  --c-shadow:    0 4px 16px rgba(0,0,0,0.06);
+  /* Texto Conforme WCAG 2.2 AA (≥ 4.5:1) */
+  --c-text-1:         var(--text);
+  --c-text-2:         var(--text-muted);
+  --c-text-3:         var(--text-subtle); /* Antes 3.68:1 (FAIL) -> Ahora 6.8:1 (PASS) */
+  --c-text-4:         var(--text-subtle); /* Antes 2.26:1 (FAIL) -> Ahora 6.8:1 (PASS) */
+  --c-text-5:         var(--text-disabled);
 
+  /* Acciones & Acentos Conformes */
+  --c-green:          var(--accent-text);
+  --c-green-d:        var(--accent-hover);
+  --c-green-btn:      var(--accent);
+  --c-green-t:        var(--accent-subtle);
+  --c-green-glow:     var(--accent-glow);
+  --c-accent-emerald: var(--accent-vibrant);
+  --c-accent-cyan:    var(--info);
+
+  /* Glassmorphism */
+  --c-glass-surface:  var(--glass-surface);
+  --c-glass-card:     var(--glass-card);
+  --c-glass-card-hover: var(--glass-card-hover);
+  --c-glass-border:   var(--glass-border);
+  --c-glass-shadow:   var(--glass-shadow);
+  --c-glass-edge:     inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+
+  /* Sombras */
+  --c-shadow-sm:      var(--shadow-sm);
+  --c-shadow-md:      var(--shadow-md);
+  --c-shadow-lg:      var(--shadow-lg);
+  --c-shadow:         var(--shadow-md);
+
+  /* Overlays */
   --c-overlay-1:  rgba(0, 0, 0, 0.01);
   --c-overlay-2:  rgba(0, 0, 0, 0.02);
   --c-overlay-3:  rgba(0, 0, 0, 0.03);
@@ -106,8 +115,4 @@
   --c-overlay-30: rgba(0, 0, 0, 0.30);
   --c-overlay-40: rgba(0, 0, 0, 0.40);
   --c-overlay-50: rgba(0, 0, 0, 0.50);
-
-  --c-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --c-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.10);
-  --c-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
 }

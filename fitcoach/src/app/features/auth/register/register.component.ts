@@ -45,21 +45,21 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
             <h2 class="form-title">Crea tu cuenta</h2>
             <p class="form-sub">Código de acceso: <strong>{{ code() }}</strong></p>
 
-            <label class="field-label">Nombre completo</label>
-            <input class="field-input" type="text"
+            <label class="field-label" for="reg-form-name">Nombre completo</label>
+            <input id="reg-form-name" class="field-input" type="text"
               [(ngModel)]="name"
               placeholder="Tu nombre"
               autocomplete="name" />
 
-            <label class="field-label">Email</label>
-            <input class="field-input" type="email"
+            <label class="field-label" for="reg-form-email">Email</label>
+            <input id="reg-form-email" class="field-input" type="email"
               [(ngModel)]="email"
               [readonly]="!!prefillEmail()"
               placeholder="tu@email.com"
               autocomplete="email" />
 
-            <label class="field-label">Contraseña</label>
-            <input class="field-input" type="password"
+            <label class="field-label" for="reg-form-pwd">Contraseña</label>
+            <input id="reg-form-pwd" class="field-input" type="password"
               [(ngModel)]="password"
               placeholder="Mínimo 8 caracteres"
               autocomplete="new-password" />

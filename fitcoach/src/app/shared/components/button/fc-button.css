@@ -3,19 +3,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--space-1-5, 6px);
   border: none;
   background: transparent;
   color: inherit;
   font-family: inherit;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium, 500);
   text-decoration: none;
   cursor: pointer;
   box-sizing: border-box;
-  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), 
-              background-color 150ms ease, 
-              box-shadow 150ms ease,
-              color 150ms ease;
+  transition: transform var(--duration-fast, 150ms) var(--ease-spring, cubic-bezier(0.2, 0.8, 0.2, 1)), 
+              background-color var(--duration-fast, 150ms) ease, 
+              box-shadow var(--duration-fast, 150ms) ease,
+              color var(--duration-fast, 150ms) ease;
   letter-spacing: -0.01em;
 }
 
@@ -23,33 +23,72 @@
 .fc-btn:disabled,
 .fc-btn[aria-disabled="true"],
 .fc-btn[disabled] {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
   pointer-events: none;
   transform: none !important;
 }
 
-/* --- TAMAÑOS --- */
+/* --- TAMAÑOS (Touch targets conformes: sm ≥ 44px, md = 50px) --- */
 .fc-btn-md {
-  height: 50px;
-  padding: 0 16px;
-  border-radius: 12px;
-  font-size: 15px;
+  min-height: 50px;
+  padding: 0 var(--space-4, 16px);
+  border-radius: var(--radius-md, 12px);
+  font-size: var(--font-size-md, 1rem);
 }
 
 .fc-btn-sm {
-  height: 44px;
-  padding: 0 14px;
-  border-radius: 10px;
-  font-size: 13px;
+  min-height: 44px;
+  padding: 0 var(--space-3, 12px);
+  border-radius: var(--radius-sm, 8px);
+  font-size: var(--font-size-sm, 0.8125rem);
   line-height: 44px;
 }
 
 .fc-btn-icon {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   padding: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-md, 12px);
+}
+
+.fc-btn-workout {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 var(--space-4, 16px);
+  border-radius: var(--radius-md, 12px);
+  font-size: var(--font-size-md, 1rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.fc-btn-loading {
+  position: relative;
+  pointer-events: none;
+  cursor: wait;
+  color: transparent !important;
+}
+
+.fc-btn-loading::after {
+  content: '';
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  top: calc(50% - 0.625rem);
+  left: calc(50% - 0.625rem);
+  border: 2px solid var(--accent-contrast);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: fc-spin 0.6s linear infinite;
+}
+
+.fc-btn-secondary.fc-btn-loading::after,
+.fc-btn-ghost.fc-btn-loading::after {
+  border-color: var(--text);
+  border-right-color: transparent;
+}
+
+@keyframes fc-spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Utilidad para expandir */
@@ -59,7 +98,9 @@
 
 /* --- MICRO-INTERACCIONES Y FEEDBACK TÁCTIL --- */
 .fc-btn-primary, 
+.fc-btn-secondary,
 .fc-btn-ghost, 
+.fc-btn-danger,
 .fc-btn-nav,
 .fc-btn {
   cursor: pointer;
@@ -67,7 +108,9 @@
 
 /* Hundimiento táctil físico */
 .fc-btn-primary:active:not(:disabled), 
+.fc-btn-secondary:active:not(:disabled),
 .fc-btn-ghost:active:not(:disabled), 
+.fc-btn-danger:active:not(:disabled),
 .fc-btn-nav:active:not(:disabled),
 .fc-btn:active:not(:disabled) {
   transform: scale(0.96);
@@ -75,79 +118,123 @@
 
 /* Accesibilidad teclado */
 .fc-btn-primary:focus-visible, 
+.fc-btn-secondary:focus-visible,
 .fc-btn-ghost:focus-visible, 
+.fc-btn-danger:focus-visible,
 .fc-btn-nav:focus-visible,
 .fc-btn:focus-visible {
-  outline: 2px solid var(--c-accent-emerald);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 /* --- VARIANTES --- */
 .fc-btn-primary {
-  background-color: var(--c-green-btn);
-  color: white;
-  border: none;
-  box-shadow: var(--c-glass-edge);
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+  font-weight: var(--font-weight-semibold, 600);
 }
 
 .fc-btn-primary:hover:not(:disabled) {
-  background-color: #0d6e66;
-  box-shadow: var(--c-green-glow), var(--c-glass-edge);
+  background-color: var(--accent-hover);
+  box-shadow: var(--accent-glow), var(--shadow-sm);
+}
+
+.fc-btn-secondary {
+  background-color: var(--surface-2, var(--surface-2));
+  color: var(--text);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.fc-btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
 }
 
 .fc-btn-ghost {
-  border: 1px solid var(--c-glass-border, rgba(255, 255, 255, 0.08));
-  color: var(--c-text-3, #888780);
-  background: var(--c-glass-card, transparent);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  color: var(--text-muted);
+  background: var(--glass-card, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .fc-btn-ghost:hover:not(:disabled) {
-  background: var(--c-glass-card-hover, rgba(255, 255, 255, 0.04));
-  color: var(--c-text-1, #ffffff);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: var(--glass-card-hover, rgba(255, 255, 255, 0.04));
+  color: var(--text);
+  border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
+}
+
+.fc-btn-danger {
+  background-color: var(--danger);
+  color: var(--danger-contrast);
+  border: 1px solid transparent;
+}
+
+.fc-btn-danger:hover:not(:disabled) {
+  background-color: var(--danger-hover);
 }
 
 .fc-btn-nav {
+  position: relative;
   flex-direction: column;
   flex: 1;
-  color: var(--c-text-3, #94a3b8);
-  font-size: 11px;
-  font-weight: 600;
+  color: var(--text-subtle);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
   height: auto;
-  border-radius: 8px;
+  min-height: 48px;
+  border-radius: var(--radius-sm, 8px);
   width: auto;
-  padding: 6px 4px;
+  padding: var(--space-1-5, 6px) var(--space-1, 4px) var(--space-2, 8px);
+}
+
+.fc-btn-nav::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 0;
+  height: 3px;
+  background-color: var(--accent-vibrant);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-fast, 150ms) var(--ease-spring);
 }
 
 .fc-btn-nav:hover:not(:disabled) {
-  color: var(--c-text-1, #ffffff);
+  color: var(--text);
 }
 
 .fc-btn-nav.active {
-  color: var(--c-accent-emerald, #10B981);
+  color: var(--accent-vibrant);
+  font-weight: var(--font-weight-semibold, 600);
 }
 
-.fc-btn-nav svg {
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+.fc-btn-nav.active::after {
+  width: 18px;
 }
 
-.fc-btn-nav.active svg {
+.fc-btn-nav svg,
+.fc-btn-nav fc-icon {
+  transition: transform var(--duration-fast, 150ms) var(--ease-spring);
+}
+
+.fc-btn-nav.active svg,
+.fc-btn-nav.active fc-icon {
   transform: translateY(-2px);
-  stroke: var(--c-accent-emerald, #10B981);
+  color: var(--accent-vibrant);
 }
 
 .fc-btn-nav span {
-  transition: color 0.2s;
-  margin-top: 4px;
+  transition: color var(--duration-fast, 150ms);
+  margin-top: var(--space-1, 4px);
 }
 
 .fc-btn-nav.active span {
-  color: var(--c-accent-emerald, #10B981);
+  color: var(--accent-vibrant);
 }
 
 /* --- MODIFICADORES --- */
 .fc-btn-elevated {
-  box-shadow: var(--c-green-glow), 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--accent-glow), var(--shadow-md);
 }

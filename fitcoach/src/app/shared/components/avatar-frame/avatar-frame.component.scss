@@ -75,7 +75,7 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 3px solid #1D9E75;
+    border: 3px solid var(--accent);
     box-shadow: 0 0 12px rgba(29,158,117,0.5),
                 0 0 24px rgba(29,158,117,0.2);
     z-index: 1;
@@ -180,7 +180,7 @@
   position: absolute;
   bottom: -2px;
   left: -2px;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   z-index: 5;
   line-height: 1;
 }
@@ -189,7 +189,7 @@
   position: absolute;
   bottom: -2px;
   right: -2px;
-  font-size: 11px;
+  font-size: var(--font-size-xs, 0.75rem);
   z-index: 5;
   line-height: 1;
   background: var(--color-background-primary);

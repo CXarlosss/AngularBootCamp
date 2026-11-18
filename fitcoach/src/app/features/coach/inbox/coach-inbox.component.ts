@@ -26,7 +26,8 @@ import { ChatWindowComponent } from '../../shared/chat/chat-window.component';
         </div>
 
         @for (conv of store.conversations(); track conv.partnerId) {
-          <div
+          <button
+            type="button"
             class="conv-item"
             [class.active]="selected()?.partnerId === conv.partnerId"
             (click)="select(conv)"
@@ -46,7 +47,7 @@ import { ChatWindowComponent } from '../../shared/chat/chat-window.component';
                 }
               </div>
             </div>
-          </div>
+          </button>
         }
 
         @if (store.conversations().length === 0) {

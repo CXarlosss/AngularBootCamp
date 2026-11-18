@@ -32,15 +32,15 @@ import { SyncQueueService } from '../../../core/services/sync-queue.service';
       align-items: center;
       gap: 8px;
     }
-    .offline-banner { background: #ff9800; color: #fff; }
-    .syncing-banner { background: #2196F3; color: #fff; }
+    .offline-banner { background: #ff9800; color: var(--text); }
+    .syncing-banner { background: #2196F3; color: var(--text); }
     
     .spinner {
       width: 16px;
       height: 16px;
       border: 2px solid rgba(255, 255, 255, 0.3);
       border-radius: 50%;
-      border-top-color: #fff;
+      border-top-color: var(--text);
       animation: spin 1s linear infinite;
     }
 

@@ -58,18 +58,19 @@ import { ProgressChartComponent } from '../../../../../shared/components/progres
     h2, h3 { margin: 0; font-size: 18px; font-weight: 700; color: white; }
     
     .chart-controls { display: flex; gap: 12px; align-items: center; }
-    .select-ex { background: #1a1a1a; color: white; border: 1px solid #333; padding: 8px 12px; border-radius: 10px; font-size: 13px; outline: none; }
+    .select-ex { background: #1a1a1a; color: white; border: 1px solid #333; padding: 8px 12px; border-radius: 10px; font-size: 13px; }
+    .select-ex:focus-visible { outline: 2px solid var(--accent); }
 
     .metric-tabs { display: flex; background: rgba(255,255,255,0.05); padding: 3px; border-radius: 8px; }
     .metric-tabs button { background: none; border: none; color: #888; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .metric-tabs button.active { background: #1D9E75; color: white; }
+    .metric-tabs button.active { background: var(--accent); color: white; }
 
     .chart-height { height: 300px; width: 100%; position: relative; }
     
     .records-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
     .record-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px; background: rgba(255,255,255,0.01); border-radius: 8px; font-size: 14px; }
     .date { color: #888; flex: 1; }
-    .val { font-weight: 700; color: #1D9E75; }
+    .val { font-weight: 700; color: var(--accent-vibrant); }
 
     .empty-msg { color: #666; font-style: italic; margin-top: 40px; }
     .text-center { text-align: center; }

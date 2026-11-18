@@ -1,5 +1,5 @@
 import {
-  Component, input, effect,
+  Component, input, effect, computed,
   ElementRef, ViewChild,
   ChangeDetectionStrategy, AfterViewInit, OnDestroy,
   NgZone, inject, signal
@@ -9,19 +9,45 @@ import { ChartThemeService } from '../../../core/services/chart-theme.service';
 
 declare const Chart: any;
 
+interface ChartTableRow {
+  date: string;
+  formattedDate: string;
+  value: number;
+  reps: number | null;
+}
+
 @Component({
   selector: 'fc-progress-chart',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="chart-premium-wrap">
-      <canvas #chartCanvas></canvas>
+    <div class="chart-premium-wrap" role="img" [attr.aria-label]="accessibleLabel()">
+      <canvas #chartCanvas aria-hidden="true"></canvas>
       @if (prValue() > 0) {
-        <div class="chart-pr-badge">
+        <div class="chart-pr-badge" aria-hidden="true">
           <span class="pr-dot"></span>
           <span>PR: {{ prValue() }}kg</span>
         </div>
       }
+      <table class="sr-only">
+        <caption>Historial de {{ exercise()?.name || 'ejercicio' }} - {{ metricLabel() }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">{{ metricLabel() }} (kg)</th>
+            <th scope="col">Repeticiones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of tableRows(); track row.date) {
+            <tr>
+              <td>{{ row.formattedDate }}</td>
+              <td>{{ row.value }}</td>
+              <td>{{ row.reps ?? '-' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
     </div>
   `,
   styles: [`
@@ -43,9 +69,9 @@ declare const Chart: any;
       background: var(--pr-badge-bg, rgba(251,191,36,0.1));
       border: 1px solid var(--pr-badge-border, rgba(251,191,36,0.2));
       border-radius: 20px;
-      font-size: 11px;
+      font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
-      color: var(--pr-badge-color, #fbbf24);
+      color: var(--pr-badge-color);
       backdrop-filter: blur(8px);
       animation: prBadgeEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       animation-delay: 0.8s;
@@ -64,6 +90,13 @@ declare const Chart: any;
       background: currentColor;
       box-shadow: 0 0 6px currentColor;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chart-pr-badge {
+        animation: none;
+        opacity: 1;
+      }
+    }
   `]
 })
 export class ProgressChartComponent implements AfterViewInit, OnDestroy {
@@ -75,6 +108,48 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
   private chart: any = null;
   private themeSvc = inject(ChartThemeService);
   prValue = signal(0);
+
+  metricLabel = computed(() => {
+    const map: Record<string, string> = {
+      maxWeight: 'Carga máxima',
+      estimated1RM: '1RM Estimado',
+      totalVol: 'Volumen total'
+    };
+    return map[this.metric()] || 'Progreso';
+  });
+
+  tableRows = computed<ChartTableRow[]>(() => {
+    const ex = this.exercise();
+    if (!ex) return [];
+    const history = (ex as any).dataPoints || (ex as any).history || [];
+    return [...history]
+      .sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .map((entry: any) => {
+        const d = new Date(entry.date);
+        const formattedDate = !isNaN(d.getTime())
+          ? d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
+          : String(entry.date);
+        let val = 0;
+        if (this.metric() === 'maxWeight') val = entry.maxWeight ?? entry.weight ?? 0;
+        else if (this.metric() === 'totalVol') val = entry.totalVol ?? 0;
+        else val = entry.estimated1RM ?? entry.maxWeight ?? entry.weight ?? 0;
+        return {
+          date: String(entry.date),
+          formattedDate,
+          value: val,
+          reps: entry.reps ?? null
+        };
+      });
+  });
+
+  accessibleLabel = computed(() => {
+    const ex = this.exercise();
+    const name = ex?.name || 'ejercicio';
+    const label = this.metricLabel();
+    const pr = this.prValue();
+    const count = this.tableRows().length;
+    return `Gráfico de ${label} para ${name}. ${count} registros históricos.${pr > 0 ? ` Mejor marca personal (PR): ${pr} kilogramos.` : ''}`;
+  });
 
   constructor(private ngZone: NgZone) {
     effect(() => {
@@ -118,7 +193,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
         data: {
           labels: data.labels,
           datasets: [{
-            label: this._metricLabel(),
+            label: this.metricLabel(),
             data: data.values,
             borderColor: tokens.lineColor,
             borderWidth: tokens.lineWidth,
@@ -233,7 +308,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
               beginAtZero: false
             }
           },
-          animation: {
+          animation: (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) ? false : {
             duration: 800,
             easing: 'easeOutQuart'
           }
@@ -249,7 +324,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
 
     this.chart.data.labels = data.labels;
     this.chart.data.datasets[0].data = data.values;
-    this.chart.data.datasets[0].label = this._metricLabel();
+    this.chart.data.datasets[0].label = this.metricLabel();
 
     // Actualizar anotación PR
     if (this.chart.options.plugins.annotation) {
@@ -275,7 +350,8 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
       } : {};
     }
 
-    this.chart.update('active');
+    const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    this.chart.update(prefersReducedMotion ? 'none' : 'active');
   }
 
   private _applyTheme() {
@@ -320,14 +396,5 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
   private _calculatePR(data: any): number {
     if (!data.values.length) return 0;
     return Math.max(...data.values);
-  }
-
-  private _metricLabel(): string {
-    const map: Record<string, string> = {
-      maxWeight: 'Carga máxima',
-      estimated1RM: '1RM Estimado',
-      totalVol: 'Volumen total'
-    };
-    return map[this.metric()] || 'Progreso';
   }
 }
