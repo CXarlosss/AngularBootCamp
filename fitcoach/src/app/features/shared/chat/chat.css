@@ -218,7 +218,7 @@
 
 /* ── Input Area ── */
 .chat-input-area {
-  padding: 15px 19px calc(91px + env(safe-area-inset-bottom));
+  padding: 15px 19px;
   background: var(--c-glass-surface, var(--surface));
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
@@ -243,6 +243,10 @@
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
+  .chat-input-area {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
   .inbox-layout { 
     grid-template-columns: 1fr; 
     height: calc(100dvh - 52px); /* Subtract header height */
