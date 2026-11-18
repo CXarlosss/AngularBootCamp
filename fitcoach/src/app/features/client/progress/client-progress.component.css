@@ -175,6 +175,56 @@
   }
 }
 
+/* ── Segmented Metric Selector ── */
+.metric-selector-bar {
+  display: flex;
+  align-items: center;
+  background: var(--surface-2, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-md, 12px);
+  padding: 3px;
+  gap: 4px;
+  margin: 10px 0 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.metric-btn {
+  flex: 1;
+  height: 36px;
+  min-height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  font-family: inherit;
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 700;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.metric-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text, #f1f5f9);
+}
+
+.metric-btn.active {
+  background: var(--accent);
+  color: var(--accent-contrast, #ffffff);
+  box-shadow: 0 2px 8px rgba(15, 110, 86, 0.35);
+}
+
+.metric-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .weight-kpi-row {
   display: flex;
   justify-content: space-between;

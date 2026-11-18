@@ -136,13 +136,44 @@
       }
 
       @if (store.selectedExercise()) {
-        <fc-progress-chart [exercise]="store.selectedExercise()" />
+        <!-- Selector de Métrica de Progreso -->
+        <div class="metric-selector-bar" role="tablist" aria-label="Métrica de evolución">
+          <button 
+            type="button" 
+            role="tab"
+            class="metric-btn" 
+            [class.active]="selectedMetric() === 'estimated1RM'"
+            [attr.aria-selected]="selectedMetric() === 'estimated1RM'"
+            (click)="setMetric('estimated1RM')">
+            1RM Estimado
+          </button>
+          <button 
+            type="button" 
+            role="tab"
+            class="metric-btn" 
+            [class.active]="selectedMetric() === 'maxWeight'"
+            [attr.aria-selected]="selectedMetric() === 'maxWeight'"
+            (click)="setMetric('maxWeight')">
+            Carga Máx
+          </button>
+          <button 
+            type="button" 
+            role="tab"
+            class="metric-btn" 
+            [class.active]="selectedMetric() === 'totalVol'"
+            [attr.aria-selected]="selectedMetric() === 'totalVol'"
+            (click)="setMetric('totalVol')">
+            Volumen Total
+          </button>
+        </div>
+
+        <fc-progress-chart [exercise]="store.selectedExercise()" [metric]="selectedMetric()" />
         
         <!-- Histórico de Carga -->
         <div class="load-history">
           <p class="history-title">Histórico de carga</p>
           <div class="history-list">
-            @for (entry of store.groupedHistory(); track entry.date) {
+            @for (entry of store.groupedHistory(); track ($index + '-' + entry.date)) {
               <div class="history-row">
                 <div class="row-date">
                   <span class="day">{{ entry.date | date:'dd' }}</span>

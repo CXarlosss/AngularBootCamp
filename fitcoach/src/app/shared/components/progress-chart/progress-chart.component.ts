@@ -4,10 +4,13 @@ import {
   ChangeDetectionStrategy, AfterViewInit, OnDestroy,
   NgZone, inject, signal
 } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { Chart, registerables } from 'chart.js';
+import annotationPlugin from 'chartjs-plugin-annotation';
 import { ExerciseProgress } from '../../../state/progress.store';
 import { ChartThemeService } from '../../../core/services/chart-theme.service';
 
-declare const Chart: any;
+Chart.register(...registerables, annotationPlugin);
 
 interface ChartTableRow {
   date: string;
@@ -19,14 +22,21 @@ interface ChartTableRow {
 @Component({
   selector: 'fc-progress-chart',
   standalone: true,
+  imports: [DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="chart-premium-wrap" role="img" [attr.aria-label]="accessibleLabel()">
-      <canvas #chartCanvas aria-hidden="true"></canvas>
-      @if (prValue() > 0) {
-        <div class="chart-pr-badge" aria-hidden="true">
-          <span class="pr-dot"></span>
-          <span>PR: {{ prValue() }}kg</span>
+      @if (hasData()) {
+        <canvas #chartCanvas aria-hidden="true"></canvas>
+        @if (prValue() > 0) {
+          <div class="chart-pr-badge" aria-hidden="true">
+            <span class="pr-dot"></span>
+            <span>{{ metric() === 'totalVol' ? 'Máx: ' + (prValue() | number:'1.0-0') : 'PR: ' + prValue() + 'kg' }}</span>
+          </div>
+        }
+      } @else {
+        <div class="no-chart-data">
+          <span>Sin registros suficientes para este ejercicio</span>
         </div>
       }
       <table class="sr-only">
@@ -34,12 +44,12 @@ interface ChartTableRow {
         <thead>
           <tr>
             <th scope="col">Fecha</th>
-            <th scope="col">{{ metricLabel() }} (kg)</th>
+            <th scope="col">{{ metricLabel() }}</th>
             <th scope="col">Repeticiones</th>
           </tr>
         </thead>
         <tbody>
-          @for (row of tableRows(); track row.date) {
+          @for (row of tableRows(); track ($index + '-' + row.date)) {
             <tr>
               <td>{{ row.formattedDate }}</td>
               <td>{{ row.value }}</td>
@@ -54,8 +64,20 @@ interface ChartTableRow {
     .chart-premium-wrap {
       position: relative;
       width: 100%;
-      height: 300px;
-      margin-top: 16px;
+      height: 280px;
+      margin-top: 14px;
+      box-sizing: border-box;
+    }
+
+    .no-chart-data {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--text-muted, #94a3b8);
+      font-size: 13px;
+      border: 1px dashed var(--border, rgba(255,255,255,0.08));
+      border-radius: var(--radius-md, 12px);
     }
 
     .chart-pr-badge {
@@ -71,11 +93,13 @@ interface ChartTableRow {
       border-radius: 20px;
       font-size: var(--font-size-xs, 0.75rem);
       font-weight: 700;
-      color: var(--pr-badge-color);
+      color: var(--pr-badge-color, #fbbf24);
       backdrop-filter: blur(8px);
       animation: prBadgeEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       animation-delay: 0.8s;
       opacity: 0;
+      pointer-events: none;
+      z-index: 2;
     }
 
     @keyframes prBadgeEnter {
@@ -89,6 +113,20 @@ interface ChartTableRow {
       border-radius: 50%;
       background: currentColor;
       box-shadow: 0 0 6px currentColor;
+    }
+
+    @media (max-width: 480px) {
+      .chart-premium-wrap {
+        height: 230px;
+        margin-top: 10px;
+      }
+
+      .chart-pr-badge {
+        top: 4px;
+        right: 6px;
+        font-size: 11px;
+        padding: 3px 8px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -108,6 +146,13 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
   private chart: any = null;
   private themeSvc = inject(ChartThemeService);
   prValue = signal(0);
+
+  hasData = computed(() => {
+    const ex = this.exercise();
+    if (!ex) return false;
+    const history = (ex as any).dataPoints || (ex as any).history || [];
+    return history.length > 0;
+  });
 
   metricLabel = computed(() => {
     const map: Record<string, string> = {
@@ -148,14 +193,19 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
     const label = this.metricLabel();
     const pr = this.prValue();
     const count = this.tableRows().length;
-    return `Gráfico de ${label} para ${name}. ${count} registros históricos.${pr > 0 ? ` Mejor marca personal (PR): ${pr} kilogramos.` : ''}`;
+    return `Gráfico de ${label} para ${name}. ${count} registros históricos.${pr > 0 ? ` Mejor marca: ${pr}.` : ''}`;
   });
 
   constructor(private ngZone: NgZone) {
     effect(() => {
       const ex = this.exercise();
-      if (ex && this.chart) {
-        this._updateChart(ex);
+      const m = this.metric();
+      if (ex && this.hasData()) {
+        if (this.chart) {
+          this._updateChart(ex);
+        } else if (this.canvasRef?.nativeElement) {
+          this._initChart(ex);
+        }
       }
     });
 
@@ -170,7 +220,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     const ex = this.exercise();
-    if (ex) this._initChart(ex);
+    if (ex && this.hasData()) this._initChart(ex);
   }
 
   ngOnDestroy(): void {
@@ -178,9 +228,15 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private _initChart(exercise: ExerciseProgress) {
+    if (!this.canvasRef?.nativeElement) return;
     const canvas = this.canvasRef.nativeElement;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    if (this.chart) {
+      this.chart.destroy();
+      this.chart = null;
+    }
 
     const tokens = this.themeSvc.tokens();
     const data = this._prepareData(exercise);
@@ -199,9 +255,9 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
             borderWidth: tokens.lineWidth,
             backgroundColor: (context: any) => {
               const chart = context.chart;
-              const { ctx, chartArea } = chart;
+              const { ctx: c, chartArea } = chart;
               if (!chartArea) return tokens.areaGradientStart;
-              return this.themeSvc.createAreaGradient(ctx, chartArea);
+              return this.themeSvc.createAreaGradient(c, chartArea);
             },
             fill: true,
             tension: 0.4,
@@ -233,19 +289,29 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
               borderWidth: 1,
               cornerRadius: 12,
               padding: 14,
-              titleFont: { size: 13, weight: '700', family: 'inherit' },
-              bodyFont: { size: 12, weight: '500', family: 'inherit' },
+              titleFont: { size: 13, weight: 'bold', family: 'inherit' },
+              bodyFont: { size: 12, weight: 'normal', family: 'inherit' },
               displayColors: false,
               callbacks: {
                 title: (items: any[]) => {
-                  const date = new Date(items[0].label);
-                  return date.toLocaleDateString('es-ES', {
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric'
-                  });
+                  const idx = items[0]?.dataIndex ?? 0;
+                  const raw = data.rawEntries[idx];
+                  if (raw?.date) {
+                    const d = new Date(raw.date);
+                    if (!isNaN(d.getTime())) {
+                      return d.toLocaleDateString('es-ES', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric'
+                      });
+                    }
+                  }
+                  return items[0]?.label || '';
                 },
                 label: (item: any) => {
+                  if (this.metric() === 'totalVol') {
+                    return `📦 ${Number(item.raw).toLocaleString('es-ES')} kg·vol`;
+                  }
                   return `🏋️ ${item.raw} kg`;
                 },
                 afterLabel: (item: any) => {
@@ -257,7 +323,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
               }
             },
             annotation: {
-              annotations: pr > 0 ? {
+              annotations: (pr > 0 && this.metric() !== 'totalVol') ? {
                 prLine: {
                   type: 'line',
                   yMin: pr,
@@ -271,7 +337,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
                     position: 'end',
                     backgroundColor: tokens.prLabelBg,
                     color: tokens.prLabelColor,
-                    font: { size: 10, weight: '700' },
+                    font: { size: 10, weight: 'bold' },
                     borderRadius: 8,
                     padding: { x: 8, y: 4 }
                   }
@@ -283,7 +349,6 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
             x: {
               grid: {
                 color: tokens.gridColor,
-                drawBorder: false,
               },
               ticks: {
                 color: tokens.tickColor,
@@ -297,12 +362,16 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
             y: {
               grid: {
                 color: tokens.gridColor,
-                drawBorder: false,
               },
               ticks: {
                 color: tokens.tickColor,
                 font: { size: 10, family: 'inherit' },
-                callback: (val: number) => val + 'kg'
+                callback: (val: any) => {
+                  if (this.metric() === 'totalVol') {
+                    return val >= 1000 ? (val / 1000).toFixed(1) + 'k' : String(val);
+                  }
+                  return val + 'kg';
+                }
               },
               border: { display: false },
               beginAtZero: false
@@ -318,6 +387,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private _updateChart(exercise: ExerciseProgress) {
+    if (!this.chart) return;
     const data = this._prepareData(exercise);
     const pr = this._calculatePR(data);
     this.prValue.set(pr);
@@ -327,8 +397,8 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
     this.chart.data.datasets[0].label = this.metricLabel();
 
     // Actualizar anotación PR
-    if (this.chart.options.plugins.annotation) {
-      this.chart.options.plugins.annotation.annotations = pr > 0 ? {
+    if (this.chart.options.plugins?.annotation) {
+      this.chart.options.plugins.annotation.annotations = (pr > 0 && this.metric() !== 'totalVol') ? {
         prLine: {
           type: 'line',
           yMin: pr,
@@ -342,7 +412,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
             position: 'end',
             backgroundColor: this.themeSvc.tokens().prLabelBg,
             color: this.themeSvc.tokens().prLabelColor,
-            font: { size: 10, weight: '700' },
+            font: { size: 10, weight: 'bold' },
             borderRadius: 8,
             padding: { x: 8, y: 4 }
           }
@@ -355,6 +425,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private _applyTheme() {
+    if (!this.chart) return;
     const tokens = this.themeSvc.tokens();
     const ds = this.chart.data.datasets[0];
     const opts = this.chart.options;
@@ -364,14 +435,20 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
     ds.pointHoverBackgroundColor = tokens.pointHoverColor;
     ds.pointHoverBorderColor = tokens.pointHoverBorderColor;
 
-    opts.plugins.tooltip.backgroundColor = tokens.tooltipBg;
-    opts.plugins.tooltip.titleColor = tokens.tooltipTitle;
-    opts.plugins.tooltip.bodyColor = tokens.tooltipText;
-    opts.plugins.tooltip.borderColor = tokens.tooltipBorder;
-    opts.scales.x.grid.color = tokens.gridColor;
-    opts.scales.x.ticks.color = tokens.tickColor;
-    opts.scales.y.grid.color = tokens.gridColor;
-    opts.scales.y.ticks.color = tokens.tickColor;
+    if (opts.plugins?.tooltip) {
+      opts.plugins.tooltip.backgroundColor = tokens.tooltipBg;
+      opts.plugins.tooltip.titleColor = tokens.tooltipTitle;
+      opts.plugins.tooltip.bodyColor = tokens.tooltipText;
+      opts.plugins.tooltip.borderColor = tokens.tooltipBorder;
+    }
+    if (opts.scales?.x) {
+      opts.scales.x.grid.color = tokens.gridColor;
+      opts.scales.x.ticks.color = tokens.tickColor;
+    }
+    if (opts.scales?.y) {
+      opts.scales.y.grid.color = tokens.gridColor;
+      opts.scales.y.ticks.color = tokens.tickColor;
+    }
 
     this.chart.update('none');
   }
@@ -383,7 +460,12 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
     );
 
     return {
-      labels: sorted.map((h: any) => h.date),
+      labels: sorted.map((h: any) => {
+        const d = new Date(h.date);
+        return !isNaN(d.getTime()) 
+          ? d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) 
+          : String(h.date);
+      }),
       values: sorted.map((h: any) => {
         if (this.metric() === 'maxWeight') return h.maxWeight || h.weight || 0;
         if (this.metric() === 'totalVol') return h.totalVol || 0;
