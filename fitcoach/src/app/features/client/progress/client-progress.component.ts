@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
+import { toObservable } from '@angular/core/rxjs-interop';
 import { ProgressService, ProgressStats } from '../../../core/services/progress.service';
 import { WeightLogService, WeightEntry } from './weight-bottom-sheet/weight-log.service';
 import { WeightBottomSheetComponent } from './weight-bottom-sheet/weight-bottom-sheet.component';
@@ -44,8 +45,13 @@ export class ClientProgressComponent implements OnInit {
   sheetOpen     = signal(false);
   loading       = signal(true);
   prAlert       = signal<PRAlert | null>(null);
+  selectedMetric = signal<'estimated1RM' | 'maxWeight' | 'totalVol'>('estimated1RM');
 
   readonly Infinity = Infinity;
+
+  setMetric(metric: 'estimated1RM' | 'maxWeight' | 'totalVol') {
+    this.selectedMetric.set(metric);
+  }
 
   prCount = computed(() => {
     const exercises = this.store.exercises();
@@ -67,31 +73,44 @@ export class ClientProgressComponent implements OnInit {
 
   async ngOnInit() {
     this.loading.set(true);
-    const myId = this.auth.user()?.id;
-    if (!myId) return;
-
-    // Carga paralela
-    const [stats, history, lastEntry] = await Promise.all([
-      this.progressSvc.getStats(),
-      this.weightSvc.getHistory(),
-      this.weightSvc.getLastEntry(),
-      this.store.load(myId) // Cargar también el store para ejercicios
-    ]);
-
-    this.stats.set(stats);
-    this.weightHistory.set(history);
-
-    if (lastEntry && lastEntry.weight_kg !== undefined) {
-      this.lastWeight.set(lastEntry.weight_kg);
-      this.daysAgo.set(this.weightSvc.daysSinceLastEntry(lastEntry));
-      if (history.length >= 2) {
-        const delta = history[history.length - 1].weight_kg - history[0].weight_kg;
-        this.weightDelta.set(+delta.toFixed(1));
-      }
+    const user = this.auth.user();
+    if (user?.id) {
+      await this.loadData(user.id);
+    } else {
+      const sub = toObservable(this.auth.user).subscribe(async (u) => {
+        if (u?.id) {
+          await this.loadData(u.id);
+          sub.unsubscribe();
+        }
+      });
     }
+  }
 
-    this.loading.set(false);
-    this.detectNearPR();
+  private async loadData(myId: string) {
+    try {
+      // Carga paralela
+      const [stats, history, lastEntry] = await Promise.all([
+        this.progressSvc.getStats(),
+        this.weightSvc.getHistory(),
+        this.weightSvc.getLastEntry(),
+        this.store.load(myId) // Cargar también el store para ejercicios
+      ]);
+
+      this.stats.set(stats);
+      this.weightHistory.set(history);
+
+      if (lastEntry && lastEntry.weight_kg !== undefined) {
+        this.lastWeight.set(lastEntry.weight_kg);
+        this.daysAgo.set(this.weightSvc.daysSinceLastEntry(lastEntry));
+        if (history.length >= 2) {
+          const delta = history[history.length - 1].weight_kg - history[0].weight_kg;
+          this.weightDelta.set(+delta.toFixed(1));
+        }
+      }
+    } finally {
+      this.loading.set(false);
+      this.detectNearPR();
+    }
   }
 
   async onWeightSaved(newWeight: number) {
