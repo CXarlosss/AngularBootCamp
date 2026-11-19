@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b1120; /* Deep navy */
+  --foreground: #f8fafc;
+  --card-bg: #1e293b; /* Charcoal/slate for cards */
+  --accent-emerald: #10b981;
+  --accent-emerald-hover: #059669;
+  --border-color: #334155;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card-bg);
+  --color-emerald-accent: var(--accent-emerald);
+  --color-emerald-hover: var(--accent-emerald-hover);
+  --color-border-subtle: var(--border-color);
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

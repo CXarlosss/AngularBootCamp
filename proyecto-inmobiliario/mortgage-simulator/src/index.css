@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #334155;
+    border-radius: 20px;
+  }
+}
+
+@layer base {
+  :root {
+    --color-primary: #0f172a;
+    --color-primary-foreground: #f8fafc;
+    --color-secondary: #334155;
+    --color-secondary-foreground: #f8fafc;
+    --color-accent: #3b82f6;
+    --color-accent-foreground: #ffffff;
+    --color-background: #f1f5f9;
+    --color-card: #ffffff;
+    --color-card-foreground: #0f172a;
+    --color-muted: #e2e8f0;
+    --color-muted-foreground: #64748b;
+    --color-border: #e2e8f0;
+  }
+
+  .dark {
+    --color-primary: #f8fafc;
+    --color-primary-foreground: #0f172a;
+    --color-secondary: #94a3b8;
+    --color-secondary-foreground: #0f172a;
+    --color-accent: #3b82f6;
+    --color-accent-foreground: #ffffff;
+    --color-background: #020617;
+    --color-card: #0f172a;
+    --color-card-foreground: #f8fafc;
+    --color-muted: #1e293b;
+    --color-muted-foreground: #94a3b8;
+    --color-border: #1e293b;
+  }
+}
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-background: var(--color-background);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-primary font-sans antialiased transition-colors duration-200;
+  }
+}

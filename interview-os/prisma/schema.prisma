@@ -1,0 +1,75 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String         @id @default(cuid())
+  email     String         @unique
+  name      String?
+  cvText    String?
+  interviews InterviewSet[]
+  studyPlans StudyPlan[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model StudyPlan {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  content   String   // Guardamos el JSON stringificado
+  createdAt DateTime @default(now())
+}
+
+model InterviewSet {
+  id          String     @id @default(cuid())
+  jobTitle    String
+  company     String?
+  jobDesc     String
+  userId      String
+  user        User       @relation(fields: [userId], references: [id])
+  questions   Question[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Question {
+  id             String       @id @default(cuid())
+  text           String
+  category       String       // Ej: Comportamental, Técnica, Liderazgo
+  difficulty     String       // Ej: Junior, Senior
+  interviewSetId String
+  interviewSet   InterviewSet @relation(fields: [interviewSetId], references: [id])
+  answer         Answer?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Answer {
+  id          String   @id @default(cuid())
+  audioUrl    String?
+  text        String
+  duration    Int?     // Duración en segundos
+  questionId  String   @unique
+  question    Question @relation(fields: [questionId], references: [id])
+  feedback    Feedback?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Feedback {
+  id             String   @id @default(cuid())
+  scoreStar      Int
+  scoreClarity   Int
+  suggestions    String
+  tags           String   // Comma separated tags
+  answerId       String   @unique
+  answer         Answer   @relation(fields: [answerId], references: [id])
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

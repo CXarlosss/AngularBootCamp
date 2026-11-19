@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: proptech-db
+    environment:
+      POSTGRES_USER: proptech
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-proptech_secret_2024}
+      POSTGRES_DB: proptech
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U proptech -d proptech"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: 
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: proptech-api
+    environment:
+      DATABASE_URL: postgresql://proptech:${DB_PASSWORD:-proptech_secret_2024}@db:5432/proptech?schema=public
+      PORT: 3000
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3000/health', (r) => {if(r.statusCode!==200)process.exit(1)})\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: 
+      context: .
+      dockerfile: proptech-suite/Dockerfile
+    container_name: proptech-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
