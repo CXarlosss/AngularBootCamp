@@ -1,6 +1,9 @@
 import {
-  Component, inject, signal,
-  ChangeDetectionStrategy, OnInit
+  Component,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+  OnInit,
 } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { ChatStore, Conversation } from '../../../state/chat.store';
@@ -15,7 +18,6 @@ import { ChatWindowComponent } from '../../shared/chat/chat-window.component';
   imports: [CommonModule, ChatWindowComponent],
   template: `
     <div class="inbox-layout">
-
       <!-- ── Lista de conversaciones ── -->
       <aside class="conv-list">
         <div class="conv-list-header">
@@ -51,9 +53,7 @@ import { ChatWindowComponent } from '../../shared/chat/chat-window.component';
         }
 
         @if (store.conversations().length === 0) {
-          <div class="no-convs">
-            Aún no tienes clientes vinculados.
-          </div>
+          <div class="no-convs">Aún no tienes clientes vinculados.</div>
         }
       </aside>
 
@@ -70,14 +70,13 @@ import { ChatWindowComponent } from '../../shared/chat/chat-window.component';
           </div>
         }
       </main>
-
     </div>
   `,
-  styleUrl: '../../shared/chat/chat.css'
+  styleUrl: '../../shared/chat/chat.css',
 })
 export class CoachInboxComponent implements OnInit {
-  store    = inject(ChatStore);
-  auth     = inject(AuthService);
+  store = inject(ChatStore);
+  auth = inject(AuthService);
   unreadSvc = inject(UnreadMessagesService);
   selected = signal<Conversation | null>(null);
 
@@ -94,15 +93,25 @@ export class CoachInboxComponent implements OnInit {
   }
 
   initials(name: string): string {
-    return name.split(' ').slice(0, 2).map(p => p[0]).join('').toUpperCase();
+    return name
+      .split(' ')
+      .slice(0, 2)
+      .map((p) => p[0])
+      .join('')
+      .toUpperCase();
   }
 
   formatTime(date: Date): string {
     if (!date || date.getTime() === 0) return '';
-    const now  = new Date();
+    const now = new Date();
     const diff = now.getTime() - date.getTime();
-    if (diff < 86400000) return date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-    if (diff < 604800000) return date.toLocaleDateString('es-ES', { weekday: 'short' });
+    if (diff < 86400000)
+      return date.toLocaleTimeString('es-ES', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    if (diff < 604800000)
+      return date.toLocaleDateString('es-ES', { weekday: 'short' });
     return date.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
   }
 }
