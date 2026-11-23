@@ -39,7 +39,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
           <div class="sidebar-logo">Fit<span>Coach</span></div>
         </div>
 
-        <nav class="sidebar-nav" aria-label="Navegación principal">
+        <nav class="sidebar-nav" aria-label="Navegación principal escritorio">
           <a routerLink="/client/dashboard" routerLinkActive="active" class="sidebar-link">
             <fc-icon name="home" [size]="20" aria-hidden="true"></fc-icon>
             <span>Inicio</span>
@@ -239,15 +239,15 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
     }
 
     .sidebar-link.active {
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--c-accent-emerald);
+      background: var(--nav-active-bg, rgba(16, 185, 129, 0.14));
+      color: var(--nav-active-text, #34D399);
       font-weight: 600;
     }
 
     .sidebar-link.active svg,
     .sidebar-link.active fc-icon {
-      stroke: var(--c-accent-emerald);
-      color: var(--c-accent-emerald);
+      stroke: var(--nav-active-text, #34D399);
+      color: var(--nav-active-text, #34D399);
     }
 
     .sidebar-footer {
@@ -267,8 +267,8 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--c-accent-emerald);
-      color: var(--bg);
+      background: var(--accent);
+      color: var(--accent-contrast, #ffffff);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -300,7 +300,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       flex: 1;
       overflow-y: auto;
       position: relative;
-      padding-bottom: 80px; 
+      padding-bottom: calc(var(--nav-height-mobile, 72px) + env(safe-area-inset-bottom, 0px) + var(--space-4, 16px)); 
       scroll-behavior: smooth;
       display: flex;
       flex-direction: column;
@@ -312,7 +312,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       bottom: 0;
       left: 0;
       right: 0;
-      height: 72px;
+      height: calc(var(--nav-height-mobile, 72px) + env(safe-area-inset-bottom, 0px));
       display: flex;
       justify-content: space-around;
       align-items: center;
@@ -321,7 +321,8 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       background: var(--c-glass-surface);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
-      padding: 0 8px env(safe-area-inset-bottom, 0);
+      padding: 0 8px env(safe-area-inset-bottom, 0px);
+      box-sizing: border-box;
     }
 
     .icon-wrap { position: relative; display: flex; align-items: center; justify-content: center; }

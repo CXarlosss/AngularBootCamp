@@ -18,8 +18,8 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 | Nº | Sección | Rutas Clave | Rol | Estado | Rama Git | Informe |
 |:---:|---|---|:---:|:---:|:---:|:---:|
 | **0** | **Primitivas y tokens** | `/auth/login`, `/client/dev/streak` | Todos | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px) | `ux/0-primitives` | [REPORT.md](0-primitives/REPORT.md) |
-| **1** | **App shell y navegación** | `/client/dashboard`, `/coach/dashboard`, `/offline` | Atleta / Coach | ⏳ SIGUIENTE EN COLA | `ux/1-shell` | [REPORT.md](1-shell/REPORT.md) |
-| **2** | **Auth y onboarding** | `/auth/login`, `/register`, `/auth/register-coach`, `/auth/register-client` | Público | ⚪ PENDIENTE | `ux/2-auth` | [REPORT.md](2-auth/REPORT.md) |
+| **1** | **App shell y navegación** | `/client/dashboard`, `/coach/dashboard`, `/offline` | Atleta / Coach | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, bottom nav coach) | `ux/1-shell` | [REPORT.md](1-shell/REPORT.md) |
+| **2** | **Auth y onboarding** | `/auth/login`, `/register`, `/auth/register-coach`, `/auth/register-client` | Público | ⏳ SIGUIENTE EN COLA | `ux/2-auth` | [REPORT.md](2-auth/REPORT.md) |
 | **3** | **Entreno de hoy y quick-log** | `/client/workout`, `/client/workout/:dayId` | Atleta | ⚪ PENDIENTE | `ux/3-today-workout` | [REPORT.md](3-today-workout/REPORT.md) |
 | **4** | **Home / dashboard del cliente** | `/client/dashboard` | Atleta | ⚪ PENDIENTE | `ux/4-client-dashboard` | [REPORT.md](4-client-dashboard/REPORT.md) |
 | **5** | **Progreso y métricas** | `/client/progress`, `/client/history` | Atleta | ⚪ PENDIENTE | `ux/5-progress` | [REPORT.md](5-progress/REPORT.md) |
@@ -33,7 +33,8 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 
 ## 📈 Resumen de Estado Global
 - **Fase 0 (Arnés de Verificación):** ✅ COMPLETADA Y VERIFICADA
-- **Secciones completadas (PASS):** 1 / 11
-- **Sección 0 (`0-primitives`):** ✅ PASS COMPLETO (Verificado en rama `ux/0-primitives`)
-- **Próxima sección en cola:** `1-shell` (App shell y navegación)
+- **Secciones completadas (PASS):** 2 / 11
+- **Sección 0 (`0-primitives`):** ✅ PASS COMPLETO (Rama `ux/0-primitives`)
+- **Sección 1 (`1-shell`):** ✅ PASS COMPLETO (Rama `ux/1-shell`)
+- **Próxima sección en cola:** `2-auth` (Auth y onboarding)
 

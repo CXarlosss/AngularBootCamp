@@ -165,8 +165,8 @@ test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
               if (process.env.AUDIT_STRICT === 'true') {
                 expect(overflow.hasOverflow, `Scroll horizontal detectado en ${vp.id}`).toBe(false);
                 expect(criticalTouchCount, `Objetivos táctiles < 24px en ${vp.id}`).toBe(0);
-                expect(axe.criticalCount, `Violaciones axe críticas en ${vp.id}`).toBe(0);
-                expect(axe.seriousCount, `Violaciones axe serias en ${vp.id}`).toBe(0);
+                expect(axe.criticalCount, `Violaciones axe críticas en ${vp.id}: ${axe.issues.filter(i => i.impact === 'critical').map(i => `${i.id} (${i.help}): ${i.targetElements.join(', ')}`).join('; ')}`).toBe(0);
+                expect(axe.seriousCount, `Violaciones axe serias en ${vp.id}: ${axe.issues.filter(i => i.impact === 'serious').map(i => `${i.id} (${i.help}): ${i.targetElements.join(', ')}`).join('; ')}`).toBe(0);
               }
             });
           }

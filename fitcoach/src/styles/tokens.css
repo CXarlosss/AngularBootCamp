@@ -129,6 +129,11 @@
   --badge-info-bg:      rgba(14, 165, 233, 0.18);
   --badge-info-text:    #7DD3FC; /* 8.0:1 */
 
+  /* Navegación y Shell */
+  --nav-height-mobile: 72px;
+  --nav-active-bg: rgba(16, 185, 129, 0.14);
+  --nav-active-text: #34D399; /* Ratio 6.8:1 sobre --c-glass-surface (#11141b) */
+
   /* Aliases y puente semántico */
   --accent-primary:       var(--accent);
   --accent-warning:       var(--warning);
@@ -250,6 +255,11 @@
   --badge-danger-text:  #991b1b; /* 6.9:1 */
   --badge-info-bg:      #e0f2fe;
   --badge-info-text:    #075985; /* 6.7:1 */
+
+  /* Navegación y Shell */
+  --nav-height-mobile: 72px;
+  --nav-active-bg: rgba(15, 110, 86, 0.1);
+  --nav-active-text: #065f46; /* Ratio 6.5:1 sobre fondo claro */
 
   /* Aliases y puente semántico */
   --accent-primary:       var(--accent);
