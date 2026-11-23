@@ -45,7 +45,13 @@ Thumbs.db
 
 .angular
 
+# Playwright
+test-results/
+playwright-report/
+
 # credenciales
+.env*
+!.env.example
 src/environments/environment.ts
 src/environments/environment.prod.ts
 

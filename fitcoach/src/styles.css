@@ -66,28 +66,37 @@ input[type="number"],
   margin-bottom: 2px;
 }
 
+input, select, textarea {
+  font-family: inherit;
+  font-size: var(--input-font-size, 1rem);
+}
+
 .fc-input {
   width: 100%;
-  min-height: 48px;
+  min-height: var(--input-min-height, 48px);
   padding: var(--space-2-5, 10px) var(--space-3-5, 14px);
   background: var(--surface, #11141b);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: var(--radius-md, 12px);
   color: var(--text, #f8fafc);
   font-family: inherit;
-  font-size: var(--font-size-md, 1rem);
+  font-size: var(--input-font-size, 1rem);
   box-sizing: border-box;
   transition: border-color var(--duration-fast, 150ms) ease, box-shadow var(--duration-fast, 150ms) ease;
 }
 
-.fc-input:hover:not(:disabled) {
-  border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
+@media (hover: hover) {
+  .fc-input:hover:not(:disabled) {
+    border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
+  }
 }
 
 .fc-input:focus-visible,
 .fc-input:focus {
-  border-color: var(--accent-text);
-  box-shadow: 0 0 0 3px rgba(15, 110, 86, 0.25);
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent-vibrant));
+  outline-offset: var(--focus-ring-offset, 2px);
+  border-color: var(--border-focus, #10B981);
+  box-shadow: var(--focus-ring-shadow);
 }
 
 .fc-input[aria-invalid="true"],
@@ -301,23 +310,29 @@ input[type=number] {
   position: absolute;
   top: -9999px;
   left: var(--space-4, 16px);
-  background: var(--accent, #0F6E56);
+  background: var(--accent);
   color: var(--accent-contrast, #ffffff);
-  padding: 12px 20px;
+  min-height: var(--touch-target-min, 44px);
+  min-width: var(--touch-target-min, 44px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2-5, 10px) var(--space-5, 20px);
   border-radius: var(--radius-md, 12px);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold, 700);
   font-size: var(--font-size-sm, 0.8125rem);
   z-index: 10000;
   text-decoration: none;
   box-shadow: var(--shadow-lg);
-  transition: top 0.2s ease;
+  transition: top var(--duration-fast, 150ms) ease;
 }
 
 .skip-link:focus,
 .skip-link:focus-visible {
-  top: 16px;
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
+  top: var(--space-4, 16px);
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, #ffffff);
+  outline-offset: var(--focus-ring-offset, 2px);
+  box-shadow: var(--focus-ring-shadow);
 }
 
 /* ── Utilidad accesible: exclusivo para lectores de pantalla ── */
@@ -331,4 +346,14 @@ input[type=number] {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+/* ── Respeto Global a Prefers Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

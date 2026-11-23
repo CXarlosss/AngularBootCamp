@@ -1,0 +1,2087 @@
+[
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "320x568",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--320x568--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "320x568",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--320x568--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "360x640",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--360x640--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "360x640",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--360x640--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "390x844",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--390x844--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "390x844",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--390x844--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "390x844-text-200",
+    "theme": "dark",
+    "scenario": "text-200",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--390x844--dark--text-200.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "390x844-reduced-motion",
+    "theme": "dark",
+    "scenario": "reduced-motion",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--390x844--dark--reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "430x932",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--430x932--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "430x932",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--430x932--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "844x390",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--844x390--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "844x390",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--844x390--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "768x1024",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--768x1024--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "768x1024",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--768x1024--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "1024x768",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--1024x768--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "1024x768",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--1024x768--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "1280x800",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--1280x800--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "1280x800",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--1280x800--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--1440x900--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "1440x900",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--1440x900--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "1920x1080",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--1920x1080--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/auth/login",
+    "routeName": "primitives-controls",
+    "viewport": "1920x1080",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-controls--1920x1080--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "320x568",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--320x568--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 6,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "320x568",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--320x568--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 6,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "360x640",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--360x640--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 6,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "360x640",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--360x640--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 6,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "390x844",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--390x844--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 6,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "390x844",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--390x844--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 6,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "390x844-text-200",
+    "theme": "dark",
+    "scenario": "text-200",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--390x844--dark--text-200.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 5,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "390x844-reduced-motion",
+    "theme": "dark",
+    "scenario": "reduced-motion",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--390x844--dark--reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 6,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "430x932",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--430x932--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 6,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "430x932",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--430x932--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 6,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "844x390",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--844x390--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Inicio",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Entreno",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Progreso",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Chat",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Perfil",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x31px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "844x390",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--844x390--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Inicio",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Entreno",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Progreso",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Chat",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Perfil",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x31px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "768x1024",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--768x1024--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Inicio",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Entreno",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Progreso",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Chat",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Perfil",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "768x1024",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--768x1024--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "a.skip-link",
+        "tag": "a",
+        "text": "Saltar al contenido principal",
+        "width": 208,
+        "height": 43.5,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 208x43.5px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Inicio",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Entreno",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Progreso",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Chat",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "a.sidebar-link",
+        "tag": "a",
+        "text": "Perfil",
+        "width": 206,
+        "height": 41,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 206x41px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "active",
+        "width": 62.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 62.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "atRisk",
+        "width": 65,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "broken",
+        "width": 68.8,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 68.8x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "nearMilestone",
+        "width": 111.7,
+        "height": 31,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 111.7x31px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button",
+        "tag": "button",
+        "text": "+ registrar sesión completada",
+        "width": 199.2,
+        "height": 27,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 199.2x27px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "1024x768",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--1024x768--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "1024x768",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--1024x768--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "1280x800",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--1280x800--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "1280x800",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--1280x800--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--1440x900--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "1440x900",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--1440x900--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "1920x1080",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--1920x1080--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "0-primitives",
+    "route": "/client/dev/streak",
+    "routeName": "primitives-gamification-cards",
+    "viewport": "1920x1080",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/0-primitives/antes/primitives-gamification-cards--1920x1080--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          "button:nth-child(5)"
+        ]
+      }
+    ],
+    "passedGate": false
+  }
+]

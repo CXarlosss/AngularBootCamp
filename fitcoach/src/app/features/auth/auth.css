@@ -107,22 +107,25 @@
 }
 
 .field-group input {
-  height: 48px;
+  min-height: var(--input-min-height, 48px);
+  height: var(--input-min-height, 48px);
   background: var(--surface-2) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius-md) !important;
   color: var(--text) !important;
-  font-size: var(--font-size-base) !important;
+  font-size: var(--input-font-size, 1rem) !important;
   padding: 0 var(--space-4) !important;
   transition: border-color var(--duration-fast), box-shadow var(--duration-fast) !important;
   width: 100% !important;
   box-sizing: border-box !important;
 }
 
-.field-group input:focus {
-  outline: 2px solid var(--accent) !important;
-  outline-offset: 2px !important;
-  border-color: var(--accent-text) !important;
+.field-group input:focus,
+.field-group input:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent)) !important;
+  outline-offset: var(--focus-ring-offset, 2px) !important;
+  border-color: var(--border-focus, var(--accent-text)) !important;
+  box-shadow: var(--focus-ring-shadow) !important;
 }
 
 .field-group input::placeholder {

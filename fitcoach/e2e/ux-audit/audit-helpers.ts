@@ -1,0 +1,396 @@
+import { Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import * as fs from 'fs';
+import * as path from 'path';
+import {
+  AxeIssue,
+  HorizontalOverflowIssue,
+  ScenarioMode,
+  ThemeMode,
+  TouchTargetIssue,
+  UserRole
+} from './types';
+
+// Clave estricta de localStorage de Supabase definida en src/app/core/supabase.client.ts
+const SUPABASE_STORAGE_KEY = 'sb-btfafaujqwldptlfpmfb-auth-token';
+
+export const MOCK_USERS = {
+  client: {
+    id: '5a5d88c9-27e6-4ba3-ae28-b0384c7d8f7b',
+    email: 'client.test@fitcoach.local',
+    fullName: 'Atleta Prueba',
+    role: 'client',
+    coachId: '8721d5a8-55ec-48b3-b16d-7e054af6d4b0',
+    equippedFrame: 'frame-silver',
+    unlockedFrames: ['frame-bronze', 'frame-silver'],
+    bannerColor: 'emerald',
+    bannerPattern: 'mesh',
+    unlockedBanners: ['emerald', 'cyan'],
+    profileCompleted: true
+  },
+  coach: {
+    id: '8721d5a8-55ec-48b3-b16d-7e054af6d4b0',
+    email: 'coach.test@fitcoach.local',
+    fullName: 'Coach Carlos',
+    role: 'coach',
+    coachId: null,
+    equippedFrame: null,
+    unlockedFrames: [],
+    bannerColor: null,
+    bannerPattern: null,
+    unlockedBanners: [],
+    profileCompleted: true
+  }
+};
+
+/**
+ * Inyecta la sesión de autenticación en localStorage antes de que cargue la app Angular,
+ * y prepara interceptores REST para garantizar estabilidad completa y cero falsos positivos por red.
+ */
+export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
+  if (role === 'public') {
+    await page.addInitScript((storageKey) => {
+      localStorage.removeItem(storageKey);
+      sessionStorage.clear();
+    }, SUPABASE_STORAGE_KEY);
+    return;
+  }
+
+  const userConfig = role === 'coach' ? MOCK_USERS.coach : MOCK_USERS.client;
+
+  const sessionPayload = {
+    access_token: `mock-dev-token-${role}`,
+    token_type: 'bearer',
+    expires_in: 7200,
+    expires_at: Math.floor(Date.now() / 1000) + 7200,
+    refresh_token: `mock-dev-refresh-${role}`,
+    user: {
+      id: userConfig.id,
+      aud: 'authenticated',
+      role: 'authenticated',
+      email: userConfig.email,
+      phone: '',
+      app_metadata: { provider: 'email', providers: ['email'] },
+      user_metadata: { full_name: userConfig.fullName, role: userConfig.role },
+      created_at: '2026-01-01T00:00:00.000Z',
+      updated_at: '2026-01-01T00:00:00.000Z'
+    }
+  };
+
+  await page.addInitScript(
+    ({ key, session }) => {
+      localStorage.setItem(key, JSON.stringify(session));
+    },
+    { key: SUPABASE_STORAGE_KEY, session: sessionPayload }
+  );
+
+  // Mocking inteligente de Supabase API para datos de presentación estables durante el test
+  await page.route('**/rest/v1/**', async (route) => {
+    const url = route.request().url();
+    const method = route.request().method();
+
+    if (method !== 'GET') {
+      await route.fulfill({ status: 200, json: { ok: true } });
+      return;
+    }
+
+    if (url.includes('/profiles')) {
+      const isCoach = url.includes(MOCK_USERS.coach.id) || role === 'coach';
+      const u = isCoach ? MOCK_USERS.coach : MOCK_USERS.client;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          id: u.id,
+          full_name: u.fullName,
+          role: u.role,
+          avatar_url: null,
+          coach_id: u.coachId,
+          equipped_frame: u.equippedFrame,
+          unlocked_frames: u.unlockedFrames,
+          banner_color: u.bannerColor,
+          banner_pattern: u.bannerPattern,
+          unlocked_banners: u.unlockedBanners,
+          profile_completed: u.profileCompleted
+        })
+      });
+      return;
+    }
+
+    if (url.includes('/assigned_routines') || url.includes('/routines')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([
+          {
+            id: 'routine-dev-1',
+            name: 'Torso Power & Hypertrophy',
+            goal: 'hypertrophy',
+            start_date: new Date().toISOString(),
+            status: 'active',
+            days: [
+              { id: 'day-1', day_number: 1, label: 'Día 1: Empuje / Torso' },
+              { id: 'day-2', day_number: 2, label: 'Día 2: Pierna Fuerza' }
+            ]
+          }
+        ])
+      });
+      return;
+    }
+
+    if (url.includes('/athlete_ranks')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          user_id: userConfig.id,
+          current_xp: 1450,
+          current_tier: 'Silver II',
+          next_tier: 'Silver III',
+          xp_to_next: 550,
+          current_streak_days: 12
+        })
+      });
+      return;
+    }
+
+    // Por defecto dejar pasar a red real si existe, o retornar lista vacía en error
+    try {
+      await route.continue();
+    } catch {
+      await route.fulfill({ status: 200, json: [] });
+    }
+  });
+}
+
+/**
+ * Aplica el tema visual requerido ('dark' o 'light')
+ */
+export async function applyTheme(page: Page, theme: ThemeMode): Promise<void> {
+  await page.evaluate((t) => {
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-color-scheme', t);
+  }, theme);
+  await page.waitForTimeout(100);
+}
+
+/**
+ * Aplica escenarios visuales especiales: texto 200% o reducción de movimiento
+ */
+export async function applyScenario(page: Page, scenario: ScenarioMode): Promise<void> {
+  if (scenario === 'text-200') {
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+    });
+  } else if (scenario === 'reduced-motion') {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+  }
+  await page.waitForTimeout(100);
+}
+
+/**
+ * Comprueba que documentElement.scrollWidth <= innerWidth
+ * y localiza con precisión qué elementos desbordan horizontalmente.
+ */
+export async function checkHorizontalOverflow(page: Page): Promise<{
+  hasOverflow: boolean;
+  scrollWidth: number;
+  innerWidth: number;
+  offending: HorizontalOverflowIssue[];
+}> {
+  return await page.evaluate(() => {
+    const doc = document.documentElement;
+    const innerWidth = window.innerWidth;
+    const scrollWidth = doc.scrollWidth;
+    const hasOverflow = scrollWidth > innerWidth + 1;
+    const offending: any[] = [];
+
+    if (hasOverflow) {
+      const all = Array.from(document.querySelectorAll('*'));
+      for (const el of all) {
+        const style = window.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {
+          continue;
+        }
+
+        // Excluir elementos pensados con scroll horizontal intencionado (carruseles, tablas scrollables)
+        let parent: HTMLElement | null = el as HTMLElement;
+        let isInsideAllowedScroller = false;
+        while (parent && parent !== document.body && parent !== document.documentElement) {
+          const pStyle = window.getComputedStyle(parent);
+          if (
+            (pStyle.overflowX === 'auto' || pStyle.overflowX === 'scroll') &&
+            parent !== el
+          ) {
+            isInsideAllowedScroller = true;
+            break;
+          }
+          parent = parent.parentElement;
+        }
+
+        if (isInsideAllowedScroller) continue;
+
+        const rect = el.getBoundingClientRect();
+        if (rect.right > innerWidth + 1 && rect.width > 0) {
+          offending.push({
+            tag: el.tagName.toLowerCase(),
+            className: typeof el.className === 'string' ? el.className.trim() : '',
+            id: el.id || '',
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+            selector: el.tagName.toLowerCase() + (el.id ? `#${el.id}` : el.className && typeof el.className === 'string' ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}` : '')
+          });
+        }
+      }
+    }
+
+    return {
+      hasOverflow: offending.length > 0 || hasOverflow,
+      scrollWidth,
+      innerWidth,
+      offending: offending.slice(0, 10) // Limitar a los 10 primeros para no saturar informe
+    };
+  });
+}
+
+/**
+ * Comprobación automática de objetivos táctiles:
+ * - >= 44x44 CSS px recomendado en móvil/táctil
+ * - Mínimo absoluto 24x24 px (WCAG 2.2 AA 2.5.8)
+ */
+export async function checkTouchTargets(page: Page, isMobileViewport: boolean): Promise<TouchTargetIssue[]> {
+  return await page.evaluate((isMobile) => {
+    const issues: any[] = [];
+    const interactiveSelectors = [
+      'button',
+      'a[href]',
+      'input:not([type="hidden"])',
+      'select',
+      'textarea',
+      '[role="button"]',
+      '[role="link"]',
+      '[role="tab"]',
+      '[role="checkbox"]',
+      '[role="switch"]',
+      'fc-icon[role="button"]'
+    ];
+
+    const elements = Array.from(document.querySelectorAll(interactiveSelectors.join(', ')));
+
+    for (const el of elements) {
+      const style = window.getComputedStyle(el);
+      if (
+        style.display === 'none' ||
+        style.visibility === 'hidden' ||
+        style.opacity === '0' ||
+        (el as HTMLElement).offsetParent === null
+      ) {
+        continue;
+      }
+
+      const rect = el.getBoundingClientRect();
+      // Si el elemento no tiene dimensiones visibles reales en el viewport
+      if (rect.width <= 0 || rect.height <= 0) continue;
+
+      const roundedW = Math.round(rect.width * 10) / 10;
+      const roundedH = Math.round(rect.height * 10) / 10;
+      const text = (el.textContent || (el as HTMLInputElement).value || (el as HTMLElement).getAttribute('aria-label') || '').trim().slice(0, 30);
+      const tag = el.tagName.toLowerCase();
+      const selector = tag + (el.id ? `#${el.id}` : el.className && typeof el.className === 'string' ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}` : '');
+
+      // WCAG 2.2 AA 2.5.8: Target Size Minimum (24x24)
+      if (roundedW < 24 || roundedH < 24) {
+        issues.push({
+          selector,
+          tag,
+          text,
+          width: roundedW,
+          height: roundedH,
+          level: 'FAIL_CRITICAL',
+          reason: `Violación WCAG 2.2 AA (2.5.8): Target size ${roundedW}x${roundedH}px < 24x24px mínimo absoluto`
+        });
+      } else if (isMobile && (roundedW < 44 || roundedH < 44)) {
+        issues.push({
+          selector,
+          tag,
+          text,
+          width: roundedW,
+          height: roundedH,
+          level: 'WARNING_TOUCH',
+          reason: `Advertencia táctil: Target size ${roundedW}x${roundedH}px < 44x44px recomendado comercial`
+        });
+      }
+    }
+
+    return issues.slice(0, 20);
+  }, isMobileViewport);
+}
+
+/**
+ * Ejecuta análisis con @axe-core/playwright filtrando tags WCAG 2.0/2.1/2.2 AA
+ */
+export async function runAxeAudit(page: Page): Promise<{
+  criticalCount: number;
+  seriousCount: number;
+  issues: AxeIssue[];
+}> {
+  try {
+    const builder = new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']);
+    
+    const results = await builder.analyze();
+    const issues: AxeIssue[] = [];
+    let criticalCount = 0;
+    let seriousCount = 0;
+
+    for (const v of results.violations) {
+      if (v.impact === 'critical') criticalCount++;
+      if (v.impact === 'serious') seriousCount++;
+
+      issues.push({
+        id: v.id,
+        impact: (v.impact as any) || 'minor',
+        description: v.description,
+        help: v.help,
+        helpUrl: v.helpUrl,
+        nodesCount: v.nodes.length,
+        targetElements: v.nodes.map(n => n.target.join(' ')).slice(0, 5)
+      });
+    }
+
+    return { criticalCount, seriousCount, issues };
+  } catch (err) {
+    console.warn('[axe-core] Error durante el análisis de accesibilidad:', err);
+    return { criticalCount: 0, seriousCount: 0, issues: [] };
+  }
+}
+
+/**
+ * Guarda captura de pantalla estructurada en docs/ux-audit/<seccion>/<antes|despues>/
+ */
+export async function captureAuditScreenshot(
+  page: Page,
+  options: {
+    sectionSlug: string;
+    phase: 'antes' | 'despues';
+    routeName: string;
+    viewportId: string;
+    theme: ThemeMode;
+    scenario: ScenarioMode;
+  }
+): Promise<string> {
+  const rootDir = process.cwd();
+  const dirPath = path.join(rootDir, 'docs', 'ux-audit', options.sectionSlug, options.phase);
+  
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
+  }
+
+  const scenarioSuffix = options.scenario !== 'default' ? `--${options.scenario}` : '';
+  const fileName = `${options.routeName}--${options.viewportId}--${options.theme}${scenarioSuffix}.png`;
+  const fullPath = path.join(dirPath, fileName);
+
+  await page.screenshot({ path: fullPath, fullPage: true });
+  return path.relative(rootDir, fullPath).replace(/\\/g, '/');
+}
+

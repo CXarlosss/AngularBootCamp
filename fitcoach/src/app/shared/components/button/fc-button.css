@@ -4,7 +4,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1-5, 6px);
-  border: none;
+  min-height: var(--touch-target-min, 44px);
+  min-width: var(--touch-target-min, 44px);
+  border: 1px solid transparent;
   background: transparent;
   color: inherit;
   font-family: inherit;
@@ -15,6 +17,7 @@
   transition: transform var(--duration-fast, 150ms) var(--ease-spring, cubic-bezier(0.2, 0.8, 0.2, 1)), 
               background-color var(--duration-fast, 150ms) ease, 
               box-shadow var(--duration-fast, 150ms) ease,
+              border-color var(--duration-fast, 150ms) ease,
               color var(--duration-fast, 150ms) ease;
   letter-spacing: -0.01em;
 }
@@ -38,11 +41,11 @@
 }
 
 .fc-btn-sm {
-  min-height: 44px;
+  min-height: var(--touch-target-min, 44px);
+  min-width: var(--touch-target-min, 44px);
   padding: 0 var(--space-3, 12px);
   border-radius: var(--radius-sm, 8px);
   font-size: var(--font-size-sm, 0.8125rem);
-  line-height: 44px;
 }
 
 .fc-btn-icon {
@@ -113,18 +116,19 @@
 .fc-btn-danger:active:not(:disabled),
 .fc-btn-nav:active:not(:disabled),
 .fc-btn:active:not(:disabled) {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
-/* Accesibilidad teclado */
+/* Accesibilidad teclado y Focus Visible Estricto */
 .fc-btn-primary:focus-visible, 
 .fc-btn-secondary:focus-visible,
 .fc-btn-ghost:focus-visible, 
 .fc-btn-danger:focus-visible,
 .fc-btn-nav:focus-visible,
 .fc-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent-vibrant));
+  outline-offset: var(--focus-ring-offset, 2px);
+  box-shadow: var(--focus-ring-shadow);
 }
 
 /* --- VARIANTES --- */
@@ -136,34 +140,18 @@
   font-weight: var(--font-weight-semibold, 600);
 }
 
-.fc-btn-primary:hover:not(:disabled) {
-  background-color: var(--accent-hover);
-  box-shadow: var(--accent-glow), var(--shadow-sm);
-}
-
 .fc-btn-secondary {
-  background-color: var(--surface-2, var(--surface-2));
+  background-color: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-}
-
-.fc-btn-secondary:hover:not(:disabled) {
-  background-color: var(--surface-hover);
-  border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
 }
 
 .fc-btn-ghost {
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  color: var(--text-muted);
+  color: var(--text);
   background: var(--glass-card, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-}
-
-.fc-btn-ghost:hover:not(:disabled) {
-  background: var(--glass-card-hover, rgba(255, 255, 255, 0.04));
-  color: var(--text);
-  border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
 }
 
 .fc-btn-danger {
@@ -172,8 +160,31 @@
   border: 1px solid transparent;
 }
 
-.fc-btn-danger:hover:not(:disabled) {
-  background-color: var(--danger-hover);
+/* Estados Hover únicamente bajo soporte de hover real */
+@media (hover: hover) {
+  .fc-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    box-shadow: var(--accent-glow), var(--shadow-sm);
+  }
+
+  .fc-btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
+  }
+
+  .fc-btn-ghost:hover:not(:disabled) {
+    background: var(--glass-card-hover, rgba(255, 255, 255, 0.04));
+    color: var(--text);
+    border-color: var(--border-hover, rgba(255, 255, 255, 0.16));
+  }
+
+  .fc-btn-danger:hover:not(:disabled) {
+    background-color: var(--danger-hover);
+  }
+
+  .fc-btn-nav:hover:not(:disabled) {
+    color: var(--text);
+  }
 }
 
 .fc-btn-nav {

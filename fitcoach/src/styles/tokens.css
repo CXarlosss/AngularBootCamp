@@ -38,6 +38,13 @@
   --font-size-3xl:   1.875rem;  /* 30px - encabezados grandes */
   --font-size-4xl:   2.25rem;   /* 36px - cifras hero y contadores */
 
+  /* ── Tipografía Fluida con clamp() para responsividad 320px a 1920px ── */
+  --font-size-fluid-4xl: clamp(2rem, 3.5vw + 1rem, 2.75rem);
+  --font-size-fluid-3xl: clamp(1.5rem, 2.5vw + 0.75rem, 2.25rem);
+  --font-size-fluid-2xl: clamp(1.25rem, 1.8vw + 0.5rem, 1.625rem);
+  --font-size-fluid-xl:  clamp(1.125rem, 1.2vw + 0.5rem, 1.375rem);
+  --font-size-fluid-body: clamp(0.875rem, 0.4vw + 0.75rem, 1rem);
+
   --font-weight-light:    300;
   --font-weight-normal:   400;
   --font-weight-medium:   500;
@@ -63,6 +70,14 @@
   --space-10:  2.5rem;   /* 40px */
   --space-12:  3rem;     /* 48px */
   --space-16:  4rem;     /* 64px */
+
+  /* ── Touch Targets & Ergonomía Comercial ── */
+  --touch-target-min:        44px; /* WCAG 2.2 AA 2.5.8 Enhanced / iOS HIG / Material */
+  --touch-target-compact:    40px;
+  --touch-target-strict-min: 24px; /* Mínimo absoluto WCAG 2.2 AA 2.5.8 */
+  --touch-target-gap:        var(--space-2); /* 8px mínimo de separación entre dianas táctiles */
+  --input-min-height:        48px;
+  --input-font-size:         1rem; /* 16px: Previene auto-zoom forzado en iOS Safari */
 
   /* ── Radios de Borde (Unificados a 3 niveles + full) ── */
   --radius-sm:   8px;
@@ -94,6 +109,33 @@
   --border:         rgba(255, 255, 255, 0.08);
   --border-subtle:  rgba(255, 255, 255, 0.04);
   --border-focus:   #10B981;
+
+  /* Focus visible de alto impacto */
+  --focus-ring-color:  #10B981;
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35);
+
+  /* Badges y Chips Semánticos con Contraste AA Estricto (≥ 4.5:1) */
+  --badge-bg-subtle:    rgba(255, 255, 255, 0.08);
+  --badge-text:         #f8fafc; /* 18.5:1 */
+  --badge-border:       rgba(255, 255, 255, 0.12);
+  --badge-accent-bg:    rgba(16, 185, 129, 0.18);
+  --badge-accent-text:  #34D399; /* 6.8:1 */
+  --badge-warning-bg:   rgba(245, 158, 11, 0.18);
+  --badge-warning-text: #FBBF24; /* 7.1:1 */
+  --badge-danger-bg:    rgba(239, 68, 68, 0.18);
+  --badge-danger-text:  #FCA5A5; /* 6.8:1 */
+  --badge-info-bg:      rgba(14, 165, 233, 0.18);
+  --badge-info-text:    #7DD3FC; /* 8.0:1 */
+
+  /* Aliases y puente semántico */
+  --accent-primary:       var(--accent);
+  --accent-warning:       var(--warning);
+  --text-primary:         var(--text);
+  --text-secondary:       var(--text-muted);
+  --surface-glass:        var(--glass-surface);
+  --surface-glass-border: var(--border);
 
   /* Texto (Ratios calculados sobre --bg #080a0f y --surface #11141b) */
   --text:           #f8fafc; /* Ratio 18.5:1 (Pasa AAA) */
@@ -189,6 +231,33 @@
   --border:         #e2e8f0;
   --border-subtle:  #edf2f7;
   --border-focus:   #0F6E56;
+
+  /* Focus visible de alto impacto */
+  --focus-ring-color:  #0F6E56;
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-shadow: 0 0 0 3px rgba(15, 110, 86, 0.3);
+
+  /* Badges y Chips Semánticos con Contraste AA Estricto (≥ 4.5:1) */
+  --badge-bg-subtle:    #f1f5f9;
+  --badge-text:         #0f172a; /* 16.2:1 */
+  --badge-border:       #cbd5e1;
+  --badge-accent-bg:    #d1fae5;
+  --badge-accent-text:  #065f46; /* 6.5:1 */
+  --badge-warning-bg:   #fef3c7;
+  --badge-warning-text: #78350f; /* 7.2:1 */
+  --badge-danger-bg:    #fee2e2;
+  --badge-danger-text:  #991b1b; /* 6.9:1 */
+  --badge-info-bg:      #e0f2fe;
+  --badge-info-text:    #075985; /* 6.7:1 */
+
+  /* Aliases y puente semántico */
+  --accent-primary:       var(--accent);
+  --accent-warning:       var(--warning);
+  --text-primary:         var(--text);
+  --text-secondary:       var(--text-muted);
+  --surface-glass:        var(--glass-surface);
+  --surface-glass-border: var(--border);
 
   /* Texto (Ratios calculados sobre --bg #f8fafc y --surface #ffffff) */
   --text:           #0f172a; /* Ratio 16.2:1 (Pasa AAA) */

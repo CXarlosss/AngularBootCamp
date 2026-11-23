@@ -1,0 +1,39 @@
+# Estado de Avance — Rediseño UX/UI Comercial FitCoach
+
+Documento maestro para seguimiento sección por sección. Mantenido actualizado tras cada fase de auditoría e implementación.
+
+---
+
+## 🧭 Criterios del Gate de Salida (PASS Requerido para Avanzar)
+1. **Responsive**: Cero scroll horizontal en toda la matriz de viewports (320px a 1920px y landscape). Safe areas respetadas (`dvh`, `env(safe-area-inset-*)`). Texto 200% sin pérdida funcional.
+2. **Interacción**: Objetivos táctiles $\ge 44\times44$ px (mínimo absoluto $24\times24$ px, WCAG 2.2 AA). Hover solo bajo `@media (hover: hover)`.
+3. **Accesibilidad**: Cero violaciones `serious` o `critical` en `axe-core`. Contraste AA en tema oscuro y claro. Foco visible e interacción por teclado completa.
+4. **Calidad Visual**: Tokens estrictos de `tokens.css`. Tipografía fluida con `clamp()`, `tabular-nums` en números deportivos. Estados loading/skeleton, vacío y error.
+5. **Regresión**: `npm run test` verde (36/36 tests pasando), `npm run build` verde, lint sin errores.
+
+---
+
+## 📋 Matriz de Secciones
+
+| Nº | Sección | Rutas Clave | Rol | Estado | Rama Git | Informe |
+|:---:|---|---|:---:|:---:|:---:|:---:|
+| **0** | **Primitivas y tokens** | `/auth/login`, `/client/dev/streak` | Todos | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px) | `ux/0-primitives` | [REPORT.md](0-primitives/REPORT.md) |
+| **1** | **App shell y navegación** | `/client/dashboard`, `/coach/dashboard`, `/offline` | Atleta / Coach | ⏳ SIGUIENTE EN COLA | `ux/1-shell` | [REPORT.md](1-shell/REPORT.md) |
+| **2** | **Auth y onboarding** | `/auth/login`, `/register`, `/auth/register-coach`, `/auth/register-client` | Público | ⚪ PENDIENTE | `ux/2-auth` | [REPORT.md](2-auth/REPORT.md) |
+| **3** | **Entreno de hoy y quick-log** | `/client/workout`, `/client/workout/:dayId` | Atleta | ⚪ PENDIENTE | `ux/3-today-workout` | [REPORT.md](3-today-workout/REPORT.md) |
+| **4** | **Home / dashboard del cliente** | `/client/dashboard` | Atleta | ⚪ PENDIENTE | `ux/4-client-dashboard` | [REPORT.md](4-client-dashboard/REPORT.md) |
+| **5** | **Progreso y métricas** | `/client/progress`, `/client/history` | Atleta | ⚪ PENDIENTE | `ux/5-progress` | [REPORT.md](5-progress/REPORT.md) |
+| **6** | **Chat y bandeja del coach** | `/client/chat`, `/coach/inbox` | Atleta / Coach | ⚪ PENDIENTE | `ux/6-chat` | [REPORT.md](6-chat/REPORT.md) |
+| **7** | **Gamificación** | `/client/rank`, `/client/dev/streak` | Atleta | ⚪ PENDIENTE | `ux/7-gamification` | [REPORT.md](7-gamification/REPORT.md) |
+| **8** | **Coach: lista y detalle de cliente** | `/coach/clients`, `/coach/clients/:clientId` | Coach | ⚪ PENDIENTE | `ux/8-coach-clients` | [REPORT.md](8-coach-clients/REPORT.md) |
+| **9** | **Constructor de rutinas** | `/coach/routine-builder` | Coach | ⚪ PENDIENTE | `ux/9-routine-builder` | [REPORT.md](9-routine-builder/REPORT.md) |
+| **10** | **Invitaciones, perfil y ajustes** | `/coach/invite-codes`, `/client/profile`, `/client/profile/frames`, `/client/profile/banner` | Atleta / Coach | ⚪ PENDIENTE | `ux/10-settings` | [REPORT.md](10-settings/REPORT.md) |
+
+---
+
+## 📈 Resumen de Estado Global
+- **Fase 0 (Arnés de Verificación):** ✅ COMPLETADA Y VERIFICADA
+- **Secciones completadas (PASS):** 1 / 11
+- **Sección 0 (`0-primitives`):** ✅ PASS COMPLETO (Verificado en rama `ux/0-primitives`)
+- **Próxima sección en cola:** `1-shell` (App shell y navegación)
+

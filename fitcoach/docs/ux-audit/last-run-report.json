@@ -1,0 +1,1649 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\e2e\\ux-audit\\playwright.config.ts"
+    ],
+    "configFile": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\e2e\\ux-audit\\playwright.config.ts",
+    "rootDir": "E:/Programacion/AngularBootCamp/AngularBootCamp/fitcoach/e2e/ux-audit",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/Programacion/AngularBootCamp/AngularBootCamp/fitcoach/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "ux-chromium",
+        "name": "ux-chromium",
+        "testDir": "E:/Programacion/AngularBootCamp/AngularBootCamp/fitcoach/e2e/ux-audit",
+        "testIgnore": [],
+        "testMatch": [
+          "/audit\\.spec\\.ts/"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "ux-chromium",
+        "testDir": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\e2e\\ux-audit",
+        "snapshotDir": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\e2e\\ux-audit",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://localhost:4200",
+          "trace": "off",
+          "video": "off",
+          "screenshot": "off",
+          "ignoreHTTPSErrors": true,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "ux-chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\docs\\ux-audit\\last-run-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node set-env.js && npx nx serve fitcoach --port=4200",
+      "url": "http://localhost:4200",
+      "cwd": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "audit.spec.ts",
+      "file": "audit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UX/UI Commercial Quality & Accessibility Audit",
+          "file": "audit.spec.ts",
+          "line": 25,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "0. Primitivas y tokens",
+              "file": "audit.spec.ts",
+              "line": 90,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "primitives-controls @ 320x568 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1117,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:43.134Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-89d83cd6afa7ac9527ee",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 320x568 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1047,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:44.378Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-f29697beb2fc0cffc00c",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 360x640 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1029,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:45.438Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-bb5bd491973017ac816f",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 360x640 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1072,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:46.475Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-cd69d77a23a69b067bfb",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 390x844 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1096,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:47.556Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-0bb1deba27593929c0a4",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 390x844 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 969,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:48.664Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-a7c62291a9d9e69053de",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 390x844 [dark -- text-200]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 944,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:49.650Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-07a21945893147aec169",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "primitives-controls @ 390x844 [dark -- reduced-motion]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 855,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:50.604Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-037a7351add972825d78",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "primitives-controls @ 430x932 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1011,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:51.468Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-6ab65a7659e4c6873d4e",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 430x932 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1050,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:52.490Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-5cc69e87056226a67764",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 844x390 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1032,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:53.551Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-a43d94793941f855aa69",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 844x390 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 990,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:54.592Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-e1bb6d15be6ba1a4c81a",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 768x1024 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1016,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:55.591Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-674b411348045396d276",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 768x1024 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1016,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:56.616Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-a2703a893e6e98b50aa9",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 1024x768 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 993,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:57.640Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-34245fc7896a9c68826d",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 1024x768 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 996,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:58.641Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-decd58421918386ccfce",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 1280x800 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 979,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:04:59.646Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-9d82d22a158dc2d2618b",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 1280x800 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1068,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:00.634Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-47533f41687d8024c107",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 1440x900 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1013,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:01.712Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-7815c4726cdff7493fbf",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 1440x900 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1058,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:02.734Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-a1678f9647de50b2dbfc",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 1920x1080 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1070,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:03.802Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-ae8ad5ac32540d219050",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-controls @ 1920x1080 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1042,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:04.884Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-54231e365fcf5ec39f81",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 320x568 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1103,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:05.941Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-77934d9ad72a452ef5ce",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 320x568 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1181,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:07.053Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-73dacd867d9efc1ba766",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 360x640 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1165,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:08.243Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-50c2514ae8a9b4f945dc",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 360x640 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1085,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:09.418Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-dce497d05093aac028f6",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 390x844 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1050,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:10.513Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-53a44d094cf38199c6a9",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 390x844 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1073,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:11.573Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-f4edd41a13800667b00f",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 390x844 [dark -- text-200]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 881,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:12.654Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-73203db35f1337dcdff6",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "primitives-gamification-cards @ 390x844 [dark -- reduced-motion]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 958,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:13.542Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-e0180d964d2ad3bd6c16",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "primitives-gamification-cards @ 430x932 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1216,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:14.512Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-f0682dc96e857e77ef84",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 430x932 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1088,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:15.739Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-82dd36d0202c7b59e2c5",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 844x390 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1051,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:16.836Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-039c0d309b8ae193781a",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 844x390 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1094,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:17.898Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-575dc240203f44bf7deb",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 768x1024 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1150,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:19.001Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-33cb358e2df1b46fcde5",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 768x1024 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1179,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:20.163Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-f1e447c9632d72e4eb70",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 1024x768 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1201,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:21.353Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-c6a631a86cc77a925d97",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 1024x768 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1100,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:22.563Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-691f4bd30717ea8f184e",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 1280x800 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1124,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:23.673Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-4f413a8391e0e5a8472d",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 1280x800 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1218,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:24.805Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-e44001aeb6cd277fb592",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 1440x900 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1123,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:26.032Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-7a28ef36afe006bc73a5",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 1440x900 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1116,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:27.163Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-6eebb20188f322cd0a05",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 1920x1080 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1223,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:28.290Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-fc841f01f1b06fdcdbc8",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "primitives-gamification-cards @ 1920x1080 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1215,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T08:05:29.524Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-158d741e4732ac87f64e",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-23T08:04:26.461Z",
+    "duration": 64765.296,
+    "expected": 44,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

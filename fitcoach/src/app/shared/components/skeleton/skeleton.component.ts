@@ -66,6 +66,13 @@ type SkeletonType = 'text' | 'title' | 'circle' | 'rect' | 'exercise-card';
       100% { background-position: 200% 0; }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .shimmer::after {
+        animation: none !important;
+        background: rgba(255, 255, 255, 0.05);
+      }
+    }
+
     /* ── Exercise card layout ── */
     .skeleton-exercise-card {
       background: #13161f;

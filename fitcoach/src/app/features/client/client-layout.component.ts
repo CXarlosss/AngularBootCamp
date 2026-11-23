@@ -218,6 +218,8 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       align-items: center;
       gap: 12px;
       padding: 10px 14px;
+      min-height: var(--touch-target-min, 44px);
+      box-sizing: border-box;
       border-radius: 12px;
       color: var(--c-text-3);
       font-size: 14px;

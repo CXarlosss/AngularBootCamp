@@ -64,12 +64,17 @@
 
   &__freeze {
     margin-left: auto;
-    font-size: 13px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(125, 211, 252, 0.12);
-    color: var(--accent-info);
+    font-size: var(--font-size-xs, 0.75rem);
+    font-weight: var(--font-weight-semibold, 600);
+    padding: var(--space-1, 4px) var(--space-2-5, 10px);
+    border-radius: var(--radius-full, 9999px);
+    background: var(--badge-info-bg);
+    color: var(--badge-info-text);
+    border: 1px solid var(--badge-info-text);
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1, 4px);
   }
 
   &__headline {
