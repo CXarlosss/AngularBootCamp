@@ -6,12 +6,13 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { FcButtonDirective } from '../../shared/components/button/fc-button.directive';
+import { FcIconComponent } from '../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'fc-register-coach',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, FcButtonDirective],
+  imports: [FormsModule, RouterLink, FcButtonDirective, FcIconComponent],
   template: `
     <div class="auth-screen">
       <div class="auth-card">
@@ -23,30 +24,69 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
         </p>
 
         @if (error()) {
-          <div class="auth-error">{{ error() }}</div>
+          <div id="reg-coach-error" class="auth-error" role="alert">{{ error() }}</div>
         }
 
         <div class="field-group">
           <label class="field-label" for="reg-coach-name">Tu nombre completo</label>
-          <input id="reg-coach-name" type="text" placeholder="Carlos García" [(ngModel)]="name" />
+          <input
+            id="reg-coach-name"
+            type="text"
+            inputmode="text"
+            autocomplete="name"
+            autocapitalize="words"
+            placeholder="Carlos García"
+            [(ngModel)]="name"
+            [attr.aria-invalid]="!!error()"
+            [attr.aria-describedby]="error() ? 'reg-coach-error' : null"
+            required
+          />
         </div>
 
         <div class="field-group">
           <label class="field-label" for="reg-coach-email">Email profesional</label>
-          <input id="reg-coach-email" type="email" placeholder="carlos@tugimnasio.com" [(ngModel)]="email" />
+          <input
+            id="reg-coach-email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="carlos@tugimnasio.com"
+            [(ngModel)]="email"
+            [attr.aria-invalid]="!!error()"
+            [attr.aria-describedby]="error() ? 'reg-coach-error' : null"
+            required
+          />
         </div>
 
         <div class="field-group">
           <label class="field-label" for="reg-coach-pwd">Contraseña</label>
-          <input
-            id="reg-coach-pwd"
-            type="password"
-            placeholder="Mínimo 8 caracteres"
-            [(ngModel)]="password"
-          />
+          <div class="password-input-wrap">
+            <input
+              id="reg-coach-pwd"
+              [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="new-password"
+              placeholder="Mínimo 8 caracteres"
+              [(ngModel)]="password"
+              [attr.aria-invalid]="!!error()"
+              [attr.aria-describedby]="error() ? 'reg-coach-error' : null"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle-btn"
+              (click)="showPassword.set(!showPassword())"
+              [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [attr.aria-pressed]="showPassword()"
+            >
+              <fc-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="20" aria-hidden="true"></fc-icon>
+            </button>
+          </div>
         </div>
 
         <button
+          type="button"
           fcButton fullWidth
           [disabled]="loading() || !isValid()"
           (click)="onRegister()"
@@ -62,11 +102,12 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
 export class RegisterCoachComponent {
   private auth = inject(AuthService);
 
-  name     = '';
-  email    = '';
-  password = '';
-  loading  = signal(false);
-  error    = signal('');
+  name         = '';
+  email        = '';
+  password     = '';
+  loading      = signal(false);
+  error        = signal('');
+  showPassword = signal(false);
 
   isValid(): boolean {
     return this.name.trim().length > 2

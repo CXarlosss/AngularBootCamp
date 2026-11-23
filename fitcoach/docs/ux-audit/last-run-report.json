@@ -129,13 +129,13 @@
           "specs": [],
           "suites": [
             {
-              "title": "0. Primitivas y tokens",
+              "title": "2. Auth y onboarding",
               "file": "audit.spec.ts",
               "line": 90,
               "column": 10,
               "specs": [
                 {
-                  "title": "primitives-controls @ 320x568 [dark]",
+                  "title": "auth-login @ 320x568 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -150,12 +150,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1117,
+                          "duration": 1608,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:43.134Z",
+                          "startTime": "2026-11-23T11:44:50.139Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -163,13 +163,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-89d83cd6afa7ac9527ee",
+                  "id": "45efdff6a4d2e1f7e786-57127975fdef443eabfc",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "primitives-controls @ 320x568 [light]",
+                  "title": "auth-login @ 320x568 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -184,12 +184,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1047,
+                          "duration": 1327,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:44.378Z",
+                          "startTime": "2026-11-23T11:44:52.040Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -197,13 +197,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-f29697beb2fc0cffc00c",
+                  "id": "45efdff6a4d2e1f7e786-254972ee02843c9c1c26",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "primitives-controls @ 360x640 [dark]",
+                  "title": "auth-login @ 360x640 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -218,12 +218,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1029,
+                          "duration": 1257,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:45.438Z",
+                          "startTime": "2026-11-23T11:44:53.381Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -231,13 +231,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-bb5bd491973017ac816f",
+                  "id": "45efdff6a4d2e1f7e786-5cc2df2b5af80fa72109",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "primitives-controls @ 360x640 [light]",
+                  "title": "auth-login @ 360x640 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -252,12 +252,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1072,
+                          "duration": 1190,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:46.475Z",
+                          "startTime": "2026-11-23T11:44:54.653Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -265,13 +265,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-cd69d77a23a69b067bfb",
+                  "id": "45efdff6a4d2e1f7e786-912dd0fc36fdf14c66ba",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "primitives-controls @ 390x844 [dark]",
+                  "title": "auth-login @ 390x844 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -286,12 +286,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1096,
+                          "duration": 1226,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:47.556Z",
+                          "startTime": "2026-11-23T11:44:55.855Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -299,13 +299,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-0bb1deba27593929c0a4",
+                  "id": "45efdff6a4d2e1f7e786-8f78131a8b26c7b06fe0",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "primitives-controls @ 390x844 [light]",
+                  "title": "auth-login @ 390x844 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -320,12 +320,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 969,
+                          "duration": 1262,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:48.664Z",
+                          "startTime": "2026-11-23T11:44:57.093Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -333,13 +333,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-a7c62291a9d9e69053de",
+                  "id": "45efdff6a4d2e1f7e786-747f2181b6cfbd7d9cc7",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "primitives-controls @ 390x844 [dark -- text-200]",
+                  "title": "auth-login @ 390x844 [dark -- text-200]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -354,12 +354,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 944,
+                          "duration": 1093,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:49.650Z",
+                          "startTime": "2026-11-23T11:44:58.369Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -367,13 +367,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-07a21945893147aec169",
+                  "id": "45efdff6a4d2e1f7e786-d0f1d9db843224f457ef",
                   "file": "audit.spec.ts",
                   "line": 178,
                   "column": 15
                 },
                 {
-                  "title": "primitives-controls @ 390x844 [dark -- reduced-motion]",
+                  "title": "auth-login @ 390x844 [dark -- reduced-motion]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -388,12 +388,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 855,
+                          "duration": 1049,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:50.604Z",
+                          "startTime": "2026-11-23T11:44:59.472Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -401,13 +401,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-037a7351add972825d78",
+                  "id": "45efdff6a4d2e1f7e786-0e5eff0c28bbed959fd6",
                   "file": "audit.spec.ts",
                   "line": 178,
                   "column": 15
                 },
                 {
-                  "title": "primitives-controls @ 430x932 [dark]",
+                  "title": "auth-login @ 430x932 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -422,12 +422,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1011,
+                          "duration": 1237,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:51.468Z",
+                          "startTime": "2026-11-23T11:45:00.534Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -435,13 +435,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-6ab65a7659e4c6873d4e",
+                  "id": "45efdff6a4d2e1f7e786-153448ced6f406927d46",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "primitives-controls @ 430x932 [light]",
+                  "title": "auth-login @ 430x932 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -456,12 +456,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1050,
+                          "duration": 1333,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:52.490Z",
+                          "startTime": "2026-11-23T11:45:01.782Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -469,13 +469,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-5cc69e87056226a67764",
+                  "id": "45efdff6a4d2e1f7e786-9af57d875885c6ce6069",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "primitives-controls @ 844x390 [dark]",
+                  "title": "auth-login @ 844x390 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -490,12 +490,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1032,
+                          "duration": 1284,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:04:53.551Z",
+                          "startTime": "2026-11-23T11:45:03.127Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -503,1101 +503,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-a43d94793941f855aa69",
+                  "id": "45efdff6a4d2e1f7e786-0fc1482f7d608bb41151",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "primitives-controls @ 844x390 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 990,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:04:54.592Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-e1bb6d15be6ba1a4c81a",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 768x1024 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1016,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:04:55.591Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-674b411348045396d276",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 768x1024 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1016,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:04:56.616Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-a2703a893e6e98b50aa9",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 1024x768 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 993,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:04:57.640Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-34245fc7896a9c68826d",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 1024x768 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 996,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:04:58.641Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-decd58421918386ccfce",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 1280x800 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 979,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:04:59.646Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-9d82d22a158dc2d2618b",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 1280x800 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1068,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:00.634Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-47533f41687d8024c107",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 1440x900 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1013,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:01.712Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-7815c4726cdff7493fbf",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 1440x900 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1058,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:02.734Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-a1678f9647de50b2dbfc",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 1920x1080 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1070,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:03.802Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-ae8ad5ac32540d219050",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-controls @ 1920x1080 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1042,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:04.884Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-54231e365fcf5ec39f81",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 320x568 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1103,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:05.941Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-77934d9ad72a452ef5ce",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 320x568 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1181,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:07.053Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-73dacd867d9efc1ba766",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 360x640 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1165,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:08.243Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-50c2514ae8a9b4f945dc",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 360x640 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1085,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:09.418Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-dce497d05093aac028f6",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 390x844 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1050,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:10.513Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-53a44d094cf38199c6a9",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 390x844 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1073,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:11.573Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-f4edd41a13800667b00f",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 390x844 [dark -- text-200]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 881,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:12.654Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-73203db35f1337dcdff6",
-                  "file": "audit.spec.ts",
-                  "line": 178,
-                  "column": 15
-                },
-                {
-                  "title": "primitives-gamification-cards @ 390x844 [dark -- reduced-motion]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 958,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:13.542Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-e0180d964d2ad3bd6c16",
-                  "file": "audit.spec.ts",
-                  "line": 178,
-                  "column": 15
-                },
-                {
-                  "title": "primitives-gamification-cards @ 430x932 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1216,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:14.512Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-f0682dc96e857e77ef84",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 430x932 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1088,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:15.739Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-82dd36d0202c7b59e2c5",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 844x390 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1051,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:16.836Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-039c0d309b8ae193781a",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 844x390 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1094,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:17.898Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-575dc240203f44bf7deb",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 768x1024 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1150,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:19.001Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-33cb358e2df1b46fcde5",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 768x1024 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1179,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:20.163Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-f1e447c9632d72e4eb70",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 1024x768 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1201,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:21.353Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-c6a631a86cc77a925d97",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 1024x768 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1100,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:22.563Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-691f4bd30717ea8f184e",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 1280x800 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1124,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:23.673Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-4f413a8391e0e5a8472d",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 1280x800 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1218,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:24.805Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-e44001aeb6cd277fb592",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 1440x900 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1123,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:26.032Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-7a28ef36afe006bc73a5",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 1440x900 [light]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1116,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:27.163Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-6eebb20188f322cd0a05",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 1920x1080 [dark]",
-                  "ok": true,
-                  "tags": [],
-                  "tests": [
-                    {
-                      "timeout": 45000,
-                      "annotations": [],
-                      "expectedStatus": "passed",
-                      "projectId": "ux-chromium",
-                      "projectName": "ux-chromium",
-                      "results": [
-                        {
-                          "workerIndex": 0,
-                          "parallelIndex": 0,
-                          "status": "passed",
-                          "duration": 1223,
-                          "errors": [],
-                          "stdout": [],
-                          "stderr": [],
-                          "retry": 0,
-                          "startTime": "2026-11-23T08:05:28.290Z",
-                          "annotations": [],
-                          "attachments": []
-                        }
-                      ],
-                      "status": "expected"
-                    }
-                  ],
-                  "id": "45efdff6a4d2e1f7e786-fc841f01f1b06fdcdbc8",
-                  "file": "audit.spec.ts",
-                  "line": 100,
-                  "column": 13
-                },
-                {
-                  "title": "primitives-gamification-cards @ 1920x1080 [light]",
+                  "title": "auth-login @ 844x390 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -1617,7 +529,7 @@
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-23T08:05:29.524Z",
+                          "startTime": "2026-11-23T11:45:04.423Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -1625,7 +537,2591 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-158d741e4732ac87f64e",
+                  "id": "45efdff6a4d2e1f7e786-a714e1e59d14cdf0564b",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 768x1024 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1326,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:05.651Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-a3a7338d8121244c3298",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 768x1024 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1324,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:06.987Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-b2b1ece84fe1d2c978cc",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 1024x768 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1298,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:08.326Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-3ecc6f2ba865871d0898",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 1024x768 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1231,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:09.644Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-79e591d44c1dcae8cf98",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 1280x800 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1182,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:10.888Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-19d74b6d55854a1efeb8",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 1280x800 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1201,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:12.083Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-ee0ba78a6738f2866c3d",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 1440x900 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1198,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:13.295Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-5cbdb7b0d975022b27d7",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 1440x900 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1273,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:14.507Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-f7630c25f0ca09ec445c",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 1920x1080 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1234,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:15.793Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-13fb6c45483484db60bd",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-login @ 1920x1080 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1314,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:17.040Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-e4aad9f9237eba56eb28",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 320x568 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1118,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:18.366Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-42989a09855624d5a330",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 320x568 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1115,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:19.495Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-b09f14938569b94f31b3",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 360x640 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1093,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:20.623Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-014ceed4743145e2eac3",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 360x640 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1067,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:21.727Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-008402fa9a913458407e",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 390x844 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1156,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:22.806Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-097fcd395ed850944700",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 390x844 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1133,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:23.974Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-b6e2b164d21ff7bd3737",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 390x844 [dark -- text-200]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1042,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:25.121Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-7b7d34dccd81241f3173",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "auth-register @ 390x844 [dark -- reduced-motion]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 978,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:26.173Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-e870aa57a852e301e67a",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "auth-register @ 430x932 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1120,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:27.162Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-05de07004646c9d11c96",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 430x932 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1116,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:28.296Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-974462615c6ddd8e5dbc",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 844x390 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1106,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:29.426Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-aad3073d5899483917cb",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 844x390 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1137,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:30.544Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-60cb72f02b8c69f6e851",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 768x1024 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1172,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:31.694Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-30213f45d933ddf5bab2",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 768x1024 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1120,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:32.879Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-91bce01d6ff93018f43a",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 1024x768 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1117,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:34.012Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-878e37ae689e16745c83",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 1024x768 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1146,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:35.140Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-56502c163a6438e9c23f",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 1280x800 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1283,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:36.298Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-47f947ff19ffda4123d6",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 1280x800 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1188,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:37.592Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-7973a9dae6c3ed598800",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 1440x900 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1215,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:38.790Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-16f229498058a2bdd455",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 1440x900 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1247,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:40.015Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-d668b729e6e779821b82",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 1920x1080 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1312,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:41.274Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-45e64e819aac048ffeec",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register @ 1920x1080 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1342,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:42.598Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-6afb9662fb8ff4a3e239",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 320x568 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1146,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:43.956Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-1630e50aeea3ec641dcf",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 320x568 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1127,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:45.112Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-42f532f56828e2167bdb",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 360x640 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1151,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:46.254Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-51743c42787d32316b83",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 360x640 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1221,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:47.416Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-85fe812493fba2b84b4d",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 390x844 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1218,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:48.648Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-0c1c5d75b7bc141adce7",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 390x844 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1190,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:49.879Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-0d85a6b8a234ef216d24",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 390x844 [dark -- text-200]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1007,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:51.080Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-bb947e3bb35c097571b4",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "auth-register-coach @ 390x844 [dark -- reduced-motion]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1017,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:52.100Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-bd1ea299b7d7b7103a22",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "auth-register-coach @ 430x932 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1202,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:53.128Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-2ef6aae5f23fb8df4f63",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 430x932 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1179,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:54.342Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-f8ea1690e62de23af43a",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 844x390 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1156,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:55.532Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-01b31112acd447723bbe",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 844x390 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1195,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:56.702Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-581ab7dcbc4c87fb9e4b",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 768x1024 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1190,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:57.906Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-83fe9c8abc6882d6d94f",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 768x1024 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1271,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:45:59.107Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-203f3e150a085ddcdd46",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 1024x768 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1169,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:00.389Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-c464a2d8932b859a80f9",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 1024x768 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1210,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:01.570Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-8c8f98bdbaeac86ffa69",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 1280x800 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1210,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:02.790Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-89f27a7024a99abcd69f",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 1280x800 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1290,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:04.012Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-89fd97b2be21d9562b0d",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 1440x900 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1272,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:05.317Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-cc02b46bf498b16687c3",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 1440x900 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1257,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:06.599Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-0eb54c9a8f5dfcac4da0",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 1920x1080 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1275,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:07.866Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-0fa35e73ce776238e681",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-coach @ 1920x1080 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1257,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:09.151Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-4ae8dcef68bb1d68d772",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 320x568 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4033,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:10.418Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-8a1b26cd859bcf2cb380",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 320x568 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4046,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:14.464Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-ca2711ce5a0239f61aca",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 360x640 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4070,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:18.521Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-5d40e8803de2efbaef9c",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 360x640 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4068,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:22.604Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-779240259204b9d4b858",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 390x844 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4061,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:26.686Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-c0bf91dbf6b6ab7f3da4",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 390x844 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4029,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:30.760Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-bbcff2e115f6e32d6e93",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 390x844 [dark -- text-200]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1032,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:34.800Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-7774feeddd204e3817b6",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "auth-register-client @ 390x844 [dark -- reduced-motion]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1011,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:35.844Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-cd86a370c2a4bbd182ee",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "auth-register-client @ 430x932 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4080,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:36.867Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-8008b3d11687ea649459",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 430x932 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4071,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:40.961Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-6b77a9660ade55f6e3dc",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 844x390 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4061,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:45.052Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-3487be95378d75206348",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 844x390 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4072,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:49.125Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-6396abda5f3588da8683",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 768x1024 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4095,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:53.212Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-cb604b5c85a97acc260f",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 768x1024 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4067,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:46:57.318Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-9b469411300d5ea31a78",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 1024x768 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4162,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:47:01.397Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-cfbbd0215ac00bc20e28",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 1024x768 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4068,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:47:05.571Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-e6c6858af20822e81ca5",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 1280x800 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4090,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:47:09.651Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-a20c3751c8bf8ef23809",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 1280x800 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4062,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:47:13.754Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-2543a3822222d6b6af63",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 1440x900 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4159,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:47:17.827Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-67fb4c44e42715cc1a3d",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 1440x900 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4222,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:47:21.998Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-553f36dbdc2bc6572947",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 1920x1080 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4315,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:47:26.231Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-2c420e1e0c6814e5c831",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "auth-register-client @ 1920x1080 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4302,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-23T11:47:30.566Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-d782d2965bb91ac0506f",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
@@ -1639,9 +3135,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-23T08:04:26.461Z",
-    "duration": 64765.296,
-    "expected": 44,
+    "startTime": "2026-11-23T11:44:27.816Z",
+    "duration": 187705.47100000002,
+    "expected": 88,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

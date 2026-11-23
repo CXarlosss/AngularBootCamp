@@ -6,12 +6,13 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { FcButtonDirective } from '../../shared/components/button/fc-button.directive';
+import { FcIconComponent } from '../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'fc-login',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, FcButtonDirective],
+  imports: [FormsModule, RouterLink, FcButtonDirective, FcIconComponent],
   template: `
     <div class="auth-screen">
       <div class="auth-card">
@@ -22,7 +23,7 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
         <p class="auth-sub">Entra a tu cuenta para continuar</p>
 
         @if (error()) {
-          <div class="auth-error" role="alert">{{ error() }}</div>
+          <div id="login-error" class="auth-error" role="alert">{{ error() }}</div>
         }
 
         <form (ngSubmit)="onLogin()" #loginForm="ngForm">
@@ -32,24 +33,42 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
               id="login-email"
               type="email"
               name="email"
+              inputmode="email"
               autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
               placeholder="tu@email.com"
               [(ngModel)]="email"
+              [attr.aria-invalid]="!!error()"
+              [attr.aria-describedby]="error() ? 'login-error' : null"
               required
             />
           </div>
 
           <div class="field-group">
             <label class="field-label" for="login-password">Contraseña</label>
-            <input
-              id="login-password"
-              type="password"
-              name="password"
-              autocomplete="current-password"
-              placeholder="••••••••"
-              [(ngModel)]="password"
-              required
-            />
+            <div class="password-input-wrap">
+              <input
+                id="login-password"
+                [type]="showPassword() ? 'text' : 'password'"
+                name="password"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                [(ngModel)]="password"
+                [attr.aria-invalid]="!!error()"
+                [attr.aria-describedby]="error() ? 'login-error' : null"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                (click)="showPassword.set(!showPassword())"
+                [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                [attr.aria-pressed]="showPassword()"
+              >
+                <fc-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="20" aria-hidden="true"></fc-icon>
+              </button>
+            </div>
           </div>
 
           <button
@@ -78,10 +97,11 @@ import { FcButtonDirective } from '../../shared/components/button/fc-button.dire
 export class LoginComponent {
   private auth = inject(AuthService);
 
-  email    = '';
-  password = '';
-  loading  = signal(false);
-  error    = signal('');
+  email        = '';
+  password     = '';
+  loading      = signal(false);
+  error        = signal('');
+  showPassword = signal(false);
 
   async onLogin(): Promise<void> {
     if (!this.email || !this.password) {

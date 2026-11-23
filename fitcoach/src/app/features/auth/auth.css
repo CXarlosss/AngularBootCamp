@@ -1,7 +1,9 @@
 /* features/auth/auth.css — Migrado a tokens semánticos */
 
 .auth-screen {
+  min-height: 100vh;
   min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9,9 +11,12 @@
   background-image:
     radial-gradient(circle at 20% 20%, var(--accent-subtle) 0%, transparent 50%),
     radial-gradient(circle at 80% 80%, var(--accent-subtle) 0%, transparent 50%);
-  padding: var(--space-4);
+  padding: max(var(--space-4, 16px), env(safe-area-inset-top, 0px)) max(var(--space-4, 16px), env(safe-area-inset-right, 0px)) max(var(--space-4, 16px), env(safe-area-inset-bottom, 0px)) max(var(--space-4, 16px), env(safe-area-inset-left, 0px));
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
 }
 
 /* Patrón de fondo sutil */
@@ -29,7 +34,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: var(--space-8) var(--space-6);
+  padding: clamp(var(--space-5, 20px), 4vw, var(--space-8, 32px)) clamp(var(--space-4, 16px), 3vw, var(--space-6, 24px));
   width: 100%;
   max-width: 420px;
   display: flex;
@@ -37,6 +42,8 @@
   position: relative;
   z-index: 1;
   box-shadow: var(--shadow-lg);
+  margin: auto 0;
+  box-sizing: border-box;
 }
 
 /* Logo */
@@ -118,6 +125,8 @@
   transition: border-color var(--duration-fast), box-shadow var(--duration-fast) !important;
   width: 100% !important;
   box-sizing: border-box !important;
+  scroll-margin-top: 24px;
+  scroll-margin-bottom: 24px;
 }
 
 .field-group input:focus,
@@ -130,6 +139,49 @@
 
 .field-group input::placeholder {
   color: var(--text-disabled) !important;
+}
+
+/* Envoltorio con botón mostrar/ocultar contraseña */
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input-wrap input {
+  padding-right: 48px !important;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  color: var(--text-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: var(--radius-sm, 8px);
+  padding: 0;
+  transition: color var(--duration-fast, 150ms) ease;
+  box-sizing: border-box;
+}
+
+.password-toggle-btn:hover {
+  color: var(--text);
+}
+
+.password-toggle-btn:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent));
+  outline-offset: -2px;
 }
 
 /* Divider */
@@ -162,15 +214,24 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  margin-bottom: var(--space-5);
-  transition: color var(--duration-fast);
+  min-height: var(--touch-target-min, 44px);
+  min-width: var(--touch-target-min, 44px);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  margin-bottom: var(--space-4);
+  margin-left: calc(-1 * var(--space-3, 12px));
+  border-radius: var(--radius-sm, 8px);
+  transition: color var(--duration-fast, 150ms) ease, background var(--duration-fast, 150ms) ease;
+  box-sizing: border-box;
 }
 
-.back-link:hover { color: var(--text); }
+.back-link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
 .back-link:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent));
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
 }
 
 /* Código de invitación */

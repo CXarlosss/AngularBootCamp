@@ -87,7 +87,7 @@ export const AUDIT_SECTIONS: Record<string, SectionDefinition> = {
         name: 'auth-register',
         path: '/register',
         role: 'public',
-        waitForSelector: 'form, button',
+        waitForSelector: '.register-card, form, button',
         notes: 'Selección de rol o registro general'
       },
       {

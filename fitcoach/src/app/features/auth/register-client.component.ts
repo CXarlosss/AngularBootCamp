@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { FcButtonDirective } from '../../shared/components/button/fc-button.directive';
+import { FcIconComponent } from '../../shared/components/icon/fc-icon.component';
 
 type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
 
@@ -13,7 +14,7 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
   selector: 'fc-register-client',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, FcButtonDirective],
+  imports: [FormsModule, RouterLink, FcButtonDirective, FcIconComponent],
   template: `
     <div class="auth-screen">
       <div class="auth-card">
@@ -23,7 +24,7 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
         <p class="auth-sub">Tu entrenador te habrá enviado un código de acceso.</p>
 
         @if (error()) {
-          <div class="auth-error">{{ error() }}</div>
+          <div id="reg-client-error" class="auth-error" role="alert">{{ error() }}</div>
         }
 
         <!-- Código de invitación — lo primero, bloquea el resto -->
@@ -33,11 +34,17 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
             <input
               id="reg-invite-code"
               type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
               placeholder="CARLOS-A3F7"
               maxlength="12"
               style="text-transform: uppercase; letter-spacing: .1em; font-weight: 500"
               [ngModel]="inviteCode()"
               (ngModelChange)="onCodeChange($event)"
+              [attr.aria-invalid]="codeStatus() === 'invalid'"
+              [attr.aria-describedby]="codeStatus() === 'invalid' ? 'code-error' : null"
             />
             <div class="code-status" [class]="codeStatus()">
               @switch (codeStatus()) {
@@ -59,7 +66,7 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
             </div>
           }
           @if (codeStatus() === 'invalid') {
-            <p class="code-hint-err">Código no válido o expirado</p>
+            <p id="code-error" class="code-hint-err" role="alert">Código no válido o expirado</p>
           }
         </div>
 
@@ -67,20 +74,64 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
         @if (codeStatus() === 'valid') {
           <div class="field-group">
             <label class="field-label" for="reg-client-name">Tu nombre</label>
-            <input id="reg-client-name" type="text" placeholder="María López" [(ngModel)]="name" />
+            <input
+              id="reg-client-name"
+              type="text"
+              inputmode="text"
+              autocomplete="name"
+              autocapitalize="words"
+              placeholder="María López"
+              [(ngModel)]="name"
+              [attr.aria-invalid]="!!error()"
+              [attr.aria-describedby]="error() ? 'reg-client-error' : null"
+              required
+            />
           </div>
 
           <div class="field-group">
             <label class="field-label" for="reg-client-email">Email</label>
-            <input id="reg-client-email" type="email" placeholder="maria@email.com" [(ngModel)]="email" />
+            <input
+              id="reg-client-email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="maria@email.com"
+              [(ngModel)]="email"
+              [attr.aria-invalid]="!!error()"
+              [attr.aria-describedby]="error() ? 'reg-client-error' : null"
+              required
+            />
           </div>
 
           <div class="field-group">
             <label class="field-label" for="reg-client-pwd">Contraseña</label>
-            <input id="reg-client-pwd" type="password" placeholder="Mínimo 8 caracteres" [(ngModel)]="password" />
+            <div class="password-input-wrap">
+              <input
+                id="reg-client-pwd"
+                [type]="showPassword() ? 'text' : 'password'"
+                autocomplete="new-password"
+                placeholder="Mínimo 8 caracteres"
+                [(ngModel)]="password"
+                [attr.aria-invalid]="!!error()"
+                [attr.aria-describedby]="error() ? 'reg-client-error' : null"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                (click)="showPassword.set(!showPassword())"
+                [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                [attr.aria-pressed]="showPassword()"
+              >
+                <fc-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="20" aria-hidden="true"></fc-icon>
+              </button>
+            </div>
           </div>
 
           <button
+            type="button"
             fcButton fullWidth
             [disabled]="loading() || !isValid()"
             (click)="onRegister()"
@@ -97,9 +148,10 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
 export class RegisterClientComponent {
   private auth = inject(AuthService);
 
-  inviteCode = signal('');
-  coachName  = signal('');
-  codeStatus = signal<CodeStatus>('idle');
+  inviteCode   = signal('');
+  coachName    = signal('');
+  codeStatus   = signal<CodeStatus>('idle');
+  showPassword = signal(false);
 
   name     = '';
   email    = '';
