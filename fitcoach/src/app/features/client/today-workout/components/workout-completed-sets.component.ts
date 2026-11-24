@@ -49,24 +49,20 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
   `,
   styles: [`
     .completed-sets-card {
-      background: var(--surface-2, rgba(255, 255, 255, 0.03));
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.06));
-      border-radius: var(--radius-md, 12px);
-      padding: 12px 14px;
-      margin: 12px 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      margin: var(--space-3) var(--space-4) 0;
       box-sizing: border-box;
-      width: 100%;
+      width: auto;
       max-width: 100%;
     }
 
     @media (max-width: 380px) {
       .completed-sets-card {
-        padding: 10px;
-        margin: 8px 0;
-      }
-      .set-chip-btn {
-        padding: 6px 10px;
-        font-size: 11px;
+        padding: var(--space-2-5);
+        margin: var(--space-2-5) var(--space-3) 0;
       }
     }
 
@@ -74,12 +70,13 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
     }
 
     .sets-title {
-      font-size: var(--font-size-xs, 0.75rem);
-      font-weight: 700;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
       color: var(--text-subtle);
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -88,56 +85,63 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: var(--space-1);
+      min-height: var(--touch-target-min, 44px);
+      min-width: var(--touch-target-min, 44px);
       background: transparent;
-      border: none;
-      color: var(--accent-vibrant);
+      border: 1px solid transparent;
+      color: var(--accent-text);
       font-family: inherit;
-      font-size: var(--font-size-xs, 0.75rem);
-      font-weight: 600;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: var(--space-2) var(--space-2-5);
+      border-radius: var(--radius-sm);
     }
 
     .toggle-btn:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
 
     .chips-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--touch-target-gap, 8px);
     }
 
     .chips-list.collapsed {
-      max-height: 40px;
+      max-height: calc(var(--touch-target-min, 44px) + var(--space-1));
       overflow: hidden;
     }
 
     .set-chip-btn {
-      min-height: 38px;
-      min-width: 44px;
+      min-height: var(--touch-target-min, 44px);
+      min-width: var(--touch-target-min, 44px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
+      gap: var(--space-1-5);
+      padding: var(--space-2) var(--space-3);
       background: var(--surface);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-      border-radius: var(--radius-sm, 8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       color: var(--text);
       font-family: inherit;
-      font-size: var(--font-size-xs, 0.75rem);
-      font-weight: 600;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
       cursor: pointer;
-      transition: all 0.15s;
+      box-sizing: border-box;
+      transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
     }
 
-    .set-chip-btn:hover {
-      background: var(--surface-hover, rgba(255, 255, 255, 0.08));
-      border-color: var(--accent-vibrant);
-      transform: translateY(-1px);
+    @media (hover: hover) {
+      .set-chip-btn:hover {
+        background: var(--surface-hover);
+        border-color: var(--accent-text);
+        transform: translateY(-1px);
+      }
     }
 
     .set-chip-btn:active {
@@ -145,8 +149,8 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .set-chip-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
 
     .set-index {
@@ -154,17 +158,23 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .set-sep {
-      opacity: 0.4;
+      color: var(--text-subtle);
     }
 
     .set-metric {
       color: var(--text);
-      font-weight: 700;
+      font-weight: var(--font-weight-bold);
     }
 
     .set-check {
-      color: var(--accent-vibrant);
-      font-weight: 800;
+      color: var(--accent-text);
+      font-weight: var(--font-weight-extrabold);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .set-chip-btn {
+        transition: none !important;
+      }
     }
   `]
 })

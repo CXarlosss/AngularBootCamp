@@ -117,7 +117,7 @@ export const AUDIT_SECTIONS: Record<string, SectionDefinition> = {
         name: 'today-workout-screen',
         path: '/client/workout',
         role: 'client',
-        waitForSelector: '.workout-header, .exercise-card, .btn-primary, button',
+        waitForSelector: '.exercise-card, .workout-header',
         notes: 'Registro de series, zona del pulgar, tabular-nums en pesos y cronómetro'
       }
     ]

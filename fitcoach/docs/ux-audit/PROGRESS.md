@@ -20,8 +20,8 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 | **0** | **Primitivas y tokens** | `/auth/login`, `/client/dev/streak` | Todos | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px) | `ux/0-primitives` | [REPORT.md](0-primitives/REPORT.md) |
 | **1** | **App shell y navegación** | `/client/dashboard`, `/coach/dashboard`, `/offline` | Atleta / Coach | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, bottom nav coach) | `ux/1-shell` | [REPORT.md](1-shell/REPORT.md) |
 | **2** | **Auth y onboarding** | `/auth/login`, `/register`, `/auth/register-coach`, `/auth/register-client` | Público | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, password toggles, safe areas) | `ux/2-auth` | [REPORT.md](2-auth/REPORT.md) |
-| **3** | **Entreno de hoy y quick-log** | `/client/workout`, `/client/workout/:dayId` | Atleta | ⏳ SIGUIENTE EN COLA | `ux/3-today-workout` | [REPORT.md](3-today-workout/REPORT.md) |
-| **4** | **Home / dashboard del cliente** | `/client/dashboard` | Atleta | ⚪ PENDIENTE | `ux/4-client-dashboard` | [REPORT.md](4-client-dashboard/REPORT.md) |
+| **3** | **Entreno de hoy y quick-log** | `/client/workout`, `/client/workout/:dayId` | Atleta | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, dark/light AA, bottom sheet) | `ux/3-today-workout` | [REPORT.md](3-today-workout/REPORT.md) |
+| **4** | **Home / dashboard del cliente** | `/client/dashboard` | Atleta | ⏳ SIGUIENTE EN COLA | `ux/4-client-dashboard` | [REPORT.md](4-client-dashboard/REPORT.md) |
 | **5** | **Progreso y métricas** | `/client/progress`, `/client/history` | Atleta | ⚪ PENDIENTE | `ux/5-progress` | [REPORT.md](5-progress/REPORT.md) |
 | **6** | **Chat y bandeja del coach** | `/client/chat`, `/coach/inbox` | Atleta / Coach | ⚪ PENDIENTE | `ux/6-chat` | [REPORT.md](6-chat/REPORT.md) |
 | **7** | **Gamificación** | `/client/rank`, `/client/dev/streak` | Atleta | ⚪ PENDIENTE | `ux/7-gamification` | [REPORT.md](7-gamification/REPORT.md) |
@@ -33,9 +33,10 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 
 ## 📈 Resumen de Estado Global
 - **Fase 0 (Arnés de Verificación):** ✅ COMPLETADA Y VERIFICADA
-- **Secciones completadas (PASS):** 3 / 11
+- **Secciones completadas (PASS):** 4 / 11
 - **Sección 0 (`0-primitives`):** ✅ PASS COMPLETO (Rama `ux/0-primitives`)
 - **Sección 1 (`1-shell`):** ✅ PASS COMPLETO (Rama `ux/1-shell`)
 - **Sección 2 (`2-auth`):** ✅ PASS COMPLETO (Rama `ux/2-auth`)
-- **Próxima sección en cola:** `3-today-workout` (Entreno de hoy y quick-log)
+- **Sección 3 (`3-today-workout`):** ✅ PASS COMPLETO (Rama `ux/3-today-workout`)
+- **Próxima sección en cola:** `4-client-dashboard` (Home / dashboard del cliente)
 

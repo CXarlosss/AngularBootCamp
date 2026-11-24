@@ -100,27 +100,27 @@ interface ExerciseState {
               }
             </div>
           </div>
-          <p class="workout-progress">
+          <p class="workout-progress tabular-nums">
             {{ completedExercises() }} / {{ exerciseStates().length }} ejercicios
           </p>
         </div>
 
         <!-- Anillo de progreso reactivo (Circunferencia: 2 * PI * 18 = 113.1) -->
-        <div class="ring-wrapper overall-ring">
-          <svg viewBox="0 0 44 44" width="48" height="48">
+        <div class="ring-wrapper overall-ring" [attr.aria-label]="'Progreso del entrenamiento: ' + overallProgress() + '%'">
+          <svg viewBox="0 0 44 44" width="48" height="48" aria-hidden="true">
             <circle cx="22" cy="22" r="19"
-              fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="2.5"/>
+              fill="none" stroke="var(--border)" stroke-width="2.5"/>
             <circle cx="22" cy="22" r="19"
               fill="none"
-              stroke="var(--accent)"
+              stroke="var(--accent-vibrant)"
               stroke-width="3"
               [attr.stroke-dasharray]="(overallProgress() / 100 * 119.38) + ' 119.38'"
               stroke-dashoffset="29.84"
               stroke-linecap="round"
               transform="rotate(-90 22 22)"
-              style="transition: stroke-dasharray .6s cubic-bezier(0.16, 1, 0.3, 1)"/>
+              class="overall-ring-progress"/>
           </svg>
-          <div class="ring-text" [class.complete]="allDone()">
+          <div class="ring-text tabular-nums" [class.complete]="allDone()">
             @if (allDone()) { ✓ } @else { {{ overallProgress() }}% }
           </div>
         </div>
@@ -136,10 +136,10 @@ interface ExerciseState {
           }
         } @else if (isDayDone()) {
           <div class="empty-state">
-            <div class="empty-illustration">✅</div>
+            <div class="empty-illustration" aria-hidden="true">✅</div>
             <p>¡Entrenamiento completado!</p>
             <span class="empty-sub">Ya has dado el máximo por hoy. Descansa y vuelve mañana 💪</span>
-            <button class="btn-back-dash" (click)="router.navigate(['/client/dashboard'])">
+            <button type="button" class="btn-back-dash" (click)="router.navigate(['/client/dashboard'])">
               Volver al inicio
             </button>
           </div>
@@ -166,12 +166,12 @@ interface ExerciseState {
                   @if (state.isDone) {
                     <fc-icon name="check" [size]="14" class="check" aria-hidden="true"></fc-icon>
                   } @else {
-                    <span class="ex-num">{{ i + 1 }}</span>
+                    <span class="ex-num tabular-nums">{{ i + 1 }}</span>
                   }
                 </div>
                 <div class="ex-card-meta">
-                  <h3 class="ex-card-name">{{ state.exercise.name }}</h3>
-                  <p class="ex-card-target">
+                  <h2 class="ex-card-name">{{ state.exercise.name }}</h2>
+                  <p class="ex-card-target tabular-nums">
                     @if (state.exercise.targetWeight) {
                       {{ state.exercise.targetWeight }}kg ·
                     }
@@ -179,7 +179,7 @@ interface ExerciseState {
                     {{ state.exercise.restSeconds }}s descanso
                   </p>
                 </div>
-                <div class="ex-sets-summary">
+                <div class="ex-sets-summary tabular-nums">
                   <span class="sets-done">{{ state.completedSets.length }}</span>
                   <span class="sets-total">/{{ state.exercise.sets }}</span>
                 </div>
@@ -191,25 +191,27 @@ interface ExerciseState {
               @if (state.isActive || exerciseNotes()[state.exercise.id] || state.completedSets.length > 0) {
                 <div class="exercise-note-container">
                   <!-- Selector de sensaciones 👍/👎 -->
-                  <div class="feeling-selector">
+                  <div class="feeling-selector" role="group" [attr.aria-label]="'Sensación en ' + state.exercise.name">
                     <button 
                       type="button" 
                       class="btn-feeling like" 
                       [class.active]="exerciseNotes()[state.exercise.id]?.startsWith('👍')"
+                      [attr.aria-pressed]="exerciseNotes()[state.exercise.id]?.startsWith('👍') ? 'true' : 'false'"
                       (click)="toggleFeeling(state.exercise.id, 'like')"
                       title="Me ha gustado"
                     >
-                      <fc-icon name="thumbs-up" [size]="14" aria-hidden="true"></fc-icon>
+                      <fc-icon name="thumbs-up" [size]="16" aria-hidden="true"></fc-icon>
                       <span>Me ha gustado</span>
                     </button>
                     <button 
                       type="button" 
                       class="btn-feeling dislike" 
                       [class.active]="exerciseNotes()[state.exercise.id]?.startsWith('👎')"
+                      [attr.aria-pressed]="exerciseNotes()[state.exercise.id]?.startsWith('👎') ? 'true' : 'false'"
                       (click)="toggleFeeling(state.exercise.id, 'dislike')"
                       title="No me ha gustado"
                     >
-                      <fc-icon name="thumbs-down" [size]="14" aria-hidden="true"></fc-icon>
+                      <fc-icon name="thumbs-down" [size]="16" aria-hidden="true"></fc-icon>
                       <span>No me ha gustado</span>
                     </button>
                   </div>
@@ -228,7 +230,7 @@ interface ExerciseState {
                     ></textarea>
                     @if (exerciseNotes()[state.exercise.id]) {
                       <button type="button" class="clear-note" (click)="clearNote(state.exercise.id)" aria-label="Borrar nota">
-                        <fc-icon name="x" [size]="14" aria-hidden="true"></fc-icon>
+                        <fc-icon name="x" [size]="16" aria-hidden="true"></fc-icon>
                       </button>
                     }
                   </div>
@@ -270,12 +272,13 @@ interface ExerciseState {
       <!-- ── Banner completar ── -->
       @if ((allDone() || totalSets() > 0 || hasActiveNotes()) && !workoutStore.activeLog()?.completed) {
         <div class="complete-banner">
-          <div class="complete-stats">
+          <div class="complete-stats tabular-nums">
             <span><span class="cs-value">{{ totalSets() }}</span> series</span>
-            <span class="cs-sep">·</span>
+            <span class="cs-sep" aria-hidden="true">·</span>
             <span><span class="cs-value">{{ totalVolume() | number:'1.0-0' }}</span> kg vol.</span>
           </div>
           <button
+            type="button"
             class="btn-complete"
             [disabled]="workoutStore.loading()"
             (click)="completeWorkout()"
@@ -300,13 +303,13 @@ interface ExerciseState {
     @if (isDayBlockedRemotely()) {
       <div class="remote-block-overlay" role="dialog" aria-modal="true" aria-labelledby="remote-block-title">
         <div class="remote-block-modal">
-          <div class="modal-icon">
+          <div class="modal-icon" aria-hidden="true">
             <fc-icon name="lock" [size]="32" aria-hidden="true"></fc-icon>
           </div>
           <h2 id="remote-block-title">Entrenamiento Finalizado</h2>
           <p>Esta sesión ha sido marcada como completada desde otro dispositivo.</p>
           <div class="sets-summary">
-            <span class="count">{{ workoutStore.activeLog()?.sets?.length || 0 }}</span>
+            <span class="count tabular-nums">{{ workoutStore.activeLog()?.sets?.length || 0 }}</span>
             <span class="label">series registradas hoy</span>
           </div>
           <button type="button" class="btn-primary" (click)="router.navigate(['/client/progress'])">

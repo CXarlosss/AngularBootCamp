@@ -1,0 +1,2030 @@
+[
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "320x568",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--320x568--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 140,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 140x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 140,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 140x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 264,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 264x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "320x568",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--320x568--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 140,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 140x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 140,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 140x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 264,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 264x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "360x640",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--360x640--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 160,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 160x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 160,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 160x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 304,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 304x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "360x640",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--360x640--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 160,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 160x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 160,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 160x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 304,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 304x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "390x844",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--390x844--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 175,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 175x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 175,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 175x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 334,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 334x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "390x844",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--390x844--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 175,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 175x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 175,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 175x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 334,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 334x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "390x844-text-200",
+    "theme": "dark",
+    "scenario": "text-200",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--390x844--dark--text-200.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 175,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 175x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 175,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 175x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 334,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 334x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 36.6,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 36.6x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 61.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 61.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 41,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 41x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 33.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 33.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 36.6,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 36.6x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 41.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 41.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 1,
+    "warningTouchTargetsCount": 12,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "390x844-reduced-motion",
+    "theme": "dark",
+    "scenario": "reduced-motion",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--390x844--dark--reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 175,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 175x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 175,
+        "height": 30,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 175x30px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 334,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 334x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar peso 1 kg",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Disminuir 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.stepper-action-btn",
+        "tag": "button",
+        "text": "Aumentar 1 repetición",
+        "width": 40,
+        "height": 44,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 40x44px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 11,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "430x932",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--430x932--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 182,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 182x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 182,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 182x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 346,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 346x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 7,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "430x932",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--430x932--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 182,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 182x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 182,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 182x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 346,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 346x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 7,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "844x390",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--844x390--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 265,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 265x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 265,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 265x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 512,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 512x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 7,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "844x390",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--844x390--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 265,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 265x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 265,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 265x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 512,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 512x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 7,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "768x1024",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--768x1024--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 227,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 227x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 227,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 227x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 436,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 436x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 7,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "768x1024",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--768x1024--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-feeling.like",
+        "tag": "button",
+        "text": "Me ha gustado",
+        "width": 227,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 227x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-feeling.dislike",
+        "tag": "button",
+        "text": "No me ha gustado",
+        "width": 227,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 227x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 436,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 436x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+2.5",
+        "width": 37.9,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 37.9x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+5",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn.highlight",
+        "tag": "button",
+        "text": "+1",
+        "width": 25.3,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 25.3x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "+2",
+        "width": 27.5,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 27.5x24px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 7,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "1024x768",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--1024x768--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 548,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 548x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "1024x768",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--1024x768--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 548,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 548x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "1280x800",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--1280x800--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 548,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 548x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "1280x800",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--1280x800--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 548,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 548x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--1440x900--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 548,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 548x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "1440x900",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--1440x900--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 548,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 548x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "1920x1080",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--1920x1080--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 548,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 548x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  },
+  {
+    "section": "3-today-workout",
+    "route": "/client/workout",
+    "routeName": "today-workout-screen",
+    "viewport": "1920x1080",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/3-today-workout/antes/today-workout-screen--1920x1080--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "textarea.note-textarea",
+        "tag": "textarea",
+        "text": "Nota del ejercicio Press de Ba",
+        "width": 548,
+        "height": 23.5,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 548x23.5px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.chip-btn",
+        "tag": "button",
+        "text": "-1",
+        "width": 23.6,
+        "height": 24,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 23.6x24px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 2,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": false
+  }
+]

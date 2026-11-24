@@ -117,7 +117,68 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
       return;
     }
 
-    if (url.includes('/assigned_routines') || url.includes('/routines')) {
+    if (url.includes('/assigned_routines')) {
+      const sampleExercises = [
+        {
+          id: 'ex-1',
+          exercise_name: 'Press de Banca con Barra',
+          sets: 4,
+          reps: 10,
+          target_weight: 80,
+          rest_seconds: 90,
+          notes: 'Controlar la bajada en 2 segundos'
+        },
+        {
+          id: 'ex-2',
+          exercise_name: 'Press Militar Mancuernas',
+          sets: 3,
+          reps: 12,
+          target_weight: 22,
+          rest_seconds: 60,
+          notes: 'Espalda recta y core activo'
+        }
+      ];
+      const mockAssigned = {
+        id: 'assigned-dev-1',
+        client_id: userConfig.id,
+        start_date: '2026-01-01T00:00:00.000Z',
+        status: 'active',
+        routines: {
+          id: 'routine-dev-1',
+          name: 'Torso Power & Hypertrophy',
+          goal: 'hypertrophy',
+          coach_id: userConfig.coachId,
+          is_template: false,
+          created_at: '2026-01-01T00:00:00.000Z',
+          routine_days: [1, 2, 3, 4, 5, 6, 7].map((dayNum) => ({
+            id: `day-${dayNum}`,
+            day_number: dayNum,
+            label: dayNum % 2 === 1 ? 'Día 1: Empuje / Torso' : 'Día 2: Fuerza / Torso',
+            routine_exercises: sampleExercises
+          }))
+        }
+      };
+
+      const acceptHeader = route.request().headers()['accept'] || '';
+      const isSingle = acceptHeader.includes('vnd.pgrst.object');
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(isSingle ? mockAssigned : [mockAssigned])
+      });
+      return;
+    }
+
+    if (url.includes('/completed_days') || url.includes('/workout_logs')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([])
+      });
+      return;
+    }
+
+    if (url.includes('/routines')) {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -170,6 +231,11 @@ export async function applyTheme(page: Page, theme: ThemeMode): Promise<void> {
   await page.evaluate((t) => {
     document.documentElement.setAttribute('data-theme', t);
     document.documentElement.setAttribute('data-color-scheme', t);
+    if (t === 'light') {
+      document.body.setAttribute('data-theme', 'light');
+    } else {
+      document.body.removeAttribute('data-theme');
+    }
   }, theme);
   await page.waitForTimeout(100);
 }
