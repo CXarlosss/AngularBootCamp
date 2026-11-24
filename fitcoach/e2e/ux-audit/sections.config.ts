@@ -189,14 +189,21 @@ export const AUDIT_SECTIONS: Record<string, SectionDefinition> = {
     index: 7,
     slug: '7-gamification',
     title: '7. Gamificación',
-    description: 'Rangos atléticos, medallas, barras de XP, celebraciones y misiones semanales',
+    description: 'Rangos atléticos, medallas, barras de XP, celebraciones, racha semanal y misiones',
     routes: [
       {
         name: 'client-rank-screen',
         path: '/client/rank',
         role: 'client',
-        waitForSelector: '.rank-container, .rank-badge, .xp-progress, main',
-        notes: 'Niveles, animaciones, contraste de badges e iconos'
+        waitForSelector: '.rank-page, .rank-hero, .ladder, main',
+        notes: 'Niveles, divisiones, escalera de rangos, barras de XP y contraste en ambos temas'
+      },
+      {
+        name: 'client-streak-screen',
+        path: '/client/dev/streak',
+        role: 'client',
+        waitForSelector: '.streak-widget, main',
+        notes: 'Racha semanal, hitos, freezes y controles de estado en ambos temas'
       }
     ]
   },

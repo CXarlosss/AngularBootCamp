@@ -59,7 +59,14 @@ import { AuthService } from '../../../../core/auth/auth.service';
           </span>
         </div>
         
-        <div class="rp-track">
+        <div
+          class="rp-track"
+          role="progressbar"
+          [attr.aria-valuenow]="animatedProgress() | number:'1.0-0'"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-label]="'Progreso en rango ' + state().currentTier.name"
+        >
           <!-- Fondo con divisiones marcadas -->
           <div class="rp-divisions">
             @for (div of divisions(); track div.label) {
@@ -112,11 +119,11 @@ import { AuthService } from '../../../../core/auth/auth.service';
 
       <!-- Acciones rápidas motivacionales -->
       <div class="rp-actions">
-        <button class="rp-btn-primary" (click)="onMotivate.emit()">
-          🚀 Ver entrenamientos recomendados
+        <button type="button" class="rp-btn-primary" (click)="onMotivate.emit()">
+          Ver entrenamientos recomendados
         </button>
-        <button class="rp-btn-ghost" (click)="onShare.emit()">
-          📤 Compartir progreso
+        <button type="button" class="rp-btn-ghost" (click)="onShare.emit()">
+          Compartir progreso
         </button>
       </div>
     </div>
@@ -396,46 +403,52 @@ import { AuthService } from '../../../../core/auth/auth.service';
     /* ===== ACTIONS ===== */
     .rp-actions {
       display: flex;
-      gap: 10px;
+      gap: var(--touch-target-gap, 8px);
     }
 
     .rp-btn-primary {
       flex: 1;
-      padding: 12px 20px;
-      border-radius: 14px;
+      min-height: var(--touch-target-min, 44px);
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-md);
       border: none;
-      background: var(--c-green);
-      color: white;
-      font-size: 13px;
-      font-weight: 600;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-family: inherit;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
       cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .rp-btn-primary:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-    }
-
-    .rp-btn-primary:active {
-      transform: translateY(0) scale(0.98);
     }
 
     .rp-btn-ghost {
-      padding: 12px 20px;
-      border-radius: 14px;
-      border: 0.5px solid var(--c-border);
-      background: var(--c-bg);
-      color: var(--c-text-2);
-      font-size: 13px;
-      font-weight: 600;
+      min-height: var(--touch-target-min, 44px);
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
       cursor: pointer;
-      transition: all 0.2s;
     }
 
-    .rp-btn-ghost:hover {
-      border-color: var(--c-border-hover);
-      color: var(--c-text-1);
+    .rp-btn-primary:focus-visible,
+    .rp-btn-ghost:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rp-pulse-ring,
+      .rp-shimmer,
+      .skeleton-text,
+      .loading-pulse {
+        animation: none !important;
+      }
+      .rp-fill {
+        transition: none !important;
+      }
     }
 
     /* Responsive */

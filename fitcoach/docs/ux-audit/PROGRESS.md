@@ -24,8 +24,8 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 | **4** | **Home / dashboard del cliente** | `/client/dashboard` | Atleta | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, dark/light AA, grid 2 col) | `ux/4-client-dashboard` | [REPORT.md](4-client-dashboard/REPORT.md) |
 | **5** | **Progreso y métricas** | `/client/progress`, `/client/history` | Atleta | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, gráficos 320px + tabla SR) | `ux/5-progress` | [REPORT.md](5-progress/REPORT.md) |
 | **6** | **Chat y bandeja del coach** | `/client/chat`, `/coach/inbox` | Atleta / Coach | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, maestro-detalle + dvh/teclado) | `ux/6-chat` | [REPORT.md](6-chat/REPORT.md) |
-| **7** | **Gamificación** | `/client/rank`, `/client/dev/streak` | Atleta | ⏳ SIGUIENTE EN COLA | `ux/7-gamification` | [REPORT.md](7-gamification/REPORT.md) |
-| **8** | **Coach: lista y detalle de cliente** | `/coach/clients`, `/coach/clients/:clientId` | Coach | ⚪ PENDIENTE | `ux/8-coach-clients` | [REPORT.md](8-coach-clients/REPORT.md) |
+| **7** | **Gamificación** | `/client/rank`, `/client/dev/streak` | Atleta | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, AA dark/light, progressbar ARIA) | `ux/7-gamification` | [REPORT.md](7-gamification/REPORT.md) |
+| **8** | **Coach: lista y detalle de cliente** | `/coach/clients`, `/coach/clients/:clientId` | Coach | ⏳ SIGUIENTE EN COLA | `ux/8-coach-clients` | [REPORT.md](8-coach-clients/REPORT.md) |
 | **9** | **Constructor de rutinas** | `/coach/routine-builder` | Coach | ⚪ PENDIENTE | `ux/9-routine-builder` | [REPORT.md](9-routine-builder/REPORT.md) |
 | **10** | **Invitaciones, perfil y ajustes** | `/coach/invite-codes`, `/client/profile`, `/client/profile/frames`, `/client/profile/banner` | Atleta / Coach | ⚪ PENDIENTE | `ux/10-settings` | [REPORT.md](10-settings/REPORT.md) |
 
@@ -33,7 +33,7 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 
 ## 📈 Resumen de Estado Global
 - **Fase 0 (Arnés de Verificación):** ✅ COMPLETADA Y VERIFICADA
-- **Secciones completadas (PASS):** 7 / 11
+- **Secciones completadas (PASS):** 8 / 11
 - **Sección 0 (`0-primitives`):** ✅ PASS COMPLETO (Rama `ux/0-primitives`)
 - **Sección 1 (`1-shell`):** ✅ PASS COMPLETO (Rama `ux/1-shell`)
 - **Sección 2 (`2-auth`):** ✅ PASS COMPLETO (Rama `ux/2-auth`)
@@ -41,5 +41,6 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 - **Sección 4 (`4-client-dashboard`):** ✅ PASS COMPLETO (Rama `ux/4-client-dashboard`)
 - **Sección 5 (`5-progress`):** ✅ PASS COMPLETO (Rama `ux/5-progress`)
 - **Sección 6 (`6-chat`):** ✅ PASS COMPLETO (Rama `ux/6-chat`)
-- **Próxima sección en cola:** `7-gamification` (Gamificación)
+- **Sección 7 (`7-gamification`):** ✅ PASS COMPLETO (Rama `ux/7-gamification`)
+- **Próxima sección en cola:** `8-coach-clients` (Coach: lista y detalle de cliente)
 
