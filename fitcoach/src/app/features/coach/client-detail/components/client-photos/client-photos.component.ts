@@ -111,48 +111,50 @@ interface PhotoGroup {
     .section-title { font-size: 18px; font-weight: 800; color: var(--text); margin: 0; }
     
     .btn-compare-mode {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #ccc;
-      padding: 8px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
+      min-height: var(--touch-target-min, 44px);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
       cursor: pointer;
-      transition: 0.3s;
     }
-    .btn-compare-mode.active { background: var(--accent); color: white; border-color: var(--accent-vibrant); }
+    .btn-compare-mode.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+    .btn-compare-mode:focus-visible, .btn-start-comparison:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
     
     .comparison-bar {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(29, 158, 117, 0.95);
-      backdrop-filter: blur(10px);
-      margin: -16px -16px 24px;
-      padding: 12px 24px;
+      background: var(--accent);
+      margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-5);
+      padding: var(--space-3) var(--space-4);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: white;
-      font-weight: 700;
+      color: var(--accent-contrast);
+      font-weight: var(--font-weight-bold);
       transform: translateY(-100%);
-      transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform var(--duration-normal) var(--ease-standard);
     }
     .comparison-bar.visible { transform: translateY(0); }
     .btn-start-comparison {
-      background: white;
-      color: var(--accent-vibrant);
-      border: none;
-      padding: 6px 16px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 13px;
+      min-height: var(--touch-target-min, 44px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-sm);
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-sm);
       cursor: pointer;
     }
 
-    .photo-group { margin-bottom: 24px; }
-    .group-date { font-size: 14px; font-weight: 700; color: #888; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .photo-group { margin-bottom: var(--space-6); }
+    .group-date { font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); color: var(--text-subtle); margin-bottom: var(--space-3); text-transform: uppercase; letter-spacing: 0.05em; }
     
     .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
     .photo-slot { position: relative; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: 0.3s; }

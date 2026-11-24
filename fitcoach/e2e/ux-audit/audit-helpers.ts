@@ -382,7 +382,43 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
       return;
     }
 
+    if (url.includes('/client_routines')) {
+      const mockClientRoutine = {
+        id: 'cr-dev-1',
+        client_id: MOCK_USERS.client.id,
+        status: 'active',
+        routines: { name: 'Torso Power & Hypertrophy' }
+      };
+      const acceptHeader = route.request().headers()['accept'] || '';
+      const isSingle = acceptHeader.includes('vnd.pgrst.object');
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(isSingle ? mockClientRoutine : [mockClientRoutine])
+      });
+      return;
+    }
+
     if (url.includes('/completed_days')) {
+      if (role === 'coach') {
+        const now = Date.now();
+        const offsets = [0, 1, 2, 4, 5, 7, 9, 11, 13, 15, 17, 19, 21, 24, 26, 28, 30, 33];
+        const days = offsets.map((d, idx) => ({
+          id: `cd-coach-${idx + 1}`,
+          client_id: MOCK_USERS.client.id,
+          user_id: MOCK_USERS.client.id,
+          completed_at: new Date(now - d * 86400000).toISOString()
+        }));
+        const acceptHeader = route.request().headers()['accept'] || '';
+        const isSingle = acceptHeader.includes('vnd.pgrst.object');
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(isSingle ? days[0] : days)
+        });
+        return;
+      }
+
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -452,13 +488,13 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
       const d4 = new Date(now - 4 * 86400000).toISOString().split('T')[0];
       const d2 = new Date(now - 2 * 86400000).toISOString().split('T')[0];
       const mockSets = [
-        { id: 'sl-1', workout_log_id: 'wl-dev-1', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 75, reps_done: 10, completed_at: `${d7}T17:15:00.000Z`, workout_logs: { logged_date: d7 } },
-        { id: 'sl-2', workout_log_id: 'wl-dev-1', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 20, reps_done: 12, completed_at: `${d7}T17:25:00.000Z`, workout_logs: { logged_date: d7 } },
-        { id: 'sl-3', workout_log_id: 'wl-dev-2', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 80, reps_done: 10, completed_at: `${d4}T17:45:00.000Z`, workout_logs: { logged_date: d4 } },
-        { id: 'sl-4', workout_log_id: 'wl-dev-2', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 22, reps_done: 10, completed_at: `${d4}T17:55:00.000Z`, workout_logs: { logged_date: d4 } },
-        { id: 'sl-5', workout_log_id: 'wl-dev-3', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 82.5, reps_done: 8, completed_at: `${d2}T18:10:00.000Z`, workout_logs: { logged_date: d2 } },
-        { id: 'sl-6', workout_log_id: 'wl-dev-3', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 2, weight_kg: 85, reps_done: 8, completed_at: `${d2}T18:14:00.000Z`, workout_logs: { logged_date: d2 } },
-        { id: 'sl-7', workout_log_id: 'wl-dev-3', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 24, reps_done: 10, completed_at: `${d2}T18:22:00.000Z`, workout_logs: { logged_date: d2 } }
+        { id: 'sl-1', workout_log_id: 'wl-dev-1', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 75, reps_done: 10, created_at: `${d7}T17:15:00.000Z`, completed_at: `${d7}T17:15:00.000Z`, workout_logs: { logged_date: d7 } },
+        { id: 'sl-2', workout_log_id: 'wl-dev-1', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 20, reps_done: 12, created_at: `${d7}T17:25:00.000Z`, completed_at: `${d7}T17:25:00.000Z`, workout_logs: { logged_date: d7 } },
+        { id: 'sl-3', workout_log_id: 'wl-dev-2', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 80, reps_done: 10, created_at: `${d4}T17:45:00.000Z`, completed_at: `${d4}T17:45:00.000Z`, workout_logs: { logged_date: d4 } },
+        { id: 'sl-4', workout_log_id: 'wl-dev-2', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 22, reps_done: 10, created_at: `${d4}T17:55:00.000Z`, completed_at: `${d4}T17:55:00.000Z`, workout_logs: { logged_date: d4 } },
+        { id: 'sl-5', workout_log_id: 'wl-dev-3', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 82.5, reps_done: 8, created_at: `${d2}T18:10:00.000Z`, completed_at: `${d2}T18:10:00.000Z`, workout_logs: { logged_date: d2 } },
+        { id: 'sl-6', workout_log_id: 'wl-dev-3', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 2, weight_kg: 85, reps_done: 8, created_at: `${d2}T18:14:00.000Z`, completed_at: `${d2}T18:14:00.000Z`, workout_logs: { logged_date: d2 } },
+        { id: 'sl-7', workout_log_id: 'wl-dev-3', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 24, reps_done: 10, created_at: `${d2}T18:22:00.000Z`, completed_at: `${d2}T18:22:00.000Z`, workout_logs: { logged_date: d2 } }
       ];
       await route.fulfill({
         status: 200,

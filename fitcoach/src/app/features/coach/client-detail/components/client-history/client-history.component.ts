@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject, signal } from '@angular/core';
+import { Component, Input, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { supabase } from '../../../../../core/supabase.client';
 import { FcIconComponent } from '../../../../../../app/shared/components/icon/fc-icon.component';
@@ -16,7 +16,7 @@ interface SessionLog {
   date: string;
   dayName: string;
   routineName: string;
-  duration: number | null; // minutos
+  duration: number | null;
   sets: SetLog[];
   expanded: boolean;
 }
@@ -24,12 +24,13 @@ interface SessionLog {
 @Component({
   selector: 'app-client-history',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, DatePipe, FcIconComponent],
   template: `
     <div class="history-container">
       @if (loading()) {
-        <div class="history-skeleton">
-          @for (i of [1,2,3]; track i) {
+        <div class="history-skeleton" aria-busy="true" aria-label="Cargando historial">
+          @for (i of [1, 2, 3]; track i) {
             <div class="skeleton-session"></div>
           }
         </div>
@@ -40,31 +41,36 @@ interface SessionLog {
         </div>
       } @else {
         @for (session of sessions(); track session.id) {
-          <div class="session-card">
-            <!-- Header de sesión -->
+          <article class="session-card">
             <button
               type="button"
               class="session-header"
               (click)="toggleSession(session)"
-              [attr.aria-expanded]="session.expanded">
+              [attr.aria-expanded]="session.expanded"
+            >
               <div class="session-meta">
-                <span class="session-date">
+                <span class="session-date tabular-nums">
                   {{ session.date | date:'EEE d MMM' }}
                 </span>
-                <span class="session-routine">{{ session.routineName || 'Sesión libre' }}</span>
+                <span class="session-routine">{{ session.routineName || 'Sesión completada' }}</span>
               </div>
               <div class="session-right">
                 @if (session.duration) {
-                  <span class="duration-badge">
-                    <fc-icon name="timer" [size]="12" aria-hidden="true"></fc-icon>
-                    {{ session.duration }}min
+                  <span class="duration-badge tabular-nums">
+                    <fc-icon name="timer" [size]="14" aria-hidden="true"></fc-icon>
+                    <span>{{ session.duration }} min</span>
                   </span>
                 }
-                <fc-icon name="chevron-down" [size]="18" class="expand-icon" [class.open]="session.expanded" aria-hidden="true"></fc-icon>
+                <fc-icon
+                  name="chevron-down"
+                  [size]="18"
+                  class="expand-icon"
+                  [class.open]="session.expanded"
+                  aria-hidden="true"
+                ></fc-icon>
               </div>
             </button>
 
-            <!-- Sets — colapsable -->
             @if (session.expanded) {
               <div class="sets-table">
                 <div class="sets-header">
@@ -75,9 +81,9 @@ interface SessionLog {
                 @for (group of groupedSets(session); track group.exercise) {
                   <div class="exercise-row">
                     <span class="ex-name">{{ group.exercise }}</span>
-                    <span class="ex-sets">{{ group.sets.length }} series</span>
-                    <span class="ex-best">
-                      {{ group.best.weight != null ? group.best.weight + 'kg' : '' }}
+                    <span class="ex-sets tabular-nums">{{ group.sets.length }} series</span>
+                    <span class="ex-best tabular-nums">
+                      {{ group.best.weight != null ? group.best.weight + ' kg' : '' }}
                       × {{ group.best.reps }}
                     </span>
                   </div>
@@ -96,181 +102,204 @@ interface SessionLog {
                 }
               </div>
             }
-          </div>
+          </article>
         }
       }
     </div>
   `,
   styles: [`
-    .history-container { padding: 16px; }
-
-    .session-card {
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px;
-      margin-bottom: 12px;
-      overflow: hidden;
-      background: rgba(255,255,255,0.02);
-      transition: all 0.2s;
+    .history-container {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
     }
 
-    .session-card:hover {
-      border-color: rgba(29, 158, 117, 0.3);
-      background: rgba(255,255,255,0.04);
+    .session-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
     }
 
     .session-header {
       width: 100%;
+      min-height: 64px;
       border: none;
       background: transparent;
       cursor: pointer;
       text-align: left;
       font-family: inherit;
-      color: inherit;
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      box-sizing: border-box;
+    }
+
+    @media (hover: hover) {
+      .session-header:hover {
+        background: var(--surface-hover);
+      }
     }
 
     .session-header:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
       outline-offset: -2px;
     }
 
     .session-meta {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--space-1);
+      min-width: 0;
     }
 
     .session-date {
-      font-size: 15px;
-      font-weight: 700;
-      color: white;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      color: var(--text);
       text-transform: capitalize;
     }
 
     .session-routine {
-      font-size: 12px;
-      color: #666;
-      font-weight: 500;
+      font-size: var(--font-size-xs);
+      color: var(--text-subtle);
+      font-weight: var(--font-weight-medium);
     }
 
     .session-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--space-2-5);
+      flex-shrink: 0;
     }
 
     .duration-badge {
-      font-size: var(--font-size-xs, 0.75rem);
-      background: rgba(29, 158, 117, 0.1);
-      color: var(--accent-vibrant);
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: var(--font-size-xs);
+      background: var(--badge-accent-bg);
+      color: var(--badge-accent-text);
+      padding: var(--space-1) var(--space-2-5);
+      border-radius: var(--radius-full);
+      font-weight: var(--font-weight-bold);
     }
 
     .expand-icon {
-      font-size: 20px;
-      color: #444;
-      transition: transform 0.3s;
-      line-height: 1;
+      color: var(--text-subtle);
+      transition: transform var(--duration-fast) var(--ease-standard);
     }
 
     .expand-icon.open {
-      transform: rotate(90deg);
-      color: var(--accent-vibrant);
+      transform: rotate(180deg);
+      color: var(--accent-text);
     }
 
     .sets-table {
-      border-top: 1px solid rgba(255,255,255,0.04);
-      background: rgba(0,0,0,0.2);
-      padding: 12px 16px;
-      animation: slideDown 0.3s ease-out;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: var(--space-3) var(--space-4);
     }
-    
-    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
     .sets-header {
       display: grid;
-      grid-template-columns: 1fr 80px 100px;
-      font-size: var(--font-size-xs, 0.75rem);
-      color: #444;
+      grid-template-columns: minmax(0, 1fr) 68px 86px;
+      gap: var(--space-2);
+      font-size: var(--font-size-xs);
+      color: var(--text-subtle);
       text-transform: uppercase;
-      letter-spacing: 1px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-      margin-bottom: 8px;
-      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--space-2);
+      font-weight: var(--font-weight-bold);
     }
 
     .exercise-row {
       display: grid;
-      grid-template-columns: 1fr 80px 100px;
+      grid-template-columns: minmax(0, 1fr) 68px 86px;
+      gap: var(--space-2);
       align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.03);
-      font-size: 13px;
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: var(--font-size-sm);
     }
 
-    .exercise-row:last-child { border-bottom: none; }
+    .exercise-row:last-child {
+      border-bottom: none;
+    }
 
-    .ex-name { color: #ccc; font-weight: 600; }
-    .ex-sets { color: #666; font-size: 12px; }
+    .ex-name {
+      color: var(--text);
+      font-weight: var(--font-weight-semibold);
+      overflow-wrap: anywhere;
+    }
+
+    .ex-sets {
+      color: var(--text-subtle);
+      font-size: var(--font-size-xs);
+    }
+
     .ex-best {
-      color: var(--accent-vibrant);
-      font-size: 12px;
-      font-weight: 700;
+      color: var(--accent-text);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
       text-align: right;
     }
 
-    .text-right { text-align: right; }
+    .text-right {
+      text-align: right;
+    }
 
     .empty-state {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 80px 20px;
-      color: #444;
+      gap: var(--space-3);
+      padding: var(--space-10) var(--space-4);
+      color: var(--text-subtle);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
     }
-
-    .empty-icon { font-size: 40px; }
 
     .skeleton-session {
       height: 70px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.02);
-      margin-bottom: 12px;
-      animation: pulse 1.5s infinite;
+      border-radius: var(--radius-lg);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
     .exercise-notes-coach {
-      padding: 8px 12px;
-      background: rgba(0, 0, 0, 0.15);
-      border-radius: 8px;
-      margin: 4px 0 12px 0;
-      font-size: 12px;
-      color: #aaa;
+      padding: var(--space-2) var(--space-3);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin: var(--space-1) 0 var(--space-2-5);
+      font-size: var(--font-size-xs);
+      color: var(--text-muted);
     }
 
     .coach-note-item {
       display: flex;
-      gap: 6px;
+      gap: var(--space-1-5);
       align-items: flex-start;
-      margin-bottom: 4px;
     }
-    .coach-note-item:last-child {
-      margin-bottom: 0;
-    }
-    .note-icon {
-      font-size: 14px;
-    }
+
     .note-text {
-      line-height: 1.4;
+      line-height: var(--line-height-normal);
       font-style: italic;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .expand-icon {
+        transition: none;
+      }
     }
   `]
 })
@@ -310,7 +339,6 @@ export class ClientHistoryComponent implements OnInit {
       .limit(30);
 
     if (error || !data) {
-      console.error('Error loading history:', error);
       this.loading.set(false);
       return;
     }
@@ -318,8 +346,8 @@ export class ClientHistoryComponent implements OnInit {
     const mapped: SessionLog[] = (data as any[]).map(log => ({
       id: log.id,
       date: log.logged_date,
-      dayName: 'Entrenamiento', // Placeholder, se podría traer de routine_days si existiera el join
-      routineName: '', // Placeholder
+      dayName: 'Entrenamiento',
+      routineName: '',
       duration: log.duration_seconds
         ? Math.round(log.duration_seconds / 60)
         : null,
