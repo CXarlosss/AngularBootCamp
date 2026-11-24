@@ -5,71 +5,104 @@ import {
   ChangeDetectionStrategy,
   OnInit,
 } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { ChatStore, Conversation } from '../../../state/chat.store';
 import { AuthService } from '../../../core/auth/auth.service';
 import { UnreadMessagesService } from '../../../features/messages/unread-messages.service';
 import { ChatWindowComponent } from '../../shared/chat/chat-window.component';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'fc-coach-inbox',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, ChatWindowComponent],
+  imports: [CommonModule, RouterModule, ChatWindowComponent, FcIconComponent],
   template: `
-    <div class="inbox-layout">
+    <div class="inbox-layout" [class.has-selection]="!!selected()">
       <!-- ── Lista de conversaciones ── -->
-      <aside class="conv-list">
+      <aside class="conv-list" aria-label="Conversaciones con clientes">
         <div class="conv-list-header">
-          <h2 class="inbox-title">Mensajes</h2>
+          <h1 class="inbox-title">Mensajes</h1>
           @if (store.unreadTotal() > 0) {
-            <span class="unread-badge">{{ store.unreadTotal() }}</span>
+            <span
+              class="inbox-unread-badge tabular-nums"
+              [attr.aria-label]="store.unreadTotal() + ' mensajes sin leer'"
+            >
+              {{ store.unreadTotal() }}
+            </span>
           }
         </div>
 
-        @for (conv of store.conversations(); track conv.partnerId) {
-          <button
-            type="button"
-            class="conv-item"
-            [class.active]="selected()?.partnerId === conv.partnerId"
-            (click)="select(conv)"
-          >
-            <div class="conv-av">{{ initials(conv.partnerName) }}</div>
-            <div class="conv-info">
-              <div class="conv-top">
-                <span class="conv-name">{{ conv.partnerName }}</span>
-                <span class="conv-time">
-                  {{ formatTime(conv.lastTime) }}
-                </span>
-              </div>
-              <div class="conv-bottom">
-                <span class="conv-last">{{ conv.lastMessage }}</span>
-                @if (conv.unread > 0) {
-                  <span class="conv-unread">{{ conv.unread }}</span>
-                }
-              </div>
+        @if (store.conversations().length > 0) {
+          <ul class="conv-items">
+            @for (conv of store.conversations(); track conv.partnerId) {
+              <li class="conv-item-row">
+                <button
+                  type="button"
+                  class="conv-item"
+                  [class.active]="selected()?.partnerId === conv.partnerId"
+                  [attr.aria-current]="selected()?.partnerId === conv.partnerId ? 'true' : null"
+                  (click)="select(conv)"
+                >
+                  <div class="conv-av" aria-hidden="true">{{ initials(conv.partnerName) }}</div>
+                  <div class="conv-info">
+                    <div class="conv-top">
+                      <span class="conv-name">{{ conv.partnerName }}</span>
+                      <span class="conv-time tabular-nums">
+                        {{ formatTime(conv.lastTime) }}
+                      </span>
+                    </div>
+                    <div class="conv-bottom">
+                      <span class="conv-last">{{ conv.lastMessage }}</span>
+                      @if (conv.unread > 0) {
+                        <span
+                          class="conv-unread tabular-nums"
+                          [attr.aria-label]="conv.unread + ' sin leer'"
+                        >
+                          {{ conv.unread }}
+                        </span>
+                      }
+                    </div>
+                  </div>
+                </button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <div class="no-convs">
+            <div class="no-convs-icon" aria-hidden="true">
+              <fc-icon name="message-square" [size]="28"></fc-icon>
             </div>
-          </button>
-        }
-
-        @if (store.conversations().length === 0) {
-          <div class="no-convs">Aún no tienes clientes vinculados.</div>
+            <p class="no-convs-title">Sin conversaciones aún</p>
+            <p class="no-convs-sub">Vincula un atleta con un código de invitación para empezar a chatear.</p>
+            <a class="no-convs-cta" routerLink="/coach/invite-codes">Invitar atleta</a>
+          </div>
         }
       </aside>
 
       <!-- ── Ventana de chat activa ── -->
-      <main class="chat-main">
-        @if (selected()?.partnerId) {
-          <fc-chat-window
-            [partnerId]="selected()!.partnerId"
-            [partnerName]="selected()!.partnerName"
-          />
+      <section class="chat-main" aria-label="Conversación activa">
+        @if (selected(); as active) {
+          @for (conv of [active]; track conv.partnerId) {
+            <fc-chat-window
+              [partnerId]="conv.partnerId"
+              [partnerName]="conv.partnerName"
+              [showBackButton]="true"
+              [headingLevel]="2"
+              (backClick)="clearSelection()"
+            />
+          }
         } @else {
           <div class="no-chat-selected">
-            <p>Selecciona una conversación para empezar</p>
+            <div class="no-chat-icon" aria-hidden="true">
+              <fc-icon name="message-square" [size]="32"></fc-icon>
+            </div>
+            <h2 class="no-chat-title">Selecciona una conversación</h2>
+            <p class="no-chat-sub">Elige un atleta de la bandeja para ver su historial de mensajes y responder en tiempo real.</p>
           </div>
         }
-      </main>
+      </section>
     </div>
   `,
   styleUrl: '../../shared/chat/chat.css',
@@ -90,6 +123,10 @@ export class CoachInboxComponent implements OnInit {
     if (coachId) {
       this.unreadSvc.markAsRead(coachId, conv.partnerId);
     }
+  }
+
+  clearSelection(): void {
+    this.selected.set(null);
   }
 
   initials(name: string): string {

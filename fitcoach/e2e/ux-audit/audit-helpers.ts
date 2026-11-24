@@ -89,13 +89,226 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
     const url = route.request().url();
     const method = route.request().method();
 
+    const mockCoachClients = [
+      {
+        id: MOCK_USERS.client.id,
+        full_name: 'Atleta Prueba',
+        role: 'client',
+        avatar_url: null,
+        coach_id: MOCK_USERS.coach.id,
+        profile_completed: true
+      },
+      {
+        id: 'c2f1a809-11ab-4d33-9f11-112233445566',
+        full_name: 'Lucía Fernández',
+        role: 'client',
+        avatar_url: null,
+        coach_id: MOCK_USERS.coach.id,
+        profile_completed: true
+      },
+      {
+        id: 'd9e4b712-22cd-4e44-8a22-665544332211',
+        full_name: 'Marcos Ruiz',
+        role: 'client',
+        avatar_url: null,
+        coach_id: MOCK_USERS.coach.id,
+        profile_completed: true
+      }
+    ];
+
+    const nowMs = Date.now();
+    const mockChatMessages = [
+      {
+        id: 'msg-1',
+        sender_id: MOCK_USERS.coach.id,
+        receiver_id: MOCK_USERS.client.id,
+        content: '¡Bienvenido a la semana 4! Hoy nos enfocamos en progresión en Press de Banca con 82.5 kg.',
+        type: 'text',
+        metadata: null,
+        status: 'read',
+        read_at: new Date(nowMs - 26 * 3600000).toISOString(),
+        created_at: new Date(nowMs - 27 * 3600000).toISOString()
+      },
+      {
+        id: 'msg-2',
+        sender_id: MOCK_USERS.coach.id,
+        receiver_id: MOCK_USERS.client.id,
+        content: 'He asignado la rutina "Torso Power & Hypertrophy"',
+        type: 'routine_card',
+        metadata: { routineId: 'routine-dev-1', routineName: 'Torso Power & Hypertrophy' },
+        status: 'read',
+        read_at: new Date(nowMs - 25 * 3600000).toISOString(),
+        created_at: new Date(nowMs - 26 * 3600000).toISOString()
+      },
+      {
+        id: 'msg-3',
+        sender_id: MOCK_USERS.client.id,
+        receiver_id: MOCK_USERS.coach.id,
+        content: '¡Recibido coach! La técnica salió muy sólida, subí a 85 kg en la última serie sin molestias.',
+        type: 'text',
+        metadata: null,
+        status: 'read',
+        read_at: new Date(nowMs - 3 * 3600000).toISOString(),
+        created_at: new Date(nowMs - 4 * 3600000).toISOString()
+      },
+      {
+        id: 'msg-4',
+        sender_id: MOCK_USERS.client.id,
+        receiver_id: MOCK_USERS.coach.id,
+        content: 'Sesión completada · 3 series · 1.580 kg de volumen total',
+        type: 'system',
+        metadata: null,
+        status: 'read',
+        read_at: new Date(nowMs - 2 * 3600000).toISOString(),
+        created_at: new Date(nowMs - 2.5 * 3600000).toISOString()
+      },
+      {
+        id: 'msg-5',
+        sender_id: MOCK_USERS.coach.id,
+        receiver_id: MOCK_USERS.client.id,
+        content: 'Brutal ese 85 kg 💪 Mantén 90s de descanso entre series y registra el peso corporal mañana.',
+        type: 'text',
+        metadata: null,
+        status: 'delivered',
+        read_at: null,
+        created_at: new Date(nowMs - 35 * 60000).toISOString()
+      },
+      {
+        id: 'msg-6',
+        sender_id: MOCK_USERS.client.id,
+        receiver_id: MOCK_USERS.coach.id,
+        content: 'Perfecto, mañana lo registro en ayunas. ¿Mantenemos el mismo peso en press militar?',
+        type: 'text',
+        metadata: null,
+        status: 'sent',
+        read_at: null,
+        created_at: new Date(nowMs - 12 * 60000).toISOString()
+      },
+      {
+        id: 'msg-7',
+        sender_id: 'c2f1a809-11ab-4d33-9f11-112233445566',
+        receiver_id: MOCK_USERS.coach.id,
+        content: 'Hola coach, ¿puedo cambiar la sesión de pierna del jueves al viernes esta semana?',
+        type: 'text',
+        metadata: null,
+        status: 'sent',
+        read_at: null,
+        created_at: new Date(nowMs - 28 * 60000).toISOString()
+      },
+      {
+        id: 'msg-8',
+        sender_id: 'c2f1a809-11ab-4d33-9f11-112233445566',
+        receiver_id: MOCK_USERS.coach.id,
+        content: 'También subí mi peso de hoy a 61.4 kg.',
+        type: 'text',
+        metadata: null,
+        status: 'sent',
+        read_at: null,
+        created_at: new Date(nowMs - 25 * 60000).toISOString()
+      },
+      {
+        id: 'msg-9',
+        sender_id: 'd9e4b712-22cd-4e44-8a22-665544332211',
+        receiver_id: MOCK_USERS.coach.id,
+        content: 'Entrenamiento de empuje completado, ¡me sentí con mucha energía!',
+        type: 'text',
+        metadata: null,
+        status: 'read',
+        read_at: new Date(nowMs - 5 * 3600000).toISOString(),
+        created_at: new Date(nowMs - 6 * 3600000).toISOString()
+      }
+    ];
+
+    // Soportar consultas HEAD con count=exact para badges de mensajes no leídos
+    if (method === 'HEAD' && url.includes('/messages')) {
+      let filtered = mockChatMessages;
+      const senderMatch = url.match(/sender_id=eq\.([^&]+)/);
+      const receiverMatch = url.match(/receiver_id=eq\.([^&]+)/);
+      if (senderMatch) filtered = filtered.filter(m => m.sender_id === decodeURIComponent(senderMatch[1]));
+      if (receiverMatch) filtered = filtered.filter(m => m.receiver_id === decodeURIComponent(receiverMatch[1]));
+      if (url.includes('status=neq.read')) filtered = filtered.filter(m => m.status !== 'read');
+      const count = filtered.length;
+      await route.fulfill({
+        status: 200,
+        headers: {
+          'access-control-allow-origin': '*',
+          'access-control-expose-headers': 'content-range',
+          'content-range': count > 0 ? `0-${count - 1}/${count}` : '*/0'
+        },
+        body: ''
+      });
+      return;
+    }
+
     if (method !== 'GET') {
       await route.fulfill({ status: 200, json: { ok: true } });
       return;
     }
 
+    if (url.includes('/messages')) {
+      const acceptHeader = route.request().headers()['accept'] || '';
+      const isSingle = acceptHeader.includes('vnd.pgrst.object');
+
+      let filtered = [...mockChatMessages];
+      // Filtrar por pareja en queries `.or(...)` (capturando toda la expresión hasta &)
+      const orMatch = url.match(/[?&]or=([^&]+)/);
+      if (orMatch) {
+        const decoded = decodeURIComponent(orMatch[1]);
+        const partnerIds = mockCoachClients.map(c => c.id);
+        const matchedClient = partnerIds.find(pid => decoded.includes(pid));
+        if (matchedClient) {
+          filtered = filtered.filter(
+            m =>
+              (m.sender_id === MOCK_USERS.coach.id && m.receiver_id === matchedClient) ||
+              (m.sender_id === matchedClient && m.receiver_id === MOCK_USERS.coach.id)
+          );
+        }
+      } else {
+        const senderMatch = url.match(/sender_id=eq\.([^&]+)/);
+        const receiverMatch = url.match(/receiver_id=eq\.([^&]+)/);
+        if (senderMatch) filtered = filtered.filter(m => m.sender_id === decodeURIComponent(senderMatch[1]));
+        if (receiverMatch) filtered = filtered.filter(m => m.receiver_id === decodeURIComponent(receiverMatch[1]));
+        if (url.includes('read_at=is.null')) filtered = filtered.filter(m => m.read_at === null);
+        if (url.includes('status=neq.read')) filtered = filtered.filter(m => m.status !== 'read');
+      }
+
+      if (url.includes('order=created_at.desc')) {
+        filtered.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+      } else {
+        filtered.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
+      }
+
+      if (/[?&]limit=1(&|$)/.test(url)) {
+        filtered = filtered.slice(0, 1);
+      }
+
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: {
+          'access-control-allow-origin': '*',
+          'access-control-expose-headers': 'content-range',
+          'content-range': filtered.length > 0 ? `0-${filtered.length - 1}/${filtered.length}` : '*/0'
+        },
+        body: JSON.stringify(isSingle ? (filtered[0] ?? null) : filtered)
+      });
+      return;
+    }
+
     if (url.includes('/profiles')) {
-      const isCoach = url.includes(MOCK_USERS.coach.id) || role === 'coach';
+      const acceptHeader = route.request().headers()['accept'] || '';
+      const isSingle = acceptHeader.includes('vnd.pgrst.object');
+
+      if (!isSingle && url.includes('coach_id=eq.')) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(mockCoachClients)
+        });
+        return;
+      }
+
+      const isCoach = url.includes(MOCK_USERS.coach.id) || (role === 'coach' && !url.includes(MOCK_USERS.client.id));
       const u = isCoach ? MOCK_USERS.coach : MOCK_USERS.client;
       await route.fulfill({
         status: 200,
