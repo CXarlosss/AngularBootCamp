@@ -200,17 +200,20 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
     }
 
     if (url.includes('/athlete_ranks')) {
+      const mockRank = {
+        client_id: userConfig.id,
+        xp_total: 1450,
+        rank_level: 1,
+        days_xp: 120,
+        sets_xp: 880,
+        progress_xp: 450
+      };
+      const acceptHeader = route.request().headers()['accept'] || '';
+      const isSingle = acceptHeader.includes('vnd.pgrst.object');
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({
-          user_id: userConfig.id,
-          current_xp: 1450,
-          current_tier: 'Silver II',
-          next_tier: 'Silver III',
-          xp_to_next: 550,
-          current_streak_days: 12
-        })
+        body: JSON.stringify(isSingle ? mockRank : [mockRank])
       });
       return;
     }

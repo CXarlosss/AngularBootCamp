@@ -129,13 +129,13 @@
           "specs": [],
           "suites": [
             {
-              "title": "3. Entreno de hoy y quick-log",
+              "title": "4. Home/dashboard del cliente",
               "file": "audit.spec.ts",
               "line": 90,
               "column": 10,
               "specs": [
                 {
-                  "title": "today-workout-screen @ 320x568 [dark]",
+                  "title": "client-dashboard-screen @ 320x568 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -150,12 +150,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1683,
+                          "duration": 1429,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:40.089Z",
+                          "startTime": "2026-11-24T09:00:23.343Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -163,13 +163,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-ca480e3c5a7b4747e249",
+                  "id": "45efdff6a4d2e1f7e786-904cd61dc1199c9af73a",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 320x568 [light]",
+                  "title": "client-dashboard-screen @ 320x568 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -184,12 +184,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1536,
+                          "duration": 1321,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:41.911Z",
+                          "startTime": "2026-11-24T09:00:24.911Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -197,13 +197,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-03617598140a8ce06b7e",
+                  "id": "45efdff6a4d2e1f7e786-231a5f6460f11600c54b",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 360x640 [dark]",
+                  "title": "client-dashboard-screen @ 360x640 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -218,12 +218,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1501,
+                          "duration": 1513,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:43.459Z",
+                          "startTime": "2026-11-24T09:00:26.244Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -231,13 +231,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-33593b8c71c73bbd87ec",
+                  "id": "45efdff6a4d2e1f7e786-535e74fbf559438abb43",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 360x640 [light]",
+                  "title": "client-dashboard-screen @ 360x640 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -252,12 +252,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1454,
+                          "duration": 1474,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:44.973Z",
+                          "startTime": "2026-11-24T09:00:27.768Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -265,13 +265,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-aaffc0ca46da309a9103",
+                  "id": "45efdff6a4d2e1f7e786-396bbfa8e794b5146dba",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 390x844 [dark]",
+                  "title": "client-dashboard-screen @ 390x844 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -286,12 +286,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1440,
+                          "duration": 1382,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:46.437Z",
+                          "startTime": "2026-11-24T09:00:29.255Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -299,13 +299,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-3716ccd8d49e725a5941",
+                  "id": "45efdff6a4d2e1f7e786-a1314480099252ccfdb0",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 390x844 [light]",
+                  "title": "client-dashboard-screen @ 390x844 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -320,12 +320,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1401,
+                          "duration": 1392,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:47.888Z",
+                          "startTime": "2026-11-24T09:00:30.648Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -333,13 +333,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-d58bd02f0e1fdda9c43c",
+                  "id": "45efdff6a4d2e1f7e786-2b09f597b23e43fc5c38",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 390x844 [dark -- text-200]",
+                  "title": "client-dashboard-screen @ 390x844 [dark -- text-200]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -354,12 +354,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1252,
+                          "duration": 1233,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:49.300Z",
+                          "startTime": "2026-11-24T09:00:32.052Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -367,13 +367,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-506e667ca1e078f88d5c",
+                  "id": "45efdff6a4d2e1f7e786-5502d43d8c22051b67f2",
                   "file": "audit.spec.ts",
                   "line": 178,
                   "column": 15
                 },
                 {
-                  "title": "today-workout-screen @ 390x844 [dark -- reduced-motion]",
+                  "title": "client-dashboard-screen @ 390x844 [dark -- reduced-motion]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -388,12 +388,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1178,
+                          "duration": 1194,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:50.562Z",
+                          "startTime": "2026-11-24T09:00:33.296Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -401,13 +401,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-10074b64eee4427e78e0",
+                  "id": "45efdff6a4d2e1f7e786-1cd9f8e92852a5926ddd",
                   "file": "audit.spec.ts",
                   "line": 178,
                   "column": 15
                 },
                 {
-                  "title": "today-workout-screen @ 430x932 [dark]",
+                  "title": "client-dashboard-screen @ 430x932 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -422,12 +422,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1361,
+                          "duration": 1436,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:51.748Z",
+                          "startTime": "2026-11-24T09:00:34.502Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -435,13 +435,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-ba5e39b83fa46d94550f",
+                  "id": "45efdff6a4d2e1f7e786-7d20331715831e9efc29",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 430x932 [light]",
+                  "title": "client-dashboard-screen @ 430x932 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -456,12 +456,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1416,
+                          "duration": 1524,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:53.119Z",
+                          "startTime": "2026-11-24T09:00:35.949Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -469,13 +469,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-4a44e58ee448827c4fbf",
+                  "id": "45efdff6a4d2e1f7e786-0504f9f81121cce4b072",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 844x390 [dark]",
+                  "title": "client-dashboard-screen @ 844x390 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -490,12 +490,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1414,
+                          "duration": 1441,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:54.545Z",
+                          "startTime": "2026-11-24T09:00:37.486Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -503,13 +503,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-df0e7dbc037c163530a0",
+                  "id": "45efdff6a4d2e1f7e786-c19120a53666bb487334",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 844x390 [light]",
+                  "title": "client-dashboard-screen @ 844x390 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -524,12 +524,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1339,
+                          "duration": 1228,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:55.968Z",
+                          "startTime": "2026-11-24T09:00:38.936Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -537,13 +537,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-08a1e92015bc78d700cb",
+                  "id": "45efdff6a4d2e1f7e786-8488323666864cedc9af",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 768x1024 [dark]",
+                  "title": "client-dashboard-screen @ 768x1024 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -558,12 +558,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1430,
+                          "duration": 1382,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:57.317Z",
+                          "startTime": "2026-11-24T09:00:40.174Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -571,13 +571,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-ef3600a75aa596bd2f1e",
+                  "id": "45efdff6a4d2e1f7e786-3ec087c7f1c04f8e3e73",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 768x1024 [light]",
+                  "title": "client-dashboard-screen @ 768x1024 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -592,12 +592,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1483,
+                          "duration": 1227,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:41:58.755Z",
+                          "startTime": "2026-11-24T09:00:41.572Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -605,13 +605,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-75a8662ab5cd8e2dd4ac",
+                  "id": "45efdff6a4d2e1f7e786-14f0287498881da06b38",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 1024x768 [dark]",
+                  "title": "client-dashboard-screen @ 1024x768 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -626,12 +626,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1459,
+                          "duration": 1332,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:42:00.248Z",
+                          "startTime": "2026-11-24T09:00:42.806Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -639,13 +639,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-c34e21ae8d9c2748ea23",
+                  "id": "45efdff6a4d2e1f7e786-0d823bf1d8c0206fb90b",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 1024x768 [light]",
+                  "title": "client-dashboard-screen @ 1024x768 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -660,12 +660,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1366,
+                          "duration": 1194,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:42:01.716Z",
+                          "startTime": "2026-11-24T09:00:44.148Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -673,13 +673,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-689057fc16196e0ecb31",
+                  "id": "45efdff6a4d2e1f7e786-25fde9916652fd99de22",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 1280x800 [dark]",
+                  "title": "client-dashboard-screen @ 1280x800 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -694,12 +694,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1492,
+                          "duration": 1327,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:42:03.089Z",
+                          "startTime": "2026-11-24T09:00:45.353Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -707,13 +707,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-06c4a81117013f763ee7",
+                  "id": "45efdff6a4d2e1f7e786-83ad771343424c6d87c0",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 1280x800 [light]",
+                  "title": "client-dashboard-screen @ 1280x800 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -728,12 +728,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1503,
+                          "duration": 1307,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:42:04.592Z",
+                          "startTime": "2026-11-24T09:00:46.688Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -741,13 +741,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-46098c34acc9d37029f2",
+                  "id": "45efdff6a4d2e1f7e786-e09a24cf192842d9a435",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 1440x900 [dark]",
+                  "title": "client-dashboard-screen @ 1440x900 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -762,12 +762,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1661,
+                          "duration": 1458,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:42:06.104Z",
+                          "startTime": "2026-11-24T09:00:48.006Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -775,13 +775,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-28bfbe4f6987b20d403b",
+                  "id": "45efdff6a4d2e1f7e786-6ef28328de032d439735",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 1440x900 [light]",
+                  "title": "client-dashboard-screen @ 1440x900 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -796,12 +796,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1647,
+                          "duration": 1294,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:42:07.776Z",
+                          "startTime": "2026-11-24T09:00:49.478Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -809,13 +809,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-281dc85866cd874b1429",
+                  "id": "45efdff6a4d2e1f7e786-eb023003b79ca40d4aa6",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 1920x1080 [dark]",
+                  "title": "client-dashboard-screen @ 1920x1080 [dark]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -830,12 +830,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1586,
+                          "duration": 1407,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:42:09.433Z",
+                          "startTime": "2026-11-24T09:00:50.794Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -843,13 +843,13 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-d5f0a5feaa82b70e9a3a",
+                  "id": "45efdff6a4d2e1f7e786-fc9da5011a91896737a9",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
                 },
                 {
-                  "title": "today-workout-screen @ 1920x1080 [light]",
+                  "title": "client-dashboard-screen @ 1920x1080 [light]",
                   "ok": true,
                   "tags": [],
                   "tests": [
@@ -864,12 +864,12 @@
                           "workerIndex": 0,
                           "parallelIndex": 0,
                           "status": "passed",
-                          "duration": 1621,
+                          "duration": 1379,
                           "errors": [],
                           "stdout": [],
                           "stderr": [],
                           "retry": 0,
-                          "startTime": "2026-11-24T08:42:11.030Z",
+                          "startTime": "2026-11-24T09:00:52.212Z",
                           "annotations": [],
                           "attachments": []
                         }
@@ -877,7 +877,7 @@
                       "status": "expected"
                     }
                   ],
-                  "id": "45efdff6a4d2e1f7e786-efa2dcf2f0025332e891",
+                  "id": "45efdff6a4d2e1f7e786-a221a53f9264e35169cc",
                   "file": "audit.spec.ts",
                   "line": 100,
                   "column": 13
@@ -891,8 +891,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-24T08:41:22.066Z",
-    "duration": 51096.145,
+    "startTime": "2026-11-24T09:00:05.447Z",
+    "duration": 48607.549,
     "expected": 22,
     "skipped": 0,
     "unexpected": 0,

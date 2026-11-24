@@ -31,138 +31,154 @@ import { FcmService } from '../../../core/services/fcm.service';
     <div class="client-dash">
 
       <header class="client-header">
-        <div class="header-logo">Fit<span>Coach</span></div>
+        <div class="header-brand">
+          <span class="header-logo" aria-hidden="true">Fit<span>Coach</span></span>
+          <h1 class="header-greeting">{{ greeting() }}, {{ firstName() }}</h1>
+        </div>
       </header>
 
-      @if (isLoading()) {
-        <!-- SKELETONS -->
-        <div class="dashboard-banner-wrapper">
-          <div class="skeleton-box" style="height: 120px; width: 100%; border-radius: 12px; margin-bottom: 20px;"></div>
-        </div>
+      <div class="dash-container">
+        @if (isLoading()) {
+          <!-- SKELETONS (Geometría idéntica al contenido para CLS < 0.1) -->
+          <div class="dashboard-banner-wrapper">
+            <div class="skeleton-box skeleton-banner" aria-hidden="true"></div>
+          </div>
 
-        <div class="dash-rank-section" style="margin: 0 16px 20px;">
-          <div class="skeleton-box" style="height: 80px; width: 100%; border-radius: 12px;"></div>
-        </div>
-
-        <div style="margin: 0 16px 20px;">
-          <div class="skeleton-box" style="height: 60px; width: 100%; border-radius: 12px;"></div>
-        </div>
-
-        <div style="margin: 0 16px 20px;">
-          <div class="skeleton-box" style="height: 200px; width: 100%; border-radius: 16px;"></div>
-        </div>
-      } @else {
-        <!-- CONTENIDO REAL -->
-        <div class="dashboard-banner-wrapper">
-          <app-profile-banner [useCurrentUser]="true" size="lg" />
-          <a class="cd-edit-btn banner-edit-btn" routerLink="/client/profile/banner" aria-label="Personalizar banner">
-            <fc-icon name="palette" [size]="16" aria-hidden="true"></fc-icon>
-            <span>Personalizar</span>
-          </a>
-        </div>
-
-        <!-- SISTEMA DE RANGOS -->
-        <div class="dash-rank-section" style="margin: 0 16px 20px;">
-          <app-rank-card />
-        </div>
-
-        <!-- HISTORIAL CARD -->
-        <div style="margin: 0 16px 20px;">
-          <a class="hc-card" routerLink="/client/history" style="padding: 16px; margin-bottom: 0; display: block; text-decoration: none;">
-            <div class="hc-header" style="margin-bottom: 0;">
-              <div class="hc-icon-wrap" style="width: 36px; height: 36px;">
-                <fc-icon name="clipboard-list" [size]="18" aria-hidden="true"></fc-icon>
-              </div>
-              <div class="hc-title-group">
-                <h3 class="hc-title">Historial de Entrenamientos</h3>
-                <span class="hc-subtitle">{{ workoutStore.history().length }} entrenamientos completados</span>
-              </div>
-              <fc-icon name="arrow-right" [size]="16" class="hc-arrow" aria-hidden="true"></fc-icon>
+          <div class="dash-grid">
+            <div class="dash-primary-col">
+              <div class="skeleton-box skeleton-routine" aria-hidden="true"></div>
             </div>
-          </a>
-        </div>
-
-        @if (routine(); as r) {
-          <div class="routine-card">
-            <div class="rc-header">
-              <div class="rc-badge">Rutina activa</div>
-
-              <div class="rc-progress" [style.--pct]="progressPercent()">
-                <svg viewBox="0 0 40 40" class="rc-progress-ring" aria-hidden="true">
-                  <circle class="ring-track" cx="20" cy="20" r="16" />
-                  <circle class="ring-fill" cx="20" cy="20" r="16" />
-                </svg>
-                <span class="rc-progress-label">
-                  @if (pendingDaysCount() === 0) {
-                    <fc-icon name="check" [size]="16" aria-label="Completada"></fc-icon>
-                  } @else {
-                    {{ (r.routine?.days?.length ?? 0) - pendingDaysCount() + '/' + r.routine?.days?.length }}
-                  }
-                </span>
-              </div>
+            <div class="dash-secondary-col">
+              <div class="skeleton-box skeleton-rank" aria-hidden="true"></div>
+              <div class="skeleton-box skeleton-history" aria-hidden="true"></div>
             </div>
-
-            <h2 class="rc-name">{{ r.routine?.name }}</h2>
-            <p class="rc-meta">
-              {{ r.routine?.goal ? goalLabel(r.routine!.goal!) : '' }}
-            </p>
-
-            <div class="rc-days">
-              @for (day of routineDaysStatus(); track day.id; let isFirst = $first) {
-                <button
-                  type="button"
-                  class="day-chip interactive"
-                  [class.done]="day.isCompleted"
-                  [class.next]="!day.isCompleted && isNextPending(day)"
-                  (click)="startWorkout(day.id)"
-                  [attr.aria-label]="day.label + (day.isCompleted ? ': completado' : ': ' + day.exercises.length + ' ejercicios')"
-                >
-                  <div class="day-chip-left">
-                    @if (day.isCompleted) {
-                      <span class="day-check">
-                        <fc-icon name="check" [size]="12" aria-hidden="true"></fc-icon>
-                      </span>
-                    }
-                    <span class="day-label">{{ day.label }}</span>
-                  </div>
-
-                  @if (day.isCompleted) {
-                    <span class="day-count">Completado</span>
-                  } @else {
-                    <span class="day-count">{{ day.exercises.length }} ejercicios</span>
-                  }
-                </button>
-              }
-            </div>
-
-            @if (pendingDaysCount() === 0) {
-              <div class="all-done-msg">
-                ¡Semana completada! Tu coach te asignará una nueva rutina pronto.
-              </div>
-              <button class="btn-start btn-done" disabled>
-                <span>Semana completada</span>
-                <fc-icon name="award" [size]="18" aria-hidden="true"></fc-icon>
-              </button>
-            } @else {
-              <button class="btn-start" (click)="startFirstPendingWorkout()">
-                Continuar entrenamiento
-              </button>
-            }
           </div>
         } @else {
-          <div class="empty-card">
-            <div class="empty-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
-                stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round">
-                <path d="M18 20V10M12 20V4M6 20v-6"/>
-              </svg>
+          <!-- BANNER DE PERFIL -->
+          <section class="dashboard-banner-wrapper" aria-label="Perfil del atleta">
+            <app-profile-banner [useCurrentUser]="true" size="lg" />
+            <a class="cd-edit-btn banner-edit-btn" routerLink="/client/profile/banner">
+              <fc-icon name="palette" [size]="16" aria-hidden="true"></fc-icon>
+              <span>Personalizar</span>
+            </a>
+          </section>
+
+          <div class="dash-grid">
+            <!-- COLUMNA PRINCIPAL: RUTINA ACTIVA Y ACCIÓN PRIMARIA ÚNICA -->
+            <section class="dash-primary-col" aria-label="Entrenamiento actual">
+              @if (routine(); as r) {
+                <div class="routine-card">
+                  <div class="rc-header">
+                    <div class="rc-badge">Rutina activa</div>
+
+                    <div
+                      class="rc-progress"
+                      [style.--pct]="progressPercent()"
+                      [attr.aria-label]="'Progreso semanal: ' + ((r.routine?.days?.length ?? 0) - pendingDaysCount()) + ' de ' + (r.routine?.days?.length ?? 0) + ' días completados'"
+                    >
+                      <svg viewBox="0 0 40 40" class="rc-progress-ring" aria-hidden="true">
+                        <circle class="ring-track" cx="20" cy="20" r="16" />
+                        <circle class="ring-fill" cx="20" cy="20" r="16" />
+                      </svg>
+                      <span class="rc-progress-label tabular-nums">
+                        @if (pendingDaysCount() === 0) {
+                          <fc-icon name="check" [size]="16" aria-hidden="true"></fc-icon>
+                        } @else {
+                          {{ (r.routine?.days?.length ?? 0) - pendingDaysCount() }}/{{ r.routine?.days?.length }}
+                        }
+                      </span>
+                    </div>
+                  </div>
+
+                  <h2 class="rc-name">{{ r.routine?.name }}</h2>
+                  <p class="rc-meta">
+                    {{ r.routine?.goal ? goalLabel(r.routine!.goal!) : '' }}
+                  </p>
+
+                  <!-- ACCIÓN PRIMARIA ÚNICA EN ZONA DEL PULGAR -->
+                  @if (pendingDaysCount() === 0) {
+                    <div class="all-done-msg">
+                      ¡Semana completada! Tu coach te asignará una nueva rutina pronto.
+                    </div>
+                    <button type="button" class="btn-start btn-done" disabled>
+                      <span>Semana completada</span>
+                      <fc-icon name="award" [size]="18" aria-hidden="true"></fc-icon>
+                    </button>
+                  } @else {
+                    <button type="button" class="btn-start" (click)="startFirstPendingWorkout()">
+                      <fc-icon name="dumbbell" [size]="18" aria-hidden="true"></fc-icon>
+                      <span>Continuar entrenamiento</span>
+                    </button>
+                  }
+
+                  <div class="rc-days" role="list" aria-label="Días de la rutina">
+                    @for (day of routineDaysStatus(); track day.id) {
+                      <button
+                        type="button"
+                        role="listitem"
+                        class="day-chip interactive"
+                        [class.done]="day.isCompleted"
+                        [class.next]="!day.isCompleted && isNextPending(day)"
+                        (click)="startWorkout(day.id)"
+                      >
+                        <span class="day-chip-left">
+                          @if (day.isCompleted) {
+                            <span class="day-check" aria-hidden="true">
+                              <fc-icon name="check" [size]="12" aria-hidden="true"></fc-icon>
+                            </span>
+                          }
+                          <span class="day-label">{{ day.label }}</span>
+                        </span>
+
+                        @if (day.isCompleted) {
+                          <span class="day-count">Completado</span>
+                        } @else {
+                          <span class="day-count tabular-nums">{{ day.exercises.length }} ejercicios</span>
+                        }
+                      </button>
+                    }
+                  </div>
+                </div>
+              } @else {
+                <div class="empty-card">
+                  <div class="empty-icon" aria-hidden="true">
+                    <fc-icon name="dumbbell" [size]="36" aria-hidden="true"></fc-icon>
+                  </div>
+                  <h2 class="empty-title">Sin rutina asignada</h2>
+                  <p class="empty-sub">Tu entrenador está preparando tu próximo bloque de entrenamiento.</p>
+                  <a class="empty-cta" routerLink="/client/chat">
+                    <fc-icon name="message-square" [size]="18" aria-hidden="true"></fc-icon>
+                    <span>Escribir a mi entrenador</span>
+                  </a>
+                </div>
+              }
+            </section>
+
+            <!-- COLUMNA SECUNDARIA: RANGO E HISTORIAL -->
+            <div class="dash-secondary-col">
+              <section class="dash-rank-section" aria-label="Rango y experiencia">
+                <app-rank-card />
+              </section>
+
+              <section class="dash-history-section" aria-label="Historial de entrenamientos">
+                <a class="hc-card" routerLink="/client/history">
+                  <div class="hc-header">
+                    <div class="hc-icon-wrap" aria-hidden="true">
+                      <fc-icon name="clipboard-list" [size]="20" aria-hidden="true"></fc-icon>
+                    </div>
+                    <div class="hc-title-group">
+                      <h2 class="hc-title">Historial de Entrenamientos</h2>
+                      <span class="hc-subtitle tabular-nums">{{ workoutStore.history().length }} entrenamientos completados</span>
+                    </div>
+                    <fc-icon name="arrow-right" [size]="18" class="hc-arrow" aria-hidden="true"></fc-icon>
+                  </div>
+                </a>
+              </section>
             </div>
-            <p class="empty-title">Sin rutina asignada</p>
-            <p class="empty-sub">Tu entrenador te enviará una rutina pronto</p>
           </div>
         }
-      }
-      
+      </div>
+
     </div>
   `,
   styleUrl: './client-dashboard.component.css',
