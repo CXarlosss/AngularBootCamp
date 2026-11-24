@@ -55,20 +55,87 @@ export interface WeightEntry {
     </div>
   `,
   styles: [`
-    .chart-wrap { padding: 4px 0 8px; }
-    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .chart-title { font-size: var(--font-size-xs, 0.75rem); color: var(--text-subtle); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
-    .chart-delta { font-size: 13px; font-weight: 700; }
+    :host {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .chart-wrap {
+      padding: var(--space-1) 0 var(--space-2);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-3);
+    }
+
+    .chart-title {
+      font-size: var(--font-size-xs);
+      color: var(--text-subtle);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .chart-delta {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      font-variant-numeric: tabular-nums;
+    }
+
     .chart-delta.down { color: var(--accent-text); }
-    .chart-delta.up   { color: var(--danger-text, var(--danger)); }
-    
-    .canvas-container { position: relative; height: 100px; width: 100%; }
-    canvas { width: 100%; height: 100%; display: block; }
-    
-    .x-labels { position: relative; height: 20px; margin-top: 8px; }
-    .x-labels span { position: absolute; font-size: var(--font-size-xs, 0.75rem); color: var(--text-muted); transform: translateX(-50%); font-weight: 600; }
-    
-    .no-data { font-size: 13px; color: var(--text-muted); padding: 32px 0; text-align: center; border: 1px dashed var(--border, rgba(255,255,255,0.08)); border-radius: var(--radius-md, 12px); }
+    .chart-delta.up   { color: var(--danger-text); }
+
+    .canvas-container {
+      position: relative;
+      height: 110px;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .x-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+      width: 100%;
+    }
+
+    .x-labels span {
+      position: static !important;
+      font-size: var(--font-size-xs);
+      color: var(--text-subtle);
+      font-weight: var(--font-weight-semibold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .no-data {
+      font-size: var(--font-size-sm);
+      color: var(--text-subtle);
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
   `]
 })
 export class WeightChartComponent implements AfterViewInit, OnChanges {

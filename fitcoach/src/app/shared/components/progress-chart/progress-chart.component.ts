@@ -24,13 +24,17 @@ interface ChartTableRow {
   template: `
     <div class="chart-premium-wrap" role="img" [attr.aria-label]="accessibleLabel()">
       @if (hasData()) {
-        <canvas #chartCanvas aria-hidden="true"></canvas>
         @if (prValue() > 0) {
-          <div class="chart-pr-badge" aria-hidden="true">
-            <span class="pr-dot"></span>
-            <span>{{ metric() === 'totalVol' ? 'Máx: ' + (prValue() | number:'1.0-0') : 'PR: ' + prValue() + 'kg' }}</span>
+          <div class="chart-meta-bar" aria-hidden="true">
+            <span class="chart-pr-badge">
+              <span class="pr-dot"></span>
+              <span>{{ metric() === 'totalVol' ? 'Máx: ' + (prValue() | number:'1.0-0') : 'PR: ' + prValue() + 'kg' }}</span>
+            </span>
           </div>
         }
+        <div class="chart-canvas-stage">
+          <canvas #chartCanvas aria-hidden="true"></canvas>
+        </div>
       } @else {
         <div class="no-chart-data">
           <span>Sin registros suficientes para este ejercicio</span>
@@ -58,11 +62,35 @@ interface ChartTableRow {
     </div>
   `,
   styles: [`
+    :host {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
     .chart-premium-wrap {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
       width: 100%;
-      height: 280px;
-      margin-top: 14px;
+      max-width: 100%;
+      margin-top: var(--space-3);
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .chart-meta-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .chart-canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 240px;
       box-sizing: border-box;
     }
 
@@ -70,66 +98,44 @@ interface ChartTableRow {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 100%;
-      color: var(--text-muted, #94a3b8);
-      font-size: 13px;
-      border: 1px dashed var(--border, rgba(255,255,255,0.08));
-      border-radius: var(--radius-md, 12px);
+      height: 220px;
+      color: var(--text-subtle);
+      font-size: var(--font-size-sm);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      text-align: center;
     }
 
     .chart-pr-badge {
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      background: var(--pr-badge-bg, rgba(251,191,36,0.1));
-      border: 1px solid var(--pr-badge-border, rgba(251,191,36,0.2));
-      border-radius: 20px;
-      font-size: var(--font-size-xs, 0.75rem);
-      font-weight: 700;
-      color: var(--pr-badge-color, #fbbf24);
-      backdrop-filter: blur(8px);
-      animation: prBadgeEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: 0.8s;
-      opacity: 0;
+      gap: var(--space-1-5);
+      padding: var(--space-1) var(--space-2-5);
+      background: var(--badge-warning-bg);
+      border: 1px solid var(--badge-warning-text);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      color: var(--badge-warning-text);
+      font-variant-numeric: tabular-nums;
       pointer-events: none;
-      z-index: 2;
-    }
-
-    @keyframes prBadgeEnter {
-      from { opacity: 0; transform: translateY(-8px); }
-      to   { opacity: 1; transform: translateY(0); }
     }
 
     .pr-dot {
       width: 6px;
       height: 6px;
-      border-radius: 50%;
+      border-radius: var(--radius-full);
       background: currentColor;
-      box-shadow: 0 0 6px currentColor;
     }
 
     @media (max-width: 480px) {
       .chart-premium-wrap {
-        height: 230px;
-        margin-top: 10px;
+        margin-top: var(--space-2);
       }
 
-      .chart-pr-badge {
-        top: 4px;
-        right: 6px;
-        font-size: 11px;
-        padding: 3px 8px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .chart-pr-badge {
-        animation: none;
-        opacity: 1;
+      .chart-canvas-stage {
+        height: 205px;
       }
     }
   `]
@@ -329,14 +335,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
                   borderWidth: 2,
                   borderDash: [6, 6],
                   label: {
-                    display: true,
-                    content: `PR ${pr}kg`,
-                    position: 'end',
-                    backgroundColor: tokens.prLabelBg,
-                    color: tokens.prLabelColor,
-                    font: { size: 10, weight: 'bold' },
-                    borderRadius: 8,
-                    padding: { x: 8, y: 4 }
+                    display: false
                   }
                 }
               } : {}
@@ -404,14 +403,7 @@ export class ProgressChartComponent implements AfterViewInit, OnDestroy {
           borderWidth: 2,
           borderDash: [6, 6],
           label: {
-            display: true,
-            content: `PR ${pr}kg`,
-            position: 'end',
-            backgroundColor: this.themeSvc.tokens().prLabelBg,
-            color: this.themeSvc.tokens().prLabelColor,
-            font: { size: 10, weight: 'bold' },
-            borderRadius: 8,
-            padding: { x: 8, y: 4 }
+            display: false
           }
         }
       } : {};

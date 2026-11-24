@@ -22,8 +22,8 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 | **2** | **Auth y onboarding** | `/auth/login`, `/register`, `/auth/register-coach`, `/auth/register-client` | Público | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, password toggles, safe areas) | `ux/2-auth` | [REPORT.md](2-auth/REPORT.md) |
 | **3** | **Entreno de hoy y quick-log** | `/client/workout`, `/client/workout/:dayId` | Atleta | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, dark/light AA, bottom sheet) | `ux/3-today-workout` | [REPORT.md](3-today-workout/REPORT.md) |
 | **4** | **Home / dashboard del cliente** | `/client/dashboard` | Atleta | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, dark/light AA, grid 2 col) | `ux/4-client-dashboard` | [REPORT.md](4-client-dashboard/REPORT.md) |
-| **5** | **Progreso y métricas** | `/client/progress`, `/client/history` | Atleta | ⏳ SIGUIENTE EN COLA | `ux/5-progress` | [REPORT.md](5-progress/REPORT.md) |
-| **6** | **Chat y bandeja del coach** | `/client/chat`, `/coach/inbox` | Atleta / Coach | ⚪ PENDIENTE | `ux/6-chat` | [REPORT.md](6-chat/REPORT.md) |
+| **5** | **Progreso y métricas** | `/client/progress`, `/client/history` | Atleta | 🟢 PASS (Gate 100% verificado: 0 scroll, 0 fallos axe, 0 touch <44px, gráficos 320px + tabla SR) | `ux/5-progress` | [REPORT.md](5-progress/REPORT.md) |
+| **6** | **Chat y bandeja del coach** | `/client/chat`, `/coach/inbox` | Atleta / Coach | ⏳ SIGUIENTE EN COLA | `ux/6-chat` | [REPORT.md](6-chat/REPORT.md) |
 | **7** | **Gamificación** | `/client/rank`, `/client/dev/streak` | Atleta | ⚪ PENDIENTE | `ux/7-gamification` | [REPORT.md](7-gamification/REPORT.md) |
 | **8** | **Coach: lista y detalle de cliente** | `/coach/clients`, `/coach/clients/:clientId` | Coach | ⚪ PENDIENTE | `ux/8-coach-clients` | [REPORT.md](8-coach-clients/REPORT.md) |
 | **9** | **Constructor de rutinas** | `/coach/routine-builder` | Coach | ⚪ PENDIENTE | `ux/9-routine-builder` | [REPORT.md](9-routine-builder/REPORT.md) |
@@ -33,11 +33,12 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 
 ## 📈 Resumen de Estado Global
 - **Fase 0 (Arnés de Verificación):** ✅ COMPLETADA Y VERIFICADA
-- **Secciones completadas (PASS):** 5 / 11
+- **Secciones completadas (PASS):** 6 / 11
 - **Sección 0 (`0-primitives`):** ✅ PASS COMPLETO (Rama `ux/0-primitives`)
 - **Sección 1 (`1-shell`):** ✅ PASS COMPLETO (Rama `ux/1-shell`)
 - **Sección 2 (`2-auth`):** ✅ PASS COMPLETO (Rama `ux/2-auth`)
 - **Sección 3 (`3-today-workout`):** ✅ PASS COMPLETO (Rama `ux/3-today-workout`)
 - **Sección 4 (`4-client-dashboard`):** ✅ PASS COMPLETO (Rama `ux/4-client-dashboard`)
-- **Próxima sección en cola:** `5-progress` (Progreso y métricas)
+- **Sección 5 (`5-progress`):** ✅ PASS COMPLETO (Rama `ux/5-progress`)
+- **Próxima sección en cola:** `6-chat` (Chat y bandeja del coach)
 

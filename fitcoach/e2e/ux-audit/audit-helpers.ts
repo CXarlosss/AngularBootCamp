@@ -169,11 +169,106 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
       return;
     }
 
-    if (url.includes('/completed_days') || url.includes('/workout_logs')) {
+    if (url.includes('/completed_days')) {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify([])
+      });
+      return;
+    }
+
+    if (url.includes('/workout_logs')) {
+      const now = Date.now();
+      const d7 = new Date(now - 7 * 86400000).toISOString().split('T')[0];
+      const d4 = new Date(now - 4 * 86400000).toISOString().split('T')[0];
+      const d2 = new Date(now - 2 * 86400000).toISOString().split('T')[0];
+      const mockLogs = [
+        {
+          id: 'wl-dev-3',
+          client_id: userConfig.id,
+          assigned_routine_id: 'assigned-dev-1',
+          day_id: 'day-history-3',
+          logged_date: d2,
+          created_at: `${d2}T18:30:00.000Z`,
+          completed: true,
+          sets: [
+            { id: 'sl-5', workout_log_id: 'wl-dev-3', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 82.5, reps_done: 8, completed_at: `${d2}T18:10:00.000Z` },
+            { id: 'sl-6', workout_log_id: 'wl-dev-3', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 2, weight_kg: 85, reps_done: 8, completed_at: `${d2}T18:14:00.000Z` },
+            { id: 'sl-7', workout_log_id: 'wl-dev-3', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 24, reps_done: 10, completed_at: `${d2}T18:22:00.000Z` }
+          ]
+        },
+        {
+          id: 'wl-dev-2',
+          client_id: userConfig.id,
+          assigned_routine_id: 'assigned-dev-1',
+          day_id: 'day-history-2',
+          logged_date: d4,
+          created_at: `${d4}T18:00:00.000Z`,
+          completed: true,
+          sets: [
+            { id: 'sl-3', workout_log_id: 'wl-dev-2', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 80, reps_done: 10, completed_at: `${d4}T17:45:00.000Z` },
+            { id: 'sl-4', workout_log_id: 'wl-dev-2', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 22, reps_done: 10, completed_at: `${d4}T17:55:00.000Z` }
+          ]
+        },
+        {
+          id: 'wl-dev-1',
+          client_id: userConfig.id,
+          assigned_routine_id: 'assigned-dev-1',
+          day_id: 'day-history-1',
+          logged_date: d7,
+          created_at: `${d7}T17:30:00.000Z`,
+          completed: true,
+          sets: [
+            { id: 'sl-1', workout_log_id: 'wl-dev-1', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 75, reps_done: 10, completed_at: `${d7}T17:15:00.000Z` },
+            { id: 'sl-2', workout_log_id: 'wl-dev-1', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 20, reps_done: 12, completed_at: `${d7}T17:25:00.000Z` }
+          ]
+        }
+      ];
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(mockLogs)
+      });
+      return;
+    }
+
+    if (url.includes('/set_logs')) {
+      const now = Date.now();
+      const d7 = new Date(now - 7 * 86400000).toISOString().split('T')[0];
+      const d4 = new Date(now - 4 * 86400000).toISOString().split('T')[0];
+      const d2 = new Date(now - 2 * 86400000).toISOString().split('T')[0];
+      const mockSets = [
+        { id: 'sl-1', workout_log_id: 'wl-dev-1', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 75, reps_done: 10, completed_at: `${d7}T17:15:00.000Z`, workout_logs: { logged_date: d7 } },
+        { id: 'sl-2', workout_log_id: 'wl-dev-1', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 20, reps_done: 12, completed_at: `${d7}T17:25:00.000Z`, workout_logs: { logged_date: d7 } },
+        { id: 'sl-3', workout_log_id: 'wl-dev-2', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 80, reps_done: 10, completed_at: `${d4}T17:45:00.000Z`, workout_logs: { logged_date: d4 } },
+        { id: 'sl-4', workout_log_id: 'wl-dev-2', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 22, reps_done: 10, completed_at: `${d4}T17:55:00.000Z`, workout_logs: { logged_date: d4 } },
+        { id: 'sl-5', workout_log_id: 'wl-dev-3', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 1, weight_kg: 82.5, reps_done: 8, completed_at: `${d2}T18:10:00.000Z`, workout_logs: { logged_date: d2 } },
+        { id: 'sl-6', workout_log_id: 'wl-dev-3', exercise_id: 'ex-1', exercise_name: 'Press de Banca con Barra', set_number: 2, weight_kg: 85, reps_done: 8, completed_at: `${d2}T18:14:00.000Z`, workout_logs: { logged_date: d2 } },
+        { id: 'sl-7', workout_log_id: 'wl-dev-3', exercise_id: 'ex-2', exercise_name: 'Press Militar Mancuernas', set_number: 1, weight_kg: 24, reps_done: 10, completed_at: `${d2}T18:22:00.000Z`, workout_logs: { logged_date: d2 } }
+      ];
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(mockSets)
+      });
+      return;
+    }
+
+    if (url.includes('/weight_logs')) {
+      const now = Date.now();
+      const weights = [
+        { id: 'w-1', weight_kg: 79.4, recorded_at: new Date(now - 21 * 86400000).toISOString(), notes: 'Inicio bloque' },
+        { id: 'w-2', weight_kg: 78.9, recorded_at: new Date(now - 14 * 86400000).toISOString(), notes: null },
+        { id: 'w-3', weight_kg: 78.4, recorded_at: new Date(now - 7 * 86400000).toISOString(), notes: null },
+        { id: 'w-4', weight_kg: 77.8, recorded_at: new Date(now - 1 * 86400000).toISOString(), notes: 'En ayunas' }
+      ];
+      const acceptHeader = route.request().headers()['accept'] || '';
+      const isSingle = acceptHeader.includes('vnd.pgrst.object');
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(isSingle ? weights[weights.length - 1] : weights)
       });
       return;
     }

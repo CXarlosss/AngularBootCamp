@@ -96,84 +96,99 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
       margin: 0 0 24px;
     }
     .inputs-grid {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+    @media (min-width: 400px) {
+      .inputs-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
     .input-group {
-      flex: 1;
+      min-width: 0;
     }
     label {
       display: block;
-      font-size: 12px;
+      font-size: var(--font-size-xs);
       color: var(--text-muted);
-      margin-bottom: 8px;
-      font-weight: 500;
+      margin-bottom: var(--space-2);
+      font-weight: var(--font-weight-semibold);
     }
     .stepper {
       display: flex;
       background: var(--surface);
-      border: 1px solid var(--border, rgba(255,255,255,0.1));
-      border-radius: var(--radius-md, 12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       overflow: hidden;
-      height: 48px;
+      min-height: var(--input-min-height, 48px);
     }
     .stepper button {
-      width: 44px;
-      min-width: 44px;
-      background: none;
+      width: var(--touch-target-min, 44px);
+      min-width: var(--touch-target-min, 44px);
+      min-height: var(--input-min-height, 48px);
+      background: transparent;
       border: none;
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background var(--duration-fast) var(--ease-standard);
     }
-    .stepper button:hover {
-      background: rgba(255,255,255,0.05);
+    @media (hover: hover) {
+      .stepper button:hover {
+        background: var(--surface-hover);
+      }
+      .cancel-btn:hover {
+        background: var(--surface-hover);
+      }
     }
     .stepper button:focus-visible {
-      outline: 2px inset var(--accent);
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: -2px;
     }
     .stepper input {
       flex: 1;
       width: 100%;
-      background: none;
+      min-width: 0;
+      background: transparent;
       border: none;
       color: var(--text);
       text-align: center;
-      font-size: 18px;
-      font-weight: 600;
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
       font-variant-numeric: tabular-nums;
     }
-    .value-box input:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    .stepper input:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: -2px;
     }
     .actions {
       display: flex;
-      gap: 12px;
+      gap: var(--space-3);
     }
     .actions button {
       flex: 1;
-      min-height: 48px;
-      border-radius: var(--radius-md, 12px);
-      font-size: 15px;
-      font-weight: 600;
+      min-height: var(--input-min-height, 48px);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-bold);
       cursor: pointer;
       border: none;
-      transition: all 0.2s;
+      transition: background var(--duration-fast) var(--ease-standard);
     }
     .cancel-btn {
       background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text);
     }
-    .cancel-btn:hover {
-      background: var(--surface-hover);
-    }
-    .cancel-btn:focus-visible {
-      outline: 2px solid var(--accent);
+    .cancel-btn:focus-visible,
+    .save-btn:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
     .save-btn {
       background: var(--accent);

@@ -1,38 +1,46 @@
 <div class="progress-screen">
 
+  <header class="progress-header">
+    <h1 class="progress-title">Progreso y métricas</h1>
+    <p class="progress-subtitle">Evolución de fuerza, récords personales y peso corporal</p>
+  </header>
+
   @if (loading()) {
-    <div class="skeleton-screen">
+    <div class="skeleton-screen" aria-busy="true" aria-label="Cargando métricas de progreso">
       <div class="skeleton-kpi-row">
         @for (i of [1,2,3,4]; track i) {
           <div class="skeleton-card"></div>
         }
       </div>
-      <div class="skeleton-chart"></div>
-      <div class="skeleton-chart" style="margin-top: 16px;"></div>
+      <div class="skeleton-history-link"></div>
+      <div class="progress-charts-grid">
+        <div class="skeleton-chart"></div>
+        <div class="skeleton-chart"></div>
+      </div>
     </div>
   } @else {
 
     <!-- KPIs principales -->
-    <div class="kpi-grid">
+    <section class="kpi-grid" aria-label="Indicadores principales">
 
       <fc-card variant="kpi">
         <span class="kpi-label">Récords (PRs)</span>
-        <span class="kpi-value">{{ prCount() }}</span>
+        <span class="kpi-value tabular-nums">{{ prCount() }}</span>
         <span class="kpi-sub">
           <fc-icon name="trophy" [size]="14" aria-hidden="true"></fc-icon>
-          Conseguidos en total
+          <span>Conseguidos en total</span>
         </span>
       </fc-card>
 
       <fc-card variant="kpi">
         <span class="kpi-label">
-          Cerca de PR
+          <span>Cerca de PR</span>
           <fc-icon name="trending-up" [size]="14" aria-hidden="true"></fc-icon>
         </span>
-        <span class="kpi-value" style="font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;" [title]="store.closeToPr()?.exerciseName || ''">
+        <span class="kpi-value kpi-value-text" [title]="store.closeToPr()?.exerciseName || ''">
           {{ store.closeToPr()?.exerciseName ?? 'Sigue así' }}
         </span>
-        <span class="kpi-sub">
+        <span class="kpi-sub tabular-nums">
           @if (store.closeToPr()) {
             A {{ store.closeToPr()!.diffKg | number:'1.0-1' }}kg de superarlo
           } @else {
@@ -43,30 +51,30 @@
 
       <fc-card variant="kpi">
         <span class="kpi-label">Días completados</span>
-        <span class="kpi-value">
+        <span class="kpi-value tabular-nums">
           <fc-icon name="check-circle" [size]="16" aria-hidden="true"></fc-icon>
-          {{ stats()?.totalDaysCompleted ?? 0 }}
+          <span>{{ stats()?.totalDaysCompleted ?? 0 }}</span>
         </span>
         <span class="kpi-sub">Últimas 6 semanas</span>
       </fc-card>
 
       <fc-card variant="kpi">
         <span class="kpi-label">Mejor progreso</span>
-        <span class="kpi-value">
+        <span class="kpi-value tabular-nums">
           @if (store.improvement() > 0) {
             +{{ store.improvement() | number:'1.0-1' }}kg
           } @else {
             —
           }
         </span>
-        <span class="kpi-sub">{{ store.selected() || 'ejercicio' }}</span>
+        <span class="kpi-sub kpi-sub-truncate">{{ store.selected() || 'ejercicio' }}</span>
       </fc-card>
 
-    </div>
+    </section>
 
     @if (prAlert(); as alert) {
-      <a class="pr-alert-badge" [routerLink]="alert.route" style="text-decoration: none; display: flex;">
-        <div class="pr-pulse-dot"></div>
+      <a class="pr-alert-badge" [routerLink]="alert.route">
+        <span class="pr-pulse-dot" aria-hidden="true"></span>
         <div class="pr-alert-text">
           <span>
             <fc-icon name="flame" [size]="14" aria-hidden="true"></fc-icon>
@@ -78,175 +86,191 @@
     }
 
     <!-- Navegación al Historial Completo -->
-    <div style="margin-bottom: 24px;">
-      <a class="hc-card-premium" routerLink="/client/history" style="text-decoration: none; display: flex;">
-        <div class="hc-icon-wrap-premium">
+    <div class="history-cta-wrap">
+      <a class="hc-card-premium" routerLink="/client/history">
+        <div class="hc-icon-wrap-premium" aria-hidden="true">
           <fc-icon name="clipboard-list" [size]="20" aria-hidden="true"></fc-icon>
         </div>
         <div class="hc-title-group-premium">
-          <h3 class="hc-title-premium">Historial de Entrenamientos</h3>
+          <h2 class="hc-title-premium">Historial de Entrenamientos</h2>
           <p class="hc-subtitle-premium">Ver detalles y editar registros</p>
         </div>
-        <fc-icon name="arrow-right" [size]="16" class="hc-arrow-premium" aria-hidden="true"></fc-icon>
+        <fc-icon name="arrow-right" [size]="18" class="hc-arrow-premium" aria-hidden="true"></fc-icon>
       </a>
     </div>
 
     <!-- Récords Personales -->
     @if (recentPrs().length) {
-      <fc-card title="Récords Personales Top">
-        <div class="pr-list" style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
-          @for (pr of recentPrs(); track pr.name) {
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: linear-gradient(145deg, var(--c-overlay-5) 0%, var(--c-overlay-1) 100%); border: 1px solid var(--c-overlay-5); border-radius: 12px;">
-              <span style="color: var(--c-text-1); font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
-                <fc-icon name="award" [size]="16" aria-hidden="true"></fc-icon>
-                {{ pr.name }}
-              </span>
-              <span style="font-weight: 700; color: #F6AD55; font-size: 1.1em;">{{ pr.max }} kg</span>
-            </div>
-          }
-        </div>
-      </fc-card>
-    }
-
-    <!-- MEJORA EN EJERCICIOS (NUEVA SECCIÓN) -->
-    <fc-card [title]="'Evolución de ' + (store.selected() || 'ejercicio')">
-      @if (store.exercises().length) {
-        <div fcCardActions class="custom-select-container">
-          <button type="button" class="custom-select-trigger" (click)="toggleDropdown()" aria-haspopup="listbox" [attr.aria-expanded]="dropdownOpen()">
-            {{ store.selected() || 'Seleccionar...' }}
-            <fc-icon name="chevron-down" [size]="14" class="chevron" [class.open]="dropdownOpen()" aria-hidden="true"></fc-icon>
-          </button>
-          
-          @if (dropdownOpen()) {
-            <div class="custom-dropdown-list fade-in" role="listbox">
-              @for (ex of store.exercises(); track ex.name) {
-                <button
-                  type="button"
-                  class="dropdown-item" 
-                  role="option"
-                  [attr.aria-selected]="ex.name === store.selected()"
-                  [class.active]="ex.name === store.selected()"
-                  (click)="onExerciseChange(ex.name)">
-                  {{ ex.name }}
-                </button>
-              }
-            </div>
-          }
-        </div>
-      }
-
-      @if (store.selectedExercise()) {
-        <!-- Selector de Métrica de Progreso -->
-        <div class="metric-selector-bar" role="tablist" aria-label="Métrica de evolución">
-          <button 
-            type="button" 
-            role="tab"
-            class="metric-btn" 
-            [class.active]="selectedMetric() === 'estimated1RM'"
-            [attr.aria-selected]="selectedMetric() === 'estimated1RM'"
-            (click)="setMetric('estimated1RM')">
-            1RM Estimado
-          </button>
-          <button 
-            type="button" 
-            role="tab"
-            class="metric-btn" 
-            [class.active]="selectedMetric() === 'maxWeight'"
-            [attr.aria-selected]="selectedMetric() === 'maxWeight'"
-            (click)="setMetric('maxWeight')">
-            Carga Máx
-          </button>
-          <button 
-            type="button" 
-            role="tab"
-            class="metric-btn" 
-            [class.active]="selectedMetric() === 'totalVol'"
-            [attr.aria-selected]="selectedMetric() === 'totalVol'"
-            (click)="setMetric('totalVol')">
-            Volumen Total
-          </button>
-        </div>
-
-        <fc-progress-chart [exercise]="store.selectedExercise()" [metric]="selectedMetric()" />
-        
-        <!-- Histórico de Carga -->
-        <div class="load-history">
-          <p class="history-title">Histórico de carga</p>
-          <div class="history-list">
-            @for (entry of store.groupedHistory(); track ($index + '-' + entry.date)) {
-              <div class="history-row">
-                <div class="row-date">
-                  <span class="day">{{ entry.date | date:'dd' }}</span>
-                  <span class="month">{{ entry.date | date:'MMM' }}</span>
-                </div>
-                <div class="row-stats">
-                  <div class="stat">
-                    <span class="stat-val">{{ entry.maxWeight }}kg</span>
-                    <span class="stat-label">Carga máx</span>
-                  </div>
-                  <div class="stat">
-                    <span class="stat-val">{{ entry.sets }}</span>
-                    <span class="stat-label">Series</span>
-                  </div>
-                  <div class="stat">
-                    <span class="stat-val">{{ entry.totalVol | number:'1.0-0' }}</span>
-                    <span class="stat-label">Volumen</span>
-                  </div>
-                </div>
+      <section class="prs-section" aria-label="Récords personales">
+        <fc-card title="Récords Personales Top">
+          <div class="pr-list">
+            @for (pr of recentPrs(); track pr.name) {
+              <div class="pr-row">
+                <span class="pr-row-name">
+                  <fc-icon name="award" [size]="16" class="pr-row-icon" aria-hidden="true"></fc-icon>
+                  <span>{{ pr.name }}</span>
+                </span>
+                <span class="pr-row-val tabular-nums">{{ pr.max }} kg</span>
               </div>
             }
           </div>
-        </div>
-      } @else {
-        <div class="empty-chart-premium">
-          <div class="empty-illustration">📊</div>
-          <p>No hay datos de fuerza registrados</p>
-          <span class="sub-empty">Completa entrenamientos para ver tu evolución y predicciones de PR</span>
-          <button class="empty-cta" routerLink="/client/workout">Empezar entrenamiento</button>
-        </div>
-      }
-    </fc-card>
+        </fc-card>
+      </section>
+    }
 
-    <!-- Peso -->
-    <fc-card title="Evolución de peso">
-      <button fcButton variant="ghost" size="sm" fcCardActions (click)="sheetOpen.set(true)">
-        + Registrar
-      </button>
+    <!-- Gráficos responsivos (1 col en móvil, 2 col en escritorio) -->
+    <div class="progress-charts-grid">
 
-      @if (lastWeight() != null) {
-        <div class="weight-kpi-row">
-          <div>
-            <span class="weight-big">{{ lastWeight()! | number:'1.1-1' }} kg</span>
-            @if (weightDelta() != null) {
-              <span class="weight-delta" [class.loss]="weightDelta()! < 0">
-                {{ weightDelta()! > 0 ? '↑' : '↓' }}
-                {{ weightDelta()! | number:'1.0-1' }} kg total
-              </span>
+      <!-- Evolución de fuerza -->
+      <fc-card [title]="'Evolución de ' + (store.selected() || 'ejercicio')">
+        @if (store.exercises().length) {
+          <div fcCardActions class="custom-select-container">
+            <button
+              type="button"
+              class="custom-select-trigger"
+              (click)="toggleDropdown()"
+              aria-haspopup="listbox"
+              [attr.aria-expanded]="dropdownOpen()"
+            >
+              <span class="sr-only">Ejercicio: </span>
+              <span class="select-trigger-label">{{ store.selected() || 'Seleccionar...' }}</span>
+              <fc-icon name="chevron-down" [size]="14" class="chevron" [class.open]="dropdownOpen()" aria-hidden="true"></fc-icon>
+            </button>
+
+            @if (dropdownOpen()) {
+              <div class="custom-dropdown-list" role="listbox" aria-label="Lista de ejercicios">
+                @for (ex of store.exercises(); track ex.name) {
+                  <button
+                    type="button"
+                    class="dropdown-item"
+                    role="option"
+                    [attr.aria-selected]="ex.name === store.selected()"
+                    [class.active]="ex.name === store.selected()"
+                    (click)="onExerciseChange(ex.name)">
+                    {{ ex.name }}
+                  </button>
+                }
+              </div>
             }
           </div>
-          <span class="days-ago">
-            {{ daysAgo() === 0 ? 'Hoy' : daysAgo() === 1 ? 'Ayer' : 'Hace ' + daysAgo() + 'd' }}
-          </span>
-        </div>
-      }
+        }
 
-      @if (weightHistory().length >= 2) {
-        <app-weight-chart [entries]="weightHistory()" />
-      } @else {
-        <div class="empty-chart-premium">
-          <div class="empty-illustration">⚖️</div>
-          <p>Registra tu peso corporal</p>
-          <span class="sub-empty">Con 2 registros verás tu evolución y tendencias</span>
-          <button class="empty-cta" (click)="sheetOpen.set(true)">Registrar ahora</button>
-        </div>
-      }
-    </fc-card>
+        @if (store.selectedExercise()) {
+          <!-- Selector de Métrica de Progreso -->
+          <div class="metric-selector-bar" role="tablist" aria-label="Métrica de evolución">
+            <button
+              type="button"
+              role="tab"
+              class="metric-btn"
+              [class.active]="selectedMetric() === 'estimated1RM'"
+              [attr.aria-selected]="selectedMetric() === 'estimated1RM'"
+              (click)="setMetric('estimated1RM')">
+              1RM Est.
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="metric-btn"
+              [class.active]="selectedMetric() === 'maxWeight'"
+              [attr.aria-selected]="selectedMetric() === 'maxWeight'"
+              (click)="setMetric('maxWeight')">
+              Carga Máx
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="metric-btn"
+              [class.active]="selectedMetric() === 'totalVol'"
+              [attr.aria-selected]="selectedMetric() === 'totalVol'"
+              (click)="setMetric('totalVol')">
+              Volumen
+            </button>
+          </div>
+
+          <fc-progress-chart [exercise]="store.selectedExercise()" [metric]="selectedMetric()" />
+
+          <!-- Histórico de Carga -->
+          <div class="load-history">
+            <p class="history-title">Histórico de carga</p>
+            <div class="history-list">
+              @for (entry of store.groupedHistory(); track ($index + '-' + entry.date)) {
+                <div class="history-row">
+                  <div class="row-date tabular-nums">
+                    <span class="day">{{ entry.date | date:'dd' }}</span>
+                    <span class="month">{{ entry.date | date:'MMM' }}</span>
+                  </div>
+                  <div class="row-stats">
+                    <div class="stat">
+                      <span class="stat-val tabular-nums">{{ entry.maxWeight }}kg</span>
+                      <span class="stat-label">Carga máx</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-val tabular-nums">{{ entry.sets }}</span>
+                      <span class="stat-label">Series</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-val tabular-nums">{{ entry.totalVol | number:'1.0-0' }}</span>
+                      <span class="stat-label">Volumen</span>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="empty-chart-premium">
+            <div class="empty-illustration" aria-hidden="true">📊</div>
+            <p>No hay datos de fuerza registrados</p>
+            <span class="sub-empty">Completa entrenamientos para ver tu evolución y predicciones de PR</span>
+            <button type="button" class="empty-cta" routerLink="/client/workout">Empezar entrenamiento</button>
+          </div>
+        }
+      </fc-card>
+
+      <!-- Peso corporal -->
+      <fc-card title="Evolución de peso">
+        <button type="button" fcButton variant="ghost" size="sm" fcCardActions class="weight-add-action" (click)="sheetOpen.set(true)">
+          + Registrar
+        </button>
+
+        @if (lastWeight() != null) {
+          <div class="weight-kpi-row">
+            <div>
+              <span class="weight-big tabular-nums">{{ lastWeight()! | number:'1.1-1' }} kg</span>
+              @if (weightDelta() != null) {
+                <span class="weight-delta tabular-nums" [class.loss]="weightDelta()! < 0">
+                  {{ weightDelta()! > 0 ? '↑' : '↓' }}
+                  {{ weightDelta()! | number:'1.0-1' }} kg total
+                </span>
+              }
+            </div>
+            <span class="days-ago tabular-nums">
+              {{ daysAgo() === 0 ? 'Hoy' : daysAgo() === 1 ? 'Ayer' : 'Hace ' + daysAgo() + 'd' }}
+            </span>
+          </div>
+        }
+
+        @if (weightHistory().length >= 2) {
+          <app-weight-chart [entries]="weightHistory()" />
+        } @else {
+          <div class="empty-chart-premium">
+            <div class="empty-illustration" aria-hidden="true">⚖️</div>
+            <p>Registra tu peso corporal</p>
+            <span class="sub-empty">Con 2 registros verás tu evolución y tendencias</span>
+            <button type="button" class="empty-cta" (click)="sheetOpen.set(true)">Registrar ahora</button>
+          </div>
+        }
+      </fc-card>
+
+    </div>
 
   }
 
-  <!-- FAB -->
+  <!-- FAB único de registro rápido de peso -->
   @if (!loading()) {
-    <button class="fab-premium" (click)="sheetOpen.set(true)" aria-label="Registrar peso"><span aria-hidden="true">+</span></button>
+    <button type="button" class="fab-premium" (click)="sheetOpen.set(true)" aria-label="Registrar peso">
+      <fc-icon name="plus" [size]="24" aria-hidden="true"></fc-icon>
+    </button>
   }
 
   @if (sheetOpen()) {
