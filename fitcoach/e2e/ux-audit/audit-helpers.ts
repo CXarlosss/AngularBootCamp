@@ -523,6 +523,55 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
     }
 
     if (url.includes('/routines')) {
+      const sampleDay1Exercises = [
+        {
+          id: 'tpl-ex-1',
+          exercise_name: 'Press de Banca con Barra',
+          sets: 4,
+          reps: 8,
+          target_weight: 80,
+          rest_seconds: 120,
+          notes: 'Bajada controlada de 2 segundos y pausa en el pecho'
+        },
+        {
+          id: 'tpl-ex-2',
+          exercise_name: 'Press Militar Mancuernas',
+          sets: 3,
+          reps: 10,
+          target_weight: 22.5,
+          rest_seconds: 90,
+          notes: 'Mantener core firme sin arquear lumbar'
+        },
+        {
+          id: 'tpl-ex-3',
+          exercise_name: 'Remo con Barra',
+          sets: 4,
+          reps: 10,
+          target_weight: 70,
+          rest_seconds: 90,
+          notes: 'Apretar escápulas arriba 1 segundo'
+        }
+      ];
+      const sampleDay2Exercises = [
+        {
+          id: 'tpl-ex-4',
+          exercise_name: 'Sentadilla',
+          sets: 4,
+          reps: 6,
+          target_weight: 100,
+          rest_seconds: 180,
+          notes: 'Romper el paralelo con rodillas alineadas'
+        },
+        {
+          id: 'tpl-ex-5',
+          exercise_name: 'Hip thrust',
+          sets: 3,
+          reps: 12,
+          target_weight: 90,
+          rest_seconds: 90,
+          notes: 'Extensión completa de cadera arriba'
+        }
+      ];
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -531,11 +580,34 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
             id: 'routine-dev-1',
             name: 'Torso Power & Hypertrophy',
             goal: 'hypertrophy',
+            coach_id: MOCK_USERS.coach.id,
+            is_template: true,
             start_date: new Date().toISOString(),
+            created_at: new Date().toISOString(),
             status: 'active',
             days: [
               { id: 'day-1', day_number: 1, label: 'Día 1: Empuje / Torso' },
               { id: 'day-2', day_number: 2, label: 'Día 2: Pierna Fuerza' }
+            ],
+            routine_days: [
+              { id: 'day-1', day_number: 1, label: 'Lunes · Torso', routine_exercises: sampleDay1Exercises },
+              { id: 'day-2', day_number: 2, label: 'Martes · Pierna', routine_exercises: sampleDay2Exercises }
+            ]
+          },
+          {
+            id: 'routine-dev-2',
+            name: 'Fuerza Fullbody 3 días',
+            goal: 'strength',
+            coach_id: MOCK_USERS.coach.id,
+            is_template: true,
+            start_date: new Date().toISOString(),
+            created_at: new Date().toISOString(),
+            status: 'active',
+            days: [
+              { id: 'day-fb-1', day_number: 1, label: 'Lunes · Fullbody A' }
+            ],
+            routine_days: [
+              { id: 'day-fb-1', day_number: 1, label: 'Lunes · Fullbody A', routine_exercises: sampleDay1Exercises.slice(0, 2) }
             ]
           }
         ])

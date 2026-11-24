@@ -22,6 +22,39 @@ const auditPhase = (process.env.AUDIT_PHASE === 'despues' ? 'despues' : 'antes')
 // Almacén de resultados globales de la corrida
 const auditResultsBySection: Record<string, RouteAuditResult[]> = {};
 
+async function seedRouteInteractiveState(page: import('@playwright/test').Page, routeName: string): Promise<void> {
+  if (routeName !== 'routine-builder-editor') return;
+  try {
+    const nameInput = page.locator('#routine-name');
+    if (await nameInput.isVisible({ timeout: 2000 })) {
+      await nameInput.fill('Hipertrofia Torso / Pierna 4 días');
+    }
+    const addDayBtn = page.locator('button.add-day');
+    if (await addDayBtn.isVisible({ timeout: 2000 })) {
+      await addDayBtn.click();
+      await addDayBtn.click();
+      await addDayBtn.click();
+      const firstDayTab = page.locator('[role="tab"].day-tab-btn').first();
+      if (await firstDayTab.isVisible({ timeout: 1000 })) {
+        await firstDayTab.click();
+      }
+    }
+    const customInput = page.locator('input[placeholder*="personalizado"]');
+    const addExBtn = page.locator('button.btn-add');
+    if (await customInput.isVisible({ timeout: 1500 }) && await addExBtn.isVisible({ timeout: 1500 })) {
+      await customInput.fill('Press de Banca con Barra');
+      await addExBtn.click();
+      await customInput.fill('Press Militar Mancuernas');
+      await addExBtn.click();
+      await customInput.fill('Remo con Barra');
+      await addExBtn.click();
+    }
+    await page.waitForTimeout(150);
+  } catch {
+    // Continuar con el estado disponible si algún selector cambia
+  }
+}
+
 test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
   test.afterAll(async () => {
     // Guardar resumen en disco por cada sección auditada
@@ -112,6 +145,7 @@ test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
                 }
               }
               await page.waitForTimeout(200);
+              await seedRouteInteractiveState(page, route.name);
 
               // 3. Aplicar tema
               await applyTheme(page, theme);
@@ -179,6 +213,8 @@ test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
                 await page.setViewportSize({ width: vp.width, height: vp.height });
                 await setupDevAuth(page, route.role);
                 await page.goto(route.path, { waitUntil: 'domcontentloaded' });
+                await page.waitForTimeout(200);
+                await seedRouteInteractiveState(page, route.name);
                 await applyTheme(page, 'dark');
                 await applyScenario(page, scenario);
 
