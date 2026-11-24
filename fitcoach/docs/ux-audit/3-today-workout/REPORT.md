@@ -1,7 +1,7 @@
 # Informe de Auditoría y Verificación — Sección 3: Entreno de Hoy y Quick-Log
 
-> **Estado del Gate:** ✅ **PASS COMPLETO**  
-> **Rama Git:** `ux/3-today-workout`  
+> **Estado del Gate:** ✅ **PASS COMPLETO (22/22 estricto)**  
+> **Ramas Git:** `ux/3-today-workout` (commit `10dd924`) → refinamiento estructural en `ux/3-today-workout-layout`  
 > **Fecha:** 2026-11-24  
 > **Responsable:** Staff Frontend Engineer + Product Designer  
 
@@ -73,6 +73,13 @@ Tras la refactorización integral basada exclusivamente en `src/styles/tokens.cs
    - Se corrigió `applyTheme` para sincronizar `data-theme` tanto en `document.documentElement` como en `document.body` (evitando que `body[data-theme='light']` pisara las capturas en modo oscuro).
    - Se poblaron ejercicios reales para los 7 días de la semana en el mock de desarrollo de `assigned_routines` con `reps` numéricos, garantizando determinismo total independientemente del día de la semana.
 
+7. **Rediseño Estructural Opción A — Logger Primero, Pestañas de Contexto y Master-Detail (`ux/3-today-workout-layout`)**:
+   - **Eliminación del apilamiento «muñeca rusa» y orden natural de prioridad**: El workspace del ejercicio activo ahora presenta de arriba a abajo: header compacto → nota del entrenador en callout superior (colapsable si supera 2 líneas o contiene saltos de línea, con botón `Ver más`/`Ver menos` $\ge 44\times44\text{px}$) → series completadas → píldora inline de sugerencia (`fc-weight-suggestion [compact]="true"`, con acción `Aplicar` $\ge 44\times44\text{px}$ y despliegue opcional del detalle de 1RM/%PR sin duplicar PR ni semana pasada) → `<fc-workout-thumb-logger>` inmediatamente arriba del pliegue.
+   - **Pestañas accesibles para contexto secundario**: Implementación del patrón WAI-ARIA Tabs (`role="tablist"`, `role="tab"`, `aria-selected`, `aria-controls`, `role="tabpanel"` y navegación por teclado `ArrowLeft`/`ArrowRight`/`Home`/`End` en cada tab) con objetivos táctiles $\ge 44\times44\text{px}$ y separación $\ge 8\text{px}$ para alternar limpiamente entre **Historial y PR** (`fc-weight-comparison` + `fc-pr-prediction`) y **Sensaciones y nota** (`btn-feeling` + `<textarea>`).
+   - **Lista colapsada limpia**: En `.exercises-list`, los ejercicios `.future` y `.done` muestran filas limpias de una línea con indicador discreto `fc-icon[name="info"]` (`ariaLabel="Tiene nota del entrenador"`) en lugar de párrafos largos `.coach-note`.
+   - **Master-Detail en escritorio ($\ge 1024\text{px}$)**: Layout CSS Grid de 2 columnas con rail izquierdo sticky (`320px`) para cambiar rápidamente entre los ejercicios del día y columna derecha (`1fr`) dedicada al workspace activo, sin duplicar `<fc-workout-thumb-logger>` ni IDs en el DOM.
+   - **Tokenización integral de `weight-suggestion`, `weight-comparison` y `pr-prediction`**: Eliminados todos los colores oscuros codificados (`#9CA3AF`, `#F3F4F6`, `#FFF`, `rgba(255,255,255,0.03)`), garantizando contraste AA en ambos temas (claro y oscuro), `tabular-nums` en todas las métricas y cabecera no solapada en `weight-comparison`.
+
 ---
 
 ## 4. Evidencias Visuales (Antes / Después)
@@ -83,11 +90,14 @@ Todas las capturas se encuentran almacenadas en el repositorio:
   - [today-workout-screen--390x844--light.png](antes/today-workout-screen--390x844--light.png)
   - [today-workout-screen--320x568--dark.png](antes/today-workout-screen--320x568--dark.png)
   - [today-workout-screen--844x390--dark.png](antes/today-workout-screen--844x390--dark.png)
-- **Después (Verificado):** `docs/ux-audit/3-today-workout/despues/`
+- **Después (Verificado — Opción A Master-Detail):** `docs/ux-audit/3-today-workout/despues/`
   - [today-workout-screen--390x844--dark.png](despues/today-workout-screen--390x844--dark.png)
   - [today-workout-screen--390x844--light.png](despues/today-workout-screen--390x844--light.png)
   - [today-workout-screen--320x568--dark.png](despues/today-workout-screen--320x568--dark.png)
   - [today-workout-screen--844x390--dark.png](despues/today-workout-screen--844x390--dark.png)
+  - [today-workout-screen--1024x768--dark.png](despues/today-workout-screen--1024x768--dark.png)
+  - [today-workout-screen--1440x900--dark.png](despues/today-workout-screen--1440x900--dark.png)
+  - [today-workout-screen--1440x900--light.png](despues/today-workout-screen--1440x900--light.png)
   - [today-workout-screen--390x844--dark--text-200.png](despues/today-workout-screen--390x844--dark--text-200.png)
   - [today-workout-screen--390x844--dark--reduced-motion.png](despues/today-workout-screen--390x844--dark--reduced-motion.png)
 
@@ -96,3 +106,4 @@ Todas las capturas se encuentran almacenadas en el repositorio:
 ## 5. Veredicto Final
 
 La **Sección 3: Entreno de hoy y quick-log** cumple el **100% de los criterios del Gate de Salida** sin modificar lógica de negocio, stores ni servicios. Se autoriza el cierre y avance a la **Sección 4: Home / dashboard del cliente**.
+

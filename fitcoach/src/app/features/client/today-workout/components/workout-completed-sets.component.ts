@@ -53,16 +53,15 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: var(--space-3);
-      margin: var(--space-3) var(--space-4) 0;
+      margin: 0;
       box-sizing: border-box;
-      width: auto;
+      width: 100%;
       max-width: 100%;
     }
 
     @media (max-width: 380px) {
       .completed-sets-card {
         padding: var(--space-2-5);
-        margin: var(--space-2-5) var(--space-3) 0;
       }
     }
 
