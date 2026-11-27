@@ -21,11 +21,11 @@ export const MOCK_USERS = {
     fullName: 'Atleta Prueba',
     role: 'client',
     coachId: '8721d5a8-55ec-48b3-b16d-7e054af6d4b0',
-    equippedFrame: 'frame-silver',
-    unlockedFrames: ['frame-bronze', 'frame-silver'],
-    bannerColor: 'emerald',
-    bannerPattern: 'mesh',
-    unlockedBanners: ['emerald', 'cyan'],
+    equippedFrame: 'silver',
+    unlockedFrames: ['none', 'silver', 'bronze'],
+    bannerColor: 'c2',
+    bannerPattern: 'p0',
+    unlockedBanners: ['c0', 'c1', 'c2', 'c8', 'c12', 'c13', 'p0', 'p1', 'p2'],
     profileCompleted: true
   },
   coach: {
@@ -324,6 +324,10 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
           banner_color: u.bannerColor,
           banner_pattern: u.bannerPattern,
           unlocked_banners: u.unlockedBanners,
+          goal: isCoach ? null : 'muscle_gain',
+          level: isCoach ? null : 'intermediate',
+          xp: isCoach ? 0 : 1450,
+          rank: isCoach ? 'Coach' : 'Legionario',
           profile_completed: u.profileCompleted
         })
       });
@@ -611,6 +615,36 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
             ]
           }
         ])
+      });
+      return;
+    }
+
+    if (url.includes('/invite_codes')) {
+      const now = Date.now();
+      const mockCodes = [
+        {
+          code: 'FIT-8492',
+          used_by: null,
+          expires_at: new Date(now + 5 * 86400000).toISOString(),
+          created_at: new Date(now - 3600000).toISOString()
+        },
+        {
+          code: 'FIT-3104',
+          used_by: MOCK_USERS.client.id,
+          expires_at: new Date(now + 2 * 86400000).toISOString(),
+          created_at: new Date(now - 2 * 86400000).toISOString()
+        },
+        {
+          code: 'FIT-1920',
+          used_by: null,
+          expires_at: new Date(now - 3 * 86400000).toISOString(),
+          created_at: new Date(now - 10 * 86400000).toISOString()
+        }
+      ];
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(mockCodes)
       });
       return;
     }

@@ -1,33 +1,44 @@
-import {
-  Component, OnInit, inject, signal
-} from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ProfileService } from './profile.service';
 import { AvatarFrameComponent } from '../../../shared/components/avatar-frame/avatar-frame.component';
-import { InitialsPipe }         from '../../../shared/pipes/initials.pipe';
-import { RankService }          from '../../../core/services/rank.service';
-import { AuthService }          from '../../../core/auth/auth.service';
+import { InitialsPipe } from '../../../shared/pipes/initials.pipe';
+import { RankService } from '../../../core/services/rank.service';
+import { AuthService } from '../../../core/auth/auth.service';
 import { ProfileBannerComponent } from './profile-banner/profile-banner.component';
-import { ThemeService, ThemePreference } from '../../../core/services/theme.service';
+import {
+  ThemeService,
+  ThemePreference,
+} from '../../../core/services/theme.service';
 import { FcCardComponent } from '../../../shared/components/card/fc-card.component';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-profile-edit',
   standalone: true,
-  imports: [CommonModule, InitialsPipe, RouterModule, ProfileBannerComponent, FcCardComponent],
+  imports: [
+    CommonModule,
+    InitialsPipe,
+    RouterModule,
+    ProfileBannerComponent,
+    FcCardComponent,
+    FcIconComponent,
+  ],
   providers: [ProfileService],
   template: `
     <div class="client-dash">
       <header class="client-header">
-        <div class="header-logo">Fit<span>Coach</span></div>
-        <button class="back-btn" [routerLink]="isCoach() ? '/coach/dashboard' : '/client/dashboard'">←</button>
+        <a class="back-btn" [routerLink]="isCoach() ? '/coach/dashboard' : '/client/dashboard'" aria-label="Volver al inicio">
+          <fc-icon name="arrow-left" [size]="20" aria-hidden="true"></fc-icon>
+        </a>
+        <h1 class="page-title">Perfil y ajustes</h1>
       </header>
 
       <div class="profile-scroll">
         <!-- Banner Reutilizado (Igual que el dashboard) -->
         @if (profile(); as p) {
-          <div style="margin: 16px 20px 12px;">
+          <div class="banner-wrap">
             <app-profile-banner
               [name]="p.full_name"
               [initials]="p.full_name | initials"
@@ -47,69 +58,67 @@ import { FcCardComponent } from '../../../shared/components/card/fc-card.compone
         <!-- Card de Rango Detallada -->
         <fc-card class="profile-card">
           <div class="xp-container">
-            <div class="xp-header">
+            <div class="xp-header tabular-nums">
               <span>Nivel {{ rankSvc.fullRank()?.rank?.level }}</span>
               <span>{{ rankSvc.athleteRank()?.xpTotal | number }} XP</span>
             </div>
-            <div class="xp-bar-bg">
+            <div class="xp-bar-bg" role="progressbar" aria-label="Progreso al siguiente rango"
+                 aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="rankSvc.fullRank()?.pct ?? 0">
               <div class="xp-bar-fill" [style.width.%]="rankSvc.fullRank()?.pct"></div>
             </div>
-            <p class="xp-next">Faltan {{ rankSvc.fullRank()?.xpToNext | number }} XP para el siguiente rango</p>
+            <p class="xp-next tabular-nums">Faltan {{ rankSvc.fullRank()?.xpToNext | number }} XP para el siguiente rango</p>
           </div>
         </fc-card>
 
         <fc-card title="Ajustes de App" class="profile-card">
           <div class="glass-setting-item">
-            <div class="setting-info">
-              <span class="setting-icon" [ngClass]="themeService.preference()">
-                @if(themeService.preference() === 'dark') { 🌙 }
-                @else if(themeService.preference() === 'light') { ☀️ }
-                @else { 🌓 }
+            <div class="setting-text">
+              <span class="setting-title" id="theme-label">Tema visual</span>
+              <span class="setting-sub">
+                @if(themeService.preference() === 'dark') { Modo oscuro }
+                @else if(themeService.preference() === 'light') { Modo claro }
+                @else { Según el sistema }
               </span>
-              <div class="setting-text">
-                <span class="setting-title">Tema Visual</span>
-                <span class="setting-sub">
-                  @if(themeService.preference() === 'dark') { Modo Oscuro }
-                  @else if(themeService.preference() === 'light') { Modo Claro }
-                  @else { Sistema }
-                </span>
-              </div>
             </div>
-            
-            <div class="theme-switcher">
-              <button class="ts-btn ts-light" [class.active]="themeService.preference() === 'light'" (click)="themeService.setPreference('light')">☀️</button>
-              <button class="ts-btn ts-system" [class.active]="themeService.preference() === 'system'" (click)="themeService.setPreference('system')">🌓</button>
-              <button class="ts-btn ts-dark" [class.active]="themeService.preference() === 'dark'" (click)="themeService.setPreference('dark')">🌙</button>
+
+            <div class="theme-switcher" role="group" aria-labelledby="theme-label">
+              <button type="button" class="ts-btn" [class.active]="themeService.preference() === 'light'"
+                      [attr.aria-pressed]="themeService.preference() === 'light'" (click)="themeService.setPreference('light')">Claro</button>
+              <button type="button" class="ts-btn" [class.active]="themeService.preference() === 'system'"
+                      [attr.aria-pressed]="themeService.preference() === 'system'" (click)="themeService.setPreference('system')">Sistema</button>
+              <button type="button" class="ts-btn" [class.active]="themeService.preference() === 'dark'"
+                      [attr.aria-pressed]="themeService.preference() === 'dark'" (click)="themeService.setPreference('dark')">Oscuro</button>
             </div>
           </div>
         </fc-card>
 
         <!-- Opciones de Personalización -->
-        <p class="section-lbl" style="margin-left: 24px;">Personalización</p>
-        
-        <div class="nav-cards" style="padding: 0 20px;">
-          <button class="menu-item" routerLink="frames">
-            <span class="menu-icon">🖼️</span>
-            <div class="menu-text">
-              <span class="menu-title">Marcos de Avatar</span>
+        <h2 class="section-lbl">Personalización</h2>
+
+        <nav class="nav-cards" aria-label="Personalización">
+          <a class="menu-item" routerLink="frames">
+            <span class="menu-icon" aria-hidden="true"><fc-icon name="user" [size]="20"></fc-icon></span>
+            <span class="menu-text">
+              <span class="menu-title">Marcos de avatar</span>
               <span class="menu-sub">Cambia el estilo de tu foto</span>
-            </div>
-            <span class="menu-arrow">→</span>
-          </button>
+            </span>
+            <fc-icon name="chevron-right" [size]="18" class="menu-arrow" aria-hidden="true"></fc-icon>
+          </a>
 
-          <button class="menu-item" routerLink="banner">
-            <span class="menu-icon">🎨</span>
-            <div class="menu-text">
-              <span class="menu-title">Banner de Perfil</span>
+          <a class="menu-item" routerLink="banner">
+            <span class="menu-icon" aria-hidden="true"><fc-icon name="palette" [size]="20"></fc-icon></span>
+            <span class="menu-text">
+              <span class="menu-title">Banner de perfil</span>
               <span class="menu-sub">Colores y patrones de fondo</span>
-            </div>
-            <span class="menu-arrow">→</span>
-          </button>
-        </div>
+            </span>
+            <fc-icon name="chevron-right" [size]="18" class="menu-arrow" aria-hidden="true"></fc-icon>
+          </a>
+        </nav>
 
-        <div style="padding: 32px 20px;">
-          <button class="logout-btn" (click)="auth.logout()">
-            Cerrar Sesión
+        <div class="logout-wrap">
+          <button type="button" class="logout-btn" (click)="auth.logout()">
+            <fc-icon name="log-out" [size]="18" aria-hidden="true"></fc-icon>
+            <span>Cerrar sesión</span>
           </button>
         </div>
       </div>
@@ -118,17 +127,17 @@ import { FcCardComponent } from '../../../shared/components/card/fc-card.compone
   styleUrl: './profile-edit.component.scss',
 })
 export class ProfileEditComponent implements OnInit {
-  auth    = inject(AuthService);
+  auth = inject(AuthService);
   profileSvc = inject(ProfileService);
   rankSvc = inject(RankService);
   themeService = inject(ThemeService);
-  profile = this.profileSvc.profile; 
+  profile = this.profileSvc.profile;
   isCoach = signal(false);
 
   async ngOnInit() {
     await this.rankSvc.load();
     await this.profileSvc.load();
-    
+
     // Detectar si es coach para el botón de volver
     const role = (this.auth as any).userRole?.() ?? 'client';
     this.isCoach.set(role === 'coach');

@@ -1,5 +1,5 @@
 import {
-  Component, OnInit, inject, signal, computed
+  Component, ChangeDetectionStrategy, OnInit, inject, signal, computed
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -8,43 +8,50 @@ import { AuthService } from '../../../../core/auth/auth.service';
 import { RankService } from '../../../../core/services/rank.service';
 import { ProfileService } from '../profile.service';
 import { ProfileBannerComponent } from '../profile-banner/profile-banner.component';
+import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.component';
 import {
-  BANNER_COLORS, BANNER_PATTERNS,
-  BannerColor, BannerPattern
+  BANNER_COLORS, BANNER_PATTERNS
 } from '../profile-banner/banner.types';
 
 @Component({
   selector: 'app-banner-selector',
   standalone: true,
-  imports: [CommonModule, ProfileBannerComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule, ProfileBannerComponent, FcIconComponent],
   template: `
     <div class="selector-screen">
-
       <header class="sel-header">
-        <button class="back-btn" (click)="router.navigate([isCoach() ? '/coach/dashboard' : '/client/dashboard'])">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
+        <button
+          type="button"
+          class="back-btn"
+          (click)="router.navigate([isCoach() ? '/coach/dashboard' : '/client/profile'])"
+          aria-label="Volver al perfil"
+        >
+          <fc-icon name="arrow-left" [size]="20" aria-hidden="true"></fc-icon>
         </button>
-        <h1>
-          Personalizar Banner
+
+        <h1 class="sel-title">
+          <span>Personalizar Banner</span>
           @if (isCoach()) {
-            <span class="coach-badge">👑 Coach (Desbloqueado)</span>
+            <span class="coach-badge">Coach · Desbloqueado</span>
           }
         </h1>
-        <button class="save-btn" 
+
+        <button
+          type="button"
+          class="save-btn"
           [class.saving]="saving()"
           [class.saved]="saveSuccess()"
-          (click)="saveWithCelebration()" 
-          [disabled]="!canSave()">
-          {{ saving() ? 'Guardando...' : canSave() ? 'Guardar Cambios' : 'Guardado ✓' }}
+          (click)="saveWithCelebration()"
+          [disabled]="!canSave()"
+        >
+          {{ saving() ? 'Guardando...' : canSave() ? 'Guardar cambios' : 'Guardado' }}
         </button>
       </header>
 
       <div class="selector-body">
-
         <!-- Vista previa en tiempo real -->
-        <div class="preview-wrap">
+        <section class="preview-wrap" aria-label="Vista previa en vivo del banner">
           <app-profile-banner
             [class.equipping]="previewFlash()"
             [name]="profileName()"
@@ -60,27 +67,30 @@ import {
             [equippedFrame]="auth.profile()?.equippedFrame ?? null" />
 
           @if (isDirty() && !isColorLocked() && !isPatternLocked()) {
-            <div class="preview-badge highlight">
-              <span class="preview-dot gold"></span>
-              Cambios sin guardar — pulsa Guardar
+            <div class="preview-status highlight" role="status">
+              <span class="preview-dot gold" aria-hidden="true"></span>
+              <span>Cambios sin guardar — pulsa Guardar cambios</span>
             </div>
           } @else if (isColorLocked() || isPatternLocked()) {
-            <div class="preview-badge locked-warning">
-              <span class="preview-dot red"></span>
-              Vista previa (Bloqueado)
+            <div class="preview-status locked-warning" role="status">
+              <span class="preview-dot red" aria-hidden="true"></span>
+              <span>Vista previa de elemento bloqueado</span>
             </div>
           }
-        </div>
+        </section>
 
         <!-- Sección de Colores -->
-        <div class="section-container">
+        <section class="section-container" aria-labelledby="colors-heading">
           <div class="section-header-row">
-            <p class="section-lbl">Colores del Banner</p>
-            <div class="category-tabs mini">
+            <h2 id="colors-heading" class="section-lbl">Colores del Banner</h2>
+            <div class="category-tabs" role="tablist" aria-label="Categorías de color">
               @for (cat of colorCategories; track cat.id) {
-                <button 
-                  class="tab-pill" 
+                <button
+                  type="button"
+                  role="tab"
+                  class="tab-pill"
                   [class.active]="activeColorCategory() === cat.id"
+                  [attr.aria-selected]="activeColorCategory() === cat.id ? 'true' : 'false'"
                   (click)="activeColorCategory.set(cat.id)"
                 >
                   {{ cat.label }}
@@ -90,21 +100,25 @@ import {
           </div>
 
           <div class="color-row">
-            @for (c of filteredColors(); track c.id; let idx = $index) {
+            @for (c of filteredColors(); track c.id) {
               <button
+                type="button"
                 class="color-swatch"
                 [class.on]="selectedColor() === c.id"
                 [class.locked]="!isUnlocked(c.id)"
                 [style.background]="c.gradient"
-                [style.--swatch-glow]="c.gradient"
-                [style.animation-delay]="getStaggerDelay(idx)"
-                [title]="c.label + (!isUnlocked(c.id) ? ' — 🔒 ' + c.req : '')"
-                (click)="selectColorEnhanced(c.id, $event)">
-
+                [attr.aria-label]="c.label + (!isUnlocked(c.id) ? ', bloqueado: ' + c.req : (selectedColor() === c.id ? ', seleccionado' : ''))"
+                [attr.aria-pressed]="selectedColor() === c.id ? 'true' : 'false'"
+                (click)="selectColorEnhanced(c.id, $event)"
+              >
                 @if (!isUnlocked(c.id)) {
-                  <span class="swatch-lock">🔒</span>
+                  <span class="swatch-badge lock" aria-hidden="true">
+                    <fc-icon name="lock" [size]="15"></fc-icon>
+                  </span>
                 } @else if (selectedColor() === c.id) {
-                  <span class="swatch-check">✓</span>
+                  <span class="swatch-badge check" aria-hidden="true">
+                    <fc-icon name="check" [size]="16"></fc-icon>
+                  </span>
                 }
               </button>
             }
@@ -113,20 +127,23 @@ import {
           <p class="selected-hint">
             <span>Color: <strong>{{ selectedColorLabel() }}</strong></span>
             @if (isColorLocked()) {
-              <span class="locked-indicator">🔒 Bloqueado ({{ selectedColorItem()?.req }})</span>
+              <span class="locked-indicator">Bloqueado ({{ selectedColorItem()?.req }})</span>
             }
           </p>
-        </div>
+        </section>
 
         <!-- Sección de Texturas -->
-        <div class="section-container">
+        <section class="section-container" aria-labelledby="patterns-heading">
           <div class="section-header-row">
-            <p class="section-lbl">Texturas de Fondo</p>
-            <div class="category-tabs mini">
+            <h2 id="patterns-heading" class="section-lbl">Texturas de Fondo</h2>
+            <div class="category-tabs" role="tablist" aria-label="Categorías de textura">
               @for (cat of patternCategories; track cat.id) {
-                <button 
-                  class="tab-pill" 
+                <button
+                  type="button"
+                  role="tab"
+                  class="tab-pill"
                   [class.active]="activePatternCategory() === cat.id"
+                  [attr.aria-selected]="activePatternCategory() === cat.id ? 'true' : 'false'"
                   (click)="activePatternCategory.set(cat.id)"
                 >
                   {{ cat.label }}
@@ -136,24 +153,26 @@ import {
           </div>
 
           <div class="pattern-row">
-            @for (p of filteredPatterns(); track p.id; let idx = $index) {
+            @for (p of filteredPatterns(); track p.id) {
               <button
+                type="button"
                 class="pattern-card"
                 [class.on]="selectedPattern() === p.id"
                 [class.locked]="!isUnlocked(p.id)"
-                [style.animation-delay]="getStaggerDelay(idx)"
-                [title]="p.label + (!isUnlocked(p.id) ? ' — 🔒 ' + p.req : '')"
-                (click)="selectPatternEnhanced(p.id, $event)">
-
-                <div class="pat-preview"
-                  [class]="p.cssClass"
-                  [style.background]="previewBg()">
-                </div>
+                [attr.aria-label]="'Textura ' + p.label + (!isUnlocked(p.id) ? ', bloqueada: ' + p.req : (selectedPattern() === p.id ? ', seleccionada' : ''))"
+                [attr.aria-pressed]="selectedPattern() === p.id ? 'true' : 'false'"
+                (click)="selectPatternEnhanced(p.id, $event)"
+              >
+                <div class="pat-preview" [class]="'pat-preview ' + p.cssClass" [style.background]="previewBg()"></div>
 
                 @if (!isUnlocked(p.id)) {
-                  <div class="lock-overlay"><span>🔒</span></div>
+                  <span class="swatch-badge lock" aria-hidden="true">
+                    <fc-icon name="lock" [size]="15"></fc-icon>
+                  </span>
                 } @else if (selectedPattern() === p.id) {
-                  <div class="active-overlay"><span>✓</span></div>
+                  <span class="swatch-badge check" aria-hidden="true">
+                    <fc-icon name="check" [size]="16"></fc-icon>
+                  </span>
                 }
               </button>
             }
@@ -162,18 +181,20 @@ import {
           <p class="selected-hint">
             <span>Textura: <strong>{{ selectedPatternLabel() }}</strong></span>
             @if (isPatternLocked()) {
-              <span class="locked-indicator">🔒 Bloqueado ({{ selectedPatternItem()?.req }})</span>
+              <span class="locked-indicator">Bloqueado ({{ selectedPatternItem()?.req }})</span>
             }
           </p>
-        </div>
+        </section>
 
         <!-- Panel de Requisitos de Bloqueo si aplica -->
         @if (isColorLocked() || isPatternLocked()) {
-          <div class="lock-detail-panel fade-in">
+          <section class="lock-detail-panel" aria-label="Requisitos de desbloqueo">
             <div class="lock-card-header">
-              <span class="lock-badge-icon">🔒</span>
+              <span class="lock-badge-icon" aria-hidden="true">
+                <fc-icon name="lock" [size]="20"></fc-icon>
+              </span>
               <div class="lock-header-text">
-                <h3>Elemento Bloqueado</h3>
+                <h3>Elemento bloqueado</h3>
                 <p>Equipa elementos desbloqueados para poder guardar tus cambios.</p>
               </div>
             </div>
@@ -183,14 +204,14 @@ import {
                 @if (selectedColorItem(); as c) {
                   <div class="lock-item-progress">
                     <div class="lock-item-info">
-                      <span class="lock-item-name">🎨 Color: {{ c.label }}</span>
+                      <span class="lock-item-name">Color: {{ c.label }}</span>
                       <span class="lock-item-requirement">Requisito: {{ c.req }}</span>
                     </div>
                     <div class="progress-container">
-                      <div class="progress-bar-track">
+                      <div class="progress-bar-track" aria-hidden="true">
                         <div class="progress-bar-fill" [style.width.%]="getProgressPercent(c)"></div>
                       </div>
-                      <span class="progress-percentage-text">{{ getProgressPercent(c) }}%</span>
+                      <span class="progress-percentage-text tabular-nums">{{ getProgressPercent(c) }}%</span>
                     </div>
                   </div>
                 }
@@ -200,22 +221,21 @@ import {
                 @if (selectedPatternItem(); as p) {
                   <div class="lock-item-progress">
                     <div class="lock-item-info">
-                      <span class="lock-item-name">💎 Textura: {{ p.label }}</span>
+                      <span class="lock-item-name">Textura: {{ p.label }}</span>
                       <span class="lock-item-requirement">Requisito: {{ p.req }}</span>
                     </div>
                     <div class="progress-container">
-                      <div class="progress-bar-track">
+                      <div class="progress-bar-track" aria-hidden="true">
                         <div class="progress-bar-fill" [style.width.%]="getProgressPercent(p)"></div>
                       </div>
-                      <span class="progress-percentage-text">{{ getProgressPercent(p) }}%</span>
+                      <span class="progress-percentage-text tabular-nums">{{ getProgressPercent(p) }}%</span>
                     </div>
                   </div>
                 }
               }
             </div>
-          </div>
+          </section>
         }
-
       </div>
     </div>
   `,
