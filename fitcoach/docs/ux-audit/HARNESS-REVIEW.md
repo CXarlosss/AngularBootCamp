@@ -11,7 +11,7 @@ El arnés se ejecuta con Playwright (`@playwright/test`) sobre Chromium headless
 - **10 viewports obligatorios** (`viewports.ts`): `320×568`, `360×640`, `390×844`, `430×932`, `844×390` (landscape móvil), `768×1024`, `1024×768`, `1280×800`, `1440×900`, `1920×1080`.
 - **2 temas por viewport:** `dark` y `light` (sincronizados en `document.documentElement` y `document.body`).
 - **2 escenarios adicionales** en `390×844 [dark]`: `text-200` (`documentElement.style.fontSize = '200%'`) y `reduced-motion` (`prefers-reduced-motion: reduce`).
-- **Total estándar:** **22 combinaciones por ruta** (20 rutas auditadas en 11 secciones = **440 combinaciones base**, más modo de estrés).
+- **Total estándar:** **22 combinaciones por ruta** (24 rutas configuradas en 11 secciones = **528 combinaciones base**, más 96 casos de estrés `empty` / `extreme`).
 
 ---
 

@@ -231,6 +231,9 @@ test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
                 const touchIssues = await checkTouchTargets(page, true);
                 const axe = await runAxeAudit(page);
 
+                const criticalTouchCount = touchIssues.filter(t => t.level === 'FAIL_CRITICAL').length;
+                const warningTouchCount = touchIssues.filter(t => t.level === 'WARNING_TOUCH').length;
+
                 auditResultsBySection[sectionKey].push({
                   section: sectionKey,
                   route: route.path,
@@ -244,13 +247,20 @@ test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
                   innerWidth: overflow.innerWidth,
                   overflowIssues: overflow.offending,
                   touchTargetIssues: touchIssues,
-                  criticalTouchTargetsCount: touchIssues.filter(t => t.level === 'FAIL_CRITICAL').length,
-                  warningTouchTargetsCount: touchIssues.filter(t => t.level === 'WARNING_TOUCH').length,
+                  criticalTouchTargetsCount: criticalTouchCount,
+                  warningTouchTargetsCount: warningTouchCount,
                   axeCriticalCount: axe.criticalCount,
                   axeSeriousCount: axe.seriousCount,
                   axeIssues: axe.issues,
-                  passedGate: !overflow.hasOverflow && axe.criticalCount === 0 && axe.seriousCount === 0
+                  passedGate: !overflow.hasOverflow && criticalTouchCount === 0 && axe.criticalCount === 0 && axe.seriousCount === 0
                 });
+
+                if (process.env.AUDIT_STRICT === 'true') {
+                  expect(overflow.hasOverflow, `Scroll horizontal detectado en ${vp.id} (${scenario})`).toBe(false);
+                  expect(criticalTouchCount, `Objetivos táctiles < 24px en ${vp.id} (${scenario})`).toBe(0);
+                  expect(axe.criticalCount, `Violaciones axe críticas en ${vp.id} (${scenario})`).toBe(0);
+                  expect(axe.seriousCount, `Violaciones axe serias en ${vp.id} (${scenario})`).toBe(0);
+                }
               });
             }
           }

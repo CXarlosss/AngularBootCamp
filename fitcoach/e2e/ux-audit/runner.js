@@ -17,6 +17,7 @@ const args = process.argv.slice(2);
 let section = null;
 let phase = 'antes';
 let strict = false;
+let stress = false;
 
 for (const arg of args) {
   if (arg.startsWith('--section=')) {
@@ -25,6 +26,8 @@ for (const arg of args) {
     phase = arg.replace('--phase=', '').trim();
   } else if (arg === '--strict') {
     strict = true;
+  } else if (arg === '--stress') {
+    stress = true;
   }
 }
 
@@ -47,10 +50,11 @@ const configPath = path.resolve(__dirname, 'playwright.config.ts');
 const isWin = process.platform === 'win32';
 const projectRoot = path.resolve(__dirname, '../../');
 
+const specFile = stress ? 'e2e/ux-audit/stress.spec.ts' : 'e2e/ux-audit/audit.spec.ts';
 const cmd = isWin ? 'cmd.exe' : 'npx';
 const cmdArgs = isWin
-  ? ['/c', 'npx', 'playwright', 'test', `--config=${configPath}`]
-  : ['playwright', 'test', `--config=${configPath}`];
+  ? ['/c', 'npx', 'playwright', 'test', specFile, `--config=${configPath}`]
+  : ['playwright', 'test', specFile, `--config=${configPath}`];
 
 const child = spawn(cmd, cmdArgs, {
   cwd: projectRoot,

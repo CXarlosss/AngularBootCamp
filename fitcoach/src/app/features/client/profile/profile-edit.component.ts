@@ -63,8 +63,8 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
               <span>{{ rankSvc.athleteRank()?.xpTotal | number }} XP</span>
             </div>
             <div class="xp-bar-bg" role="progressbar" aria-label="Progreso al siguiente rango"
-                 aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="rankSvc.fullRank()?.pct ?? 0">
-              <div class="xp-bar-fill" [style.width.%]="rankSvc.fullRank()?.pct"></div>
+                 aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="safePct(rankSvc.fullRank()?.pct)">
+              <div class="xp-bar-fill" [style.width.%]="safePct(rankSvc.fullRank()?.pct)"></div>
             </div>
             <p class="xp-next tabular-nums">Faltan {{ rankSvc.fullRank()?.xpToNext | number }} XP para el siguiente rango</p>
           </div>
@@ -141,6 +141,10 @@ export class ProfileEditComponent implements OnInit {
     // Detectar si es coach para el botón de volver
     const role = (this.auth as any).userRole?.() ?? 'client';
     this.isCoach.set(role === 'coach');
+  }
+
+  safePct(val: number | null | undefined): number {
+    return typeof val === 'number' && Number.isFinite(val) ? Math.round(Math.min(100, Math.max(0, val))) : 0;
   }
 
   onThemeChange(event: Event) {

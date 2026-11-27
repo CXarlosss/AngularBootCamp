@@ -401,7 +401,6 @@
 }
 
 .day-chip.done {
-  opacity: 0.72;
   background: var(--bg-subtle);
   border-color: var(--border-subtle);
 }

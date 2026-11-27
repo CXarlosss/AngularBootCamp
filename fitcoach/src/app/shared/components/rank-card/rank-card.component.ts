@@ -65,9 +65,9 @@ import { RankService, DIVISIONS } from '../../../core/services/rank.service';
           }
         </div>
 
-        <div class="xp-track" role="progressbar" [attr.aria-valuenow]="fr.pct" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Progreso en división ' + fr.divLabel">
+        <div class="xp-track" role="progressbar" [attr.aria-valuenow]="safePct(fr.pct)" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Progreso en división ' + fr.divLabel">
           <div class="xp-fill"
-               [style.width.%]="fr.pct"
+               [style.width.%]="safePct(fr.pct)"
                [style.background]="fr.rank.color">
           </div>
         </div>
@@ -95,5 +95,9 @@ export class RankCardComponent implements OnInit {
 
   async ngOnInit() {
     await this.svc.load();
+  }
+
+  safePct(val: number | null | undefined): number {
+    return typeof val === 'number' && Number.isFinite(val) ? Math.round(Math.min(100, Math.max(0, val))) : 0;
   }
 }

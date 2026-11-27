@@ -27,12 +27,14 @@ Documento maestro para seguimiento sección por sección. Mantenido actualizado 
 | **7** | **Gamificación** | `/client/rank`, `/client/dev/streak` | Atleta | 🟢 PASS (44/44: 0 scroll, 0 axe, 0 touch <44px, AA dark/light, progressbar ARIA) | `ux/7-gamification` (`820f916`) | [REPORT.md](7-gamification/REPORT.md) |
 | **8** | **Coach: lista y detalle de cliente** | `/coach/clients`, `/coach/clients/:clientId` | Coach | 🟢 PASS (44/44: 0 scroll, 0 axe, 0 touch <44px, buscador 16px, tablist ARIA) | `ux/8-coach-clients` (`a886244`) | [REPORT.md](8-coach-clients/REPORT.md) |
 | **9** | **Constructor de rutinas** | `/coach/routine-builder` | Coach | 🟢 PASS (22/22: 0 scroll, 0 axe, 0 touch <44px, tarjetas móviles + reordenación + bottom sheet) | `ux/9-routine-builder` (`89c27a8`) | [REPORT.md](9-routine-builder/REPORT.md) |
-| **10** | **Invitaciones, perfil y ajustes** | `/coach/invite-codes`, `/client/profile`, `/client/profile/frames`, `/client/profile/banner` | Atleta / Coach | 🟢 PASS (88/88: 0 scroll, 0 axe, 0 touch <44px, `aria-live`, grids sin `opacity` baja) | `ux/10-settings` (ver `git log -1`) | [REPORT.md](10-settings/REPORT.md) |
+| **10** | **Invitaciones, perfil y ajustes** | `/coach/invite-codes`, `/client/profile`, `/client/profile/frames`, `/client/profile/banner` | Atleta / Coach | 🟢 PASS (88/88: 0 scroll, 0 axe, 0 touch <44px, `aria-live`, grids sin `opacity` baja) | `ux/10-settings` (`5dbbc45`) | [REPORT.md](10-settings/REPORT.md) |
 
 ---
 
 ## 📈 Resumen de Estado Global
 - **Fase 0 (Arnés de Verificación):** ✅ COMPLETADA Y AUDITADA ([HARNESS-REVIEW.md](HARNESS-REVIEW.md))
-- **Secciones completadas (PASS):** **11 / 11** (integración global en curso en `ux/integration`)
+- **Secciones completadas (PASS automatizado):** **11 / 11** (`528/528` PASS `--strict` + `96/96` PASS estrés en `ux/integration`)
 - **Commit verificado `ux/8-coach-clients`:** `a886244680edb66f29cb0909a351acb78776e77c` (`feat(ux): section 8 coach clients list and detail overhaul`)
+- **Rutas dev en producción:** `/client/dev/*` excluidas del build de producción (`0` referencias en `dist/fitcoach/browser/*.js`)
+- **Validación manual (iPhone/Android PWA + VoiceOver/TalkBack):** ⏳ Pendiente ([Checklist en SUMMARY.md](SUMMARY.md#8-checklist-de-validación-manual-pendiente))
 - **Resumen ejecutivo global:** [SUMMARY.md](SUMMARY.md)

@@ -54,6 +54,7 @@ import { TypingService } from '../../../core/services/typing.service';
       <div
         class="messages-area"
         #scrollArea
+        tabindex="0"
         role="log"
         aria-live="polite"
         aria-label="Historial de mensajes"

@@ -43,11 +43,20 @@ export const MOCK_USERS = {
   }
 };
 
+export type StressMode = 'normal' | 'empty' | 'extreme';
+
+export const STRESS_LONG_NAME = 'Alejandro Maximiliano de la Torre-Vargas 🏋️‍♂️🔥';
+export const STRESS_LONG_EXERCISE = 'Press de Banca Inclinado con Mancuernas Neutras 🔥💪';
+
 /**
  * Inyecta la sesión de autenticación en localStorage antes de que cargue la app Angular,
  * y prepara interceptores REST para garantizar estabilidad completa y cero falsos positivos por red.
  */
-export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
+export async function setupDevAuth(
+  page: Page,
+  role: UserRole,
+  stressMode: StressMode = (process.env.AUDIT_STRESS as StressMode) || 'normal'
+): Promise<void> {
   if (role === 'public') {
     await page.addInitScript((storageKey) => {
       localStorage.removeItem(storageKey);
@@ -88,6 +97,158 @@ export async function setupDevAuth(page: Page, role: UserRole): Promise<void> {
   await page.route('**/rest/v1/**', async (route) => {
     const url = route.request().url();
     const method = route.request().method();
+
+    if (stressMode === 'empty') {
+      if (method === 'HEAD') {
+        await route.fulfill({
+          status: 200,
+          headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', 'content-range': '*/0' },
+          body: ''
+        });
+        return;
+      }
+      if (method !== 'GET') {
+        await route.fulfill({ status: 200, json: { ok: true } });
+        return;
+      }
+      if (url.includes('/profiles') && !url.includes('coach_id=eq.')) {
+        const isCoach = url.includes(MOCK_USERS.coach.id) || (role === 'coach' && !url.includes(MOCK_USERS.client.id));
+        const u = isCoach ? MOCK_USERS.coach : MOCK_USERS.client;
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            id: u.id, full_name: u.fullName, role: u.role, avatar_url: null, coach_id: u.coachId,
+            equipped_frame: 'none', unlocked_frames: ['none'], banner_color: 'c0', banner_pattern: 'p0',
+            unlocked_banners: ['c0', 'p0'], goal: null, level: null, xp: 0, rank: 'Recluta', profile_completed: true
+          })
+        });
+        return;
+      }
+      if (url.includes('/athlete_ranks')) {
+        const emptyRank = { client_id: userConfig.id, xp_total: 0, rank_level: 0, days_xp: 0, sets_xp: 0, progress_xp: 0 };
+        const isSingle = (route.request().headers()['accept'] || '').includes('vnd.pgrst.object');
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(isSingle ? emptyRank : []) });
+        return;
+      }
+      const isSingle = (route.request().headers()['accept'] || '').includes('vnd.pgrst.object');
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', 'content-range': '*/0' },
+        body: JSON.stringify(isSingle ? null : [])
+      });
+      return;
+    }
+
+    if (stressMode === 'extreme') {
+      const nowMs = Date.now();
+      if (method === 'HEAD') {
+        await route.fulfill({
+          status: 200,
+          headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', 'content-range': '0-199/200' },
+          body: ''
+        });
+        return;
+      }
+      if (method !== 'GET') {
+        await route.fulfill({ status: 200, json: { ok: true } });
+        return;
+      }
+      if (url.includes('/profiles')) {
+        const isSingle = (route.request().headers()['accept'] || '').includes('vnd.pgrst.object');
+        if (!isSingle && url.includes('coach_id=eq.')) {
+          const manyClients = Array.from({ length: 200 }, (_, idx) => ({
+            id: idx === 0 ? MOCK_USERS.client.id : `stress-client-${idx}`,
+            full_name: `${STRESS_LONG_NAME} #${idx + 1}`,
+            role: 'client', avatar_url: null, coach_id: MOCK_USERS.coach.id, profile_completed: true
+          }));
+          await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(manyClients) });
+          return;
+        }
+        const isCoach = url.includes(MOCK_USERS.coach.id) || (role === 'coach' && !url.includes(MOCK_USERS.client.id));
+        const u = isCoach ? MOCK_USERS.coach : MOCK_USERS.client;
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            id: u.id, full_name: STRESS_LONG_NAME, role: u.role, avatar_url: null, coach_id: u.coachId,
+            equipped_frame: 'silver', unlocked_frames: ['none', 'silver', 'bronze'],
+            banner_color: 'c2', banner_pattern: 'p0', unlocked_banners: ['c0', 'c1', 'c2', 'p0', 'p1'],
+            goal: 'muscle_gain', level: 'advanced', xp: 999999, rank: 'Semidiós', profile_completed: true
+          })
+        });
+        return;
+      }
+      if (url.includes('/messages')) {
+        const isSingle = (route.request().headers()['accept'] || '').includes('vnd.pgrst.object');
+        const manyMsgs = Array.from({ length: 200 }, (_, idx) => ({
+          id: `stress-msg-${idx}`,
+          sender_id: idx % 2 === 0 ? MOCK_USERS.coach.id : MOCK_USERS.client.id,
+          receiver_id: idx % 2 === 0 ? MOCK_USERS.client.id : MOCK_USERS.coach.id,
+          content: `Mensaje estrés #${idx + 1}: ${STRESS_LONG_EXERCISE} — 12.450 kg volumen total 🚀🔥`,
+          type: 'text', metadata: null, status: idx > 195 ? 'sent' : 'read',
+          read_at: idx > 195 ? null : new Date(nowMs - (200 - idx) * 60000).toISOString(),
+          created_at: new Date(nowMs - (200 - idx) * 60000).toISOString()
+        }));
+        const out = /[?&]limit=1(&|$)/.test(url) ? manyMsgs.slice(-1) : manyMsgs;
+        await route.fulfill({
+          status: 200, contentType: 'application/json',
+          headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', 'content-range': `0-${out.length - 1}/${out.length}` },
+          body: JSON.stringify(isSingle ? out[0] : out)
+        });
+        return;
+      }
+      if (url.includes('/invite_codes')) {
+        const manyCodes = Array.from({ length: 200 }, (_, idx) => ({
+          code: `FIT-${String(100000 + idx)}`,
+          used_by: idx % 3 === 1 ? MOCK_USERS.client.id : null,
+          expires_at: new Date(nowMs + (idx % 3 === 2 ? -5 : 7) * 86400000).toISOString(),
+          created_at: new Date(nowMs - idx * 3600000).toISOString()
+        }));
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(manyCodes) });
+        return;
+      }
+      if (url.includes('/assigned_routines')) {
+        const stressExs = Array.from({ length: 12 }, (_, idx) => ({
+          id: `st-ex-${idx + 1}`,
+          exercise_name: `${STRESS_LONG_EXERCISE} #${idx + 1}`,
+          sets: 12, reps: 25, target_weight: 999.5, rest_seconds: 180,
+          notes: 'TOP SET + BACK-OFF EXTREMADAMENTE LARGO: controlar fase excéntrica de 4 segundos con pausa isométrica abajo y subida explosiva 🔥💪🏋️'
+        }));
+        const mockAssigned = {
+          id: 'assigned-stress-1', client_id: userConfig.id, start_date: '2026-01-01T00:00:00.000Z', status: 'active',
+          routines: {
+            id: 'routine-stress-1', name: `${STRESS_LONG_NAME} Programa`, goal: 'strength',
+            coach_id: userConfig.coachId, is_template: false, created_at: '2026-01-01T00:00:00.000Z',
+            routine_days: [1, 2, 3, 4, 5, 6, 7].map(d => ({
+              id: `stress-day-${d}`, day_number: d, label: `Día ${d}: Fuerza Máxima Extrema 🔥`, routine_exercises: stressExs
+            }))
+          }
+        };
+        const isSingle = (route.request().headers()['accept'] || '').includes('vnd.pgrst.object');
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(isSingle ? mockAssigned : [mockAssigned]) });
+        return;
+      }
+      if (url.includes('/workout_logs')) {
+        const manyLogs = Array.from({ length: 200 }, (_, idx) => {
+          const d = new Date(nowMs - (idx + 1) * 86400000).toISOString().split('T')[0];
+          return {
+            id: `st-wl-${idx}`, client_id: userConfig.id, assigned_routine_id: 'assigned-stress-1',
+            day_id: `stress-day-${(idx % 7) + 1}`, logged_date: d, created_at: `${d}T18:00:00.000Z`, completed: true,
+            sets: [{ id: `st-sl-${idx}`, workout_log_id: `st-wl-${idx}`, exercise_id: 'st-ex-1', exercise_name: `${STRESS_LONG_EXERCISE} #1`, set_number: 1, weight_kg: 999.5, reps_done: 20, completed_at: `${d}T18:00:00.000Z` }]
+          };
+        });
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(manyLogs) });
+        return;
+      }
+      if (url.includes('/athlete_ranks')) {
+        const bigRank = { client_id: userConfig.id, xp_total: 999999, rank_level: 5, days_xp: 250000, sets_xp: 500000, progress_xp: 249999 };
+        const isSingle = (route.request().headers()['accept'] || '').includes('vnd.pgrst.object');
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(isSingle ? bigRank : [bigRank]) });
+        return;
+      }
+    }
 
     const mockCoachClients = [
       {
@@ -690,7 +851,7 @@ export async function applyTheme(page: Page, theme: ThemeMode): Promise<void> {
       document.body.removeAttribute('data-theme');
     }
   }, theme);
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(200);
 }
 
 /**
@@ -802,7 +963,7 @@ export async function checkTouchTargets(page: Page, isMobileViewport: boolean): 
         style.display === 'none' ||
         style.visibility === 'hidden' ||
         style.opacity === '0' ||
-        (el as HTMLElement).offsetParent === null
+        ((el as HTMLElement).offsetParent === null && style.position !== 'fixed')
       ) {
         continue;
       }

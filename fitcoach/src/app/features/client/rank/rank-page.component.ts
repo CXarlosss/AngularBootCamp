@@ -59,12 +59,12 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
                 <div
                   class="xp-track"
                   role="progressbar"
-                  [attr.aria-valuenow]="fr.pct"
+                  [attr.aria-valuenow]="safePct(fr.pct)"
                   aria-valuemin="0"
                   aria-valuemax="100"
-                  [attr.aria-label]="'Progreso en ' + fr.rank.name + ' División ' + fr.divLabel + ': ' + fr.pct + '%'"
+                  [attr.aria-label]="'Progreso en ' + fr.rank.name + ' División ' + fr.divLabel + ': ' + safePct(fr.pct) + '%'"
                 >
-                  <div class="xp-fill" [style.width.%]="fr.pct"></div>
+                  <div class="xp-fill" [style.width.%]="safePct(fr.pct)"></div>
                 </div>
               </div>
 
@@ -196,6 +196,10 @@ export class RankPageComponent implements OnInit {
 
   readonly allRanks = RANKS;
   readonly divisions = DIVISIONS;
+
+  safePct(val: number | null | undefined): number {
+    return typeof val === 'number' && Number.isFinite(val) ? Math.round(Math.min(100, Math.max(0, val))) : 0;
+  }
 
   async ngOnInit() {
     await this.svc.load();

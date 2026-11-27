@@ -73,6 +73,10 @@ import { FcmService } from '../../../core/services/fcm.service';
 
                     <div
                       class="rc-progress"
+                      role="progressbar"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      [attr.aria-valuenow]="progressPercent() || 0"
                       [style.--pct]="progressPercent()"
                       [attr.aria-label]="'Progreso semanal: ' + ((r.routine?.days?.length ?? 0) - pendingDaysCount()) + ' de ' + (r.routine?.days?.length ?? 0) + ' días completados'"
                     >

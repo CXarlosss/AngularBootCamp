@@ -8,6 +8,7 @@ import { NotificationService } from '../../core/services/notification.service';
 import { NotificationToastComponent } from '../../core/components/notification-toast/notification-toast.component';
 import { ToastContainerComponent } from '../../shared/components/toast-container/toast-container.component';
 import { UnlockCelebrationComponent } from '../../shared/components/unlock-celebration/unlock-celebration.component';
+import { UnlockCelebrationService } from '../../shared/services/unlock-celebration/unlock-celebration.service';
 import { RankChangeDetectorService } from '../../core/services/rank-change-detector.service';
 import { FcButtonDirective } from '../../shared/components/button/fc-button.directive';
 import { FcIconComponent } from '../../shared/components/icon/fc-icon.component';
@@ -34,7 +35,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       <app-unlock-celebration />
 
       <!-- Sidebar (Desktop ≥768px) -->
-      <aside class="sidebar glass-panel">
+      <aside class="sidebar glass-panel" [inert]="!!unlockSvc.activeUnlock()" [attr.aria-hidden]="unlockSvc.activeUnlock() ? 'true' : null">
         <div class="sidebar-header">
           <div class="sidebar-logo">Fit<span>Coach</span></div>
         </div>
@@ -90,12 +91,12 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       </aside>
 
       <!-- Área central (Lienzo) -->
-      <main class="content-area" id="main-content">
+      <main class="content-area" id="main-content" [inert]="!!unlockSvc.activeUnlock()" [attr.aria-hidden]="unlockSvc.activeUnlock() ? 'true' : null">
         <router-outlet></router-outlet>
       </main>
 
       <!-- Bottom Nav (Móvil <768px) -->
-      <nav class="bottom-nav" aria-label="Navegación móvil">
+      <nav class="bottom-nav" aria-label="Navegación móvil" [inert]="!!unlockSvc.activeUnlock()" [attr.aria-hidden]="unlockSvc.activeUnlock() ? 'true' : null">
         <a 
           fcButton variant="nav" 
           routerLink="/client/dashboard"
@@ -225,7 +226,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       font-size: 14px;
       font-weight: 500;
       text-decoration: none;
-      transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .sidebar-link:hover {
@@ -379,6 +380,7 @@ export class ClientLayoutComponent implements OnInit, OnDestroy {
   profileSvc = inject(ProfileService);
   private notifSvc = inject(NotificationService);
   private rankDetector = inject(RankChangeDetectorService);
+  unlockSvc = inject(UnlockCelebrationService);
 
   async ngOnInit() {
     const userId = this.auth.profile()?.id;
