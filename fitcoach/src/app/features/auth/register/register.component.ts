@@ -16,7 +16,7 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, FcButtonDirective, FcIconComponent],
   template: `
-    <div class="register-screen">
+    <main class="register-screen">
       <div class="register-card">
 
         <!-- Logo -->
@@ -128,7 +128,7 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
 
         }
       </div>
-    </div>
+    </main>
   `,
   styleUrl: './register.component.scss',
 })

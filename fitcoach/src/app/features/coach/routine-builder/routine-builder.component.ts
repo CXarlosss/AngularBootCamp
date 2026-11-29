@@ -98,9 +98,11 @@ import { Routine } from '../../../core/models/routine.model';
               </div>
             </div>
 
-            @if (store.templates().length > 0) {
-              <div class="templates-block">
-                <span class="field-label">Cargar plantilla guardada</span>
+            <div class="templates-block">
+              <span class="field-label">Cargar plantilla guardada</span>
+              @if (store.loading()) {
+                <div class="templates-skeleton" aria-hidden="true"></div>
+              } @else if (store.templates().length > 0) {
                 <div class="templates-list">
                   @for (tpl of store.templates(); track tpl.id) {
                     <button
@@ -113,8 +115,10 @@ import { Routine } from '../../../core/models/routine.model';
                     </button>
                   }
                 </div>
-              </div>
-            }
+              } @else {
+                <p class="templates-empty">Aún no tienes plantillas guardadas</p>
+              }
+            </div>
           </section>
 
           <!-- Biblioteca inline (visible en escritorio >= 1024px) -->

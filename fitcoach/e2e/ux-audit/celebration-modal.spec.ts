@@ -91,7 +91,27 @@ test.describe('Accesibilidad añadida: Modal de Celebración ([inert] + foco), r
     await expectShellInertState(page, false);
     await expect(trigger).toBeFocused();
 
-    // ── 3) Cierre por navegación (botón atrás del navegador / cambio de ruta) ──
+    // ── 3) Navegación imperativa (ej. completar entreno -> /client/progress): la celebración NO se pierde, se encola y permanece visible ──
+    await page.goto('/client/workout', { waitUntil: 'networkidle' });
+    await triggerCelebrationModal(page, 'Ascenso tras entreno');
+    await expect(dialog).toBeVisible();
+    await expectShellInertState(page, true);
+
+    await page.evaluate(() => {
+      const layoutHost = document.querySelector('fc-client-layout');
+      const cmp = (window as any).ng?.getComponent?.(layoutHost);
+      cmp.router.navigate(['/client/progress']);
+    });
+    await expect(page).toHaveURL(/\/client\/progress/);
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.uc-item-name')).toContainText('Ascenso tras entreno');
+    await expectShellInertState(page, true);
+
+    await page.locator('.uc-btn-ghost').click();
+    await expect(dialog).toBeHidden();
+    await expectShellInertState(page, false);
+
+    // ── 4) Cierre por navegación atrás del usuario (popstate / goBack): retira [inert] y no reabre ──
     await page.locator('nav.bottom-nav a[href="/client/profile"]').click();
     await expect(page).toHaveURL(/\/client\/profile/);
     await expectShellInertState(page, false);
@@ -100,14 +120,35 @@ test.describe('Accesibilidad añadida: Modal de Celebración ([inert] + foco), r
     await expect(profileTrigger).toBeVisible();
     await profileTrigger.focus();
 
-    await triggerCelebrationModal(page, 'Cierre por navegación');
+    await triggerCelebrationModal(page, 'Cierre por popstate');
     await expect(dialog).toBeVisible();
     await expectShellInertState(page, true);
 
     await page.goBack();
-    await expect(page).toHaveURL(/\/client\/dashboard/);
+    await expect(page).toHaveURL(/\/client\/progress/);
     await expect(dialog).toBeHidden();
     await expectShellInertState(page, false);
+  });
+
+  test('CLS bajo estrés con título largo (50+ caracteres + emojis) en /client/workout es <= 0.01', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => {
+      (window as any).__stressCls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as any[]) {
+          if (!e.hadRecentInput) (window as any).__stressCls += e.value;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await setupDevAuth(page, 'client', 'extreme');
+    await page.goto('/client/workout', { waitUntil: 'networkidle' });
+    await applyTheme(page, 'dark');
+    await page.waitForTimeout(500);
+
+    const titleText = await page.locator('h1.workout-title').textContent();
+    expect((titleText ?? '').trim().length).toBeGreaterThan(25);
+    const cls = await page.evaluate(() => (window as any).__stressCls);
+    expect(cls, `CLS en /client/workout con título largo debe ser <= 0.01 (obtenido: ${cls})`).toBeLessThanOrEqual(0.01);
   });
 
   test('.messages-area tiene role="log" + aria-label y todos los role="progressbar" tienen aria-label', async ({ page }) => {

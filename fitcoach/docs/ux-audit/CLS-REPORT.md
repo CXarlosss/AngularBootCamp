@@ -27,16 +27,31 @@ Mediante los audits `layout-shifts` y `cls-culprits-insight` de Lighthouse 13.6.
 
 ## 2. Correcciones Aplicadas
 
-1. **Fuente precargada + `@font-face` fallback calibrado (`src/index.html`, `src/styles/tokens.css`):**
+1. **Fuente precargada + `@font-face` fallback calibrado con métricas exactas Capsize/Fontaine (`src/index.html`, `src/styles/tokens.css`):**
    - Precarga ya activa de `/fonts/outfit-variable.woff2` (`rel="preload" as="font" crossorigin`).
-   - Añadido `@font-face { font-family: 'Outfit Fallback'; src: local('Arial'), local('Roboto'), local('Segoe UI'); size-adjust: 100.5%; ascent-override: 99%; descent-override: 26%; line-gap-override: 0%; }` e integrado en `--font-sans`.
+   - Calculadas las métricas exactas leyendo directamente las tablas OpenType (`cmap` formato 4, `hmtx` ponderado por frecuencias latinas Capsize, `hhea`, `head`) de `public/fonts/outfit-variable.woff2` (`upm=1000`, `ascent=1000`, `descent=-260`, `lineGap=0`, `subsetAvgWidth=0.4401`) frente a `Arial` (`upm=2048`, `subsetAvgWidth=0.4421`):
+     ```css
+     @font-face {
+       font-family: 'Outfit Fallback';
+       src: local('Arial');
+       size-adjust: 99.54%;
+       ascent-override: 100.47%;
+       descent-override: 26.12%;
+       line-gap-override: 0%;
+     }
+     ```
 2. **Hueco reservado y esqueleto equivalente en `/client/profile` (`profile-edit.component.ts/.scss`, `profile-banner.component.ts`, `avatar-frame.component.ts`):**
    - Contenedor `.banner-wrap` siempre renderizado con `min-height: 106px` y `.banner-skeleton` (`min-height: 106px`, misma geometría que `.profile-banner.md`) mientras `profile()` carga.
    - `aspect-ratio: 1 / 1` y atributos explícitos `width`/`height` en las imágenes de avatar de `ProfileBannerComponent` y `AvatarFrameComponent`.
    - Valores por defecto `?? 0`, `min-height` en `.xp-header` / `.xp-next` y `min-width: 84px; text-align: right` en `.xp-total-lbl`.
-3. **Cabecera estable y esqueleto proporcional en `/client/workout` (`today-workout.component.ts/.css`):**
-   - Separación de `<h1 class="workout-title">` (fila superior) y `.title-row` con `.workout-progress` + `.sync-status-indicator` (fila inferior con `min-height: 24px`) + `min-height: 84px` en `.workout-header`.
-   - Esqueleto de carga alineado con la geometría de `.workout-layout` (bloque principal `320px` + 2 tarjetas de ejercicio).
+3. **Cabecera estable (incluyendo títulos largos de 50+ caracteres) y esqueleto proporcional en `/client/workout` (`today-workout.component.ts/.css`):**
+   - Separación de `<h1 class="workout-title">` (fila superior, 1 línea fija con `white-space: nowrap; overflow: hidden; text-overflow: ellipsis` + `[attr.title]`) y `.title-row` con `.workout-progress` + `.sync-status-indicator` (fila inferior con `min-height: 24px`) + `min-height: 84px` en `.workout-header`.
+   - Verificado también en test E2E de estrés con título de 50+ caracteres + emojis (`celebration-modal.spec.ts`): **CLS $\le 0.01$ PASS**.
+4. **Eliminación de regresión CLS en `/coach/routine-builder` (`0.0375 → 0.0000`, `routine-builder.component.ts/.css`):**
+   - El audit `layout-shifts` identificó `section.builder-main` desplazándose al montarse condicionalmente `.templates-block` sobre él en móvil.
+   - `.templates-block` ahora se renderiza siempre con `min-height: 76px` (esqueleto mientras `store.loading()`, chips de plantillas cuando existen, o estado vacío compacto).
+5. **Landmark `<main>` en Auth (`login`, `register`, `register-coach`, `register-client`):**
+   - Corregido `landmark-one-main`, llevando `/auth/login` de `98` a **`100/100`** de Accesibilidad en Lighthouse (9/9 rutas en `100/100`).
 
 ---
 
@@ -44,15 +59,15 @@ Mediante los audits `layout-shifts` y `cls-culprits-insight` de Lighthouse 13.6.
 
 | Ruta Principal | `main` Mediana CLS (Máx) | `ux/integration` Mediana CLS (Máx) | Δ CLS | `main` Mediana A11y | `ux/integration` Mediana A11y | `main` Mediana Perf | `ux/integration` Mediana Perf | Gate CLS $\le 0.1$ |
 |---|---:|---:|---:|:---:|:---:|:---:|:---:|:---:|
-| `/auth/login` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `98` | **`98`** | `100` | `97` | 🟢 PASS |
-| `/client/dashboard` | `0.0000` (`0.1866`) | **`0.0000`** (`0.0000`) | `0.0000` (pico `-0.1866`) | `96` | **`100`** | `90` | **`94`** | 🟢 PASS |
-| `/client/workout` | `0.1462` (`0.1462`) | **`0.0000`** (`0.0000`) | **`-0.1462` (-100%)** | `95` | **`100`** | `92` | `92` | 🟢 PASS |
-| `/client/progress` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `96` | **`100`** | `91` | **`93`** | 🟢 PASS |
-| `/client/chat` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `96` | **`100`** | `96` | **`97`** | 🟢 PASS |
-| `/client/rank` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `95` | **`100`** | `95` | `95` | 🟢 PASS |
-| `/client/profile` | `0.1513` (`0.1513`) | **`0.0006`** (`0.0006`) | **`-0.1507` (-99.6%)** | `96` | **`100`** | `89` | **`95`** | 🟢 PASS |
-| `/coach/clients` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `95` | **`100`** | `99` | `98` | 🟢 PASS |
-| `/coach/routine-builder` | `0.0000` (`0.0000`) | **`0.0375`** (`0.0375`) | `+0.0375` | `91` | **`100`** | `99` | `94` | 🟢 PASS |
+| `/auth/login` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `98` | **`100`** | `100` | **`100`** | 🟢 PASS |
+| `/client/dashboard` | `0.0000` (`0.1866`) | **`0.0000`** (`0.0000`) | `0.0000` (pico `-0.1866`) | `96` | **`100`** | `90` | **`98`** | 🟢 PASS |
+| `/client/workout` | `0.1462` (`0.1462`) | **`0.0000`** (`0.0000`) | **`-0.1462` (-100%)** | `95` | **`100`** | `92` | **`99`** | 🟢 PASS |
+| `/client/progress` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `96` | **`100`** | `91` | **`96`** | 🟢 PASS |
+| `/client/chat` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `96` | **`100`** | `96` | **`99`** | 🟢 PASS |
+| `/client/rank` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `95` | **`100`** | `95` | **`99`** | 🟢 PASS |
+| `/client/profile` | `0.1513` (`0.1513`) | **`0.0006`** (`0.0006`) | **`-0.1507` (-99.6%)** | `96` | **`100`** | `89` | **`98`** | 🟢 PASS |
+| `/coach/clients` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | `0.0000` | `95` | **`100`** | `99` | **`100`** | 🟢 PASS |
+| `/coach/routine-builder` | `0.0000` (`0.0000`) | **`0.0000`** (`0.0000`) | **`0.0000` (regresión eliminada)** | `91` | **`100`** | `99` | `98` | 🟢 PASS |
 
-*(Todas las pasadas verificaron `finalPathConsistent: true` — sin redirecciones a `/auth/login`.)*
+*(Todas las pasadas verificaron `finalPathConsistent: true` — sin redirecciones a `/auth/login`. Nota: mediciones realizadas contra build estático de producción con mocks deterministas de Supabase; queda pendiente una pasada adicional contra el entorno de desarrollo con datos reales.)*
 

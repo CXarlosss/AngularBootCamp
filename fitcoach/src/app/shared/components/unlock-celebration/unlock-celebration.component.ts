@@ -11,10 +11,10 @@ import {
   ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavigationStart, Router } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs/operators';
-import { UnlockCelebrationService } from '../../services/unlock-celebration/unlock-celebration.service';
+import { UnlockCelebrationService, UnlockItem } from '../../services/unlock-celebration/unlock-celebration.service';
 import { FcIconComponent } from '../icon/fc-icon.component';
 
 @Component({
@@ -312,17 +312,36 @@ export class UnlockCelebrationComponent {
   private animationId: number | null = null;
   private wasOpen = false;
   private closedByNavigation = false;
+  private queuedAcrossNavigation: UnlockItem | null = null;
 
   constructor() {
     this.router.events
       .pipe(
-        filter((e) => e instanceof NavigationStart),
+        filter((e) => e instanceof NavigationStart || e instanceof NavigationEnd),
         takeUntilDestroyed(this.destroyRef)
       )
-      .subscribe(() => {
-        if (this.svc.activeUnlock()) {
-          this.closedByNavigation = true;
-          this.svc.dismiss();
+      .subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          const active = this.svc.activeUnlock();
+          if (active) {
+            this.closedByNavigation = true;
+            // En navegación imperativa (ej. completar entreno -> /client/progress)
+            // encolar el desbloqueo para reabrirlo al finalizar la navegación en lugar de perderlo.
+            if (event.navigationTrigger === 'imperative') {
+              this.queuedAcrossNavigation = active;
+            } else {
+              this.queuedAcrossNavigation = null;
+            }
+            this.svc.dismiss();
+          }
+        } else if (event instanceof NavigationEnd && this.queuedAcrossNavigation) {
+          const queued = this.queuedAcrossNavigation;
+          this.queuedAcrossNavigation = null;
+          setTimeout(() => {
+            if (!this.svc.activeUnlock()) {
+              this.svc.celebrate(queued, null);
+            }
+          }, 0);
         }
       });
 

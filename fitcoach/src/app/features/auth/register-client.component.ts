@@ -16,7 +16,7 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, FcButtonDirective, FcIconComponent],
   template: `
-    <div class="auth-screen">
+    <main class="auth-screen">
       <div class="auth-card">
 
         <a routerLink="/auth/login" class="back-link">← Volver</a>
@@ -141,7 +141,7 @@ type CodeStatus = 'idle' | 'checking' | 'valid' | 'invalid';
         }
 
       </div>
-    </div>
+    </main>
   `,
   styleUrl: './auth.css'
 })

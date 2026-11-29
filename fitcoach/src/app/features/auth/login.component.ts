@@ -14,7 +14,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, FcButtonDirective, FcIconComponent],
   template: `
-    <div class="auth-screen">
+    <main class="auth-screen">
       <div class="auth-card">
 
         <div class="auth-logo">Fit<span>Coach</span></div>
@@ -90,7 +90,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
         </a>
 
       </div>
-    </div>
+    </main>
   `,
   styleUrl: './auth.css'
 })

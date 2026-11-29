@@ -91,50 +91,50 @@ Medido con **Lighthouse 13.6.0** en preset móvil sobre el build de producción 
 
 | Ruta Principal | Mediana Perf Antes→Desp | Mediana A11y Antes→Desp | Mediana CLS Antes→Desp | Máx CLS Antes→Desp | Gate CLS $\le 0.1$ |
 |---|:---:|:---:|:---:|:---:|:---:|
-| `/auth/login` | `100` → `97` | `98` → `98` | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
-| `/client/dashboard` | `90` → **`94`** | `96` → **`100`** | `0.0000` → **`0.0000`** | `0.1866` → **`0.0000`** | 🟢 PASS |
-| `/client/workout` | `92` → `92` | `95` → **`100`** | `0.1462` → **`0.0000`** | `0.1462` → **`0.0000`** | 🟢 PASS |
-| `/client/progress` | `91` → **`93`** | `96` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
-| `/client/chat` | `96` → **`97`** | `96` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
-| `/client/rank` | `95` → `95` | `95` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
-| `/client/profile` | `89` → **`95`** | `96` → **`100`** | `0.1513` → **`0.0006`** | `0.1513` → **`0.0006`** | 🟢 PASS |
-| `/coach/clients` | `99` → `98` | `95` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
-| `/coach/routine-builder` | `99` → `94` | `91` → **`100`** | `0.0000` → `0.0375` | `0.0000` → `0.0375` | 🟢 PASS |
+| `/auth/login` | `100` → **`100`** | `98` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/client/dashboard` | `90` → **`98`** | `96` → **`100`** | `0.0000` → **`0.0000`** | `0.1866` → **`0.0000`** | 🟢 PASS |
+| `/client/workout` | `92` → **`99`** | `95` → **`100`** | `0.1462` → **`0.0000`** | `0.1462` → **`0.0000`** | 🟢 PASS |
+| `/client/progress` | `91` → **`96`** | `96` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/client/chat` | `96` → **`99`** | `96` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/client/rank` | `95` → **`99`** | `95` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/client/profile` | `89` → **`98`** | `96` → **`100`** | `0.1513` → **`0.0006`** | `0.1513` → **`0.0006`** | 🟢 PASS |
+| `/coach/clients` | `99` → **`100`** | `95` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/coach/routine-builder` | `99` → `98` | `91` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → **`0.0000`** | 🟢 PASS |
 
-> **Gate CLS:** 🟢 **9 / 9 rutas PASS** (`allPassCls: true` en `ux/integration` frente a `false` en `main`) y **8 / 9 rutas en `100/100` de Accesibilidad**. Ver detalle de elementos causantes (`layout-shifts` / `cls-culprits-insight`) y correcciones en [CLS-REPORT.md](CLS-REPORT.md).
+> **Gate CLS:** 🟢 **9 / 9 rutas PASS** (`allPassCls: true` — 8 rutas en `0.0000`, `/client/profile` en `0.0006`) y **9 / 9 rutas en `100/100` de Accesibilidad** (mediana de 5 pasadas). Ver detalle de elementos causantes (`layout-shifts` / `cls-culprits-insight`) y correcciones en [CLS-REPORT.md](CLS-REPORT.md).
 
 ---
 
 ## 6. Regresión de Calidad, Accesibilidad E2E y CI (`ux/integration`)
 
 - **`npm run test` (Vitest):** ✅ **36 / 36 tests PASS** (0 fallos).
-- **`npm run build` (`nx build:production`):** ✅ **0 errores**, `/client/dev/*` ausente del bundle de producción.
+- **`npm run build` (`nx build:production`):** ✅ **0 errores**, `/client/dev/*` ausente del bundle de producción, `ngsw-config.json` incluye `/*.js` en grupo `prefetch` (chunks dinámicos de Firebase cacheados offline).
 - **`npx nx lint fitcoach`:** ✅ **0 errores** (advertencias heredadas preexistentes documentadas abajo).
 - **`npm run ux:audit -- --phase=despues --strict`:** ✅ **528 / 528 PASS**.
 - **`npm run ux:audit -- --stress --strict`:** ✅ **96 / 96 PASS**.
-- **Accesibilidad añadida (`e2e/ux-audit/celebration-modal.spec.ts`):** ✅ **2 / 2 PASS**:
+- **Accesibilidad añadida y CLS estrés (`e2e/ux-audit/celebration-modal.spec.ts`):** ✅ **3 / 3 PASS**:
   - `.messages-area` con `role="log"` + `aria-label="Historial de mensajes"`.
   - Los 8 elementos `role="progressbar"` de la aplicación verificados con `aria-label` descriptivo.
-  - Modal de celebración (`UnlockCelebrationComponent` + `ClientLayoutComponent`): `[inert]` se aplica y se retira limpiamente al cerrar mediante **botón**, **Escape** y **navegación** (`NavigationStart`), restaurando el foco al elemento disparador.
-- **CI (GitHub Actions):** Workflow creado en `.github/workflows/ux-ci.yml` ejecutando `lint`, `test`, `build`, comprobación de exclusión `/client/dev/*`, `npm run ux:audit -- --strict --no-screenshots --key-routes` y `celebration-modal.spec.ts`.
+  - Modal de celebración (`UnlockCelebrationComponent` + `ClientLayoutComponent`): `[inert]` se aplica y se retira limpiamente al cerrar por **botón**, **Escape** y **navegación atrás (`popstate`)**, restaurando el foco al disparador; en **navegación imperativa** (ej. `completeWorkout() → /client/progress`) se encola y reabre tras `NavigationEnd` para no perder la celebración.
+  - CLS bajo estrés con título de 50+ caracteres + emojis en `/client/workout`: **$\le 0.01$ PASS**.
+- **CI (GitHub Actions):** Workflow `.github/workflows/ux-ci.yml` con `permissions: contents: read`, `working-directory: fitcoach`, `node-version-file: fitcoach/.nvmrc`, `cache-dependency-path: fitcoach/package-lock.json`, `lint`, `test`, `build`, validación de exclusión `/client/dev/*`, `npx playwright install --with-deps chromium`, `npm run ux:audit -- --strict --no-screenshots --key-routes` y `celebration-modal.spec.ts`.
 
 ---
 
 ## 7. Deuda Técnica Documentada y Siguientes Pasos Recomendados
 
-1. **Presupuesto de bundle inicial (`557.05 kB` > warning `500 kB`):** Preexistente desde `main` (`552.17 kB`), originado por `@angular/core`/`@angular/router` (`~205 kB`) y `@supabase/supabase-js` (`~180 kB`) cargados en el arranque por `supabase.client.ts` y `AuthService`. Firebase ya fue extraído a chunks dinámicos bajo demanda desde `FcmService` (`-49.27 kB` en `/client/dashboard`).
-2. **CLS menor en `/coach/routine-builder` (`0.0375`, dentro del gate $\le 0.1$):** Producido por el bloque condicional `@if (store.templates().length > 0)` en la barra lateral al cargar plantillas en móvil; opcionalmente reservable con skeleton en futuras iteraciones.
+1. **Presupuesto de bundle inicial (`557.04 kB` > warning `500 kB`):** Preexistente desde `main` (`552.17 kB`), originado por `@angular/core`/`@angular/router` (`~205 kB`) y `@supabase/supabase-js` (`~180 kB`) cargados en el arranque por `supabase.client.ts` y `AuthService`. Firebase ya fue extraído a chunks dinámicos bajo demanda desde `FcmService` (`-49.27 kB` en `/client/dashboard`).
+2. **Validación con datos reales y CI remoto:** Las mediciones de Lighthouse se ejecutaron contra build estático con mocks de Supabase y el CI se validó en local; falta la primera ejecución remota en GitHub Actions (Linux) y una pasada contra el entorno de desarrollo con datos reales.
 3. **Presupuestos de CSS por componente (> warning `10 kB`, todos `< 20 kB` error):**
-   - `today-workout.component.css`: `19.49 kB`
+   - `today-workout.component.css`: `19.53 kB`
    - `client-progress.component.css`: `14.88 kB`
    - `chat.css`: `13.84 kB`
-   - `routine-builder.component.css`: `12.48 kB`
+   - `routine-builder.component.css`: `12.76 kB`
    - `client-dashboard.component.css`: `11.76 kB`
    - `coach-dashboard.component.css`: `10.01 kB`
    *Recomendación:* extraer utilidades repetidas de tarjetas, cabeceras de sección y tablists a parciales compartidos bajo `src/styles/` o dividir subcomponentes presentacionales.
-4. **Puntuación Lighthouse A11y `98` en `/auth/login`:** Sin violaciones WCAG AA `critical` ni `serious` en `axe-core`; revisar en iteración futura avisos informativos menores de Lighthouse.
-5. **Comportamiento de `set-env.js`:** Actualmente genera `production: true` tanto en `environment.prod.ts` como en `environment.ts`. El bloqueo de `/client/dev/*` funciona gracias a `ngDevMode`, pero conviene corregir `set-env.js` para mantener `production: false` en desarrollo.
-6. **Advertencias ESLint heredadas y cambios locales previos al overhaul:** El repositorio contiene ~253 warnings ESLint preexistentes en archivos no tocados y cambios locales sin confirmar previos al rediseño (`src/app/core/auth/auth.service.ts`, `chat.service.ts`, `chat.store.ts`, `typing.service.ts`, `supabase/migrations/sprint8_*`) que deben gestionarse en su propia rama/PR independiente.
+4. **Comportamiento de `set-env.js`:** Actualmente genera `production: true` tanto en `environment.prod.ts` como en `environment.ts`. El bloqueo de `/client/dev/*` funciona gracias a `ngDevMode`, pero conviene corregir `set-env.js` para mantener `production: false` en desarrollo.
+5. **Advertencias ESLint heredadas y cambios locales previos al overhaul:** El repositorio contiene ~253 warnings ESLint preexistentes en archivos no tocados y cambios locales sin confirmar previos al rediseño (`src/app/core/auth/auth.service.ts`, `chat.service.ts`, `chat.store.ts`, `typing.service.ts`, `supabase/migrations/sprint8_*`) que deben gestionarse en su propia rama/PR independiente.
 
 ---
 

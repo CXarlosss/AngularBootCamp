@@ -60,7 +60,7 @@ interface ExerciseState {
           <fc-icon name="arrow-left" [size]="20" aria-hidden="true"></fc-icon>
         </button>
         <div class="workout-meta">
-          <h1 class="workout-title">{{ todayDay()?.label ?? 'Entrenamiento' }}</h1>
+          <h1 class="workout-title" [attr.title]="todayDay()?.label ?? 'Entrenamiento'">{{ todayDay()?.label ?? 'Entrenamiento' }}</h1>
           <div class="title-row">
             <p class="workout-progress tabular-nums">
               {{ completedExercises() }} / {{ exerciseStates().length }} ejercicios
