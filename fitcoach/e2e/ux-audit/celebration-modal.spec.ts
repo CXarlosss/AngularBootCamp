@@ -110,8 +110,9 @@ test.describe('Accesibilidad añadida: Modal de Celebración ([inert] + foco), r
     await page.locator('.uc-btn-ghost').click();
     await expect(dialog).toBeHidden();
     await expectShellInertState(page, false);
+    expect(await page.evaluate(() => localStorage.getItem('fc_pending_unlock_celebration'))).toBeNull();
 
-    // ── 4) Cierre por navegación atrás del usuario (popstate / goBack): retira [inert] y no reabre ──
+    // ── 4) Navegación atrás del usuario (popstate / goBack): retira [inert], conserva pendiente y reaparece en siguiente visita ──
     await page.locator('nav.bottom-nav a[href="/client/profile"]').click();
     await expect(page).toHaveURL(/\/client\/profile/);
     await expectShellInertState(page, false);
@@ -120,7 +121,7 @@ test.describe('Accesibilidad añadida: Modal de Celebración ([inert] + foco), r
     await expect(profileTrigger).toBeVisible();
     await profileTrigger.focus();
 
-    await triggerCelebrationModal(page, 'Cierre por popstate');
+    await triggerCelebrationModal(page, 'Pendiente tras popstate');
     await expect(dialog).toBeVisible();
     await expectShellInertState(page, true);
 
@@ -128,6 +129,18 @@ test.describe('Accesibilidad añadida: Modal de Celebración ([inert] + foco), r
     await expect(page).toHaveURL(/\/client\/progress/);
     await expect(dialog).toBeHidden();
     await expectShellInertState(page, false);
+    expect(await page.evaluate(() => localStorage.getItem('fc_pending_unlock_celebration'))).toContain('Pendiente tras popstate');
+
+    // Simular siguiente visita (recarga): el desbloqueo no visto reaparece hasta confirmación explícita
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.uc-item-name')).toContainText('Pendiente tras popstate');
+    await expectShellInertState(page, true);
+
+    await page.locator('.uc-btn-ghost').click();
+    await expect(dialog).toBeHidden();
+    await expectShellInertState(page, false);
+    expect(await page.evaluate(() => localStorage.getItem('fc_pending_unlock_celebration'))).toBeNull();
   });
 
   test('CLS bajo estrés con título largo (50+ caracteres + emojis) en /client/workout es <= 0.01', async ({ page }) => {

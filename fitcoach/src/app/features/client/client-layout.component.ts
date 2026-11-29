@@ -383,6 +383,7 @@ export class ClientLayoutComponent implements OnInit, OnDestroy {
   unlockSvc = inject(UnlockCelebrationService);
 
   async ngOnInit() {
+    this.unlockSvc.restorePending();
     const userId = this.auth.profile()?.id;
     if (userId) {
       this.unreadSvc.loadUnread(userId);

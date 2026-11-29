@@ -327,12 +327,13 @@ export class UnlockCelebrationComponent {
             this.closedByNavigation = true;
             // En navegación imperativa (ej. completar entreno -> /client/progress)
             // encolar el desbloqueo para reabrirlo al finalizar la navegación en lugar de perderlo.
+            // En popstate (botón atrás) liberar [inert] pero mantenerlo persistido para la siguiente visita.
             if (event.navigationTrigger === 'imperative') {
               this.queuedAcrossNavigation = active;
             } else {
               this.queuedAcrossNavigation = null;
             }
-            this.svc.dismiss();
+            this.svc.deferUntilNextVisit();
           }
         } else if (event instanceof NavigationEnd && this.queuedAcrossNavigation) {
           const queued = this.queuedAcrossNavigation;

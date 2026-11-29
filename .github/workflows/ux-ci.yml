@@ -8,9 +8,15 @@ on:
     branches:
       - main
       - 'ux/**'
+    paths:
+      - 'fitcoach/**'
+      - '.github/workflows/ux-ci.yml'
   pull_request:
     branches:
       - main
+    paths:
+      - 'fitcoach/**'
+      - '.github/workflows/ux-ci.yml'
 
 concurrency:
   group: ux-ci-${{ github.ref }}
