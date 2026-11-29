@@ -2,6 +2,7 @@
 
 import {
   Component,
+  DestroyRef,
   ElementRef,
   ViewChild,
   inject,
@@ -10,6 +11,9 @@ import {
   ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NavigationStart, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs/operators';
 import { UnlockCelebrationService } from '../../services/unlock-celebration/unlock-celebration.service';
 import { FcIconComponent } from '../icon/fc-icon.component';
 
@@ -301,19 +305,51 @@ export class UnlockCelebrationComponent {
   @ViewChild('modalEl') modalRef!: ElementRef<HTMLElement>;
   @ViewChild('primaryBtn') primaryBtnRef!: ElementRef<HTMLButtonElement>;
   svc = inject(UnlockCelebrationService);
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
 
   private particles: any[] = [];
   private animationId: number | null = null;
+  private wasOpen = false;
+  private closedByNavigation = false;
 
   constructor() {
+    this.router.events
+      .pipe(
+        filter((e) => e instanceof NavigationStart),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(() => {
+        if (this.svc.activeUnlock()) {
+          this.closedByNavigation = true;
+          this.svc.dismiss();
+        }
+      });
+
     effect(() => {
-      if (this.svc.activeUnlock()) {
+      const current = this.svc.activeUnlock();
+      if (current) {
+        this.wasOpen = true;
+        this.closedByNavigation = false;
         setTimeout(() => {
           this.primaryBtnRef?.nativeElement.focus();
           this.initConfetti();
-        }, 100);
+        }, 50);
       } else {
         this.stopConfetti();
+        if (this.wasOpen) {
+          this.wasOpen = false;
+          const trigger = this.svc.consumeTrigger();
+          const skipRestore = this.closedByNavigation;
+          this.closedByNavigation = false;
+          if (!skipRestore && trigger) {
+            requestAnimationFrame(() => {
+              if (trigger.isConnected) {
+                trigger.focus();
+              }
+            });
+          }
+        }
       }
     });
   }

@@ -27,7 +27,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
     FcIconComponent
   ],
   template: `
-    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <a href="#main-content" class="skip-link" [inert]="!!unlockSvc.activeUnlock()" [attr.aria-hidden]="unlockSvc.activeUnlock() ? 'true' : null">Saltar al contenido principal</a>
     <div class="app-layout">
       <!-- Capas de feedback (Z-Index alto pero no bloqueantes) -->
       <app-notification-toast />

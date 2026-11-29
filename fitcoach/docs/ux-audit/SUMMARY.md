@@ -67,66 +67,72 @@ Ejecutado sobre las 24 rutas de las 11 secciones en `320×568` y `1280×800` baj
 
 ---
 
-## 4. Bundle Inicial: Antes (`main`) vs. Después (`ux/integration`)
+## 4. Bundle Inicial y Carga Dinámica de Firebase ([BUNDLE-REPORT.md](BUNDLE-REPORT.md))
 
-Medido con `npx nx build` (configuración `production`) sobre `main` (`107d47b`) y `ux/integration`:
+Medido con `npx nx build --stats-json` (producción) sobre `main` (`107d47b`) y `ux/integration`:
 
 | Métrica de Build de Producción | Antes (`main` `107d47b`) | Después (`ux/integration`) | Delta |
 |---|---:|---:|---:|
-| **Bundle inicial (Raw)** | `552.17 kB` | `556.86 kB` | `+4.69 kB` (`+0.85%`) |
-| **Bundle inicial (Transfer estimado)** | `145.32 kB` | `145.26 kB` | **`-0.06 kB` (`-0.04%`)** |
-| **CSS global `styles-*.css` (Raw / Transfer)** | `36.53 kB` / `6.83 kB` | `39.65 kB` / `7.33 kB` | `+3.12 kB` / `+0.50 kB` |
+| **Bundle inicial (Raw)** | `552.17 kB` | `557.05 kB` | `+4.88 kB` (`+0.88%`) |
+| **Bundle inicial (Transfer estimado)** | `145.32 kB` | `145.33 kB` | `+0.01 kB` (`+0.01%`) |
+| **CSS global `styles-*.css` (Raw / Transfer)** | `36.53 kB` / `6.83 kB` | `39.84 kB` / `7.40 kB` | `+3.31 kB` / `+0.57 kB` |
+| **`client-dashboard-component` (Raw / Transfer)** | `82.52 kB` / `20.67 kB` | **`34.26 kB` / `7.86 kB`** | **`-48.26 kB` (`-58.5%`) / `-12.81 kB` (`-62.0%`)** |
+| **Firebase dentro de `client-dashboard-component`** | `48.71 kB` (estático) | **`0.00 kB`** (`import()` dinámico bajo demanda) | **`-48.71 kB` (`-100%`)** |
 | **`banner-selector.component.scss`** | `15.68 kB` (warning) | `< 10.00 kB` (OK) | **Reducción > 5.68 kB** |
 | **Errores de compilación / presupuestos bloqueantes** | `0` | `0` | Sin regresiones |
 
-> El sistema completo de diseño (tokens semánticos claro/oscuro, primitivas WCAG 2.2 AA, layout Master-Detail, modo táctil `44px` y estados accesibles en 11 secciones) mantiene el peso de transferencia inicial **prácticamente idéntico (`-60 bytes`)**.
+> El análisis completo de `dist/fitcoach/stats.json` (top 10 módulos del bundle inicial y desglose de chunks lazy de `firebase/app` y `firebase/messaging` en `FcmService`) está documentado en [BUNDLE-REPORT.md](BUNDLE-REPORT.md).
 
 ---
 
-## 5. Lighthouse Móvil (Rendimiento, Accesibilidad y CLS) por Ruta Principal
+## 5. Lighthouse Móvil (Mediana de 5 Pasadas — CLS $\le 0.1$, A11y y Perf) ([CLS-REPORT.md](CLS-REPORT.md))
 
-Medido con **Lighthouse 13.6.0** en preset móvil por defecto (emulación móvil + throttling simulado) sobre el build de producción servido localmente (`127.0.0.1`) en Chromium headless, inyectando sesión mock y mocks REST deterministas de Supabase y verificando `finalDisplayedUrl === targetPath` en las 9 rutas (sin redirecciones a `/auth/login`).
+Medido con **Lighthouse 13.6.0** en preset móvil sobre el build de producción servido en estático (`127.0.0.1`), **mediana de 5 pasadas por ruta y por rama** (`main` vs `ux/integration`), verificando `finalPathConsistent: true` en todas las pasadas ([cls-lighthouse-main.json](cls-lighthouse-main.json), [cls-lighthouse-integration.json](cls-lighthouse-integration.json)).
 
-| Ruta Principal | Perf Antes→Desp | Δ Perf | A11y Antes→Desp | Δ A11y | CLS Antes→Desp | Δ CLS |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| `/auth/login` | `100` → **`100`** | `0` | `98` → **`98`** | `0` | `0.0000` → **`0.0000`** | `0.0000` |
-| `/client/dashboard` | `88` → **`100`** | **`+12`** | `96` → **`96`** | `0` | `0.1866` → **`0.0000`** | **`-0.1866`** |
-| `/client/workout` | `93` → **`95`** | **`+2`** | `95` → **`100`** | **`+5`** | `0.1462` → **`0.1400`** | `-0.0062` |
-| `/client/progress` | `99` → **`100`** | **`+1`** | `96` → **`100`** | **`+4`** | `0.0000` → **`0.0000`** | `0.0000` |
-| `/client/chat` | `99` → **`100`** | **`+1`** | `96` → **`100`** | **`+4`** | `0.0000` → **`0.0000`** | `0.0000` |
-| `/client/rank` | `100` → **`100`** | `0` | `95` → **`100`** | **`+5`** | `0.0000` → **`0.0000`** | `0.0000` |
-| `/client/profile` | `94` → **`96`** | **`+2`** | `96` → **`100`** | **`+4`** | `0.1506` → **`0.1178`** | **`-0.0328`** |
-| `/coach/clients` | `99` → **`98`** | `-1` | `95` → **`100`** | **`+5`** | `0.0000` → **`0.0000`** | `0.0000` |
-| `/coach/routine-builder` | `98` → **`100`** | **`+2`** | `91` → **`100`** | **`+9`** | `0.0000` → **`0.0375`** | `+0.0375` |
-| **Promedio (9 rutas)** | **`96.7` → `98.8`** | **`+2.1`** | **`95.3` → `99.3`** | **`+4.0`** | **`0.0537` → `0.0328`** | **`-0.0209`** |
+| Ruta Principal | Mediana Perf Antes→Desp | Mediana A11y Antes→Desp | Mediana CLS Antes→Desp | Máx CLS Antes→Desp | Gate CLS $\le 0.1$ |
+|---|:---:|:---:|:---:|:---:|:---:|
+| `/auth/login` | `100` → `97` | `98` → `98` | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/client/dashboard` | `90` → **`94`** | `96` → **`100`** | `0.0000` → **`0.0000`** | `0.1866` → **`0.0000`** | 🟢 PASS |
+| `/client/workout` | `92` → `92` | `95` → **`100`** | `0.1462` → **`0.0000`** | `0.1462` → **`0.0000`** | 🟢 PASS |
+| `/client/progress` | `91` → **`93`** | `96` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/client/chat` | `96` → **`97`** | `96` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/client/rank` | `95` → `95` | `95` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/client/profile` | `89` → **`95`** | `96` → **`100`** | `0.1513` → **`0.0006`** | `0.1513` → **`0.0006`** | 🟢 PASS |
+| `/coach/clients` | `99` → `98` | `95` → **`100`** | `0.0000` → **`0.0000`** | `0.0000` → `0.0000` | 🟢 PASS |
+| `/coach/routine-builder` | `99` → `94` | `91` → **`100`** | `0.0000` → `0.0375` | `0.0000` → `0.0375` | 🟢 PASS |
 
-> **Nota metodológica:** Los valores de LCP y Rendimiento reflejan un servidor estático local (`127.0.0.1`) con respuestas Supabase interceptadas localmente; en producción real con latencia de red 4G y Supabase remoto, el LCP absoluto será superior, aunque las mejoras relativas de Accesibilidad (`95.3 → 99.3`, con 7/9 rutas en `100/100`) y estabilidad de layout (`CLS`) son directamente trasladables.
+> **Gate CLS:** 🟢 **9 / 9 rutas PASS** (`allPassCls: true` en `ux/integration` frente a `false` en `main`) y **8 / 9 rutas en `100/100` de Accesibilidad**. Ver detalle de elementos causantes (`layout-shifts` / `cls-culprits-insight`) y correcciones en [CLS-REPORT.md](CLS-REPORT.md).
 
 ---
 
-## 6. Regresión de Calidad (`ux/integration`)
+## 6. Regresión de Calidad, Accesibilidad E2E y CI (`ux/integration`)
 
 - **`npm run test` (Vitest):** ✅ **36 / 36 tests PASS** (0 fallos).
 - **`npm run build` (`nx build:production`):** ✅ **0 errores**, `/client/dev/*` ausente del bundle de producción.
 - **`npx nx lint fitcoach`:** ✅ **0 errores** (advertencias heredadas preexistentes documentadas abajo).
 - **`npm run ux:audit -- --phase=despues --strict`:** ✅ **528 / 528 PASS**.
 - **`npm run ux:audit -- --stress --strict`:** ✅ **96 / 96 PASS**.
+- **Accesibilidad añadida (`e2e/ux-audit/celebration-modal.spec.ts`):** ✅ **2 / 2 PASS**:
+  - `.messages-area` con `role="log"` + `aria-label="Historial de mensajes"`.
+  - Los 8 elementos `role="progressbar"` de la aplicación verificados con `aria-label` descriptivo.
+  - Modal de celebración (`UnlockCelebrationComponent` + `ClientLayoutComponent`): `[inert]` se aplica y se retira limpiamente al cerrar mediante **botón**, **Escape** y **navegación** (`NavigationStart`), restaurando el foco al elemento disparador.
+- **CI (GitHub Actions):** Workflow creado en `.github/workflows/ux-ci.yml` ejecutando `lint`, `test`, `build`, comprobación de exclusión `/client/dev/*`, `npm run ux:audit -- --strict --no-screenshots --key-routes` y `celebration-modal.spec.ts`.
 
 ---
 
 ## 7. Deuda Técnica Documentada y Siguientes Pasos Recomendados
 
-1. **Presupuesto de bundle inicial (`556.86 kB` > warning `500 kB`):** Preexistente desde `main` (`552.17 kB`), originado por el SDK de Supabase + Firebase Messaging + núcleo de Angular en el chunk inicial. *Recomendación:* diferir la carga de Firebase Messaging (`import()` dinámico tras login) y auditar imports eager en `app.config.ts`.
-2. **CLS residual en hidratación asíncrona (`0.1400` en `/client/workout` y `0.1178` en `/client/profile`):** Aunque mejoraron frente a `main` (`0.1462` y `0.1506`), superan el umbral ideal `< 0.10` porque el contenido real desplaza ligeramente el bloque al resolverse la carga asíncrona. *Recomendación:* ajustar las alturas mínimas de los esqueletos (`min-height` con `aspect-ratio` en el banner de perfil y cabecera de rutina) para igualar la geometría final.
+1. **Presupuesto de bundle inicial (`557.05 kB` > warning `500 kB`):** Preexistente desde `main` (`552.17 kB`), originado por `@angular/core`/`@angular/router` (`~205 kB`) y `@supabase/supabase-js` (`~180 kB`) cargados en el arranque por `supabase.client.ts` y `AuthService`. Firebase ya fue extraído a chunks dinámicos bajo demanda desde `FcmService` (`-49.27 kB` en `/client/dashboard`).
+2. **CLS menor en `/coach/routine-builder` (`0.0375`, dentro del gate $\le 0.1$):** Producido por el bloque condicional `@if (store.templates().length > 0)` en la barra lateral al cargar plantillas en móvil; opcionalmente reservable con skeleton en futuras iteraciones.
 3. **Presupuestos de CSS por componente (> warning `10 kB`, todos `< 20 kB` error):**
-   - `today-workout.component.css`: `19.45 kB`
+   - `today-workout.component.css`: `19.49 kB`
    - `client-progress.component.css`: `14.88 kB`
    - `chat.css`: `13.84 kB`
    - `routine-builder.component.css`: `12.48 kB`
    - `client-dashboard.component.css`: `11.76 kB`
    - `coach-dashboard.component.css`: `10.01 kB`
    *Recomendación:* extraer utilidades repetidas de tarjetas, cabeceras de sección y tablists a parciales compartidos bajo `src/styles/` o dividir subcomponentes presentacionales.
-4. **Puntuación Lighthouse A11y `98` en `/auth/login` y `96` en `/client/dashboard`:** Sin violaciones WCAG AA `critical` ni `serious` en `axe-core`, pero conviene revisar en una iteración futura los avisos menores de Lighthouse (jerarquía de encabezados o heurísticas no bloqueantes).
+4. **Puntuación Lighthouse A11y `98` en `/auth/login`:** Sin violaciones WCAG AA `critical` ni `serious` en `axe-core`; revisar en iteración futura avisos informativos menores de Lighthouse.
 5. **Comportamiento de `set-env.js`:** Actualmente genera `production: true` tanto en `environment.prod.ts` como en `environment.ts`. El bloqueo de `/client/dev/*` funciona gracias a `ngDevMode`, pero conviene corregir `set-env.js` para mantener `production: false` en desarrollo.
 6. **Advertencias ESLint heredadas y cambios locales previos al overhaul:** El repositorio contiene ~253 warnings ESLint preexistentes en archivos no tocados y cambios locales sin confirmar previos al rediseño (`src/app/core/auth/auth.service.ts`, `chat.service.ts`, `chat.store.ts`, `typing.service.ts`, `supabase/migrations/sprint8_*`) que deben gestionarse en su propia rama/PR independiente.
 

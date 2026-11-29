@@ -36,9 +36,9 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
       </header>
 
       <div class="profile-scroll">
-        <!-- Banner Reutilizado (Igual que el dashboard) -->
-        @if (profile(); as p) {
-          <div class="banner-wrap">
+        <!-- Banner Reutilizado con hueco reservado anti-CLS -->
+        <div class="banner-wrap">
+          @if (profile(); as p) {
             <app-profile-banner
               [name]="p.full_name"
               [initials]="p.full_name | initials"
@@ -52,21 +52,29 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
               [bannerColor]="p.banner_color ?? 'c0'"
               [bannerPattern]="p.banner_pattern ?? 'p0'"
               [equippedFrame]="p.equipped_frame ?? null" />
-          </div>
-        }
+          } @else {
+            <div class="banner-skeleton" aria-hidden="true">
+              <div class="banner-skeleton-avatar"></div>
+              <div class="banner-skeleton-lines">
+                <div class="banner-skeleton-title"></div>
+                <div class="banner-skeleton-pill"></div>
+              </div>
+            </div>
+          }
+        </div>
 
         <!-- Card de Rango Detallada -->
         <fc-card class="profile-card">
           <div class="xp-container">
             <div class="xp-header tabular-nums">
-              <span>Nivel {{ rankSvc.fullRank()?.rank?.level }}</span>
-              <span>{{ rankSvc.athleteRank()?.xpTotal | number }} XP</span>
+              <span class="xp-level-lbl">Nivel {{ rankSvc.fullRank()?.rank?.level ?? 0 }}</span>
+              <span class="xp-total-lbl">{{ (rankSvc.athleteRank()?.xpTotal ?? 0) | number }} XP</span>
             </div>
             <div class="xp-bar-bg" role="progressbar" aria-label="Progreso al siguiente rango"
                  aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="safePct(rankSvc.fullRank()?.pct)">
               <div class="xp-bar-fill" [style.width.%]="safePct(rankSvc.fullRank()?.pct)"></div>
             </div>
-            <p class="xp-next tabular-nums">Faltan {{ rankSvc.fullRank()?.xpToNext | number }} XP para el siguiente rango</p>
+            <p class="xp-next tabular-nums">Faltan {{ (rankSvc.fullRank()?.xpToNext ?? 0) | number }} XP para el siguiente rango</p>
           </div>
         </fc-card>
 

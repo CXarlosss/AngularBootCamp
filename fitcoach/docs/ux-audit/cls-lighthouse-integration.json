@@ -1,0 +1,572 @@
+{
+  "label": "ux-integration",
+  "distDir": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\dist\\fitcoach\\browser",
+  "runsPerRoute": 5,
+  "gateMaxCls": 0.1,
+  "allPassCls": true,
+  "timestamp": "2026-11-27T21:40:17.061Z",
+  "routes": [
+    {
+      "name": "Auth Login",
+      "path": "/auth/login",
+      "role": "public",
+      "finalPathConsistent": true,
+      "medianPerf": 97,
+      "medianA11y": 98,
+      "medianCls": 0,
+      "maxCls": 0,
+      "medianLcpMs": 52,
+      "runs": [
+        {
+          "run": 1,
+          "finalPath": "/auth/login",
+          "perf": 93,
+          "a11y": 98,
+          "cls": 0,
+          "lcpMs": 71,
+          "culprits": []
+        },
+        {
+          "run": 2,
+          "finalPath": "/auth/login",
+          "perf": 92,
+          "a11y": 98,
+          "cls": 0,
+          "lcpMs": 98,
+          "culprits": []
+        },
+        {
+          "run": 3,
+          "finalPath": "/auth/login",
+          "perf": 99,
+          "a11y": 98,
+          "cls": 0,
+          "lcpMs": 52,
+          "culprits": []
+        },
+        {
+          "run": 4,
+          "finalPath": "/auth/login",
+          "perf": 97,
+          "a11y": 98,
+          "cls": 0,
+          "lcpMs": 40,
+          "culprits": []
+        },
+        {
+          "run": 5,
+          "finalPath": "/auth/login",
+          "perf": 99,
+          "a11y": 98,
+          "cls": 0,
+          "lcpMs": 39,
+          "culprits": []
+        }
+      ]
+    },
+    {
+      "name": "Client Dashboard",
+      "path": "/client/dashboard",
+      "role": "client",
+      "finalPathConsistent": true,
+      "medianPerf": 94,
+      "medianA11y": 100,
+      "medianCls": 0,
+      "maxCls": 0,
+      "medianLcpMs": 1024,
+      "runs": [
+        {
+          "run": 1,
+          "finalPath": "/client/dashboard",
+          "perf": 84,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1035,
+          "culprits": []
+        },
+        {
+          "run": 2,
+          "finalPath": "/client/dashboard",
+          "perf": 94,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1024,
+          "culprits": []
+        },
+        {
+          "run": 3,
+          "finalPath": "/client/dashboard",
+          "perf": 90,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1020,
+          "culprits": []
+        },
+        {
+          "run": 4,
+          "finalPath": "/client/dashboard",
+          "perf": 97,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1024,
+          "culprits": []
+        },
+        {
+          "run": 5,
+          "finalPath": "/client/dashboard",
+          "perf": 97,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1010,
+          "culprits": []
+        }
+      ]
+    },
+    {
+      "name": "Today Workout",
+      "path": "/client/workout",
+      "role": "client",
+      "finalPathConsistent": true,
+      "medianPerf": 92,
+      "medianA11y": 100,
+      "medianCls": 0,
+      "maxCls": 0,
+      "medianLcpMs": 1028,
+      "runs": [
+        {
+          "run": 1,
+          "finalPath": "/client/workout",
+          "perf": 90,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1028,
+          "culprits": []
+        },
+        {
+          "run": 2,
+          "finalPath": "/client/workout",
+          "perf": 92,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1024,
+          "culprits": []
+        },
+        {
+          "run": 3,
+          "finalPath": "/client/workout",
+          "perf": 92,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1028,
+          "culprits": []
+        },
+        {
+          "run": 4,
+          "finalPath": "/client/workout",
+          "perf": 92,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1034,
+          "culprits": []
+        },
+        {
+          "run": 5,
+          "finalPath": "/client/workout",
+          "perf": 93,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1020,
+          "culprits": []
+        }
+      ]
+    },
+    {
+      "name": "Client Progress",
+      "path": "/client/progress",
+      "role": "client",
+      "finalPathConsistent": true,
+      "medianPerf": 93,
+      "medianA11y": 100,
+      "medianCls": 0,
+      "maxCls": 0,
+      "medianLcpMs": 1195,
+      "runs": [
+        {
+          "run": 1,
+          "finalPath": "/client/progress",
+          "perf": 91,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1200,
+          "culprits": []
+        },
+        {
+          "run": 2,
+          "finalPath": "/client/progress",
+          "perf": 88,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1195,
+          "culprits": []
+        },
+        {
+          "run": 3,
+          "finalPath": "/client/progress",
+          "perf": 93,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1193,
+          "culprits": []
+        },
+        {
+          "run": 4,
+          "finalPath": "/client/progress",
+          "perf": 93,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1194,
+          "culprits": []
+        },
+        {
+          "run": 5,
+          "finalPath": "/client/progress",
+          "perf": 93,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1199,
+          "culprits": []
+        }
+      ]
+    },
+    {
+      "name": "Client Chat",
+      "path": "/client/chat",
+      "role": "client",
+      "finalPathConsistent": true,
+      "medianPerf": 97,
+      "medianA11y": 100,
+      "medianCls": 0,
+      "maxCls": 0,
+      "medianLcpMs": 846,
+      "runs": [
+        {
+          "run": 1,
+          "finalPath": "/client/chat",
+          "perf": 97,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 837,
+          "culprits": []
+        },
+        {
+          "run": 2,
+          "finalPath": "/client/chat",
+          "perf": 98,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 831,
+          "culprits": []
+        },
+        {
+          "run": 3,
+          "finalPath": "/client/chat",
+          "perf": 98,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 846,
+          "culprits": []
+        },
+        {
+          "run": 4,
+          "finalPath": "/client/chat",
+          "perf": 90,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1024,
+          "culprits": []
+        },
+        {
+          "run": 5,
+          "finalPath": "/client/chat",
+          "perf": 96,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1029,
+          "culprits": []
+        }
+      ]
+    },
+    {
+      "name": "Client Rank",
+      "path": "/client/rank",
+      "role": "client",
+      "finalPathConsistent": true,
+      "medianPerf": 95,
+      "medianA11y": 100,
+      "medianCls": 0,
+      "maxCls": 0,
+      "medianLcpMs": 39,
+      "runs": [
+        {
+          "run": 1,
+          "finalPath": "/client/rank",
+          "perf": 94,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 39,
+          "culprits": []
+        },
+        {
+          "run": 2,
+          "finalPath": "/client/rank",
+          "perf": 96,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 154,
+          "culprits": []
+        },
+        {
+          "run": 3,
+          "finalPath": "/client/rank",
+          "perf": 98,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 34,
+          "culprits": []
+        },
+        {
+          "run": 4,
+          "finalPath": "/client/rank",
+          "perf": 95,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 36,
+          "culprits": []
+        },
+        {
+          "run": 5,
+          "finalPath": "/client/rank",
+          "perf": 94,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 43,
+          "culprits": []
+        }
+      ]
+    },
+    {
+      "name": "Client Profile",
+      "path": "/client/profile",
+      "role": "client",
+      "finalPathConsistent": true,
+      "medianPerf": 95,
+      "medianA11y": 100,
+      "medianCls": 0.0006,
+      "maxCls": 0.0006,
+      "medianLcpMs": 835,
+      "runs": [
+        {
+          "run": 1,
+          "finalPath": "/client/profile",
+          "perf": 94,
+          "a11y": 100,
+          "cls": 0.0006,
+          "lcpMs": 834,
+          "culprits": [
+            {
+              "selector": "fc-card.profile-card > div.fc-card-content > div.xp-container > p.xp-next",
+              "score": 0.0006
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "finalPath": "/client/profile",
+          "perf": 95,
+          "a11y": 100,
+          "cls": 0.0006,
+          "lcpMs": 834,
+          "culprits": [
+            {
+              "selector": "fc-card.profile-card > div.fc-card-content > div.xp-container > p.xp-next",
+              "score": 0.0006
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "finalPath": "/client/profile",
+          "perf": 93,
+          "a11y": 100,
+          "cls": 0.0006,
+          "lcpMs": 837,
+          "culprits": [
+            {
+              "selector": "fc-card.profile-card > div.fc-card-content > div.xp-container > p.xp-next",
+              "score": 0.0006
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "finalPath": "/client/profile",
+          "perf": 96,
+          "a11y": 100,
+          "cls": 0.0006,
+          "lcpMs": 835,
+          "culprits": [
+            {
+              "selector": "fc-card.profile-card > div.fc-card-content > div.xp-container > p.xp-next",
+              "score": 0.0006
+            }
+          ]
+        },
+        {
+          "run": 5,
+          "finalPath": "/client/profile",
+          "perf": 97,
+          "a11y": 100,
+          "cls": 0.0006,
+          "lcpMs": 836,
+          "culprits": [
+            {
+              "selector": "fc-card.profile-card > div.fc-card-content > div.xp-container > p.xp-next",
+              "score": 0.0006
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Coach Clients",
+      "path": "/coach/clients",
+      "role": "coach",
+      "finalPathConsistent": true,
+      "medianPerf": 98,
+      "medianA11y": 100,
+      "medianCls": 0,
+      "maxCls": 0,
+      "medianLcpMs": 1019,
+      "runs": [
+        {
+          "run": 1,
+          "finalPath": "/coach/clients",
+          "perf": 96,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1019,
+          "culprits": []
+        },
+        {
+          "run": 2,
+          "finalPath": "/coach/clients",
+          "perf": 97,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1015,
+          "culprits": []
+        },
+        {
+          "run": 3,
+          "finalPath": "/coach/clients",
+          "perf": 99,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1011,
+          "culprits": []
+        },
+        {
+          "run": 4,
+          "finalPath": "/coach/clients",
+          "perf": 98,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1194,
+          "culprits": []
+        },
+        {
+          "run": 5,
+          "finalPath": "/coach/clients",
+          "perf": 98,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 1026,
+          "culprits": []
+        }
+      ]
+    },
+    {
+      "name": "Routine Builder",
+      "path": "/coach/routine-builder",
+      "role": "coach",
+      "finalPathConsistent": true,
+      "medianPerf": 94,
+      "medianA11y": 100,
+      "medianCls": 0.0375,
+      "maxCls": 0.0375,
+      "medianLcpMs": 52,
+      "runs": [
+        {
+          "run": 1,
+          "finalPath": "/coach/routine-builder",
+          "perf": 98,
+          "a11y": 100,
+          "cls": 0.0375,
+          "lcpMs": 37,
+          "culprits": [
+            {
+              "selector": "fc-routine-builder > div.routine-builder > div.builder-layout > section.builder-main",
+              "score": 0.0375
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "finalPath": "/coach/routine-builder",
+          "perf": 91,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 58,
+          "culprits": []
+        },
+        {
+          "run": 3,
+          "finalPath": "/coach/routine-builder",
+          "perf": 94,
+          "a11y": 100,
+          "cls": 0.0375,
+          "lcpMs": 52,
+          "culprits": [
+            {
+              "selector": "fc-routine-builder > div.routine-builder > div.builder-layout > section.builder-main",
+              "score": 0.0375
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "finalPath": "/coach/routine-builder",
+          "perf": 87,
+          "a11y": 100,
+          "cls": 0,
+          "lcpMs": 68,
+          "culprits": []
+        },
+        {
+          "run": 5,
+          "finalPath": "/coach/routine-builder",
+          "perf": 96,
+          "a11y": 100,
+          "cls": 0.0375,
+          "lcpMs": 43,
+          "culprits": [
+            {
+              "selector": "fc-routine-builder > div.routine-builder > div.builder-layout > section.builder-main",
+              "score": 0.0375
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

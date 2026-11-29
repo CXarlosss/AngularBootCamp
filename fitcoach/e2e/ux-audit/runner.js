@@ -18,6 +18,8 @@ let section = null;
 let phase = 'antes';
 let strict = false;
 let stress = false;
+let noScreenshots = false;
+let keyRoutes = false;
 
 for (const arg of args) {
   if (arg.startsWith('--section=')) {
@@ -28,22 +30,29 @@ for (const arg of args) {
     strict = true;
   } else if (arg === '--stress') {
     stress = true;
+  } else if (arg === '--no-screenshots') {
+    noScreenshots = true;
+  } else if (arg === '--key-routes') {
+    keyRoutes = true;
   }
 }
 
 console.log('\n======================================================');
 console.log('🏋️ FITCOACH UX/UI COMMERCIAL AUDIT HARNESS');
 console.log('======================================================');
-console.log(`📌 Sección:  ${section || 'TODAS (Completo)'}`);
-console.log(`🔄 Fase:     ${phase.toUpperCase()}`);
-console.log(`🛡️ Strict:   ${strict ? 'SI (Falla si no cumple Gate)' : 'NO (Modo Exploración / Línea Base)'}`);
+console.log(`📌 Sección:     ${section || (keyRoutes ? 'RUTAS CLAVE (CI)' : 'TODAS (Completo)')}`);
+console.log(`🔄 Fase:        ${phase.toUpperCase()}`);
+console.log(`🛡️ Strict:      ${strict ? 'SI (Falla si no cumple Gate)' : 'NO (Modo Exploración / Línea Base)'}`);
+console.log(`📸 Capturas:    ${noScreenshots ? 'DESACTIVADAS (--no-screenshots)' : 'ACTIVADAS'}`);
 console.log('======================================================\n');
 
 const env = {
   ...process.env,
   AUDIT_SECTION: section || '',
   AUDIT_PHASE: phase,
-  AUDIT_STRICT: strict ? 'true' : 'false'
+  AUDIT_STRICT: strict ? 'true' : 'false',
+  AUDIT_SKIP_SCREENSHOTS: noScreenshots ? 'true' : 'false',
+  AUDIT_KEY_ROUTES: keyRoutes ? 'true' : 'false'
 };
 
 const configPath = path.resolve(__dirname, 'playwright.config.ts');

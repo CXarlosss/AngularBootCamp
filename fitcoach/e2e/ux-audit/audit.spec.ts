@@ -18,6 +18,22 @@ const targetSectionFilter = process.env.AUDIT_SECTION
   ? resolveSectionId(process.env.AUDIT_SECTION)
   : null;
 const auditPhase = (process.env.AUDIT_PHASE === 'despues' ? 'despues' : 'antes') as 'antes' | 'despues';
+const skipScreenshots = process.env.AUDIT_SKIP_SCREENSHOTS === 'true';
+const keyRoutesOnly = process.env.AUDIT_KEY_ROUTES === 'true';
+
+const KEY_ROUTE_PATHS = new Set([
+  '/auth/login',
+  '/client/dashboard',
+  '/client/workout',
+  '/client/progress',
+  '/client/chat',
+  '/client/rank',
+  '/client/profile',
+  '/coach/clients',
+  '/coach/routine-builder'
+]);
+const KEY_VIEWPORT_IDS = new Set(['320x568', '390x844', '1280x800']);
+const seenKeyRoutes = new Set<string>();
 
 // Almacén de resultados globales de la corrida
 const auditResultsBySection: Record<string, RouteAuditResult[]> = {};
@@ -57,6 +73,7 @@ async function seedRouteInteractiveState(page: import('@playwright/test').Page, 
 
 test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
   test.afterAll(async () => {
+    if (skipScreenshots && keyRoutesOnly) return;
     // Guardar resumen en disco por cada sección auditada
     for (const [sectionKey, results] of Object.entries(auditResultsBySection)) {
       if (results.length === 0) continue;
@@ -126,7 +143,18 @@ test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
       }
 
       for (const route of section.routes) {
-        for (const vp of AUDIT_VIEWPORTS) {
+        if (keyRoutesOnly) {
+          if (!KEY_ROUTE_PATHS.has(route.path) || seenKeyRoutes.has(route.path)) {
+            continue;
+          }
+          seenKeyRoutes.add(route.path);
+        }
+
+        const viewports = keyRoutesOnly
+          ? AUDIT_VIEWPORTS.filter((v) => KEY_VIEWPORT_IDS.has(v.id))
+          : AUDIT_VIEWPORTS;
+
+        for (const vp of viewports) {
           const themes: ThemeMode[] = ['dark', 'light'];
 
           for (const theme of themes) {
@@ -150,15 +178,17 @@ test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
               // 3. Aplicar tema
               await applyTheme(page, theme);
 
-              // 4. Captura de pantalla oficial
-              const screenshotPath = await captureAuditScreenshot(page, {
-                sectionSlug: section.slug,
-                phase: auditPhase,
-                routeName: route.name,
-                viewportId: vp.id,
-                theme,
-                scenario: 'default'
-              });
+              // 4. Captura de pantalla oficial (omitida con --no-screenshots)
+              const screenshotPath = skipScreenshots
+                ? ''
+                : await captureAuditScreenshot(page, {
+                    sectionSlug: section.slug,
+                    phase: auditPhase,
+                    routeName: route.name,
+                    viewportId: vp.id,
+                    theme,
+                    scenario: 'default'
+                  });
 
               // 5. Comprobaciones de calidad técnica
               const overflow = await checkHorizontalOverflow(page);
@@ -218,14 +248,16 @@ test.describe('UX/UI Commercial Quality & Accessibility Audit', () => {
                 await applyTheme(page, 'dark');
                 await applyScenario(page, scenario);
 
-                const screenshotPath = await captureAuditScreenshot(page, {
-                  sectionSlug: section.slug,
-                  phase: auditPhase,
-                  routeName: route.name,
-                  viewportId: vp.id,
-                  theme: 'dark',
-                  scenario
-                });
+                const screenshotPath = skipScreenshots
+                  ? ''
+                  : await captureAuditScreenshot(page, {
+                      sectionSlug: section.slug,
+                      phase: auditPhase,
+                      routeName: route.name,
+                      viewportId: vp.id,
+                      theme: 'dark',
+                      scenario
+                    });
 
                 const overflow = await checkHorizontalOverflow(page);
                 const touchIssues = await checkTouchTargets(page, true);

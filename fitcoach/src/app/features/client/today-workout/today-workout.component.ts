@@ -60,9 +60,11 @@ interface ExerciseState {
           <fc-icon name="arrow-left" [size]="20" aria-hidden="true"></fc-icon>
         </button>
         <div class="workout-meta">
+          <h1 class="workout-title">{{ todayDay()?.label ?? 'Entrenamiento' }}</h1>
           <div class="title-row">
-            <h1 class="workout-title">{{ todayDay()?.label ?? 'Entrenamiento' }}</h1>
-            
+            <p class="workout-progress tabular-nums">
+              {{ completedExercises() }} / {{ exerciseStates().length }} ejercicios
+            </p>
             <div class="sync-status-indicator">
               @if (realtimeStatus() === 'RECONNECTING') {
                 <div class="status-badge pending" title="Reconectando tiempo real...">
@@ -100,9 +102,6 @@ interface ExerciseState {
               }
             </div>
           </div>
-          <p class="workout-progress tabular-nums">
-            {{ completedExercises() }} / {{ exerciseStates().length }} ejercicios
-          </p>
         </div>
 
         <!-- Anillo de progreso reactivo (Circunferencia: 2 * PI * 18 = 113.1) -->
@@ -131,10 +130,13 @@ interface ExerciseState {
 
       <div class="workout-content">
         @if (isLoading()) {
-          <div class="exercises-list">
-            @for (i of [1,2,3,4]; track i) {
-              <fc-skeleton type="exercise-card" />
-            }
+          <div class="workout-layout" aria-busy="true" aria-label="Cargando entrenamiento">
+            <fc-skeleton type="rect" [height]="320" />
+            <div class="exercises-list">
+              @for (i of [1,2]; track i) {
+                <fc-skeleton type="exercise-card" />
+              }
+            </div>
           </div>
         } @else if (isDayDone()) {
           <div class="empty-state">

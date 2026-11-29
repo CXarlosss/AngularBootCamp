@@ -6,7 +6,7 @@ import * as path from 'path';
  */
 export default defineConfig({
   testDir: __dirname,
-  testMatch: /(audit|stress)\.spec\.ts/,
+  testMatch: /(audit|stress|celebration-modal)\.spec\.ts/,
   fullyParallel: false, // Ejecución secuencial para no saturar memoria con capturas
   workers: 1,
   retries: 0,

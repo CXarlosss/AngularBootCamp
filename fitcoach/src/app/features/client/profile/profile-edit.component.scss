@@ -59,7 +59,53 @@
   gap: var(--space-4);
 }
 
-.banner-wrap { width: 100%; min-width: 0; }
+.banner-wrap {
+  width: 100%;
+  min-width: 0;
+  min-height: 106px;
+}
+
+.banner-skeleton {
+  width: 100%;
+  min-height: 106px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.banner-skeleton-avatar {
+  width: 52px;
+  height: 52px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.banner-skeleton-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.banner-skeleton-title {
+  width: 52%;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.banner-skeleton-pill {
+  width: 38%;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+}
 
 fc-card.profile-card { display: block; margin: 0; }
 
@@ -68,9 +114,16 @@ fc-card.profile-card { display: block; margin: 0; }
 .xp-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  min-height: 20px;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
   color: var(--text);
+}
+
+.xp-total-lbl {
+  min-width: 84px;
+  text-align: right;
 }
 
 .xp-bar-bg {
@@ -89,6 +142,7 @@ fc-card.profile-card { display: block; margin: 0; }
 }
 
 .xp-next {
+  min-height: 18px;
   font-size: var(--font-size-xs);
   color: var(--text-subtle);
   text-align: center;

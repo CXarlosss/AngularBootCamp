@@ -40,7 +40,7 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
             [class.frame-lg]="size() !== 'sm'"
           >
             @if (avatarUrl() && !imgError()) {
-              <img [src]="avatarUrl()" alt="Profile photo" (error)="imgError.set(true)" />
+              <img [src]="avatarUrl()" [attr.width]="avatarSize()" [attr.height]="avatarSize()" alt="Foto de perfil" (error)="imgError.set(true)" />
             } @else {
               <div class="avatar-placeholder" [style.font-size.px]="placeholderFontSize()">
                 {{ initials() }}
@@ -110,7 +110,7 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
     }
 
     .profile-banner.sm  { padding: var(--space-2) var(--space-3); min-height: 60px; border-radius: var(--radius-md); }
-    .profile-banner.md  { padding: var(--space-3) var(--space-4); min-height: 95px; border-radius: var(--radius-lg); }
+    .profile-banner.md  { padding: var(--space-3) var(--space-4); min-height: 106px; border-radius: var(--radius-lg); }
     .profile-banner.lg  {
       padding: calc(var(--touch-target-min, 44px) + var(--space-5)) var(--space-5) var(--space-5);
       min-height: 156px;
@@ -164,10 +164,11 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
     .avatar-container {
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0; position: relative; z-index: 4;
+      aspect-ratio: 1 / 1;
     }
 
-    .avatar-frame-wrapper { width: 100%; height: 100%; position: relative; }
-    .avatar-frame-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .avatar-frame-wrapper { width: 100%; height: 100%; position: relative; aspect-ratio: 1 / 1; }
+    .avatar-frame-wrapper img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; }
 
     .avatar-placeholder {
       width: 100%; height: 100%;
