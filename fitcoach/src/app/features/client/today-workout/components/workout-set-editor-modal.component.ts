@@ -32,24 +32,17 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
               <button
                 type="button"
                 class="stepper-btn"
-                (click)="adjustWeight(-2.5)"
-                aria-label="Restar 2.5 kg"
-              >
-                -2.5
-              </button>
-              <button
-                type="button"
-                class="stepper-btn"
                 (click)="adjustWeight(-0.5)"
                 aria-label="Restar 0.5 kg"
               >
-                −
+                −0.5
               </button>
               <input
                 id="edit-modal-weight"
                 type="number"
                 step="0.5"
                 inputmode="decimal"
+                autocomplete="off"
                 class="stepper-input tabular-nums"
                 [ngModel]="editWeight()"
                 (ngModelChange)="editWeight.set(+$event)"
@@ -60,15 +53,25 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
                 (click)="adjustWeight(0.5)"
                 aria-label="Añadir 0.5 kg"
               >
-                +
+                +0.5
+              </button>
+            </div>
+            <div class="coarse-row">
+              <button
+                type="button"
+                class="stepper-btn coarse"
+                (click)="adjustWeight(-2.5)"
+                aria-label="Restar 2.5 kg"
+              >
+                −2.5 kg
               </button>
               <button
                 type="button"
-                class="stepper-btn"
+                class="stepper-btn coarse"
                 (click)="adjustWeight(2.5)"
                 aria-label="Añadir 2.5 kg"
               >
-                +2.5
+                +2.5 kg
               </button>
             </div>
           </div>
@@ -80,18 +83,10 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
               <button
                 type="button"
                 class="stepper-btn"
-                (click)="adjustReps(-5)"
-                aria-label="Restar 5 repeticiones"
-              >
-                -5
-              </button>
-              <button
-                type="button"
-                class="stepper-btn"
                 (click)="adjustReps(-1)"
                 aria-label="Restar 1 repetición"
               >
-                −
+                −1
               </button>
               <input
                 id="edit-modal-reps"
@@ -99,6 +94,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
                 min="1"
                 max="100"
                 inputmode="numeric"
+                autocomplete="off"
                 class="stepper-input tabular-nums"
                 [ngModel]="editReps()"
                 (ngModelChange)="editReps.set(+$event)"
@@ -109,15 +105,25 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
                 (click)="adjustReps(1)"
                 aria-label="Añadir 1 repetición"
               >
-                +
+                +1
+              </button>
+            </div>
+            <div class="coarse-row">
+              <button
+                type="button"
+                class="stepper-btn coarse"
+                (click)="adjustReps(-5)"
+                aria-label="Restar 5 repeticiones"
+              >
+                −5 reps
               </button>
               <button
                 type="button"
-                class="stepper-btn"
+                class="stepper-btn coarse"
                 (click)="adjustReps(5)"
                 aria-label="Añadir 5 repeticiones"
               >
-                +5
+                +5 reps
               </button>
             </div>
           </div>
@@ -151,14 +157,22 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 15, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 20px;
-      animation: modalFadeIn 0.25s ease-out;
+      padding: 0;
+      box-sizing: border-box;
+      animation: modalFadeIn var(--duration-normal) var(--ease-out);
+    }
+
+    @media (min-width: 640px) {
+      .edit-overlay {
+        align-items: center;
+        padding: var(--space-5);
+      }
     }
 
     @keyframes modalFadeIn {
@@ -178,188 +192,232 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .edit-modal {
-      background: #12151c;
+      background: var(--surface);
       width: 100%;
-      max-width: min(400px, calc(100vw - 24px));
-      border-radius: var(--radius-lg, 16px);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
-      overflow: hidden;
+      max-width: 100%;
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
       position: relative;
       z-index: 2;
       box-sizing: border-box;
-      animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: modalSlideUp var(--duration-slow) var(--ease-out);
+    }
+
+    @media (min-width: 640px) {
+      .edit-modal {
+        max-width: min(420px, calc(100vw - var(--space-8)));
+        border-radius: var(--radius-lg);
+      }
     }
 
     @keyframes modalSlideUp {
-      from { transform: translateY(20px) scale(0.96); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     .edit-header {
-      padding: 16px 20px 12px;
-      border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+      padding: var(--space-4) var(--space-5) var(--space-3);
+      border-bottom: 1px solid var(--border);
     }
 
     .edit-header h3 {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
       color: var(--text);
       margin: 0;
     }
 
     .edit-subtitle {
-      font-size: var(--font-size-xs, 0.75rem);
+      font-size: var(--font-size-xs);
       color: var(--text-subtle);
-      margin-top: 4px;
-      margin-bottom: 0;
+      margin: var(--space-1) 0 0;
     }
 
     .edit-body {
-      padding: 16px 20px;
+      padding: var(--space-4) var(--space-5);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--space-4);
       box-sizing: border-box;
     }
 
+    .edit-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
     .field-label {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
       color: var(--text-muted);
-      margin-bottom: 8px;
       display: block;
     }
 
     .stepper-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--touch-target-gap, 8px);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .coarse-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--touch-target-gap, 8px);
       width: 100%;
       box-sizing: border-box;
     }
 
     .stepper-btn {
-      min-width: 40px;
-      height: 44px;
-      padding: 0 6px;
-      border-radius: var(--radius-md, 12px);
+      min-width: var(--touch-target-min, 44px);
+      min-height: var(--touch-target-min, 44px);
+      height: var(--input-min-height, 48px);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-md);
       background: var(--surface-2);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+      border: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s, transform 0.1s;
+      transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
       flex-shrink: 0;
+      box-sizing: border-box;
+    }
+
+    .stepper-btn.coarse {
+      height: var(--touch-target-min, 44px);
+      color: var(--text-muted);
+    }
+
+    @media (hover: hover) {
+      .stepper-btn:hover {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
     }
 
     .stepper-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
 
     .stepper-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
 
     .stepper-input {
       flex: 1;
-      height: 44px;
+      height: var(--input-min-height, 48px);
       min-width: 0;
       text-align: center;
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-      border-radius: var(--radius-md, 12px);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       color: var(--text);
       font-family: inherit;
-      font-size: 18px;
-      font-weight: 800;
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-extrabold);
+      box-sizing: border-box;
     }
 
     .stepper-input:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+      border-color: var(--border-focus);
     }
 
     .edit-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 24px 20px;
-      border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-      background: rgba(0, 0, 0, 0.2);
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-5) max(var(--space-5), env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      box-sizing: border-box;
     }
 
     .btn-delete {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-md, 12px);
-      border: 1px solid rgba(185, 28, 28, 0.4);
-      background: rgba(185, 28, 28, 0.1);
-      color: var(--danger);
+      min-width: var(--touch-target-min, 44px);
+      min-height: var(--touch-target-min, 44px);
+      width: var(--touch-target-min, 44px);
+      height: var(--touch-target-min, 44px);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--danger-text);
+      background: var(--badge-danger-bg);
+      color: var(--badge-danger-text);
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
+      flex-shrink: 0;
+      transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
     }
 
-    .btn-delete:hover {
-      background: var(--danger);
-      color: var(--text);
+    @media (hover: hover) {
+      .btn-delete:hover {
+        background: var(--danger);
+        color: var(--danger-contrast);
+      }
     }
 
     .btn-delete:focus-visible {
-      outline: 2px solid var(--danger);
-      outline-offset: 2px;
+      outline: var(--focus-ring-width) solid var(--danger-text);
+      outline-offset: var(--focus-ring-offset);
     }
 
     .footer-main-btns {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--touch-target-gap, 8px);
     }
 
     .btn-cancel {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: var(--radius-md, 12px);
-      background: transparent;
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+      min-height: var(--touch-target-min, 44px);
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text-muted);
       font-family: inherit;
-      font-weight: 600;
-      font-size: 14px;
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-base);
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
     }
 
-    .btn-cancel:hover {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
+    @media (hover: hover) {
+      .btn-cancel:hover {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+      .btn-save:hover {
+        background: var(--accent-hover);
+      }
     }
 
     .btn-save {
-      height: 44px;
-      padding: 0 20px;
-      border-radius: var(--radius-md, 12px);
+      min-height: var(--touch-target-min, 44px);
+      padding: 0 var(--space-5);
+      border-radius: var(--radius-md);
       background: var(--accent);
       border: none;
-      color: var(--text);
+      color: var(--accent-contrast);
       font-family: inherit;
-      font-weight: 700;
-      font-size: 14px;
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-base);
       cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
-    }
-
-    .btn-save:hover {
-      background: var(--accent-hover);
+      transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
     }
 
     .btn-save:active {
@@ -368,37 +426,19 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
 
     .btn-save:focus-visible,
     .btn-cancel:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
 
-    @media (max-width: 380px) {
-      .edit-header {
-        padding: 14px 16px 10px;
-      }
-      .edit-body {
-        padding: 14px 16px;
-        gap: 14px;
-      }
-      .stepper-row {
-        gap: 4px;
-      }
-      .stepper-btn {
-        min-width: 34px;
-        height: 40px;
-        padding: 0 4px;
-        font-size: 11px;
-      }
-      .stepper-input {
-        height: 40px;
-        font-size: 16px;
-      }
-      .edit-footer {
-        padding: 14px 16px 16px;
-      }
-      .btn-cancel, .btn-save {
-        padding: 0 12px;
-        font-size: 13px;
+    @media (prefers-reduced-motion: reduce) {
+      .edit-overlay,
+      .edit-modal,
+      .stepper-btn,
+      .btn-delete,
+      .btn-cancel,
+      .btn-save {
+        animation: none !important;
+        transition: none !important;
       }
     }
   `]

@@ -8,6 +8,7 @@ import { NotificationService } from '../../core/services/notification.service';
 import { NotificationToastComponent } from '../../core/components/notification-toast/notification-toast.component';
 import { ToastContainerComponent } from '../../shared/components/toast-container/toast-container.component';
 import { UnlockCelebrationComponent } from '../../shared/components/unlock-celebration/unlock-celebration.component';
+import { UnlockCelebrationService } from '../../shared/services/unlock-celebration/unlock-celebration.service';
 import { RankChangeDetectorService } from '../../core/services/rank-change-detector.service';
 import { FcButtonDirective } from '../../shared/components/button/fc-button.directive';
 import { FcIconComponent } from '../../shared/components/icon/fc-icon.component';
@@ -26,7 +27,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
     FcIconComponent
   ],
   template: `
-    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <a href="#main-content" class="skip-link" [inert]="!!unlockSvc.activeUnlock()" [attr.aria-hidden]="unlockSvc.activeUnlock() ? 'true' : null">Saltar al contenido principal</a>
     <div class="app-layout">
       <!-- Capas de feedback (Z-Index alto pero no bloqueantes) -->
       <app-notification-toast />
@@ -34,12 +35,12 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       <app-unlock-celebration />
 
       <!-- Sidebar (Desktop ≥768px) -->
-      <aside class="sidebar glass-panel">
+      <aside class="sidebar glass-panel" [inert]="!!unlockSvc.activeUnlock()" [attr.aria-hidden]="unlockSvc.activeUnlock() ? 'true' : null">
         <div class="sidebar-header">
           <div class="sidebar-logo">Fit<span>Coach</span></div>
         </div>
 
-        <nav class="sidebar-nav" aria-label="Navegación principal">
+        <nav class="sidebar-nav" aria-label="Navegación principal escritorio">
           <a routerLink="/client/dashboard" routerLinkActive="active" class="sidebar-link">
             <fc-icon name="home" [size]="20" aria-hidden="true"></fc-icon>
             <span>Inicio</span>
@@ -90,12 +91,12 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       </aside>
 
       <!-- Área central (Lienzo) -->
-      <main class="content-area" id="main-content">
+      <main class="content-area" id="main-content" [inert]="!!unlockSvc.activeUnlock()" [attr.aria-hidden]="unlockSvc.activeUnlock() ? 'true' : null">
         <router-outlet></router-outlet>
       </main>
 
       <!-- Bottom Nav (Móvil <768px) -->
-      <nav class="bottom-nav" aria-label="Navegación móvil">
+      <nav class="bottom-nav" aria-label="Navegación móvil" [inert]="!!unlockSvc.activeUnlock()" [attr.aria-hidden]="unlockSvc.activeUnlock() ? 'true' : null">
         <a 
           fcButton variant="nav" 
           routerLink="/client/dashboard"
@@ -218,12 +219,14 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       align-items: center;
       gap: 12px;
       padding: 10px 14px;
+      min-height: var(--touch-target-min, 44px);
+      box-sizing: border-box;
       border-radius: 12px;
       color: var(--c-text-3);
       font-size: 14px;
       font-weight: 500;
       text-decoration: none;
-      transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .sidebar-link:hover {
@@ -237,15 +240,15 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
     }
 
     .sidebar-link.active {
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--c-accent-emerald);
+      background: var(--nav-active-bg, rgba(16, 185, 129, 0.14));
+      color: var(--nav-active-text, #34D399);
       font-weight: 600;
     }
 
     .sidebar-link.active svg,
     .sidebar-link.active fc-icon {
-      stroke: var(--c-accent-emerald);
-      color: var(--c-accent-emerald);
+      stroke: var(--nav-active-text, #34D399);
+      color: var(--nav-active-text, #34D399);
     }
 
     .sidebar-footer {
@@ -265,8 +268,8 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--c-accent-emerald);
-      color: var(--bg);
+      background: var(--accent);
+      color: var(--accent-contrast, #ffffff);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -298,7 +301,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       flex: 1;
       overflow-y: auto;
       position: relative;
-      padding-bottom: 80px; 
+      padding-bottom: calc(var(--nav-height-mobile, 72px) + env(safe-area-inset-bottom, 0px) + var(--space-4, 16px)); 
       scroll-behavior: smooth;
       display: flex;
       flex-direction: column;
@@ -310,7 +313,7 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       bottom: 0;
       left: 0;
       right: 0;
-      height: 72px;
+      height: calc(var(--nav-height-mobile, 72px) + env(safe-area-inset-bottom, 0px));
       display: flex;
       justify-content: space-around;
       align-items: center;
@@ -319,7 +322,8 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
       background: var(--c-glass-surface);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
-      padding: 0 8px env(safe-area-inset-bottom, 0);
+      padding: 0 8px env(safe-area-inset-bottom, 0px);
+      box-sizing: border-box;
     }
 
     .icon-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
@@ -376,8 +380,10 @@ export class ClientLayoutComponent implements OnInit, OnDestroy {
   profileSvc = inject(ProfileService);
   private notifSvc = inject(NotificationService);
   private rankDetector = inject(RankChangeDetectorService);
+  unlockSvc = inject(UnlockCelebrationService);
 
   async ngOnInit() {
+    this.unlockSvc.restorePending();
     const userId = this.auth.profile()?.id;
     if (userId) {
       this.unreadSvc.loadUnread(userId);

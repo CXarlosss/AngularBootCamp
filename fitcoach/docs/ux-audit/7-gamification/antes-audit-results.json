@@ -1,0 +1,1373 @@
+[
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "320x568",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--320x568--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 5,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".ladder-section > h3",
+          ".rung.locked.ng-star-inserted:nth-child(6) > .status-pill.locked"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "320x568",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--320x568--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 10,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "360x640",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--360x640--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 6,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".ladder-section > h3",
+          ".rung.locked.ng-star-inserted:nth-child(5) > .status-pill.locked"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "360x640",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--360x640--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 12,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "390x844",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--390x844--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 9,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".stat-card:nth-child(3) > .stat-lbl",
+          ".ladder-section > h3"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "390x844",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--390x844--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 15,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "390x844-text-200",
+    "theme": "dark",
+    "scenario": "text-200",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--390x844--dark--text-200.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 5,
+        "targetElements": [
+          ".hero-title",
+          ".ladder-section > h3",
+          ".rung.locked.ng-star-inserted:nth-child(4) > .status-pill.locked",
+          ".rung.locked.ng-star-inserted:nth-child(5) > .status-pill.locked",
+          ".rung.locked.ng-star-inserted:nth-child(6) > .status-pill.locked"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "390x844-reduced-motion",
+    "theme": "dark",
+    "scenario": "reduced-motion",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--390x844--dark--reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 9,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".stat-card:nth-child(3) > .stat-lbl",
+          ".ladder-section > h3"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "430x932",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--430x932--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 9,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".stat-card:nth-child(3) > .stat-lbl",
+          ".ladder-section > h3"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "430x932",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--430x932--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 15,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "844x390",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--844x390--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 4,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".stat-card:nth-child(3) > .stat-lbl"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "844x390",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--844x390--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 11,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "768x1024",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--768x1024--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 10,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".stat-card:nth-child(3) > .stat-lbl",
+          ".ladder-section > h3"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "768x1024",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--768x1024--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.btn-back",
+        "tag": "button",
+        "text": "←",
+        "width": 48,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 48x36px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 1,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 16,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "1024x768",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--1024x768--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 9,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".stat-card:nth-child(3) > .stat-lbl",
+          ".ladder-section > h3"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "1024x768",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--1024x768--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 15,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "1280x800",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--1280x800--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 9,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".stat-card:nth-child(3) > .stat-lbl",
+          ".ladder-section > h3"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "1280x800",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--1280x800--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 15,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--1440x900--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 9,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".stat-card:nth-child(3) > .stat-lbl",
+          ".ladder-section > h3"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "1440x900",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--1440x900--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 15,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "1920x1080",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--1920x1080--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 11,
+        "targetElements": [
+          ".hero-title",
+          ".stat-card:nth-child(1) > .stat-lbl",
+          ".stat-card:nth-child(2) > .stat-lbl",
+          ".stat-card:nth-child(3) > .stat-lbl",
+          ".ladder-section > h3"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/rank",
+    "routeName": "client-rank-screen",
+    "viewport": "1920x1080",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-rank-screen--1920x1080--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 17,
+        "targetElements": [
+          "h1",
+          ".hero-title",
+          ".hero-quote",
+          ".xp-labels > span:nth-child(1)",
+          ".xp-labels > span:nth-child(2)"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "320x568",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--320x568--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "320x568",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--320x568--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "360x640",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--360x640--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "360x640",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--360x640--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "390x844",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--390x844--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "390x844",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--390x844--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "390x844-text-200",
+    "theme": "dark",
+    "scenario": "text-200",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--390x844--dark--text-200.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "390x844-reduced-motion",
+    "theme": "dark",
+    "scenario": "reduced-motion",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--390x844--dark--reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "430x932",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--430x932--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "430x932",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--430x932--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "844x390",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--844x390--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "844x390",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--844x390--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "768x1024",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--768x1024--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "768x1024",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--768x1024--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "1024x768",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--1024x768--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "1024x768",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--1024x768--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "1280x800",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--1280x800--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "1280x800",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--1280x800--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--1440x900--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "1440x900",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--1440x900--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "1920x1080",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--1920x1080--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  },
+  {
+    "section": "7-gamification",
+    "route": "/client/dev/streak",
+    "routeName": "client-streak-screen",
+    "viewport": "1920x1080",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/7-gamification/antes/client-streak-screen--1920x1080--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [],
+    "criticalTouchTargetsCount": 0,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 0,
+    "axeSeriousCount": 0,
+    "axeIssues": [],
+    "passedGate": true
+  }
+]

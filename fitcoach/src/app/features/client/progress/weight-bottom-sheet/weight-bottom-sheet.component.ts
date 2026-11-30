@@ -25,13 +25,13 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       </div>
 
       <!-- Display de peso -->
-      <div class="weight-row">
+      <div class="weight-row tabular-nums">
         <span class="weight-display">{{ weight().toFixed(1) }}</span>
         <span class="weight-unit">kg</span>
       </div>
 
       @if (lastEntry()) {
-        <p class="last-weight">
+        <p class="last-weight tabular-nums">
           Último: {{ lastEntry()!.weight_kg | number:'1.1-1' }} kg
           ({{ daysAgo() }}{{ daysAgo() === 1 ? ' día' : ' días' }})
           <span class="delta" [class.loss]="delta() < 0" [class.gain]="delta() > 0">
@@ -43,16 +43,17 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       }
 
       <!-- Steppers -->
-      <div class="stepper-grid">
-        <button type="button" class="step-btn minus" (click)="adjust(-1)" aria-label="Restar 1 kilo">−<span>1kg</span></button>
-        <button type="button" class="step-btn minus" (click)="adjust(-0.1)" aria-label="Restar 100 gramos">−<span>0.1</span></button>
-        <button type="button" class="step-btn plus"  (click)="adjust(0.1)" aria-label="Sumar 100 gramos">+<span>0.1</span></button>
-        <button type="button" class="step-btn plus"  (click)="adjust(1)" aria-label="Sumar 1 kilo">+<span>1kg</span></button>
+      <div class="stepper-grid" role="group" aria-label="Ajustar peso corporal">
+        <button type="button" class="step-btn minus tabular-nums" (click)="adjust(-1)" aria-label="Restar 1 kilo">−<span>1kg</span></button>
+        <button type="button" class="step-btn minus tabular-nums" (click)="adjust(-0.1)" aria-label="Restar 100 gramos">−<span>0.1</span></button>
+        <button type="button" class="step-btn plus tabular-nums"  (click)="adjust(0.1)" aria-label="Sumar 100 gramos">+<span>0.1</span></button>
+        <button type="button" class="step-btn plus tabular-nums"  (click)="adjust(1)" aria-label="Sumar 1 kilo">+<span>1kg</span></button>
       </div>
 
       <!-- Nota opcional -->
       <textarea
         class="note-field"
+        aria-label="Nota opcional sobre el peso"
         placeholder="Nota (en ayunas, por la noche...)"
         [(ngModel)]="note"
         rows="2"

@@ -38,11 +38,6 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
         <div class="control-card">
           <div class="control-label-row">
             <label [for]="'weight-input-' + setNumber()" class="control-label">Peso (kg)</label>
-            <div class="quick-chips">
-              <button type="button" class="chip-btn" (click)="adjustWeight(1)">+1</button>
-              <button type="button" class="chip-btn highlight" (click)="adjustWeight(2.5)">+2.5</button>
-              <button type="button" class="chip-btn" (click)="adjustWeight(5)">+5</button>
-            </div>
           </div>
 
           <div class="main-input-wrap">
@@ -61,6 +56,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
               step="0.5"
               min="0"
               inputmode="decimal"
+              autocomplete="off"
               class="logger-input tabular-nums"
               [ngModel]="weight()"
               (ngModelChange)="onWeightChange(+$event)"
@@ -75,17 +71,18 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
               <fc-icon name="plus" [size]="18" aria-hidden="true"></fc-icon>
             </button>
           </div>
+
+          <div class="quick-chips" role="group" aria-label="Ajuste rápido de peso">
+            <button type="button" class="chip-btn tabular-nums" (click)="adjustWeight(1)" aria-label="Sumar 1 kg">+1</button>
+            <button type="button" class="chip-btn highlight tabular-nums" (click)="adjustWeight(2.5)" aria-label="Sumar 2.5 kg">+2.5</button>
+            <button type="button" class="chip-btn tabular-nums" (click)="adjustWeight(5)" aria-label="Sumar 5 kg">+5</button>
+          </div>
         </div>
 
         <!-- Control de Repeticiones -->
         <div class="control-card">
           <div class="control-label-row">
             <label [for]="'reps-input-' + setNumber()" class="control-label">Repeticiones</label>
-            <div class="quick-chips">
-              <button type="button" class="chip-btn" (click)="adjustReps(-1)">-1</button>
-              <button type="button" class="chip-btn highlight" (click)="adjustReps(1)">+1</button>
-              <button type="button" class="chip-btn" (click)="adjustReps(2)">+2</button>
-            </div>
           </div>
 
           <div class="main-input-wrap">
@@ -104,6 +101,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
               min="1"
               max="100"
               inputmode="numeric"
+              autocomplete="off"
               class="logger-input tabular-nums"
               [ngModel]="reps()"
               (ngModelChange)="onRepsChange(+$event)"
@@ -117,6 +115,12 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
             >
               <fc-icon name="plus" [size]="18" aria-hidden="true"></fc-icon>
             </button>
+          </div>
+
+          <div class="quick-chips" role="group" aria-label="Ajuste rápido de repeticiones">
+            <button type="button" class="chip-btn tabular-nums" (click)="adjustReps(-1)" aria-label="Restar 1 repetición">-1</button>
+            <button type="button" class="chip-btn highlight tabular-nums" (click)="adjustReps(1)" aria-label="Sumar 1 repetición">+1</button>
+            <button type="button" class="chip-btn tabular-nums" (click)="adjustReps(2)" aria-label="Sumar 2 repeticiones">+2</button>
           </div>
         </div>
       </div>
@@ -143,6 +147,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
           class="notes-toggle-btn"
           (click)="showNotes.set(!showNotes())"
           [class.active]="showNotes() || notes().trim().length > 0"
+          [attr.aria-pressed]="showNotes() ? 'true' : 'false'"
           aria-label="Añadir nota a esta serie"
         >
           <fc-icon name="edit" [size]="16" aria-hidden="true"></fc-icon>
@@ -163,14 +168,20 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     </div>
   `,
   styles: [`
+    :host {
+      display: block;
+      width: 100%;
+      container-type: inline-size;
+    }
+
     .thumb-logger-container {
       background: var(--surface);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-      border-radius: var(--radius-lg, 16px);
-      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--space-3);
       box-shadow: var(--shadow-sm);
       box-sizing: border-box;
       width: 100%;
@@ -181,47 +192,52 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: var(--space-2);
       flex-wrap: wrap;
     }
 
     .set-indicator {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2);
     }
 
     .set-pill {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 3px 10px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      color: var(--badge-accent-text);
+      background: var(--badge-accent-bg);
+      border: 1px solid var(--border);
+      padding: var(--space-1) var(--space-2-5);
       border-radius: var(--radius-full);
     }
 
     .set-target {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
       color: var(--text-subtle);
     }
 
     .prefill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      justify-content: center;
+      gap: var(--space-1-5);
+      min-height: var(--touch-target-min, 44px);
+      min-width: var(--touch-target-min, 44px);
+      padding: var(--space-2) var(--space-3);
       background: var(--surface-2);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+      border: 1px solid var(--border);
       border-radius: var(--radius-full);
       color: var(--text-muted);
-      font-size: var(--font-size-xs, 0.75rem);
-      font-weight: 600;
+      font-family: inherit;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
       max-width: 100%;
       min-width: 0;
+      box-sizing: border-box;
     }
 
     .prefill-btn span {
@@ -230,40 +246,41 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       white-space: nowrap;
     }
 
-    .prefill-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
+    @media (hover: hover) {
+      .prefill-btn:hover {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
     }
 
     .prefill-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
 
-    /* Steppers Grid */
+    /* Steppers Grid (Adaptativo por contenedor) */
     .steppers-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
       width: 100%;
       box-sizing: border-box;
     }
 
-    @media (max-width: 580px) {
+    @container (min-width: 520px) {
       .steppers-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
+        grid-template-columns: 1fr 1fr;
       }
     }
 
     .control-card {
       background: var(--surface-2);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.06));
-      border-radius: var(--radius-md, 12px);
-      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--space-2-5);
       box-sizing: border-box;
       width: 100%;
       min-width: 0;
@@ -273,70 +290,97 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: var(--space-2);
     }
 
     .control-label {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
       color: var(--text-muted);
-      white-space: nowrap;
     }
 
     .quick-chips {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(var(--touch-target-min, 44px), 1fr));
+      gap: var(--touch-target-gap, 8px);
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .chip-btn {
-      height: 24px;
-      padding: 0 6px;
-      font-size: var(--font-size-xs, 0.75rem);
-      font-weight: 700;
+      min-height: var(--touch-target-min, 44px);
+      min-width: var(--touch-target-min, 44px);
+      padding: var(--space-2) var(--space-1-5);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
       font-family: inherit;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text-muted);
       cursor: pointer;
-      transition: background 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
     }
 
     .chip-btn.highlight {
-      background: var(--accent-subtle, rgba(16, 185, 129, 0.12));
-      border-color: rgba(16, 185, 129, 0.35);
-      color: var(--accent-text);
+      background: var(--badge-accent-bg);
+      border-color: var(--accent-text);
+      color: var(--badge-accent-text);
     }
 
-    .chip-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text);
+    @media (hover: hover) {
+      .chip-btn:hover {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+      .chip-btn.highlight:hover {
+        filter: brightness(1.06);
+      }
+    }
+
+    .chip-btn:active {
+      transform: scale(0.95);
+    }
+
+    .chip-btn:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
 
     .main-input-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--touch-target-gap, 8px);
       width: 100%;
       box-sizing: border-box;
     }
 
     .stepper-action-btn {
-      width: 46px;
-      height: 48px;
-      border-radius: var(--radius-md, 12px);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+      min-width: var(--touch-target-min, 44px);
+      width: var(--input-min-height, 48px);
+      min-height: var(--input-min-height, 48px);
+      height: var(--input-min-height, 48px);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
+      transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
       flex-shrink: 0;
+      box-sizing: border-box;
+    }
+
+    @media (hover: hover) {
+      .stepper-action-btn:hover {
+        background: var(--surface-hover);
+      }
     }
 
     .stepper-action-btn:active {
@@ -344,33 +388,38 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .stepper-action-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
 
     .logger-input {
       flex: 1;
-      height: 48px;
+      min-height: var(--input-min-height, 48px);
+      height: var(--input-min-height, 48px);
       min-width: 0;
       width: 100%;
       text-align: center;
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-      border-radius: var(--radius-md, 12px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       color: var(--text);
       font-family: inherit;
-      font-size: 22px;
-      font-weight: 800;
+      font-size: clamp(1.125rem, 4vw, 1.375rem);
+      font-weight: var(--font-weight-extrabold);
       box-sizing: border-box;
+      scroll-margin-top: var(--space-8);
+      scroll-margin-bottom: var(--space-16);
     }
 
     .logger-input:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+      border-color: var(--border-focus);
+      box-shadow: var(--focus-ring-shadow);
     }
 
     .notes-wrap {
-      animation: noteFadeIn 0.2s ease-out;
+      animation: noteFadeIn var(--duration-fast) var(--ease-out);
     }
 
     @keyframes noteFadeIn {
@@ -380,121 +429,146 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
 
     .notes-textarea {
       width: 100%;
+      min-height: var(--input-min-height, 48px);
       box-sizing: border-box;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-      border-radius: var(--radius-md, 12px);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
-      padding: 10px 14px;
+      font-size: var(--input-font-size, 1rem);
+      padding: var(--space-2-5) var(--space-3);
       resize: vertical;
+      scroll-margin-top: var(--space-8);
+      scroll-margin-bottom: var(--space-16);
+    }
+
+    .notes-textarea::placeholder {
+      color: var(--text-subtle);
     }
 
     .notes-textarea:focus {
-      outline: 2px solid var(--accent);
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+      border-color: var(--border-focus);
     }
 
     /* Footer con Botón Hecho grande accesible con el pulgar */
     .action-footer {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-2-5);
       width: 100%;
       box-sizing: border-box;
     }
 
     .notes-toggle-btn {
-      height: 48px;
-      padding: 0 12px;
-      border-radius: var(--radius-md, 12px);
-      background: transparent;
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-      color: var(--text-subtle);
+      min-height: var(--input-min-height, 48px);
+      min-width: var(--touch-target-min, 44px);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
       font-family: inherit;
-      font-size: var(--font-size-xs, 0.75rem);
-      font-weight: 600;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: var(--space-1-5);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
       flex-shrink: 0;
       white-space: nowrap;
+      box-sizing: border-box;
     }
 
-    .notes-toggle-btn.active,
-    .notes-toggle-btn:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
+    .notes-toggle-btn.active {
+      background: var(--badge-accent-bg);
+      border-color: var(--accent-text);
+      color: var(--badge-accent-text);
+    }
+
+    @media (hover: hover) {
+      .notes-toggle-btn:hover {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
     }
 
     .btn-hecho {
       flex: 1;
-      height: 48px;
-      min-width: 0;
-      border-radius: var(--radius-md, 12px);
+      min-height: var(--input-min-height, 48px);
+      min-width: var(--touch-target-min, 44px);
+      border-radius: var(--radius-md);
       background: var(--accent);
       border: none;
       color: var(--accent-contrast);
       font-family: inherit;
-      font-size: 15px;
-      font-weight: 800;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-extrabold);
       letter-spacing: 0.02em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: var(--space-2);
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(15, 110, 86, 0.35);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-md);
+      transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
       box-sizing: border-box;
     }
 
-    .btn-hecho:hover:not(:disabled) {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
+    @media (hover: hover) {
+      .btn-hecho:hover:not(:disabled) {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+      }
     }
 
     .btn-hecho:active:not(:disabled) {
       transform: scale(0.97);
+      background: var(--accent-active);
     }
 
     .btn-hecho:disabled {
-      opacity: 0.4;
+      opacity: 0.45;
       cursor: not-allowed;
       box-shadow: none;
     }
 
     .btn-hecho:focus-visible,
     .notes-toggle-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
 
-    @media (max-width: 400px) {
+    @container (max-width: 340px) {
       .thumb-logger-container {
-        padding: 12px 10px;
-        gap: 10px;
+        padding: var(--space-3);
+        gap: var(--space-2-5);
       }
       .stepper-action-btn {
-        width: 40px;
-        height: 44px;
-      }
-      .logger-input {
-        height: 44px;
-        font-size: 20px;
-      }
-      .btn-hecho, .notes-toggle-btn {
-        height: 44px;
+        width: var(--touch-target-min, 44px);
       }
       .notes-toggle-btn span {
         display: none;
       }
       .notes-toggle-btn {
-        width: 44px;
+        width: var(--input-min-height, 48px);
         padding: 0;
-        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .notes-wrap,
+      .chip-btn,
+      .stepper-action-btn,
+      .btn-hecho,
+      .notes-toggle-btn,
+      .prefill-btn {
+        animation: none !important;
+        transition: none !important;
       }
     }
   `]

@@ -1,13 +1,26 @@
 // src/app/shared/components/unlock-celebration/unlock-celebration.component.ts
 
-import { Component, ElementRef, ViewChild, inject, effect, signal, HostListener } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  ViewChild,
+  inject,
+  effect,
+  HostListener,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UnlockCelebrationService } from '../../services/unlock-celebration/unlock-celebration.service';
+import { NavigationEnd, NavigationStart, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs/operators';
+import { UnlockCelebrationService, UnlockItem } from '../../services/unlock-celebration/unlock-celebration.service';
 import { FcIconComponent } from '../icon/fc-icon.component';
 
 @Component({
   selector: 'app-unlock-celebration',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, FcIconComponent],
   template: `
     @if (svc.activeUnlock(); as item) {
@@ -16,22 +29,25 @@ import { FcIconComponent } from '../icon/fc-icon.component';
         <!-- Canvas para el confetti -->
         <canvas #confettiCanvas class="uc-canvas" aria-hidden="true"></canvas>
 
-        <div class="uc-modal" role="dialog" aria-modal="true" aria-labelledby="uc-title">
-          <div class="uc-glow" [attr.data-rarity]="item.rarity || 'common'"></div>
-          
+        <div
+          #modalEl
+          class="uc-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="uc-title"
+          (keydown.tab)="trapFocus($event)"
+        >
           <div class="uc-header">
-            <span class="uc-stars" aria-hidden="true">✨✨✨</span>
-            <h2 class="uc-title" id="uc-title">¡NUEVO DESBLOQUEO!</h2>
-            <span class="uc-stars" aria-hidden="true">✨✨✨</span>
+            <span class="uc-stars" aria-hidden="true">✨</span>
+            <h2 class="uc-title" id="uc-title">¡Nuevo desbloqueo!</h2>
           </div>
 
           <!-- Item Animado -->
-          <div class="uc-item-wrap">
+          <div class="uc-item-wrap" aria-hidden="true">
             <div class="uc-item-ring"></div>
             <div class="uc-item-preview">
               <span class="uc-emoji">{{ item.emoji }}</span>
             </div>
-            <div class="uc-item-shine"></div>
           </div>
 
           <div class="uc-info">
@@ -43,7 +59,7 @@ import { FcIconComponent } from '../icon/fc-icon.component';
           </div>
 
           <div class="uc-actions">
-            <button type="button" class="uc-btn-primary" (click)="equip()">
+            <button #primaryBtn type="button" class="uc-btn-primary" (click)="equip()">
               <fc-icon name="palette" [size]="18" aria-hidden="true"></fc-icon>
               <span>Equipar ahora</span>
             </button>
@@ -69,13 +85,13 @@ import { FcIconComponent } from '../icon/fc-icon.component';
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(0,0,0,0.85);
+      background: rgba(8, 10, 15, 0.78);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      animation: fadeIn 0.4s ease-out;
+      padding: var(--space-4);
+      animation: fadeIn var(--duration-normal) var(--ease-out);
     }
 
     .uc-backdrop-btn {
@@ -98,200 +114,290 @@ import { FcIconComponent } from '../icon/fc-icon.component';
 
     .uc-modal {
       position: relative;
-      background: var(--c-surface);
-      border: 1px solid var(--c-border);
-      border-radius: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
       width: 100%;
       max-width: 400px;
-      padding: 40px 24px;
+      padding: var(--space-8) var(--space-6);
       text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-      animation: modalSlideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: var(--shadow-lg);
+      animation: modalSlideUp var(--duration-slow) var(--ease-spring);
       overflow: hidden;
+      box-sizing: border-box;
     }
-
-    .uc-glow {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 300px; height: 300px;
-      border-radius: 50%;
-      filter: blur(60px);
-      opacity: 0.2;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .uc-glow[data-rarity="common"] { background: var(--c-green); }
-    .uc-glow[data-rarity="rare"] { background: #3b82f6; }
-    .uc-glow[data-rarity="epic"] { background: #8b5cf6; }
-    .uc-glow[data-rarity="legendary"] { background: #fbbf24; }
 
     .uc-header {
-      margin-bottom: 30px;
-      position: relative;
-      z-index: 1;
+      margin-bottom: var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
     }
 
     .uc-title {
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: var(--c-text-1);
-      margin: 10px 0;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-extrabold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin: 0;
     }
 
     .uc-stars {
-      color: #fbbf24;
-      font-size: 12px;
+      font-size: var(--font-size-md);
     }
 
-    /* ===== ITEM ANIMADO ===== */
     .uc-item-wrap {
       position: relative;
-      width: 160px; height: 160px;
-      margin: 0 auto 30px;
+      width: 136px;
+      height: 136px;
+      margin: 0 auto var(--space-6);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 1;
     }
 
     .uc-item-preview {
-      width: 100px; height: 100px;
-      background: var(--c-bg);
-      border: 2px solid var(--c-border);
-      border-radius: 50%;
+      width: 96px;
+      height: 96px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-full);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      animation: rotate3d 4s linear infinite;
+      box-shadow: var(--shadow-md);
     }
 
     .uc-emoji {
-      font-size: 60px;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+      font-size: 48px;
+      line-height: 1;
     }
 
     .uc-item-ring {
       position: absolute;
-      inset: 10px;
-      border: 2px dashed var(--c-green-glow);
-      border-radius: 50%;
-      animation: spin 10s linear infinite;
-      opacity: 0.5;
+      inset: var(--space-2);
+      border: 2px dashed var(--accent-text);
+      border-radius: var(--radius-full);
+      animation: spin 12s linear infinite;
     }
 
-    .uc-item-shine {
-      position: absolute;
-      inset: -20px;
-      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    /* ===== INFO ===== */
     .uc-info {
-      margin-bottom: 32px;
-      position: relative;
-      z-index: 1;
+      margin-bottom: var(--space-6);
     }
 
     .uc-rarity {
-      font-size: var(--font-size-xs, 0.75rem);
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 12px;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-extrabold);
+      letter-spacing: 0.08em;
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-3);
       display: inline-block;
-      background: rgba(255,255,255,0.05);
-      border: 0.5px solid var(--c-border);
+      background: var(--badge-accent-bg);
+      color: var(--badge-accent-text);
     }
-    .uc-rarity[data-rarity="legendary"] { color: #fbbf24; border-color: rgba(251,191,36,0.3); }
-    .uc-rarity[data-rarity="epic"] { color: #a78bfa; border-color: rgba(167,139,250,0.3); }
+
+    .uc-rarity[data-rarity="legendary"] {
+      background: var(--badge-warning-bg);
+      color: var(--badge-warning-text);
+    }
+
+    .uc-rarity[data-rarity="rare"],
+    .uc-rarity[data-rarity="epic"] {
+      background: var(--badge-info-bg);
+      color: var(--badge-info-text);
+    }
 
     .uc-item-name {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--c-text-1);
-      margin: 0 0 8px;
+      font-size: var(--font-size-fluid-2xl);
+      font-weight: var(--font-weight-extrabold);
+      color: var(--text);
+      margin: 0 0 var(--space-2);
     }
 
     .uc-desc {
-      font-size: 14px;
-      color: var(--c-text-3);
-      line-height: 1.6;
+      font-size: var(--font-size-base);
+      color: var(--text-subtle);
+      line-height: var(--line-height-normal);
+      margin: 0;
     }
 
-    /* ===== ACTIONS ===== */
     .uc-actions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      position: relative;
-      z-index: 1;
+      gap: var(--touch-target-gap, 8px);
     }
 
     .uc-btn-primary {
-      padding: 16px;
-      border-radius: 16px;
+      min-height: var(--input-min-height, 48px);
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-md);
       border: none;
-      background: var(--c-green);
-      color: white;
-      font-size: 15px;
-      font-weight: 700;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-family: inherit;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-bold);
       cursor: pointer;
-      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
     }
-    .uc-btn-primary:hover { transform: scale(1.02); filter: brightness(1.1); }
+
+    @media (hover: hover) {
+      .uc-btn-primary:hover {
+        background: var(--accent-hover);
+      }
+      .uc-btn-ghost:hover {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+    }
+
+    .uc-btn-primary:focus-visible,
+    .uc-btn-ghost:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
 
     .uc-btn-ghost {
-      padding: 12px;
+      min-height: var(--touch-target-min, 44px);
+      padding: var(--space-2-5) var(--space-4);
+      border-radius: var(--radius-md);
       background: transparent;
-      border: none;
-      color: var(--c-text-4);
-      font-size: 13px;
-      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
       cursor: pointer;
     }
-    .uc-btn-ghost:hover { color: var(--c-text-2); }
 
-    /* ===== ANIMATIONS ===== */
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes modalSlideUp { 
-      from { opacity: 0; transform: translateY(50px) scale(0.9); }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes rotate3d {
-      0% { transform: perspective(400px) rotateY(0deg); }
-      50% { transform: perspective(400px) rotateY(180deg); }
-      100% { transform: perspective(400px) rotateY(360deg); }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes pulse { 0%, 100% { transform: scale(0.8); opacity: 0.3; } 50% { transform: scale(1.2); opacity: 0.6; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .uc-overlay,
+      .uc-modal,
+      .uc-item-ring {
+        animation: none !important;
+      }
+    }
   `]
 })
 export class UnlockCelebrationComponent {
   @ViewChild('confettiCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('modalEl') modalRef!: ElementRef<HTMLElement>;
+  @ViewChild('primaryBtn') primaryBtnRef!: ElementRef<HTMLButtonElement>;
   svc = inject(UnlockCelebrationService);
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
 
   private particles: any[] = [];
   private animationId: number | null = null;
+  private wasOpen = false;
+  private closedByNavigation = false;
+  private queuedAcrossNavigation: UnlockItem | null = null;
 
   constructor() {
-    // Escuchar cambios para disparar el confetti
+    this.router.events
+      .pipe(
+        filter((e) => e instanceof NavigationStart || e instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          const active = this.svc.activeUnlock();
+          if (active) {
+            this.closedByNavigation = true;
+            // En navegación imperativa (ej. completar entreno -> /client/progress)
+            // encolar el desbloqueo para reabrirlo al finalizar la navegación en lugar de perderlo.
+            // En popstate (botón atrás) liberar [inert] pero mantenerlo persistido para la siguiente visita.
+            if (event.navigationTrigger === 'imperative') {
+              this.queuedAcrossNavigation = active;
+            } else {
+              this.queuedAcrossNavigation = null;
+            }
+            this.svc.deferUntilNextVisit();
+          }
+        } else if (event instanceof NavigationEnd && this.queuedAcrossNavigation) {
+          const queued = this.queuedAcrossNavigation;
+          this.queuedAcrossNavigation = null;
+          setTimeout(() => {
+            if (!this.svc.activeUnlock()) {
+              this.svc.celebrate(queued, null);
+            }
+          }, 0);
+        }
+      });
+
     effect(() => {
-      if (this.svc.activeUnlock()) {
-        setTimeout(() => this.initConfetti(), 100);
+      const current = this.svc.activeUnlock();
+      if (current) {
+        this.wasOpen = true;
+        this.closedByNavigation = false;
+        setTimeout(() => {
+          this.primaryBtnRef?.nativeElement.focus();
+          this.initConfetti();
+        }, 50);
       } else {
         this.stopConfetti();
+        if (this.wasOpen) {
+          this.wasOpen = false;
+          const trigger = this.svc.consumeTrigger();
+          const skipRestore = this.closedByNavigation;
+          this.closedByNavigation = false;
+          if (!skipRestore && trigger) {
+            requestAnimationFrame(() => {
+              if (trigger.isConnected) {
+                trigger.focus();
+              }
+            });
+          }
+        }
       }
     });
   }
 
   @HostListener('document:keydown.escape')
   onEscape() {
-    this.close();
+    if (this.svc.activeUnlock()) {
+      this.close();
+    }
+  }
+
+  trapFocus(event: Event): void {
+    const kbEvent = event as KeyboardEvent;
+    const modal = this.modalRef?.nativeElement;
+    if (!modal) return;
+    const focusables = Array.from(
+      modal.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+    );
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (kbEvent.shiftKey && document.activeElement === first) {
+      kbEvent.preventDefault();
+      last.focus();
+    } else if (!kbEvent.shiftKey && document.activeElement === last) {
+      kbEvent.preventDefault();
+      first.focus();
+    }
   }
 
   close() {
@@ -299,7 +405,6 @@ export class UnlockCelebrationComponent {
   }
 
   equip() {
-    // Aquí podrías emitir un evento o llamar a una función de equipamiento
     this.close();
   }
 
@@ -307,15 +412,17 @@ export class UnlockCelebrationComponent {
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
       return;
     }
-    const canvas = this.canvasRef.nativeElement;
-    const ctx = canvas.getContext('2d')!;
+    const canvas = this.canvasRef?.nativeElement;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
     this.particles = [];
-    const colors = ['#10b981', '#3b82f6', '#8b5cf6', '#fbbf24', 'var(--danger)'];
+    const colors = ['#10b981', '#0284c7', '#d97706', '#059669'];
 
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < 80; i++) {
       this.particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height - canvas.height,
@@ -329,7 +436,7 @@ export class UnlockCelebrationComponent {
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       this.particles.forEach(p => {
         p.y += p.speed;
         p.x += Math.sin(p.angle) * 2;
@@ -341,7 +448,7 @@ export class UnlockCelebrationComponent {
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
-        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
         ctx.restore();
       });
 
@@ -352,6 +459,9 @@ export class UnlockCelebrationComponent {
   }
 
   private stopConfetti() {
-    if (this.animationId) cancelAnimationFrame(this.animationId);
+    if (this.animationId) {
+      cancelAnimationFrame(this.animationId);
+      this.animationId = null;
+    }
   }
 }

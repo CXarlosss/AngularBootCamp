@@ -21,7 +21,7 @@ import { SyncQueueService } from '../../../core/services/sync-queue.service';
     .offline-banner, .syncing-banner {
       position: fixed;
       top: 0; left: 0; right: 0;
-      padding: 12px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px;
       text-align: center;
       font-size: 14px;
       font-weight: 500;
@@ -32,15 +32,15 @@ import { SyncQueueService } from '../../../core/services/sync-queue.service';
       align-items: center;
       gap: 8px;
     }
-    .offline-banner { background: #ff9800; color: var(--text); }
-    .syncing-banner { background: #2196F3; color: var(--text); }
+    .offline-banner { background: var(--warning, #D97706); color: var(--warning-contrast, #ffffff); }
+    .syncing-banner { background: var(--info, #0284C7); color: var(--info-contrast, #ffffff); }
     
     .spinner {
       width: 16px;
       height: 16px;
       border: 2px solid rgba(255, 255, 255, 0.3);
       border-radius: 50%;
-      border-top-color: var(--text);
+      border-top-color: currentColor;
       animation: spin 1s linear infinite;
     }
 

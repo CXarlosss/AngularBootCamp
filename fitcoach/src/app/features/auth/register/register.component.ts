@@ -6,15 +6,17 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { InvitationService } from '../../invitations/invitation.service';
 import { SupabaseService } from '../../../core/supabase.service';
+import { FcButtonDirective } from '../../../shared/components/button/fc-button.directive';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 type Step = 'validating' | 'invalid' | 'form' | 'success';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, FcButtonDirective, FcIconComponent],
   template: `
-    <div class="register-screen">
+    <main class="register-screen">
       <div class="register-card">
 
         <!-- Logo -->
@@ -46,36 +48,73 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
             <p class="form-sub">Código de acceso: <strong>{{ code() }}</strong></p>
 
             <label class="field-label" for="reg-form-name">Nombre completo</label>
-            <input id="reg-form-name" class="field-input" type="text"
+            <input
+              id="reg-form-name"
+              class="field-input"
+              type="text"
+              inputmode="text"
               [(ngModel)]="name"
               placeholder="Tu nombre"
-              autocomplete="name" />
+              autocomplete="name"
+              autocapitalize="words"
+              [attr.aria-invalid]="!!error()"
+              [attr.aria-describedby]="error() ? 'register-error' : null"
+            />
 
             <label class="field-label" for="reg-form-email">Email</label>
-            <input id="reg-form-email" class="field-input" type="email"
+            <input
+              id="reg-form-email"
+              class="field-input"
+              type="email"
+              inputmode="email"
               [(ngModel)]="email"
               [readonly]="!!prefillEmail()"
               placeholder="tu@email.com"
-              autocomplete="email" />
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              [attr.aria-invalid]="!!error()"
+              [attr.aria-describedby]="error() ? 'register-error' : null"
+            />
 
             <label class="field-label" for="reg-form-pwd">Contraseña</label>
-            <input id="reg-form-pwd" class="field-input" type="password"
-              [(ngModel)]="password"
-              placeholder="Mínimo 8 caracteres"
-              autocomplete="new-password" />
+            <div class="password-input-wrap">
+              <input
+                id="reg-form-pwd"
+                class="field-input"
+                [type]="showPassword() ? 'text' : 'password'"
+                [(ngModel)]="password"
+                placeholder="Mínimo 8 caracteres"
+                autocomplete="new-password"
+                [attr.aria-invalid]="!!error()"
+                [attr.aria-describedby]="error() ? 'register-error' : null"
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                (click)="showPassword.set(!showPassword())"
+                [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                [attr.aria-pressed]="showPassword()"
+              >
+                <fc-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="20" aria-hidden="true"></fc-icon>
+              </button>
+            </div>
 
             @if (error()) {
-              <p class="error-msg">{{ error() }}</p>
+              <p id="register-error" class="error-msg" role="alert">{{ error() }}</p>
             }
 
-            <button class="btn-primary"
+            <button
+              type="button"
+              fcButton fullWidth
               [disabled]="loading() || !isValid()"
-              (click)="register()">
+              (click)="register()"
+            >
               {{ loading() ? 'Creando cuenta...' : 'Empezar a entrenar' }}
             </button>
 
             <p class="login-link">
-              ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+              ¿Ya tienes cuenta? <a routerLink="/auth/login">Inicia sesión</a>
             </p>
           }
 
@@ -89,7 +128,7 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
 
         }
       </div>
-    </div>
+    </main>
   `,
   styleUrl: './register.component.scss',
 })
@@ -104,6 +143,7 @@ export class RegisterComponent implements OnInit {
   prefillEmail = signal('');
   error        = signal('');
   loading      = signal(false);
+  showPassword = signal(false);
 
   name     = '';
   email    = '';

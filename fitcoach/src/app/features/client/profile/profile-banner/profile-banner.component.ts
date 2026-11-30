@@ -40,7 +40,7 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
             [class.frame-lg]="size() !== 'sm'"
           >
             @if (avatarUrl() && !imgError()) {
-              <img [src]="avatarUrl()" alt="Profile photo" (error)="imgError.set(true)" />
+              <img [src]="avatarUrl()" [attr.width]="avatarSize()" [attr.height]="avatarSize()" alt="Foto de perfil" (error)="imgError.set(true)" />
             } @else {
               <div class="avatar-placeholder" [style.font-size.px]="placeholderFontSize()">
                 {{ initials() }}
@@ -71,9 +71,9 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
 
         <!-- XP total solo en tamaño lg -->
         @if (size() === 'lg' && xp()) {
-          <div class="xp-badge" [style.border-color]="rankColor() + '30'">
+          <div class="xp-badge" [style.border-color]="rankColor() + '40'">
             <span class="xp-label">EXPERIENCIA</span>
-            <span class="xp-num" [style.color]="rankColor()">{{ xp() | number }} XP</span>
+            <span class="xp-num tabular-nums">{{ xp() | number }} XP</span>
           </div>
         }
       </div>
@@ -82,17 +82,18 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
   styles: [`
     .profile-banner {
       position: relative;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      color: var(--text);
+      color: var(--accent-contrast);
       display: flex;
       align-items: center;
-      padding: 16px 20px;
+      padding: var(--space-4) var(--space-5);
       min-height: 100px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px var(--banner-glow, transparent);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: var(--shadow-md), 0 0 20px var(--banner-glow, transparent);
       backdrop-filter: blur(10px);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-sizing: border-box;
+      width: 100%;
     }
 
     .profile-banner::after {
@@ -101,19 +102,23 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+      background: linear-gradient(to bottom, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
     }
 
-    .profile-banner.sm  { padding: 8px 12px; min-height: 60px; border-radius: 12px; }
-    .profile-banner.md  { padding: 14px 18px; min-height: 95px; border-radius: 16px; }
+    .profile-banner.sm  { padding: var(--space-2) var(--space-3); min-height: 60px; border-radius: var(--radius-md); }
+    .profile-banner.md  { padding: var(--space-3) var(--space-4); min-height: 106px; border-radius: var(--radius-lg); }
     .profile-banner.lg  {
-      padding: 24px; min-height: 145px;
-      flex-direction: column; align-items: flex-start; justify-content: flex-end;
-      gap: 12px; border-radius: 24px;
+      padding: calc(var(--touch-target-min, 44px) + var(--space-5)) var(--space-5) var(--space-5);
+      min-height: 156px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: var(--space-3);
+      border-radius: var(--radius-lg);
     }
 
     @keyframes shine {
@@ -141,14 +146,15 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
 
     .banner-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,.2) 65%, transparent 100%);
+      background: linear-gradient(to top, rgba(8, 10, 15, 0.82) 0%, rgba(8, 10, 15, 0.35) 65%, rgba(8, 10, 15, 0.15) 100%);
       z-index: 2;
       pointer-events: none;
     }
 
     .banner-content {
       position: relative; z-index: 3;
-      display: flex; align-items: center; gap: 18px; width: 100%;
+      display: flex; align-items: center; gap: var(--space-4); width: 100%;
+      flex-wrap: wrap;
     }
 
     .profile-banner.lg .banner-content {
@@ -158,72 +164,83 @@ import { BANNER_COLORS, BANNER_PATTERNS } from './banner.types';
     .avatar-container {
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0; position: relative; z-index: 4;
+      aspect-ratio: 1 / 1;
     }
 
-    .avatar-frame-wrapper { width: 100%; height: 100%; position: relative; }
-    .avatar-frame-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .avatar-frame-wrapper { width: 100%; height: 100%; position: relative; aspect-ratio: 1 / 1; }
+    .avatar-frame-wrapper img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; }
 
     .avatar-placeholder {
       width: 100%; height: 100%;
-      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
-      color: var(--text); display: flex; align-items: center; justify-content: center;
-      font-weight: 700; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.15);
-      box-shadow: inset 0 2px 4px rgba(0,0,0,.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--accent-contrast); display: flex; align-items: center; justify-content: center;
+      font-weight: var(--font-weight-bold); border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
     }
 
-    .athlete-info { flex: 1; min-width: 0; }
+    .athlete-info { flex: 1; min-width: 140px; }
 
     .display-name {
-      font-size: 20px; font-weight: 800; margin: 0;
-      text-shadow: 0 2px 8px rgba(0,0,0,.6);
+      font-size: var(--font-size-fluid-xl); font-weight: var(--font-weight-extrabold); margin: 0;
+      color: var(--accent-contrast);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
       letter-spacing: -0.02em;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      line-height: var(--line-height-tight);
+      overflow-wrap: anywhere;
     }
-    .profile-banner.sm .display-name { font-size: 14px; }
+    .profile-banner.sm .display-name { font-size: var(--font-size-base); }
 
     .rank-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin: 6px 0 0; font-size: var(--font-size-xs, 0.75rem); font-weight: 700;
-      color: rgba(255,255,255,.9);
-      border: 1px solid rgba(255,255,255,.08);
-      padding: 3px 10px; border-radius: 12px; backdrop-filter: blur(8px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      display: inline-flex; align-items: center; gap: var(--space-1-5);
+      flex-wrap: wrap;
+      margin: var(--space-1-5) 0 0; font-size: var(--font-size-xs); font-weight: var(--font-weight-bold);
+      color: var(--accent-contrast);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: var(--space-1) var(--space-2-5); border-radius: var(--radius-full);
+      backdrop-filter: blur(8px);
+      background: rgba(8, 10, 15, 0.55);
+      box-shadow: var(--shadow-sm);
     }
 
     .rank-emoji {
-      font-size: 12px;
+      font-size: var(--font-size-xs);
     }
 
     .rank-level {
-      opacity: .8; border-left: 1px solid rgba(255,255,255,.2); padding-left: 6px;
+      border-left: 1px solid rgba(255, 255, 255, 0.25); padding-left: var(--space-1-5);
     }
 
     .bio {
-      margin: 8px 0 0; font-size: var(--font-size-xs, 0.75rem); color: rgba(255,255,255,.75);
+      margin: var(--space-2) 0 0; font-size: var(--font-size-xs); color: rgba(255, 255, 255, 0.88);
       line-height: 1.4; max-width: 340px;
       display: -webkit-box; -webkit-line-clamp: 2;
       -webkit-box-orient: vertical; overflow: hidden;
-      text-shadow: 0 1px 3px rgba(0,0,0,.5);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     }
 
     .banner-goal {
-      font-size: var(--font-size-xs, 0.75rem); color: rgba(255,255,255,.8); margin: 6px 0 0;
-      display: flex; align-items: center; gap: 4px;
-      text-shadow: 0 1px 3px rgba(0,0,0,.5);
+      font-size: var(--font-size-xs); color: rgba(255, 255, 255, 0.9); margin: var(--space-1-5) 0 0;
+      display: flex; align-items: center; gap: var(--space-1);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     }
 
     .xp-badge {
       display: flex; flex-direction: column; align-items: flex-end;
-      background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255,255,255,.08);
-      padding: 6px 12px; border-radius: 14px; backdrop-filter: blur(8px);
+      background: rgba(8, 10, 15, 0.68); border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: var(--space-1-5) var(--space-3); border-radius: var(--radius-md); backdrop-filter: blur(8px);
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      box-shadow: var(--shadow-sm);
     }
 
-    .xp-label { font-size: var(--font-size-xs, 0.75rem); font-weight: 700; color: rgba(255,255,255,.7); letter-spacing: 0.05em; }
-    .xp-num   { font-size: 13px; font-weight: 800; }
+    .xp-label { font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); color: rgba(255, 255, 255, 0.82); letter-spacing: 0.05em; }
+    .xp-num   { font-size: var(--font-size-sm); font-weight: var(--font-weight-extrabold); color: var(--accent-contrast); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .banner-shine {
+        animation: none !important;
+      }
+    }
 
     /* ── Patrones ─────────────────────────────────────────────────────────── */
 

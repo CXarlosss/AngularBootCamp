@@ -60,9 +60,11 @@ interface ExerciseState {
           <fc-icon name="arrow-left" [size]="20" aria-hidden="true"></fc-icon>
         </button>
         <div class="workout-meta">
+          <h1 class="workout-title" [attr.title]="todayDay()?.label ?? 'Entrenamiento'">{{ todayDay()?.label ?? 'Entrenamiento' }}</h1>
           <div class="title-row">
-            <h1 class="workout-title">{{ todayDay()?.label ?? 'Entrenamiento' }}</h1>
-            
+            <p class="workout-progress tabular-nums">
+              {{ completedExercises() }} / {{ exerciseStates().length }} ejercicios
+            </p>
             <div class="sync-status-indicator">
               @if (realtimeStatus() === 'RECONNECTING') {
                 <div class="status-badge pending" title="Reconectando tiempo real...">
@@ -100,27 +102,24 @@ interface ExerciseState {
               }
             </div>
           </div>
-          <p class="workout-progress">
-            {{ completedExercises() }} / {{ exerciseStates().length }} ejercicios
-          </p>
         </div>
 
         <!-- Anillo de progreso reactivo (Circunferencia: 2 * PI * 18 = 113.1) -->
-        <div class="ring-wrapper overall-ring">
-          <svg viewBox="0 0 44 44" width="48" height="48">
+        <div class="ring-wrapper overall-ring" [attr.aria-label]="'Progreso del entrenamiento: ' + overallProgress() + '%'">
+          <svg viewBox="0 0 44 44" width="48" height="48" aria-hidden="true">
             <circle cx="22" cy="22" r="19"
-              fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="2.5"/>
+              fill="none" stroke="var(--border)" stroke-width="2.5"/>
             <circle cx="22" cy="22" r="19"
               fill="none"
-              stroke="var(--accent)"
+              stroke="var(--accent-vibrant)"
               stroke-width="3"
               [attr.stroke-dasharray]="(overallProgress() / 100 * 119.38) + ' 119.38'"
               stroke-dashoffset="29.84"
               stroke-linecap="round"
               transform="rotate(-90 22 22)"
-              style="transition: stroke-dasharray .6s cubic-bezier(0.16, 1, 0.3, 1)"/>
+              class="overall-ring-progress"/>
           </svg>
-          <div class="ring-text" [class.complete]="allDone()">
+          <div class="ring-text tabular-nums" [class.complete]="allDone()">
             @if (allDone()) { ✓ } @else { {{ overallProgress() }}% }
           </div>
         </div>
@@ -129,17 +128,22 @@ interface ExerciseState {
       <!-- ── Timer de descanso persistente modular ── -->
       <fc-workout-rest-timer />
 
-      <div class="exercises-list">
+      <div class="workout-content">
         @if (isLoading()) {
-          @for (i of [1,2,3,4]; track i) {
-            <fc-skeleton type="exercise-card" />
-          }
+          <div class="workout-layout" aria-busy="true" aria-label="Cargando entrenamiento">
+            <fc-skeleton type="rect" [height]="320" />
+            <div class="exercises-list">
+              @for (i of [1,2]; track i) {
+                <fc-skeleton type="exercise-card" />
+              }
+            </div>
+          </div>
         } @else if (isDayDone()) {
           <div class="empty-state">
-            <div class="empty-illustration">✅</div>
+            <div class="empty-illustration" aria-hidden="true">✅</div>
             <p>¡Entrenamiento completado!</p>
             <span class="empty-sub">Ya has dado el máximo por hoy. Descansa y vuelve mañana 💪</span>
-            <button class="btn-back-dash" (click)="router.navigate(['/client/dashboard'])">
+            <button type="button" class="btn-back-dash" (click)="router.navigate(['/client/dashboard'])">
               Volver al inicio
             </button>
           </div>
@@ -150,132 +154,300 @@ interface ExerciseState {
             <span class="empty-sub">Tu entrenador está preparando algo grande para ti</span>
           </div>
         } @else {
-          @for (state of exerciseStates(); track state.exercise.id; let i = $index) {
-            <div
-              class="exercise-card"
-              [class.active]="state.isActive && !state.isDone"
-              [class.done]="state.isDone"
-              [class.future]="!state.isActive && !state.isDone"
-            >
-              <button
-                type="button"
-                class="ex-card-header"
-                (click)="setActiveExercise(i)"
-                [attr.aria-expanded]="state.isActive && !state.isDone">
-                <div class="ex-done-indicator">
-                  @if (state.isDone) {
-                    <fc-icon name="check" [size]="14" class="check" aria-hidden="true"></fc-icon>
-                  } @else {
-                    <span class="ex-num">{{ i + 1 }}</span>
+          <div class="workout-layout">
+            <!-- ── Columna Principal / Workspace del Ejercicio Activo (primero en móvil, derecha en desktop) ── -->
+            @if (activeExerciseState(); as activeState) {
+              <section
+                class="exercise-workspace"
+                [class.is-done]="activeState.isDone"
+                aria-label="Ejercicio activo"
+              >
+                <!-- Header compacto del ejercicio activo -->
+                <div class="workspace-header">
+                  <div class="ex-done-indicator" [class.active-badge]="!activeState.isDone" [class.done-badge]="activeState.isDone">
+                    @if (activeState.isDone) {
+                      <fc-icon name="check" [size]="16" aria-hidden="true"></fc-icon>
+                    } @else {
+                      <span class="ex-num tabular-nums">{{ activeExerciseIndex() + 1 }}</span>
+                    }
+                  </div>
+
+                  <div class="workspace-meta">
+                    <h2 class="workspace-title">{{ activeState.exercise.name }}</h2>
+                    <p class="workspace-target tabular-nums">
+                      @if (activeState.exercise.targetWeight) {
+                        {{ activeState.exercise.targetWeight }}kg ·
+                      }
+                      {{ activeState.exercise.sets }} series ·
+                      {{ activeState.exercise.restSeconds }}s descanso
+                    </p>
+                  </div>
+
+                  <div class="ex-sets-summary tabular-nums">
+                    <span class="sets-done">{{ activeState.completedSets.length }}</span>
+                    <span class="sets-total">/{{ activeState.exercise.sets }}</span>
+                  </div>
+                </div>
+
+                <div class="workspace-body">
+                  <!-- Nota del entrenador arriba (colapsable si supera 2 líneas) -->
+                  @if (activeState.exercise.notes) {
+                    <div class="coach-note-callout">
+                      <div class="coach-note-head">
+                        <span class="coach-note-label">
+                          <fc-icon name="info" [size]="15" aria-hidden="true"></fc-icon>
+                          <span>Nota del entrenador</span>
+                        </span>
+                        @if (isLongCoachNote(activeState.exercise.notes)) {
+                          <button
+                            type="button"
+                            class="coach-note-toggle"
+                            (click)="coachNoteExpanded.set(!coachNoteExpanded())"
+                            [attr.aria-expanded]="coachNoteExpanded()"
+                          >
+                            <span>{{ coachNoteExpanded() ? 'Ver menos' : 'Ver más' }}</span>
+                            <fc-icon [name]="coachNoteExpanded() ? 'chevron-up' : 'chevron-down'" [size]="14" aria-hidden="true"></fc-icon>
+                          </button>
+                        }
+                      </div>
+                      <p
+                        class="coach-note-text"
+                        [class.clamped]="isLongCoachNote(activeState.exercise.notes) && !coachNoteExpanded()"
+                      >
+                        {{ activeState.exercise.notes }}
+                      </p>
+                    </div>
                   }
-                </div>
-                <div class="ex-card-meta">
-                  <h3 class="ex-card-name">{{ state.exercise.name }}</h3>
-                  <p class="ex-card-target">
-                    @if (state.exercise.targetWeight) {
-                      {{ state.exercise.targetWeight }}kg ·
-                    }
-                    {{ state.exercise.sets }} series ·
-                    {{ state.exercise.restSeconds }}s descanso
-                  </p>
-                </div>
-                <div class="ex-sets-summary">
-                  <span class="sets-done">{{ state.completedSets.length }}</span>
-                  <span class="sets-total">/{{ state.exercise.sets }}</span>
-                </div>
-              </button>
 
-              <!-- Series completadas colapsables -->
-              <fc-workout-completed-sets [sets]="state.completedSets" (editSet)="editSet($event)" />
+                  <!-- Series completadas colapsables -->
+                  <fc-workout-completed-sets
+                    [sets]="activeState.completedSets"
+                    (editSet)="editSet($event)"
+                  />
 
-              @if (state.isActive || exerciseNotes()[state.exercise.id] || state.completedSets.length > 0) {
-                <div class="exercise-note-container">
-                  <!-- Selector de sensaciones 👍/👎 -->
-                  <div class="feeling-selector">
-                    <button 
-                      type="button" 
-                      class="btn-feeling like" 
-                      [class.active]="exerciseNotes()[state.exercise.id]?.startsWith('👍')"
-                      (click)="toggleFeeling(state.exercise.id, 'like')"
-                      title="Me ha gustado"
-                    >
-                      <fc-icon name="thumbs-up" [size]="14" aria-hidden="true"></fc-icon>
-                      <span>Me ha gustado</span>
-                    </button>
-                    <button 
-                      type="button" 
-                      class="btn-feeling dislike" 
-                      [class.active]="exerciseNotes()[state.exercise.id]?.startsWith('👎')"
-                      (click)="toggleFeeling(state.exercise.id, 'dislike')"
-                      title="No me ha gustado"
-                    >
-                      <fc-icon name="thumbs-down" [size]="14" aria-hidden="true"></fc-icon>
-                      <span>No me ha gustado</span>
-                    </button>
-                  </div>
+                  <!-- Logger principal arriba del pliegue + píldora inline de sugerencia -->
+                  @if (!activeState.isDone && !workoutStore.activeLog()?.completed) {
+                    <div class="logger-focus-block">
+                      <fc-weight-suggestion
+                        [compact]="true"
+                        [suggestion]="activeSuggestion()"
+                        (useSuggestion)="applySuggestion($event)"
+                      />
 
-                  <div class="exercise-note" [class.has-note]="exerciseNotes()[state.exercise.id]">
-                    <textarea
-                      #noteArea
-                      [value]="exerciseNotes()[state.exercise.id] ?? ''"
-                      (input)="onNoteInput($event, state.exercise.id)"
-                      (blur)="onNoteBlur(state.exercise.id, $event)"
-                      (focus)="adjustTextareaHeight(noteArea)"
-                      placeholder="Sensaciones, notas de este ejercicio..."
-                      rows="1"
-                      class="note-textarea"
-                      [attr.aria-label]="'Nota del ejercicio ' + state.exercise.name"
-                    ></textarea>
-                    @if (exerciseNotes()[state.exercise.id]) {
-                      <button type="button" class="clear-note" (click)="clearNote(state.exercise.id)" aria-label="Borrar nota">
-                        <fc-icon name="x" [size]="14" aria-hidden="true"></fc-icon>
+                      <fc-workout-thumb-logger
+                        [setNumber]="activeState.completedSets.length + 1"
+                        [totalSets]="activeState.exercise.sets"
+                        [exerciseId]="activeState.exercise.id"
+                        [exerciseName]="activeState.exercise.name"
+                        [previousSet]="lastSet(activeState)"
+                        [targetWeight]="activeState.exercise.targetWeight ?? null"
+                        [targetReps]="activeState.exercise.reps"
+                        (setLogged)="onSetLogged($event, activeState.exercise)"
+                      />
+                    </div>
+                  } @else if (activeState.isDone) {
+                    <div class="exercise-done-banner">
+                      <fc-icon name="check-circle" [size]="20" aria-hidden="true"></fc-icon>
+                      <span>Ejercicio completado. Puedes editar cualquier serie tocando su ficha o dejar tus sensaciones abajo.</span>
+                    </div>
+                  }
+
+                  <!-- Pestañas accesibles de contexto secundario -->
+                  <div class="context-tabs-section">
+                    <div class="context-tabs-bar" role="tablist" aria-label="Información adicional del ejercicio">
+                      <button
+                        type="button"
+                        id="tab-history"
+                        role="tab"
+                        class="context-tab-btn"
+                        [class.active]="activeContextTab() === 'history'"
+                        [attr.aria-selected]="activeContextTab() === 'history' ? 'true' : 'false'"
+                        aria-controls="panel-history"
+                        [attr.tabindex]="activeContextTab() === 'history' ? 0 : -1"
+                        (click)="activeContextTab.set('history')"
+                        (keydown)="onContextTabKeydown($event)"
+                      >
+                        <fc-icon name="trending-up" [size]="16" aria-hidden="true"></fc-icon>
+                        <span>Historial y PR</span>
                       </button>
+
+                      <button
+                        type="button"
+                        id="tab-notes"
+                        role="tab"
+                        class="context-tab-btn"
+                        [class.active]="activeContextTab() === 'notes'"
+                        [attr.aria-selected]="activeContextTab() === 'notes' ? 'true' : 'false'"
+                        aria-controls="panel-notes"
+                        [attr.tabindex]="activeContextTab() === 'notes' ? 0 : -1"
+                        (click)="activeContextTab.set('notes')"
+                        (keydown)="onContextTabKeydown($event)"
+                      >
+                        <fc-icon name="message-square" [size]="16" aria-hidden="true"></fc-icon>
+                        <span>Sensaciones y nota</span>
+                        @if (exerciseNotes()[activeState.exercise.id]) {
+                          <span class="tab-has-data-dot" aria-hidden="true"></span>
+                          <span class="sr-only">con nota guardada</span>
+                        }
+                      </button>
+                    </div>
+
+                    @if (activeContextTab() === 'history') {
+                      <div
+                        id="panel-history"
+                        role="tabpanel"
+                        aria-labelledby="tab-history"
+                        class="context-tabpanel"
+                      >
+                        @if (activeExerciseHistory(); as hist) {
+                          @if (hist.thisWeek || hist.lastWeek) {
+                            <fc-weight-comparison [history]="hist" />
+                          }
+                        }
+                        <fc-pr-prediction [prediction]="activePrediction()" />
+                        @if (!activePrediction() && !(activeExerciseHistory()?.thisWeek || activeExerciseHistory()?.lastWeek)) {
+                          <p class="context-empty-hint">
+                            Registra series en este ejercicio para ver tu comparativa semanal y récord personal.
+                          </p>
+                        }
+                      </div>
+                    }
+
+                    @if (activeContextTab() === 'notes') {
+                      <div
+                        id="panel-notes"
+                        role="tabpanel"
+                        aria-labelledby="tab-notes"
+                        class="context-tabpanel"
+                      >
+                        <div class="exercise-note-container">
+                          <!-- Selector de sensaciones -->
+                          <div class="feeling-selector" role="group" [attr.aria-label]="'Sensación en ' + activeState.exercise.name">
+                            <button
+                              type="button"
+                              class="btn-feeling like"
+                              [class.active]="exerciseNotes()[activeState.exercise.id]?.startsWith('👍')"
+                              [attr.aria-pressed]="exerciseNotes()[activeState.exercise.id]?.startsWith('👍') ? 'true' : 'false'"
+                              (click)="toggleFeeling(activeState.exercise.id, 'like')"
+                            >
+                              <fc-icon name="thumbs-up" [size]="16" aria-hidden="true"></fc-icon>
+                              <span>Me ha gustado</span>
+                            </button>
+                            <button
+                              type="button"
+                              class="btn-feeling dislike"
+                              [class.active]="exerciseNotes()[activeState.exercise.id]?.startsWith('👎')"
+                              [attr.aria-pressed]="exerciseNotes()[activeState.exercise.id]?.startsWith('👎') ? 'true' : 'false'"
+                              (click)="toggleFeeling(activeState.exercise.id, 'dislike')"
+                            >
+                              <fc-icon name="thumbs-down" [size]="16" aria-hidden="true"></fc-icon>
+                              <span>No me ha gustado</span>
+                            </button>
+                          </div>
+
+                          <div class="exercise-note" [class.has-note]="exerciseNotes()[activeState.exercise.id]">
+                            <textarea
+                              #noteArea
+                              [value]="exerciseNotes()[activeState.exercise.id] ?? ''"
+                              (input)="onNoteInput($event, activeState.exercise.id)"
+                              (blur)="onNoteBlur(activeState.exercise.id, $event)"
+                              (focus)="adjustTextareaHeight(noteArea)"
+                              placeholder="Sensaciones, molestias o notas de este ejercicio..."
+                              rows="2"
+                              class="note-textarea"
+                              [attr.aria-label]="'Nota del ejercicio ' + activeState.exercise.name"
+                            ></textarea>
+                            @if (exerciseNotes()[activeState.exercise.id]) {
+                              <button
+                                type="button"
+                                class="clear-note"
+                                (click)="clearNote(activeState.exercise.id)"
+                                aria-label="Borrar nota"
+                              >
+                                <fc-icon name="x" [size]="16" aria-hidden="true"></fc-icon>
+                              </button>
+                            }
+                          </div>
+                        </div>
+                      </div>
                     }
                   </div>
                 </div>
-              }
+              </section>
+            }
 
-              @if (state.isActive && !state.isDone && !workoutStore.activeLog()?.completed) {
-                <div class="set-logger-wrap">
-                  <fc-weight-suggestion 
-                    [suggestion]="activeSuggestion()"
-                    (useSuggestion)="applySuggestion($event)"
-                  />
-                  <fc-pr-prediction [prediction]="activePrediction()" />
-                  <fc-workout-thumb-logger
-                    [setNumber]="state.completedSets.length + 1"
-                    [totalSets]="state.exercise.sets"
-                    [exerciseId]="state.exercise.id"
-                    [exerciseName]="state.exercise.name"
-                    [previousSet]="lastSet(state)"
-                    [targetWeight]="state.exercise.targetWeight ?? null"
-                    [targetReps]="state.exercise.reps"
-                    (setLogged)="onSetLogged($event, state.exercise)"
-                  />
-                </div>
+            <!-- ── Lista limpia de ejercicios del día (Rail sticky en desktop >= 1024px, debajo en móvil) ── -->
+            <aside class="exercises-rail" aria-label="Ejercicios de hoy">
+              <div class="rail-header">
+                <h2 class="rail-heading">Ejercicios del día</h2>
+                <span class="rail-counter tabular-nums">
+                  {{ completedExercises() }}/{{ exerciseStates().length }}
+                </span>
+              </div>
 
-                <fc-weight-comparison 
-                  [history]="exerciseHistorySvc.getExerciseHistory(state.exercise.id, state.exercise.name)" 
-                />
-              }
+              <div class="exercises-list">
+                @for (state of exerciseStates(); track state.exercise.id; let i = $index) {
+                  <div
+                    class="exercise-card"
+                    [class.active]="state.isActive && !state.isDone"
+                    [class.selected]="state.isActive"
+                    [class.done]="state.isDone"
+                    [class.future]="!state.isActive && !state.isDone"
+                  >
+                    <button
+                      type="button"
+                      class="ex-card-header"
+                      (click)="setActiveExercise(i)"
+                      [attr.aria-current]="state.isActive ? 'true' : null"
+                    >
+                      <div class="ex-done-indicator">
+                        @if (state.isDone) {
+                          <fc-icon name="check" [size]="14" class="check" aria-hidden="true"></fc-icon>
+                        } @else {
+                          <span class="ex-num tabular-nums">{{ i + 1 }}</span>
+                        }
+                      </div>
 
-              @if (state.exercise.notes) {
-                <p class="coach-note">{{ state.exercise.notes }}</p>
-              }
-            </div>
-          }
+                      <div class="ex-card-meta">
+                        <h3 class="ex-card-name">{{ state.exercise.name }}</h3>
+                        <p class="ex-card-target tabular-nums">
+                          @if (state.exercise.targetWeight) {
+                            {{ state.exercise.targetWeight }}kg ·
+                          }
+                          {{ state.exercise.sets }} series · {{ state.exercise.restSeconds }}s
+                        </p>
+                      </div>
+
+                      <div class="ex-card-trailing">
+                        @if (state.exercise.notes) {
+                          <span class="ex-note-indicator" title="Tiene nota del entrenador">
+                            <fc-icon name="info" [size]="14" ariaLabel="Tiene nota del entrenador"></fc-icon>
+                          </span>
+                        }
+                        <div class="ex-sets-summary tabular-nums">
+                          <span class="sets-done">{{ state.completedSets.length }}</span>
+                          <span class="sets-total">/{{ state.exercise.sets }}</span>
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                }
+              </div>
+            </aside>
+          </div>
         }
       </div>
 
       <!-- ── Banner completar ── -->
       @if ((allDone() || totalSets() > 0 || hasActiveNotes()) && !workoutStore.activeLog()?.completed) {
         <div class="complete-banner">
-          <div class="complete-stats">
+          <div class="complete-stats tabular-nums">
             <span><span class="cs-value">{{ totalSets() }}</span> series</span>
-            <span class="cs-sep">·</span>
+            <span class="cs-sep" aria-hidden="true">·</span>
             <span><span class="cs-value">{{ totalVolume() | number:'1.0-0' }}</span> kg vol.</span>
           </div>
           <button
+            type="button"
             class="btn-complete"
             [disabled]="workoutStore.loading()"
             (click)="completeWorkout()"
@@ -300,13 +472,13 @@ interface ExerciseState {
     @if (isDayBlockedRemotely()) {
       <div class="remote-block-overlay" role="dialog" aria-modal="true" aria-labelledby="remote-block-title">
         <div class="remote-block-modal">
-          <div class="modal-icon">
+          <div class="modal-icon" aria-hidden="true">
             <fc-icon name="lock" [size]="32" aria-hidden="true"></fc-icon>
           </div>
           <h2 id="remote-block-title">Entrenamiento Finalizado</h2>
           <p>Esta sesión ha sido marcada como completada desde otro dispositivo.</p>
           <div class="sets-summary">
-            <span class="count">{{ workoutStore.activeLog()?.sets?.length || 0 }}</span>
+            <span class="count tabular-nums">{{ workoutStore.activeLog()?.sets?.length || 0 }}</span>
             <span class="label">series registradas hoy</span>
           </div>
           <button type="button" class="btn-primary" (click)="router.navigate(['/client/progress'])">
@@ -347,22 +519,36 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   readonly realtimeStatus = signal<'CONNECTED' | 'RECONNECTING' | 'DISCONNECTED'>('CONNECTED');
   private completedDaysHandle?: ChannelHandle;
 
+  // Señales de presentación para el workspace activo (Opción A)
+  activeContextTab = signal<'history' | 'notes'>('history');
+  coachNoteExpanded = signal(false);
+
   // Señales auxiliares para el formulario de edición
   editWeight    = signal(0);
   editReps      = signal(10);
-  
+
+  activeExerciseState = computed((): ExerciseState | null => {
+    const states = this.exerciseStates();
+    if (!states.length) return null;
+    const i = this.activeExerciseIndex();
+    return states[i] ?? states[0];
+  });
+
+  activeExerciseHistory = computed(() => {
+    const state = this.activeExerciseState();
+    return state
+      ? this.exerciseHistorySvc.getExerciseHistory(state.exercise.id, state.exercise.name)
+      : null;
+  });
+
   // Computed para las sugerencias del ejercicio activo
   activeSuggestion = computed(() => {
-    const states = this.exerciseStates();
-    const i = this.activeExerciseIndex();
-    const ex = states[i]?.exercise;
+    const ex = this.activeExerciseState()?.exercise;
     return ex ? this.suggestionSvc.getSuggestion(ex.id, ex.reps, ex.name) : null;
   });
 
   activePrediction = computed(() => {
-    const states = this.exerciseStates();
-    const i = this.activeExerciseIndex();
-    const ex = states[i]?.exercise;
+    const ex = this.activeExerciseState()?.exercise;
     return ex ? this.suggestionSvc.predictPR(ex.id, ex.name) : null;
   });
 
@@ -379,14 +565,16 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   }
 
   constructor() {
-    // Efecto para auto-scrollear al ejercicio activo al cambiar de ejercicio
+    // Efecto para auto-scrollear al workspace activo en móvil al cambiar de ejercicio
     effect(() => {
       const index = this.activeExerciseIndex();
       if (index === 0) return; // En carga inicial no desplazar la pantalla
       setTimeout(() => {
-        const activeCard = document.querySelector('.exercise-card.active');
-        if (activeCard) {
-          activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+          const workspace = document.querySelector('.exercise-workspace');
+          if (workspace) {
+            workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
       }, 100);
     });
@@ -634,6 +822,34 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
 
   setActiveExercise(index: number): void {
     this.activeExerciseIndex.set(index);
+    this.coachNoteExpanded.set(false);
+  }
+
+  isLongCoachNote(notes: string | undefined): boolean {
+    if (!notes) return false;
+    return notes.length > 90 || notes.includes('\n');
+  }
+
+  onContextTabKeydown(event: KeyboardEvent): void {
+    if (
+      event.key === 'ArrowRight' ||
+      event.key === 'ArrowLeft' ||
+      event.key === 'Home' ||
+      event.key === 'End'
+    ) {
+      event.preventDefault();
+      let nextTab: 'history' | 'notes';
+      if (event.key === 'Home') {
+        nextTab = 'history';
+      } else if (event.key === 'End') {
+        nextTab = 'notes';
+      } else {
+        nextTab = this.activeContextTab() === 'history' ? 'notes' : 'history';
+      }
+      this.activeContextTab.set(nextTab);
+      const targetBtn = document.getElementById(nextTab === 'history' ? 'tab-history' : 'tab-notes');
+      targetBtn?.focus();
+    }
   }
 
   applySuggestion(suggestion: WeightSuggestion) {

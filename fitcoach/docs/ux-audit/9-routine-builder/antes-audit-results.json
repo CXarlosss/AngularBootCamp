@@ -1,0 +1,4281 @@
+[
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "320x568",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--320x568--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 292,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 292x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 292,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 292x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 292,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 292x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 143.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 143.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 142.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 142.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 0,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "320x568",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--320x568--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 292,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 292x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 292,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 292x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 292,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 292x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 143.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 143.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 142.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 142.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 2,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "360x640",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--360x640--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 332,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 332x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 332,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 332x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 332,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 332x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 163.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 163.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 162.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 162.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "360x640",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--360x640--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 332,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 332x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 332,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 332x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 332,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 332x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 163.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 163.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 162.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 162.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 2,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 2,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "390x844",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--390x844--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 178.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 178.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 177.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 177.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "390x844",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--390x844--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 178.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 178.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 177.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 177.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 2,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab",
+          ".btn-add"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "390x844-text-200",
+    "theme": "dark",
+    "scenario": "text-200",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--390x844--dark--text-200.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 155.4,
+        "height": 38,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 155.4x38px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 256.8,
+        "height": 38,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 256.8x38px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 310.2,
+        "height": 38,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 310.2x38px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 239.5,
+        "height": 38,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 239.5x38px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 127.4,
+        "height": 38,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 127.4x38px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 214.1,
+        "height": 38,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 214.1x38px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 216.8,
+        "height": 38,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 216.8x38px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 158.1,
+        "height": 38,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 158.1x38px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 178.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 178.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 177.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 177.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "390x844-reduced-motion",
+    "theme": "dark",
+    "scenario": "reduced-motion",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--390x844--dark--reduced-motion.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 362,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 362x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 178.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 178.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 177.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 177.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "430x932",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--430x932--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 402,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 402x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 402,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 402x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 402,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 402x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 198.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 198.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 197.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 197.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "430x932",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--430x932--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 402,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 402x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 402,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 402x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 402,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 402x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 198.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 198.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 197.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 197.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 2,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab",
+          ".btn-add"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "844x390",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--844x390--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 231,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 231,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 231,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 231,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 231,
+        "height": 35,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x35px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 2,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "844x390",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--844x390--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 231,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 231,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 231,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 231,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 231,
+        "height": 35,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 231x35px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 2,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 2,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 2,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "768x1024",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--768x1024--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 500,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 500x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 500,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 500x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 500,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 500x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 247.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 247.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 246.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 246.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "768x1024",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--768x1024--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "input#routine-name",
+        "tag": "input",
+        "text": "Hipertrofia Torso / Pierna 4 d",
+        "width": 500,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 500x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "select#routine-goal",
+        "tag": "select",
+        "text": "HipertrofiaFuerzaPérdida de pe",
+        "width": 500,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 500x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "input#routine-lib-search",
+        "tag": "input",
+        "text": "",
+        "width": 500,
+        "height": 36,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 500x36px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca",
+        "width": 88.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 88.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Press banca inclinado",
+        "width": 139.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 139.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Aperturas con mancuernas",
+        "width": 166.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 166.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Fondos en paralelas",
+        "width": 130.8,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 130.8x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla",
+        "width": 74.7,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 74.7x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Sentadilla búlgara",
+        "width": 118.1,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 118.1x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Prensa de piernas",
+        "width": 119.4,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 119.4x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.library-item",
+        "tag": "button",
+        "text": "Peso muerto",
+        "width": 90,
+        "height": 24,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 90x24px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-secondary",
+        "tag": "button",
+        "text": "Guardar template",
+        "width": 247.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 247.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.btn-primary",
+        "tag": "button",
+        "text": "Asignar a clientes",
+        "width": 246.5,
+        "height": 37,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 246.5x37px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Lunes",
+        "width": 57.6,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 57.6x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Martes",
+        "width": 65.1,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 65.1x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab-btn",
+        "tag": "button",
+        "text": "Miércoles",
+        "width": 79.2,
+        "height": 32,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 79.2x32px < 44x44px recomendado comercial"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.day-tab.add-day",
+        "tag": "button",
+        "text": "+ Añadir día",
+        "width": 94.4,
+        "height": 34,
+        "level": "WARNING_TOUCH",
+        "reason": "Advertencia táctil: Target size 94.4x34px < 44x44px recomendado comercial"
+      }
+    ],
+    "criticalTouchTargetsCount": 3,
+    "warningTouchTargetsCount": 17,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 2,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab",
+          ".btn-add"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "1024x768",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--1024x768--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 33.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 33.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 33.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 33.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 33.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 33.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 9,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "1024x768",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--1024x768--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 33.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 33.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 33.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 33.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 33.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 33.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 9,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 2,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab",
+          ".btn-add"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "1280x800",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--1280x800--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 161.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 161.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 161.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 161.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 161.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 161.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 9,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "1280x800",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--1280x800--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 161.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 161.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 161.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 161.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 161.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 161.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 9,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 2,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab",
+          ".btn-add"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "1440x900",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--1440x900--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 241.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 241.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 241.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 241.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 241.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 241.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 9,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "1440x900",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--1440x900--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 241.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 241.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 241.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 241.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 241.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 241.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 9,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 2,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab",
+          ".btn-add"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "1920x1080",
+    "theme": "dark",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--1920x1080--dark.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 481.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 481.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 481.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 481.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 481.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 481.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 9,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 1,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  },
+  {
+    "section": "9-routine-builder",
+    "route": "/coach/routine-builder",
+    "routeName": "routine-builder-editor",
+    "viewport": "1920x1080",
+    "theme": "light",
+    "scenario": "default",
+    "screenshotPath": "docs/ux-audit/9-routine-builder/antes/routine-builder-editor--1920x1080--light.png",
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "overflowIssues": [],
+    "touchTargetIssues": [
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Lunes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Martes",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.remove-day-btn",
+        "tag": "button",
+        "text": "Eliminar día Miércoles",
+        "width": 22,
+        "height": 30,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 22x30px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 481.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 481.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 481.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 481.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "input.ex-notes.ng-untouched",
+        "tag": "input",
+        "text": "",
+        "width": 481.9,
+        "height": 15,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 481.9x15px < 24x24px mínimo absoluto"
+      },
+      {
+        "selector": "button.ex-remove",
+        "tag": "button",
+        "text": "×",
+        "width": 26,
+        "height": 16,
+        "level": "FAIL_CRITICAL",
+        "reason": "Violación WCAG 2.2 AA (2.5.8): Target size 26x16px < 24x24px mínimo absoluto"
+      }
+    ],
+    "criticalTouchTargetsCount": 9,
+    "warningTouchTargetsCount": 0,
+    "axeCriticalCount": 1,
+    "axeSeriousCount": 2,
+    "axeIssues": [
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodesCount": 1,
+        "targetElements": [
+          ".days-tabs"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          ".day-tab-wrap.active.ng-star-inserted > .day-tab-btn[role=\"tab\"][type=\"button\"]",
+          ".day-tab",
+          ".btn-add"
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "help": "All touch targets must be 24px large, or leave sufficient space",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+        "nodesCount": 3,
+        "targetElements": [
+          "button[aria-label=\"Eliminar día Lunes\"]",
+          "button[aria-label=\"Eliminar día Martes\"]",
+          "button[aria-label=\"Eliminar día Miércoles\"]"
+        ]
+      }
+    ],
+    "passedGate": false
+  }
+]

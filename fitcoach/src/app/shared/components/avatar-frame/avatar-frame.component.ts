@@ -26,7 +26,7 @@ import { FrameDef, FRAME_DEFS, FrameId } from './avatar-frame.types';
       <!-- Avatar -->
       <div class="avatar-inner" [style.font-size.px]="size * 0.35">
         @if (avatarUrl) {
-          <img [src]="avatarUrl" [alt]="initials" class="avatar-img" />
+          <img [src]="avatarUrl" [attr.width]="size" [attr.height]="size" [alt]="initials" class="avatar-img" style="aspect-ratio: 1 / 1;" />
         } @else {
           <span class="avatar-initials">{{ initials }}</span>
         }

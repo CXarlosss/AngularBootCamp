@@ -26,12 +26,12 @@ import { getFrameById } from '../../../../client/profile/frame-catalog';
           </div>
           
           <div class="civ-banner-info">
-            <h1 class="civ-name">{{ clientName }}</h1>
+            <h2 class="civ-name">{{ clientName }}</h2>
             <div class="civ-meta">
-              <span class="civ-rank-badge" [style.background]="rankBadgeBg()">
+              <span class="civ-rank-badge">
                 {{ fullRank()?.rank?.emoji }} {{ fullRank()?.rank?.name }} {{ fullRank()?.divLabel }}
               </span>
-              <span class="civ-xp">⭐ {{ athleteRank()?.xpTotal || 0 | number }} XP</span>
+              <span class="civ-xp tabular-nums">⭐ {{ athleteRank()?.xpTotal || 0 | number }} XP</span>
             </div>
           </div>
         </div>
@@ -64,7 +64,14 @@ import { getFrameById } from '../../../../client/profile/frame-catalog';
                 <p class="civ-next-rem">Faltan {{ xpToNextGoal() }} XP</p>
               </div>
             </div>
-            <div class="civ-progress-bar">
+            <div
+              class="civ-progress-bar"
+              role="progressbar"
+              [attr.aria-valuenow]="goalProgress()"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="Progreso hacia el próximo hito del cliente"
+            >
               <div class="civ-progress-fill" [style.width.%]="goalProgress()"></div>
             </div>
           </div>
@@ -209,43 +216,30 @@ import { getFrameById } from '../../../../client/profile/frame-catalog';
     .civ-sug-icon { font-size: 1.5rem; }
     .civ-sug-text p { margin: 0; font-size: 0.9rem; color: var(--c-text-2); line-height: 1.5; }
 
-    /* Actions */
-    .civ-actions { display: flex; flex-direction: column; gap: 12px; padding: 0 16px; }
+    .civ-actions { display: flex; flex-direction: column; gap: var(--space-3); padding: 0 var(--space-4); }
     .civ-btn-push {
-      padding: 16px; border-radius: 16px; border: none;
-      background: var(--c-green); color: white; font-size: 1rem; font-weight: 700;
-      cursor: pointer; transition: 0.2s;
+      min-height: var(--input-min-height, 48px);
+      padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); border: none;
+      background: var(--accent); color: var(--accent-contrast); font-family: inherit;
+      font-size: var(--font-size-md); font-weight: var(--font-weight-bold);
+      cursor: pointer;
     }
-    .civ-btn-push:hover { transform: scale(1.02); filter: brightness(1.1); }
     .civ-btn-outline {
-      padding: 12px; border-radius: 16px; border: 1px solid var(--c-border);
-      background: transparent; color: var(--c-text-3); font-size: 0.9rem; font-weight: 600;
+      min-height: var(--touch-target-min, 44px);
+      padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-family: inherit;
+      font-size: var(--font-size-base); font-weight: var(--font-weight-semibold);
       cursor: pointer; width: 100%;
     }
-
-    /* Gifting Styles */
-    .civ-gifting { margin: 24px 16px; border-color: rgba(251,191,36,0.3); }
-    .civ-gifting-desc { font-size: 0.85rem; color: var(--c-text-3); margin-bottom: 20px; line-height: 1.5; }
-    
-    .civ-gift-list { display: flex; flex-direction: column; gap: 12px; }
-    .civ-gift-item {
-      display: flex; align-items: center; gap: 12px; padding: 12px;
-      background: var(--c-bg); border-radius: 16px; border: 1px solid var(--c-border);
-    }
-    .civ-gift-item.already-has { opacity: 0.6; border-style: dashed; }
-    
-    .civ-gift-icon { font-size: 1.5rem; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--c-surface); border-radius: 10px; }
-    .civ-gift-info { flex: 1; }
-    .civ-gift-name { font-size: 0.9rem; font-weight: 700; color: var(--c-text-1); margin: 0; }
-    .civ-gift-req { font-size: 0.75rem; color: var(--c-text-4); margin: 0; }
-
     .civ-btn-gift {
-      padding: 8px 14px; border-radius: 10px; border: none;
-      background: var(--c-green); color: white; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; transition: 0.2s;
+      min-height: var(--touch-target-min, 44px);
+      padding: var(--space-2) var(--space-3-5, var(--space-3)); border-radius: var(--radius-sm); border: none;
+      background: var(--accent); color: var(--accent-contrast); font-family: inherit;
+      font-size: var(--font-size-xs); font-weight: var(--font-weight-bold);
+      cursor: pointer; white-space: nowrap;
     }
-    .civ-btn-gift:disabled { background: var(--c-border); color: var(--c-text-4); cursor: not-allowed; }
-    .civ-btn-gift:not(:disabled):hover { transform: scale(1.05); }
+    .civ-btn-gift:disabled { background: var(--surface-2); color: var(--text-subtle); border: 1px solid var(--border); cursor: not-allowed; }
+    .civ-btn-push:focus-visible, .civ-btn-outline:focus-visible, .civ-btn-gift:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
     .civ-history { padding: 0 16px 24px; }
   `]

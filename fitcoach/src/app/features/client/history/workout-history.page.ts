@@ -6,11 +6,12 @@ import { WorkoutDetailModalComponent } from './workout-detail-modal.component';
 import { WorkoutLog } from '../../../core/models/workout-log.model';
 import { HistoryEmptyStateComponent } from './history-empty-state.component';
 import { Router } from '@angular/router';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 
 @Component({
   selector: 'app-workout-history-page',
   standalone: true,
-  imports: [CommonModule, DatePipe, WorkoutDetailModalComponent, HistoryEmptyStateComponent],
+  imports: [CommonModule, DatePipe, WorkoutDetailModalComponent, HistoryEmptyStateComponent, FcIconComponent],
   template: `
     <div class="history-page ptr-container" 
          [class.pulling]="isPulling" 
@@ -19,38 +20,57 @@ import { Router } from '@angular/router';
          (touchmove)="onTouchMove($event)"
          (touchend)="onTouchEnd()">
          
-      <div class="ptr-indicator">
+      <div class="ptr-indicator" aria-hidden="true">
         <div class="ptr-spinner"></div>
         <span class="ptr-text">Actualizando...</span>
       </div>
 
-      <div class="header">
-        <button class="back-btn" (click)="goBack()">←</button>
-        <h1>Historial de Entrenamientos</h1>
-      </div>
+      <header class="header">
+        <button type="button" class="back-btn" (click)="goBack()" aria-label="Volver">
+          <fc-icon name="arrow-left" [size]="20" aria-hidden="true"></fc-icon>
+        </button>
+        <div class="header-meta">
+          <h1>Historial de Entrenamientos</h1>
+          @if (store.history().length > 0) {
+            <p class="header-sub tabular-nums">{{ store.history().length }} sesiones registradas</p>
+          }
+        </div>
+      </header>
 
       @if (store.loading() && store.history().length === 0) {
-        <div class="loading">Cargando historial...</div>
+        <div class="history-skeletons" aria-busy="true" aria-label="Cargando historial">
+          @for (i of [1,2,3]; track i) {
+            <div class="history-skeleton-card"></div>
+          }
+        </div>
       } @else if (store.history().length === 0) {
         <fc-history-empty-state (startWorkout)="goStartWorkout()" />
       } @else {
-        <div class="history-list">
+        <div class="history-list" role="list" aria-label="Lista de entrenamientos completados">
           @for (log of store.history(); track log.id) {
-            <button class="hc-card" (click)="openDetail(log)">
+            <button type="button" role="listitem" class="hc-card" (click)="openDetail(log)">
               <div class="hc-header">
-                <div class="hc-icon-wrap">
-                  <span class="hc-icon">🏋️</span>
+                <div class="hc-icon-wrap" aria-hidden="true">
+                  <fc-icon name="dumbbell" [size]="20" aria-hidden="true"></fc-icon>
                 </div>
                 <div class="hc-title-group">
-                  <h3 class="hc-title">{{ log.loggedDate | date:'fullDate' }}</h3>
+                  <h2 class="hc-title">{{ log.loggedDate | date:'fullDate' }}</h2>
                   <span class="hc-subtitle">Completado ✓</span>
                 </div>
-                <span class="hc-arrow">→</span>
+                <fc-icon name="arrow-right" [size]="18" class="hc-arrow" aria-hidden="true"></fc-icon>
               </div>
-              <div class="hc-last-stats">
-                <div class="hc-stat highlight">
+              <div class="hc-last-stats tabular-nums">
+                <div class="hc-stat">
                   <span class="hc-stat-value">{{ log.sets.length }}</span>
                   <span class="hc-stat-label">Series</span>
+                </div>
+                <div class="hc-stat">
+                  <span class="hc-stat-value">{{ getExerciseCount(log) }}</span>
+                  <span class="hc-stat-label">Ejercicios</span>
+                </div>
+                <div class="hc-stat">
+                  <span class="hc-stat-value">{{ getSessionVolume(log) | number:'1.0-0' }} kg</span>
+                  <span class="hc-stat-label">Volumen</span>
                 </div>
               </div>
             </button>
@@ -85,6 +105,14 @@ export class WorkoutHistoryPageComponent implements OnInit {
     if (userId) {
       await this.store.loadHistory(userId);
     }
+  }
+
+  getExerciseCount(log: WorkoutLog): number {
+    return new Set(log.sets.map(s => s.exerciseId || s.exerciseName)).size;
+  }
+
+  getSessionVolume(log: WorkoutLog): number {
+    return log.sets.reduce((sum, s) => sum + (s.weightKg * s.repsDone), 0);
   }
 
   goBack() {

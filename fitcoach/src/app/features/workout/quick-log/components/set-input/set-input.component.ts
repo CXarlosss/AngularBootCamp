@@ -54,9 +54,11 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
           <input 
             [id]="'weight-input-' + config().setIndex"
             type="number" 
+            inputmode="decimal"
+            autocomplete="off"
             [ngModel]="weight()" 
             (ngModelChange)="onWeightInput($event)"
-            class="main-input"
+            class="main-input tabular-nums"
             step="0.5"
             min="0"
             [disabled]="isSaved()"
@@ -72,7 +74,7 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
           @for (inc of quickLog.repIncrements; track inc) {
             <button 
               type="button"
-              class="quick-btn small"
+              class="quick-btn small tabular-nums"
               [class.negative]="inc < 0"
               (click)="adjustReps(inc)"
               [disabled]="(reps() + inc) < 0 || isSaved()">
@@ -84,9 +86,11 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
           <input 
             [id]="'reps-input-' + config().setIndex"
             type="number" 
+            inputmode="numeric"
+            autocomplete="off"
             [ngModel]="reps()" 
             (ngModelChange)="onRepsInput($event)"
-            class="main-input"
+            class="main-input tabular-nums"
             min="0"
             [disabled]="isSaved()"
             placeholder="0" />
@@ -196,122 +200,156 @@ import { FcIconComponent } from '../../../../../shared/components/icon/fc-icon.c
     
     .quick-buttons {
       display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: var(--touch-target-gap, 8px);
+      margin-bottom: var(--space-2);
     }
     .quick-btn {
-      flex: 1;
-      padding: 10px 4px;
-      border: none;
-      border-radius: var(--radius-sm, 10px);
+      flex: 1 1 var(--touch-target-min, 44px);
+      min-width: var(--touch-target-min, 44px);
+      min-height: var(--touch-target-min, 44px);
+      padding: var(--space-2) var(--space-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       background: var(--surface-2);
       color: var(--text);
-      font-weight: 600;
-      font-size: 13px;
+      font-family: inherit;
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-sm);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
       user-select: none;
+      box-sizing: border-box;
     }
-    .quick-btn:active:not(:disabled) { transform: scale(0.92); }
-    .quick-btn.negative { background: rgba(185, 28, 28, 0.12); color: var(--danger, #dc2626); }
-    .quick-btn.primary { background: var(--accent, #0F6E56); color: var(--accent-contrast, #ffffff); }
-    .quick-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-    .quick-btn.small { padding: 8px 4px; font-size: 12px; }
+    .quick-btn:active:not(:disabled) { transform: scale(0.94); }
+    .quick-btn:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+    .quick-btn.negative { background: var(--badge-danger-bg); color: var(--badge-danger-text); border-color: transparent; }
+    .quick-btn.primary { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+    .quick-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .quick-btn.small { font-size: var(--font-size-xs); }
     
     .input-wrapper {
       display: flex;
       align-items: center;
       background: var(--surface-2);
-      border-radius: var(--radius-md, 12px);
-      padding: 0 14px;
-      border: 1px solid var(--border, transparent);
-      transition: border-color 0.2s;
+      border-radius: var(--radius-md);
+      padding: 0 var(--space-3);
+      border: 1px solid var(--border);
+      transition: border-color var(--duration-fast) var(--ease-standard);
     }
-    .input-wrapper.error { border-color: var(--danger, #dc2626); }
-    .input-wrapper:focus-within { border-color: var(--accent-text, #059669); }
+    .input-wrapper.error { border-color: var(--danger); }
+    .input-wrapper:focus-within { border-color: var(--border-focus); box-shadow: var(--focus-ring-shadow); }
     
     .main-input {
       flex: 1;
+      min-height: var(--input-min-height, 48px);
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 22px;
-      font-weight: 700;
-      padding: 12px 0;
+      font-family: inherit;
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      padding: var(--space-2-5) 0;
       width: 100%;
+      scroll-margin-block: var(--space-8);
     }
-    .main-input:focus-visible { outline: 2px solid var(--accent); }
-    .unit { color: var(--text-muted, #888); font-size: 14px; margin-left: 8px; }
+    .main-input:focus-visible { outline: none; }
+    .unit { color: var(--text-muted); font-size: var(--font-size-base); margin-left: var(--space-2); }
     
     .copy-hint {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2);
       width: 100%;
+      min-height: var(--touch-target-min, 44px);
       text-align: left;
       font-family: inherit;
       color: inherit;
-      background: var(--accent-subtle, rgba(16, 185, 129, 0.1));
-      border: 1px dashed var(--accent-text, #10B981);
-      border-radius: var(--radius-sm, 10px);
-      padding: 10px 14px;
-      margin: 10px 0;
+      background: var(--badge-accent-bg);
+      border: 1px dashed var(--accent-text);
+      border-radius: var(--radius-sm);
+      padding: var(--space-2-5) var(--space-3);
+      margin: var(--space-2-5) 0;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background var(--duration-fast) var(--ease-standard);
+      box-sizing: border-box;
     }
-    .copy-hint:hover { background: rgba(16, 185, 129, 0.18); }
-    .copy-hint:focus-visible { outline: 2px solid var(--accent); }
-    .hint-icon { font-size: 16px; }
-    .hint-text { color: var(--accent-text, #10B981); font-size: 13px; font-weight: 500; }
+    @media (hover: hover) {
+      .copy-hint:hover { filter: brightness(1.06); }
+    }
+    .copy-hint:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+    .hint-icon { font-size: var(--font-size-md); color: var(--badge-accent-text); }
+    .hint-text { color: var(--badge-accent-text); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
     
     .validation-toast {
-      padding: 10px 14px;
-      border-radius: var(--radius-sm, 8px);
-      font-size: 12px;
-      margin: 8px 0;
+      padding: var(--space-2-5) var(--space-3);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-xs);
+      margin: var(--space-2) 0;
     }
-    .validation-toast.error { background: rgba(185, 28, 28, 0.15); color: var(--danger, #dc2626); }
-    .validation-toast.warning { background: rgba(217, 119, 6, 0.15); color: var(--warning, #d97706); }
-    .validation-toast.info { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+    .validation-toast.error { background: var(--badge-danger-bg); color: var(--badge-danger-text); }
+    .validation-toast.warning { background: var(--badge-warning-bg); color: var(--badge-warning-text); }
+    .validation-toast.info { background: var(--badge-info-bg); color: var(--badge-info-text); }
     
     .xp-preview {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(251, 191, 36, 0.12);
-      border-radius: var(--radius-sm, 10px);
-      padding: 10px 14px;
-      margin: 10px 0;
+      gap: var(--space-2);
+      background: var(--badge-warning-bg);
+      border-radius: var(--radius-sm);
+      padding: var(--space-2-5) var(--space-3);
+      margin: var(--space-2-5) 0;
     }
-    .xp-icon { font-size: 16px; }
-    .xp-text { color: #d97706; font-size: 13px; font-weight: 600; }
-    .xp-total { color: var(--text-muted, #888); font-size: 12px; margin-left: auto; }
+    .xp-icon { font-size: var(--font-size-md); color: var(--badge-warning-text); }
+    .xp-text { color: var(--badge-warning-text); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+    .xp-total { color: var(--text-muted); font-size: var(--font-size-xs); margin-left: auto; }
     
-    .action-row { margin-top: 12px; }
+    .action-row { margin-top: var(--space-3); }
     .save-btn, .undo-btn {
       width: 100%;
-      padding: 14px;
+      min-height: var(--input-min-height, 48px);
+      padding: var(--space-3);
       border: none;
-      border-radius: var(--radius-md, 12px);
-      font-weight: 700;
-      font-size: 15px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-md);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+    }
+    .save-btn:focus-visible,
+    .undo-btn:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
     .save-btn {
-      background: var(--accent, #0F6E56);
-      color: var(--accent-contrast, #ffffff);
+      background: var(--accent);
+      color: var(--accent-contrast);
     }
-    .save-btn:hover:not(:disabled) { background: var(--accent-hover, #0b5643); }
+    @media (hover: hover) {
+      .save-btn:hover:not(:disabled) { background: var(--accent-hover); }
+      .undo-btn:hover:not(:disabled) { background: var(--badge-warning-bg); }
+    }
     .save-btn:disabled { background: var(--surface-2); color: var(--text-disabled); cursor: not-allowed; }
     
     .undo-btn {
       background: var(--surface-2);
-      color: #d97706;
-      border: 2px solid #d97706;
+      color: var(--badge-warning-text);
+      border: 2px solid var(--badge-warning-text);
     }
-    .undo-btn:hover:not(:disabled) { background: rgba(217, 119, 6, 0.1); }
     .undo-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .set-card, .quick-btn, .copy-hint, .save-btn, .undo-btn {
+        transition: none !important;
+      }
+    }
   `]
 })
 export class SetInputComponent implements OnDestroy {

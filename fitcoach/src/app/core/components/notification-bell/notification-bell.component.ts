@@ -76,12 +76,16 @@ import { FcIconComponent, FcIconName } from '../../../shared/components/icon/fc-
   styles: [`
     :host { position: relative; display: inline-block; }
     .bell-btn {
-      width: 40px; height: 40px; border-radius: 50%;
+      width: 44px; height: 44px;
+      min-width: var(--touch-target-min, 44px);
+      min-height: var(--touch-target-min, 44px);
+      border-radius: 50%;
       border: 1px solid var(--border, rgba(255,255,255,0.1));
       background: var(--surface);
       color: var(--text);
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; position: relative;
+      box-sizing: border-box;
       transition: background var(--duration-fast, 150ms) ease, border-color var(--duration-fast, 150ms) ease;
     }
     .bell-btn:hover {

@@ -57,7 +57,7 @@ import { PwaService } from '../../../core/services/pwa.service';
     /* ── Barra de actualización accesible ── */
     .pwa-update-bar {
       position: fixed;
-      bottom: 84px;
+      bottom: calc(var(--nav-height-mobile, 72px) + env(safe-area-inset-bottom, 0px) + 12px);
       left: 16px;
       right: 16px;
       max-width: 480px;
@@ -65,8 +65,8 @@ import { PwaService } from '../../../core/services/pwa.service';
       z-index: 9999;
       background: var(--surface-2, #181d27);
       border: 1px solid var(--accent, #10B981);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-      border-radius: 14px;
+      box-shadow: var(--shadow-lg, 0 10px 30px rgba(0, 0, 0, 0.4));
+      border-radius: var(--radius-md, 14px);
       padding: 12px 16px;
       display: flex;
       align-items: center;
@@ -74,6 +74,12 @@ import { PwaService } from '../../../core/services/pwa.service';
       gap: 12px;
       color: var(--text, #f8fafc);
       animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (min-width: 768px) {
+      .pwa-update-bar {
+        bottom: 24px;
+      }
     }
 
     @keyframes slideUp {
@@ -114,17 +120,26 @@ import { PwaService } from '../../../core/services/pwa.service';
     }
 
     .btn-reload {
-      background: var(--accent, #10B981);
+      background: var(--accent);
       color: var(--accent-contrast, #ffffff);
       border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 8px 16px;
+      min-height: var(--touch-target-min, 44px);
+      border-radius: var(--radius-sm, 8px);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
       transition: opacity 0.2s;
     }
     .btn-reload:hover { opacity: 0.9; }
+    .btn-reload:focus-visible {
+      outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent));
+      outline-offset: var(--focus-ring-offset, 2px);
+    }
 
     .btn-dismiss {
       background: transparent;
@@ -132,8 +147,18 @@ import { PwaService } from '../../../core/services/pwa.service';
       color: var(--text-muted, #94a3b8);
       font-size: 16px;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 8px 12px;
+      min-width: var(--touch-target-min, 44px);
+      min-height: var(--touch-target-min, 44px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .btn-dismiss:focus-visible {
+      outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent));
+      outline-offset: var(--focus-ring-offset, 2px);
     }
 
     /* ── Modal iOS ── */
@@ -176,8 +201,18 @@ import { PwaService } from '../../../core/services/pwa.service';
       color: var(--text-muted, #94a3b8);
       font-size: 18px;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 8px 12px;
+      min-width: var(--touch-target-min, 44px);
+      min-height: var(--touch-target-min, 44px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .btn-close-icon:focus-visible {
+      outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent));
+      outline-offset: var(--focus-ring-offset, 2px);
     }
 
     .ios-title {
@@ -202,14 +237,23 @@ import { PwaService } from '../../../core/services/pwa.service';
 
     .btn-ios-close {
       width: 100%;
-      background: var(--accent, #10B981);
+      background: var(--accent);
       color: var(--accent-contrast, #ffffff);
       border: none;
       padding: 12px;
-      border-radius: 12px;
+      min-height: var(--touch-target-min, 44px);
+      border-radius: var(--radius-md, 12px);
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    .btn-ios-close:focus-visible {
+      outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent));
+      outline-offset: var(--focus-ring-offset, 2px);
     }
   `]
 })

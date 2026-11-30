@@ -84,31 +84,40 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
   styles: [`
     .rest-timer-dock {
       position: fixed;
-      bottom: 24px;
-      left: 16px;
-      right: 16px;
+      bottom: calc(var(--nav-height-mobile, 72px) + env(safe-area-inset-bottom, 0px) + var(--space-3));
+      left: var(--space-3);
+      right: var(--space-3);
       max-width: 520px;
       margin: 0 auto;
-      z-index: 1000;
-      background: rgba(18, 22, 31, 0.96);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-lg, 16px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), var(--accent-glow);
-      padding: 14px 18px;
+      z-index: 60;
+      background: var(--glass-surface);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--accent-text);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg), var(--accent-glow);
+      padding: var(--space-3) var(--space-4);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: var(--space-3);
+      flex-wrap: wrap;
       box-sizing: border-box;
-      animation: timerSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: timerSlideUp var(--duration-slow) var(--ease-out);
+    }
+
+    @media (min-width: 768px) {
+      .rest-timer-dock {
+        bottom: var(--space-6);
+        left: calc(240px + var(--space-4));
+        right: var(--space-4);
+      }
     }
 
     @keyframes timerSlideUp {
       from {
         opacity: 0;
-        transform: translateY(24px) scale(0.96);
+        transform: translateY(20px) scale(0.97);
       }
       to {
         opacity: 1;
@@ -119,14 +128,14 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .timer-main {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--space-3);
       min-width: 0;
     }
 
     .ring-container {
       position: relative;
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -139,13 +148,13 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     }
 
     .timer-progress-circle {
-      transition: stroke-dashoffset 0.25s linear;
+      transition: stroke-dashoffset var(--duration-normal) linear;
     }
 
     .timer-countdown {
       position: absolute;
-      font-size: 14px;
-      font-weight: 800;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-extrabold);
       color: var(--text);
       letter-spacing: -0.02em;
     }
@@ -153,19 +162,19 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .timer-info {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--space-0-5);
       min-width: 0;
     }
 
     .timer-label {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
       color: var(--text);
       white-space: nowrap;
     }
 
     .timer-sub {
-      font-size: var(--font-size-xs, 0.75rem);
+      font-size: var(--font-size-xs);
       color: var(--text-subtle);
       white-space: nowrap;
       overflow: hidden;
@@ -175,7 +184,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
     .timer-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--touch-target-gap, 8px);
       flex-shrink: 0;
     }
 
@@ -183,40 +192,46 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      height: 38px;
-      min-width: 38px;
-      padding: 0 10px;
-      border-radius: var(--radius-md, 12px);
+      gap: var(--space-1);
+      min-height: var(--touch-target-min, 44px);
+      min-width: var(--touch-target-min, 44px);
+      padding: 0 var(--space-2-5);
+      border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: var(--font-size-xs, 0.75rem);
-      font-weight: 700;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
       cursor: pointer;
-      transition: background 0.15s, transform 0.15s;
+      box-sizing: border-box;
+      transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
     }
 
-    .timer-btn:active {
+    .timer-btn:active:not(:disabled) {
       transform: scale(0.95);
     }
 
     .timer-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
     }
 
     .timer-btn.adjust {
-      background: var(--surface-2, rgba(255, 255, 255, 0.08));
+      background: var(--surface-2);
       color: var(--text-muted);
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+      border: 1px solid var(--border);
     }
 
-    .timer-btn.adjust:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--text);
+    @media (hover: hover) {
+      .timer-btn.adjust:hover:not(:disabled) {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+      .timer-btn.skip:hover {
+        background: var(--accent-hover);
+      }
     }
 
     .timer-btn.adjust:disabled {
-      opacity: 0.35;
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
@@ -224,12 +239,8 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       background: var(--accent);
       color: var(--accent-contrast);
       border: none;
-      box-shadow: 0 4px 12px rgba(15, 110, 86, 0.3);
-      padding: 0 12px;
-    }
-
-    .timer-btn.skip:hover {
-      background: var(--accent-hover);
+      box-shadow: var(--shadow-sm);
+      padding: 0 var(--space-3);
     }
 
     @media (max-width: 480px) {
@@ -237,20 +248,25 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
         display: none;
       }
       .rest-timer-dock {
-        padding: 10px 14px;
+        padding: var(--space-2-5) var(--space-3);
       }
     }
 
     @media (max-width: 360px) {
       .rest-timer-dock {
-        left: 8px;
-        right: 8px;
-        padding: 8px 10px;
-        gap: 8px;
+        left: var(--space-2);
+        right: var(--space-2);
+        padding: var(--space-2);
+        gap: var(--space-2);
       }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rest-timer-dock,
+      .timer-progress-circle,
       .timer-btn {
-        padding: 0 6px;
-        min-width: 32px;
+        animation: none !important;
+        transition: none !important;
       }
     }
   `]

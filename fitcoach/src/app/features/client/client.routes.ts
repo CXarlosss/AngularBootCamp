@@ -2,6 +2,20 @@ import { Routes } from '@angular/router';
 import { ClientLayoutComponent } from './client-layout.component';
 import { workoutDayGuard } from '../../core/guards/workout-day.guard';
 
+declare const ngDevMode: boolean | undefined;
+
+const DEV_ONLY_ROUTES: Routes =
+  typeof ngDevMode === 'undefined' || ngDevMode
+    ? [
+        {
+          path: 'dev/streak',
+          loadComponent: () =>
+            import('../dev/streak-demo/streak-widget-demo.component')
+              .then(m => m.StreakWidgetDemoComponent),
+        },
+      ]
+    : [];
+
 export const CLIENT_ROUTES: Routes = [
   {
     path: '',
@@ -13,12 +27,7 @@ export const CLIENT_ROUTES: Routes = [
           import('./dashboard/client-dashboard.component')
             .then(m => m.ClientDashboardComponent),
       },
-      {
-        path: 'dev/streak',
-        loadComponent: () =>
-          import('../dev/streak-demo/streak-widget-demo.component')
-            .then(m => m.StreakWidgetDemoComponent),
-      },
+      ...DEV_ONLY_ROUTES,
       {
         path: 'workout',
         canActivate: [workoutDayGuard],

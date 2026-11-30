@@ -5,7 +5,8 @@
   "scripts": {
     "start": "nx serve",
     "build": "node set-env.js && npx nx build",
-    "test": "nx test"
+    "test": "nx test",
+    "ux:audit": "node e2e/ux-audit/runner.js"
   },
   "private": true,
   "dependencies": {

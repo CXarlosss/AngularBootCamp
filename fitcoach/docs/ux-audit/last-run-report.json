@@ -1,0 +1,901 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\e2e\\ux-audit\\playwright.config.ts"
+    ],
+    "configFile": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\e2e\\ux-audit\\playwright.config.ts",
+    "rootDir": "E:/Programacion/AngularBootCamp/AngularBootCamp/fitcoach/e2e/ux-audit",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/Programacion/AngularBootCamp/AngularBootCamp/fitcoach/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "ux-chromium",
+        "name": "ux-chromium",
+        "testDir": "E:/Programacion/AngularBootCamp/AngularBootCamp/fitcoach/e2e/ux-audit",
+        "testIgnore": [],
+        "testMatch": [
+          "/audit\\.spec\\.ts/"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "ux-chromium",
+        "testDir": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\e2e\\ux-audit",
+        "snapshotDir": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\e2e\\ux-audit",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://localhost:4200",
+          "trace": "off",
+          "video": "off",
+          "screenshot": "off",
+          "ignoreHTTPSErrors": true,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "ux-chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach\\docs\\ux-audit\\last-run-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node set-env.js && npx nx serve fitcoach --port=4200",
+      "url": "http://localhost:4200",
+      "cwd": "E:\\Programacion\\AngularBootCamp\\AngularBootCamp\\fitcoach",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "audit.spec.ts",
+      "file": "audit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UX/UI Commercial Quality & Accessibility Audit",
+          "file": "audit.spec.ts",
+          "line": 25,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "4. Home/dashboard del cliente",
+              "file": "audit.spec.ts",
+              "line": 90,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "client-dashboard-screen @ 320x568 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1429,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:23.343Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-904cd61dc1199c9af73a",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 320x568 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1321,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:24.911Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-231a5f6460f11600c54b",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 360x640 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1513,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:26.244Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-535e74fbf559438abb43",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 360x640 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1474,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:27.768Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-396bbfa8e794b5146dba",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 390x844 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1382,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:29.255Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-a1314480099252ccfdb0",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 390x844 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1392,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:30.648Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-2b09f597b23e43fc5c38",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 390x844 [dark -- text-200]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1233,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:32.052Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-5502d43d8c22051b67f2",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "client-dashboard-screen @ 390x844 [dark -- reduced-motion]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1194,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:33.296Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-1cd9f8e92852a5926ddd",
+                  "file": "audit.spec.ts",
+                  "line": 178,
+                  "column": 15
+                },
+                {
+                  "title": "client-dashboard-screen @ 430x932 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1436,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:34.502Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-7d20331715831e9efc29",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 430x932 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1524,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:35.949Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-0504f9f81121cce4b072",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 844x390 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1441,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:37.486Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-c19120a53666bb487334",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 844x390 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1228,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:38.936Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-8488323666864cedc9af",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 768x1024 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1382,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:40.174Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-3ec087c7f1c04f8e3e73",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 768x1024 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1227,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:41.572Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-14f0287498881da06b38",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 1024x768 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1332,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:42.806Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-0d823bf1d8c0206fb90b",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 1024x768 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1194,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:44.148Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-25fde9916652fd99de22",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 1280x800 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1327,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:45.353Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-83ad771343424c6d87c0",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 1280x800 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1307,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:46.688Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-e09a24cf192842d9a435",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 1440x900 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1458,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:48.006Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-6ef28328de032d439735",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 1440x900 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1294,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:49.478Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-eb023003b79ca40d4aa6",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 1920x1080 [dark]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1407,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:50.794Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-fc9da5011a91896737a9",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                },
+                {
+                  "title": "client-dashboard-screen @ 1920x1080 [light]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 45000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "ux-chromium",
+                      "projectName": "ux-chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1379,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-11-24T09:00:52.212Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "45efdff6a4d2e1f7e786-a221a53f9264e35169cc",
+                  "file": "audit.spec.ts",
+                  "line": 100,
+                  "column": 13
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-24T09:00:05.447Z",
+    "duration": 48607.549,
+    "expected": 22,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

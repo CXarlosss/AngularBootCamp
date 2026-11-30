@@ -1,139 +1,221 @@
 // src/app/features/gamification/components/mission-card/mission-card.component.ts
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Mission } from '../../services/mission-engine.service';
 
 @Component({
   selector: 'app-mission-card',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   template: `
-    <div class="mission-card" [class.completed]="mission().isCompleted" [class.claimed]="mission().isClaimed">
+    <article
+      class="mission-card"
+      [class.completed]="mission().isCompleted"
+      [class.claimed]="mission().isClaimed"
+    >
       <div class="mission-header">
-        <span class="mission-icon">{{ mission().icon }}</span>
+        <span class="mission-icon" aria-hidden="true">{{ mission().icon }}</span>
         <div class="mission-info">
           <h4 class="mission-title">{{ mission().title }}</h4>
           <span class="mission-difficulty" [class]="'diff-' + mission().difficulty">
             {{ difficultyLabel() }}
           </span>
         </div>
-        <span class="xp-reward">+{{ mission().xpReward }} XP</span>
+        <span class="xp-reward tabular-nums">+{{ mission().xpReward }} XP</span>
       </div>
-      
+
       <p class="mission-desc">{{ mission().description }}</p>
-      
-      <!-- Progress bar -->
-      <div class="progress-container">
-        <div class="progress-bar" [style.width.%]="mission().progressPct"></div>
-        <span class="progress-text">
+
+      <!-- Barra de progreso accesible -->
+      <div class="progress-wrap">
+        <div
+          class="progress-container"
+          role="progressbar"
+          [attr.aria-valuenow]="mission().progressPct"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-label]="mission().title + ': ' + mission().currentValue + ' de ' + mission().targetValue"
+        >
+          <div class="progress-bar" [style.width.%]="mission().progressPct"></div>
+        </div>
+        <span class="progress-text tabular-nums">
           {{ mission().currentValue }} / {{ mission().targetValue }}
         </span>
       </div>
-      
-      <!-- Action -->
+
+      <!-- Acción -->
       @if (mission().isCompleted && !mission().isClaimed) {
-        <button class="claim-btn" (click)="onClaim.emit(mission().id)">
+        <button
+          type="button"
+          class="claim-btn"
+          (click)="onClaim.emit(mission().id)"
+        >
           Reclamar recompensa
         </button>
       } @else if (mission().isClaimed) {
         <span class="claimed-badge">✓ Reclamado</span>
       }
-    </div>
+    </article>
   `,
   styles: [`
     .mission-card {
-      background: var(--surface, #1e1e2e);
-      border-radius: var(--radius-lg, 16px);
-      padding: 16px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
       border: 1px solid var(--border);
-      transition: all 0.2s;
-      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-3);
     }
-    .mission-card.completed { border-color: var(--accent-text, #059669); }
-    .mission-card.claimed { opacity: 0.6; }
-    
+
+    .mission-card.completed {
+      border-color: var(--accent-text);
+    }
+
+    .mission-card.claimed {
+      background: var(--surface-2);
+    }
+
     .mission-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
+      gap: var(--space-3);
+      margin-bottom: var(--space-2-5);
     }
-    .mission-icon { font-size: 28px; }
-    .mission-info { flex: 1; }
-    .mission-title { margin: 0; font-size: 15px; color: var(--text); }
+
+    .mission-icon {
+      font-size: var(--font-size-2xl);
+      flex-shrink: 0;
+    }
+
+    .mission-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mission-title {
+      margin: 0 0 var(--space-1);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      color: var(--text);
+    }
+
     .mission-difficulty {
-      font-size: var(--font-size-xs, 0.75rem);
-      padding: 2px 8px;
-      border-radius: var(--radius-full, 9999px);
-      font-weight: 600;
+      display: inline-block;
+      font-size: var(--font-size-xs);
+      padding: var(--space-0-5) var(--space-2);
+      border-radius: var(--radius-full);
+      font-weight: var(--font-weight-bold);
     }
-    .diff-1 { background: var(--accent-subtle, rgba(16, 185, 129, 0.12)); color: var(--accent-text, #10B981); }
-    .diff-2 { background: rgba(217, 119, 6, 0.12); color: var(--warning, #d97706); }
-    .diff-3 { background: rgba(185, 28, 28, 0.12); color: var(--danger, #dc2626); }
-    
+
+    .diff-1 {
+      background: var(--badge-accent-bg);
+      color: var(--badge-accent-text);
+    }
+
+    .diff-2 {
+      background: var(--badge-warning-bg);
+      color: var(--badge-warning-text);
+    }
+
+    .diff-3 {
+      background: var(--badge-danger-bg);
+      color: var(--badge-danger-text);
+    }
+
     .xp-reward {
-      background: rgba(251, 191, 36, 0.15);
-      color: #d97706;
-      padding: 6px 12px;
-      border-radius: var(--radius-full, 20px);
-      font-size: 13px;
-      font-weight: 700;
+      background: var(--badge-warning-bg);
+      color: var(--badge-warning-text);
+      padding: var(--space-1) var(--space-2-5);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    
-    .mission-desc { color: var(--text-muted, #94a3b8); font-size: 13px; margin: 0 0 12px 0; }
-    
+
+    .mission-desc {
+      color: var(--text-subtle);
+      font-size: var(--font-size-sm);
+      margin: 0 0 var(--space-3);
+      line-height: var(--line-height-normal);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
     .progress-container {
+      flex: 1;
       background: var(--surface-2);
-      border-radius: var(--radius-sm, 10px);
-      height: 28px;
-      position: relative;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      height: 10px;
       overflow: hidden;
     }
+
     .progress-bar {
-      background: linear-gradient(90deg, var(--accent, #0F6E56), var(--accent-text, #10B981));
+      background: var(--accent);
       height: 100%;
-      border-radius: var(--radius-sm, 10px);
-      transition: width 0.5s ease;
+      border-radius: var(--radius-full);
+      transition: width var(--duration-slow) var(--ease-out);
     }
+
     .progress-text {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-muted);
+      white-space: nowrap;
     }
-    
+
     .claim-btn {
       width: 100%;
-      margin-top: 12px;
-      padding: 12px;
-      background: #ffc107;
-      color: #1a1a2e;
+      min-height: var(--touch-target-min, 44px);
+      margin-top: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: var(--accent);
+      color: var(--accent-contrast);
       border: none;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-base);
       cursor: pointer;
-      transition: transform 0.1s;
     }
-    .claim-btn:active { transform: scale(0.98); }
-    
+
+    .claim-btn:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+
     .claimed-badge {
-      display: block;
-      text-align: center;
-      margin-top: 12px;
-      color: var(--accent-text, #10B981);
-      font-size: 13px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: var(--space-3);
+      padding: var(--space-2);
+      border-radius: var(--radius-md);
+      background: var(--badge-accent-bg);
+      color: var(--badge-accent-text);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      box-sizing: border-box;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-bar {
+        transition: none;
+      }
     }
   `]
 })
 export class MissionCardComponent {
   readonly mission = input.required<Mission>();
   readonly onClaim = output<string>();
-  
+
   protected difficultyLabel(): string {
     const labels = ['', 'Fácil', 'Media', 'Difícil'];
     return labels[this.mission().difficulty] || '';

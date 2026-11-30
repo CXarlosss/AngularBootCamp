@@ -84,25 +84,46 @@ import { RouterModule } from '@angular/router';
     }
 
     .btn-primary {
-      display: block;
-      background: var(--accent, #10B981);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
       color: var(--accent-contrast, #ffffff);
-      padding: 12px;
-      border-radius: 12px;
+      padding: 12px 20px;
+      min-height: var(--touch-target-min, 44px);
+      box-sizing: border-box;
+      border-radius: var(--radius-md, 12px);
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
+      transition: background var(--duration-fast, 150ms) ease;
+    }
+
+    .btn-primary:focus-visible {
+      outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent));
+      outline-offset: var(--focus-ring-offset, 2px);
     }
 
     .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: transparent;
-      border: 1px solid var(--border, rgba(255, 255, 255, 0.15));
-      color: var(--text, #f8fafc);
-      padding: 12px;
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 20px;
+      min-height: var(--touch-target-min, 44px);
+      box-sizing: border-box;
+      border-radius: var(--radius-md, 12px);
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      transition: background var(--duration-fast, 150ms) ease, border-color var(--duration-fast, 150ms) ease;
+    }
+
+    .btn-secondary:focus-visible {
+      outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--accent));
+      outline-offset: var(--focus-ring-offset, 2px);
     }
   `]
 })

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -10,6 +10,7 @@ import { ClientProgressComponent } from './components/client-progress/client-pro
 import { ClientPhotosComponent } from './components/client-photos/client-photos.component';
 import { ClientHistoryComponent } from './components/client-history/client-history.component';
 import { ClientIdentityViewComponent } from './components/client-identity-view/client-identity-view.component';
+import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 import { supabase } from '../../../core/supabase.client';
 
 type Tab = 'summary' | 'progress' | 'photos' | 'history' | 'identity';
@@ -22,9 +23,11 @@ export function computeClientInitials(name: string | null | undefined): string {
 @Component({
   selector: 'app-client-detail',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
     RouterLink,
+    FcIconComponent,
     ClientSummaryComponent,
     ClientProgressComponent,
     ClientPhotosComponent,
@@ -35,51 +38,80 @@ export function computeClientInitials(name: string | null | undefined): string {
     <div class="detail-screen">
       <!-- Topbar -->
       <header class="topbar">
-        <button class="back-btn" routerLink="/coach/dashboard" aria-label="Volver al panel del entrenador">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
-        </button>
-        
+        <a class="back-btn" routerLink="/coach/clients" aria-label="Volver a mis clientes">
+          <fc-icon name="arrow-left" [size]="20" aria-hidden="true"></fc-icon>
+        </a>
+
         <div class="avatar" aria-hidden="true">{{ clientInitials() }}</div>
-        
+
         <div class="client-info">
-          <h2>{{ clientName() }}</h2>
+          <h1 class="client-title">{{ clientName() }}</h1>
           <div class="sub">
-            <span>{{ activeRoutine() || 'Sin rutina asignada' }}</span>
-            <span class="dot-sep" aria-hidden="true">•</span>
+            <span class="routine-label">{{ activeRoutine() || 'Sin rutina asignada' }}</span>
             <span class="badge" [class.active]="isActiveToday()">
               {{ isActiveToday() ? 'Activo hoy' : 'Sin actividad hoy' }}
             </span>
           </div>
         </div>
-        
+
         <div class="actions">
-          <button class="icon-btn chat-btn" (click)="goToChat()" aria-label="Abrir chat con el atleta">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
+          <a
+            class="icon-btn"
+            routerLink="/coach/routine-builder"
+            aria-label="Asignar o editar rutina"
+          >
+            <fc-icon name="clipboard-list" [size]="18" aria-hidden="true"></fc-icon>
+          </a>
+          <button
+            type="button"
+            class="icon-btn chat-btn"
+            (click)="goToChat()"
+            aria-label="Abrir chat con el atleta"
+          >
+            <fc-icon name="message-square" [size]="18" aria-hidden="true"></fc-icon>
           </button>
         </div>
       </header>
 
-      <!-- Tabs -->
-      <nav class="tab-row" aria-label="Secciones del atleta">
+      <!-- Tabs accesibles (tablist / aria-selected / flechas) -->
+      <div
+        class="tab-row"
+        role="tablist"
+        aria-label="Secciones del atleta"
+      >
         @for (tab of tabs; track tab.key) {
           <button
+            type="button"
+            role="tab"
             class="tab"
+            [id]="'tab-' + tab.key"
+            [attr.aria-selected]="activeTab() === tab.key"
+            [attr.aria-controls]="'panel-' + tab.key"
+            [tabindex]="activeTab() === tab.key ? 0 : -1"
             [class.active]="activeTab() === tab.key"
-            (click)="setTab(tab.key)">
+            (click)="setTab(tab.key)"
+            (keydown)="onTabKeydown($event)"
+          >
             {{ tab.label }}
           </button>
         }
-      </nav>
+      </div>
 
       <!-- Content -->
-      <div class="tab-content" [class.loading]="loading()">
+      <div
+        class="tab-content"
+        role="tabpanel"
+        [id]="'panel-' + activeTab()"
+        [attr.aria-labelledby]="'tab-' + activeTab()"
+      >
         @if (loading()) {
-          <div class="loader-wrap">
-            <div class="loader"></div>
+          <div class="detail-skeleton" aria-busy="true" aria-label="Cargando ficha del atleta">
+            <div class="skeleton-kpi-grid">
+              @for (i of [1, 2, 3, 4]; track i) {
+                <div class="skeleton-kpi"></div>
+              }
+            </div>
+            <div class="skeleton-panel"></div>
           </div>
         } @else {
           @switch (activeTab()) {
@@ -110,40 +142,265 @@ export function computeClientInitials(name: string | null | undefined): string {
     </div>
   `,
   styles: [`
-    .detail-screen { min-height: 100vh; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .detail-screen {
+      min-height: 100dvh;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+      padding-bottom: calc(var(--nav-height-mobile, 72px) + env(safe-area-inset-bottom, 0px) + var(--space-6));
+    }
 
-    /* Topbar */
-    .topbar { display: flex; align-items: center; padding: 16px; gap: 12px; position: sticky; top: 0; background: var(--glass-surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--border); }
-    .back-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 8px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); }
-    .avatar { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), #158062); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: white; }
-    .client-info { flex: 1; }
-    .client-info h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; color: var(--text); }
-    .sub { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .dot-sep { opacity: 0.5; }
-    .badge { padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--text-muted); font-weight: 600; font-size: var(--font-size-xs, 0.75rem); text-transform: uppercase; border: 1px solid var(--border); }
-    .badge.active { background: var(--accent-subtle); color: var(--accent-text); border-color: rgba(16, 185, 129, 0.3); }
+    @media (min-width: 768px) {
+      .detail-screen {
+        padding-bottom: var(--space-12);
+      }
+    }
 
-    .actions { display: flex; gap: 8px; }
-    .icon-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); min-width: 44px; min-height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
-    .chat-btn:hover { background: var(--accent-subtle); color: var(--accent-text); }
+    /* ── Topbar sin solapes desde 320px ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      padding: var(--space-3) var(--space-4);
+      gap: var(--space-2-5);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      box-sizing: border-box;
+    }
 
-    /* Tabs */
-    .tab-row { display: flex; padding: 4px 16px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
-    .tab-row::-webkit-scrollbar { display: none; }
-    .tab { background: none; border: none; color: var(--text-muted); min-height: 44px; padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; position: relative; white-space: nowrap; transition: 0.2s; }
-    .tab.active { color: var(--accent-text); }
-    .tab.active::after { content: ''; position: absolute; bottom: 0; left: 16px; right: 16px; height: 3px; background: var(--accent); border-radius: 3px 3px 0 0; }
+    .back-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      width: var(--touch-target-min, 44px);
+      height: var(--touch-target-min, 44px);
+      min-width: var(--touch-target-min, 44px);
+      min-height: var(--touch-target-min, 44px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
 
-    /* Content */
-    .tab-content { min-height: 300px; position: relative; }
-    .tab-content.loading { opacity: 0.5; }
-    
-    .loader-wrap { position: absolute; top: 100px; left: 0; right: 0; display: flex; justify-content: center; }
-    .loader { width: 30px; height: 30px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--accent-vibrant); border-radius: 50%; animation: spin 0.8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-extrabold);
+      font-size: var(--font-size-base);
+      flex-shrink: 0;
+    }
 
-    .placeholder-view { padding: 80px 40px; text-align: center; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 16px; }
-    .placeholder-view p { font-size: 14px; font-weight: 500; }
+    .client-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .client-title {
+      margin: 0;
+      font-size: var(--font-size-fluid-xl);
+      font-weight: var(--font-weight-extrabold);
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: var(--line-height-tight);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-1-5);
+      font-size: var(--font-size-xs);
+      color: var(--text-subtle);
+      min-width: 0;
+    }
+
+    .routine-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .badge {
+      padding: var(--space-0-5) var(--space-2);
+      border-radius: var(--radius-full);
+      background: var(--surface-2);
+      color: var(--text-subtle);
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-xs);
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .badge.active {
+      background: var(--badge-accent-bg);
+      color: var(--badge-accent-text);
+      border-color: var(--badge-accent-text);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: var(--touch-target-gap, 8px);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: var(--touch-target-min, 44px);
+      height: var(--touch-target-min, 44px);
+      min-width: var(--touch-target-min, 44px);
+      min-height: var(--touch-target-min, 44px);
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+
+    @media (hover: hover) {
+      .back-btn:hover,
+      .icon-btn:hover {
+        border-color: var(--accent-text);
+        color: var(--accent-text);
+      }
+    }
+
+    .back-btn:focus-visible,
+    .icon-btn:focus-visible,
+    .tab:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    @media (max-width: 390px) {
+      .topbar {
+        padding: var(--space-2-5) var(--space-3);
+        gap: var(--space-2);
+      }
+      .avatar {
+        display: none;
+      }
+    }
+
+    /* ── Tabs accesibles ── */
+    .tab-row {
+      display: flex;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-4) 0;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--bg);
+    }
+
+    .tab-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--text-subtle);
+      min-height: var(--touch-target-min, 44px);
+      padding: var(--space-2-5) var(--space-3);
+      font-family: inherit;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) {
+      .tab:hover {
+        color: var(--text);
+      }
+    }
+
+    .tab.active {
+      color: var(--accent-text);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: var(--space-2);
+      right: var(--space-2);
+      height: 3px;
+      background: var(--accent-text);
+      border-radius: var(--radius-full) var(--radius-full) 0 0;
+    }
+
+    /* ── Contenido y Skeletons ── */
+    .tab-content {
+      min-height: 300px;
+      position: relative;
+    }
+
+    .detail-skeleton {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .skeleton-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 1024px) {
+      .skeleton-kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .skeleton-kpi {
+      height: 112px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .skeleton-panel {
+      height: 240px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
   `]
 })
 export class ClientDetailComponent implements OnInit {
@@ -174,7 +431,6 @@ export class ClientDetailComponent implements OnInit {
   clientInitials = computed(() => computeClientInitials(this.clientName()));
 
   ngOnInit() {
-    // Usamos 'clientId' como está en coach.routes.ts actual
     const id = this.route.snapshot.paramMap.get('clientId') || this.route.snapshot.paramMap.get('id') || '';
     if (!id) {
       this.router.navigate(['/coach/dashboard']);
@@ -186,31 +442,29 @@ export class ClientDetailComponent implements OnInit {
   }
 
   async loadClientInfo(id: string) {
-    const { data, error } = await supabase
+    const { data } = await supabase
       .from('profiles')
       .select('full_name')
       .eq('id', id)
       .maybeSingle();
-    
+
     if (data?.full_name) {
       this.clientName.set(data.full_name);
     } else {
       this.clientName.set('Atleta no encontrado');
     }
 
-    // Consultar rutina activa (simplificado)
     const { data: routine } = await supabase
       .from('client_routines')
       .select('routines(name)')
       .eq('client_id', id)
       .eq('status', 'active')
       .maybeSingle();
-    
+
     if (routine) {
       this.activeRoutine.set((routine as any).routines?.name);
     }
 
-    // Consultar si ha entrenado hoy
     const today = new Date().toISOString().split('T')[0];
     const { data: todayDone } = await supabase
       .from('completed_days')
@@ -218,13 +472,13 @@ export class ClientDetailComponent implements OnInit {
       .eq('user_id', id)
       .gte('completed_at', today)
       .maybeSingle();
-    
+
     this.isActiveToday.set(!!todayDone);
   }
 
   loadData(clientId: string) {
     this.loading.set(true);
-    
+
     forkJoin([
       this.coachClient.getClientKPIs(clientId),
       this.coachClient.getCurrentWeekDays(clientId),
@@ -241,6 +495,21 @@ export class ClientDetailComponent implements OnInit {
 
   setTab(tab: Tab) {
     this.activeTab.set(tab);
+  }
+
+  onTabKeydown(event: KeyboardEvent) {
+    const idx = this.tabs.findIndex(t => t.key === this.activeTab());
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      const next = this.tabs[(idx + 1) % this.tabs.length];
+      this.setTab(next.key);
+      document.getElementById('tab-' + next.key)?.focus();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      const prev = this.tabs[(idx - 1 + this.tabs.length) % this.tabs.length];
+      this.setTab(prev.key);
+      document.getElementById('tab-' + prev.key)?.focus();
+    }
   }
 
   goToChat() {
