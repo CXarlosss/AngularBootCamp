@@ -1,7 +1,7 @@
 import {
   Component, inject, ViewChild,
   ElementRef, AfterViewChecked,
-  ChangeDetectionStrategy, OnInit, OnDestroy, input, output, effect
+  ChangeDetectionStrategy, OnInit, OnDestroy, input, output
 } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,14 +9,12 @@ import { ChatStore, ChatMessage } from '../../../state/chat.store';
 import { AuthService } from '../../../core/auth/auth.service';
 import { FcButtonDirective } from '../../../shared/components/button/fc-button.directive';
 import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
-import { TypingService } from '../../../core/services/typing.service';
 
 @Component({
   selector: 'fc-chat-window',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, FormsModule, DatePipe, FcButtonDirective, FcIconComponent],
-  providers: [TypingService],
   template: `
     <div class="chat-window">
 
@@ -40,13 +38,7 @@ import { TypingService } from '../../../core/services/typing.service';
           } @else {
             <h2 class="chat-partner-name">{{ partnerName() }}</h2>
           }
-          <span class="chat-status">
-            @if (typing.partnerTyping()) {
-              <span class="typing-status-pill">Escribiendo...</span>
-            } @else {
-              En línea
-            }
-          </span>
+          <span class="chat-status">En línea</span>
         </div>
       </header>
 
@@ -149,18 +141,6 @@ import { TypingService } from '../../../core/services/typing.service';
           </div>
         }
 
-        <!-- ── Indicador de escritura animado ── -->
-        @if (typing.partnerTyping()) {
-          <div class="typing-indicator-wrap" role="status" aria-live="polite">
-            <div class="typing-bubble" aria-hidden="true">
-              <span class="typing-dot"></span>
-              <span class="typing-dot"></span>
-              <span class="typing-dot"></span>
-            </div>
-            <span class="typing-label">{{ partnerName() }} está escribiendo...</span>
-          </div>
-        }
-
         <div #bottomAnchor></div>
       </div>
 
@@ -175,7 +155,6 @@ import { TypingService } from '../../../core/services/typing.service';
           autocomplete="off"
           enterkeyhint="send"
           [(ngModel)]="draft"
-          (input)="typing.notifyTyping()"
           (focus)="scrollToBottom()"
           (keydown.enter)="send()"
           [disabled]="store.sending()"
@@ -199,9 +178,8 @@ import { TypingService } from '../../../core/services/typing.service';
   styleUrl: './chat.css'
 })
 export class ChatWindowComponent implements OnInit, AfterViewChecked, OnDestroy {
-  store  = inject(ChatStore);
-  auth   = inject(AuthService);
-  typing = inject(TypingService);
+  store = inject(ChatStore);
+  auth  = inject(AuthService);
 
   partnerId      = input.required<string>();
   partnerName    = input.required<string>();
@@ -217,28 +195,6 @@ export class ChatWindowComponent implements OnInit, AfterViewChecked, OnDestroy 
 
   @ViewChild('bottomAnchor') bottomAnchor!: ElementRef;
   @ViewChild('msgInput')     msgInput!: ElementRef<HTMLInputElement>;
-
-  constructor() {
-    // Unirse al canal privado de typing cuando cambie la conversación
-    effect(() => {
-      const pid = this.partnerId();
-      const me  = this.auth.profile()?.id;
-      if (pid && me) {
-        void this.typing.join(me, pid);
-      }
-    });
-
-    // Desactivar el indicador en cuanto llegue un nuevo mensaje del interlocutor
-    effect(() => {
-      const msgs = this.store.activeMessages();
-      if (msgs.length > 0) {
-        const last = msgs[msgs.length - 1];
-        if (!last.isOwn) {
-          this.typing.clearPartner();
-        }
-      }
-    });
-  }
 
   async ngOnInit(): Promise<void> {
     if (typeof window !== 'undefined' && window.visualViewport) {
@@ -260,7 +216,6 @@ export class ChatWindowComponent implements OnInit, AfterViewChecked, OnDestroy 
       window.visualViewport.removeEventListener('resize', this.handleViewportResize);
     }
     this.store.closeConversation();
-    void this.typing.leave();
   }
 
   scrollToBottom(): void {
