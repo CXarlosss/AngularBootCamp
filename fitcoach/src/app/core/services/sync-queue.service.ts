@@ -195,89 +195,16 @@ export class SyncQueueService implements OnDestroy {
         console.error('[SyncQueue] Error sending notification to coach:', e);
       }
 
-      // 5. Guardar XP en athlete_ranks con protección contra duplicados (Idempotencia)
+      // 5. Calcular y otorgar XP en servidor (idempotente por workout_log_id y con límites anti-abuso)
       try {
-        const { data: rank, error: rankError } = await this.supabase
-          .from('athlete_ranks')
-          .select('*')
-          .eq('client_id', payload.workout.client_id)
-          .maybeSingle();
-
-        if (rankError) {
-          console.error('[SyncQueue] Error fetching rank for XP:', rankError);
-        } else if (rank) {
-          if (rank.last_sync_workout_id === payload.workout.id) {
-            console.log('[SyncQueue] XP already applied for this workout. Skipping athlete_ranks update.');
-          } else {
-            const daysXp = payload.xp?.daysXp || 0;
-            const setsXp = payload.xp?.setsXp || 0;
-            const progressXp = payload.xp?.progressXp || 0;
-            const xpToAdd = daysXp + setsXp + progressXp;
-            const newTotal = (rank.xp_total || 0) + xpToAdd;
-
-            const RANKS_FORMULA = [
-              { xpBase: 0, level: 0 },
-              { xpBase: 500, level: 1 },
-              { xpBase: 2000, level: 2 },
-              { xpBase: 5000, level: 3 },
-              { xpBase: 12000, level: 4 },
-              { xpBase: 30000, level: 5 }
-            ];
-            let ri = 0;
-            for (let i = RANKS_FORMULA.length - 1; i >= 0; i--) {
-              if (newTotal >= RANKS_FORMULA[i].xpBase) { ri = i; break; }
-            }
-            const newLevel = RANKS_FORMULA[ri].level;
-
-            await this.supabase
-              .from('athlete_ranks')
-              .update({
-                xp_total: newTotal,
-                rank_level: newLevel,
-                days_xp: (rank.days_xp || 0) + daysXp,
-                sets_xp: (rank.sets_xp || 0) + setsXp,
-                progress_xp: (rank.progress_xp || 0) + progressXp,
-                last_sync_workout_id: payload.workout.id,
-                updated_at: new Date().toISOString()
-              })
-              .eq('client_id', payload.workout.client_id);
-          }
-        } else {
-          const daysXp = payload.xp?.daysXp || 0;
-          const setsXp = payload.xp?.setsXp || 0;
-          const progressXp = payload.xp?.progressXp || 0;
-          const xpToAdd = daysXp + setsXp + progressXp;
-
-          const RANKS_FORMULA = [
-            { xpBase: 0, level: 0 },
-            { xpBase: 500, level: 1 },
-            { xpBase: 2000, level: 2 },
-            { xpBase: 5000, level: 3 },
-            { xpBase: 12000, level: 4 },
-            { xpBase: 30000, level: 5 }
-          ];
-          let ri = 0;
-          for (let i = RANKS_FORMULA.length - 1; i >= 0; i--) {
-            if (xpToAdd >= RANKS_FORMULA[i].xpBase) { ri = i; break; }
-          }
-          const newLevel = RANKS_FORMULA[ri].level;
-
-          await this.supabase
-            .from('athlete_ranks')
-            .insert({
-              client_id: payload.workout.client_id,
-              xp_total: xpToAdd,
-              rank_level: newLevel,
-              days_xp: daysXp,
-              sets_xp: setsXp,
-              progress_xp: progressXp,
-              last_sync_workout_id: payload.workout.id,
-              created_at: new Date().toISOString(),
-              updated_at: new Date().toISOString()
-            });
+        const { error: xpError } = await this.supabase.rpc('award_workout_xp', {
+          p_workout_log_id: workout.id
+        });
+        if (xpError) {
+          console.error('[SyncQueue] Error awarding server-side XP:', xpError);
         }
       } catch (e) {
-        console.error('[SyncQueue] Error updating ranks/XP:', e);
+        console.error('[SyncQueue] Unexpected error awarding server-side XP:', e);
       }
 
       console.log('[SyncQueue] workout_session synced successfully!');

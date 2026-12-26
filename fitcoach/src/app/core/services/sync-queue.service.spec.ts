@@ -287,11 +287,15 @@ describe('SyncQueueService', () => {
     expect(processSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('should upsert workout_logs BEFORE set_logs with onConflict id', async () => {
+  it('should upsert workout_logs BEFORE set_logs with onConflict id and award XP via server RPC', async () => {
     vi.spyOn(service, 'checkConnectionDynamic').mockResolvedValue(true);
     const callOrder: string[] = [];
 
     const mockSupabase = {
+      rpc: vi.fn((fn: string, params: any) => {
+        callOrder.push(`rpc:${fn}:${params?.p_workout_log_id}`);
+        return Promise.resolve({ data: { xpTotal: 11, awardedXp: 11, alreadyAwarded: false }, error: null });
+      }),
       from: vi.fn((table: string) => {
         if (table === 'workout_logs') {
           return {
@@ -325,16 +329,6 @@ describe('SyncQueueService', () => {
                 single: () => Promise.resolve({ data: null, error: null }),
               }),
             }),
-          };
-        }
-        if (table === 'athlete_ranks') {
-          return {
-            select: () => ({
-              eq: () => ({
-                maybeSingle: () => Promise.resolve({ data: null, error: null }),
-              }),
-            }),
-            insert: () => Promise.resolve({ error: null }),
           };
         }
         return {};
@@ -377,7 +371,7 @@ describe('SyncQueueService', () => {
 
     await service.processQueue();
 
-    expect(callOrder).toEqual(['workout_logs:id', 'set_logs:id']);
+    expect(callOrder).toEqual(['workout_logs:id', 'set_logs:id', 'rpc:award_workout_xp:w-order-1']);
     expect(stores['sync_queue'].length).toBe(0);
   });
 });

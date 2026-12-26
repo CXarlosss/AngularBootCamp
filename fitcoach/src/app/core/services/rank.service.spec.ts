@@ -80,14 +80,16 @@ describe('RankService', () => {
     });
   });
 
-  describe('addXP via secure RPC', () => {
-    it('should call increment_athlete_xp and update signals with server response', async () => {
+  describe('awardWorkoutXP via server RPC', () => {
+    it('should call award_workout_xp with workout_log_id and update signals with server response', async () => {
       const rpcPayload = {
-        xpTotal: 300,
+        xpTotal: 262,
         rankLevel: 0,
-        daysXp: 100,
-        setsXp: 150,
-        progressXp: 50
+        daysXp: 10,
+        setsXp: 2,
+        progressXp: 250,
+        awardedXp: 262,
+        alreadyAwarded: false
       };
 
       const spy = spyOn(mockSb, 'rpc').and.returnValue(Promise.resolve({ data: rpcPayload, error: null }));
@@ -100,16 +102,14 @@ describe('RankService', () => {
         progressXp: 0
       });
 
-      await service.addXP({ daysXp: 100, setsXp: 150, progressXp: 50 });
+      await service.awardWorkoutXP('workout-uuid-1');
 
-      expect(spy).toHaveBeenCalledWith('increment_athlete_xp', {
-        p_days_xp: 100,
-        p_sets_xp: 150,
-        p_progress_xp: 50
+      expect(spy).toHaveBeenCalledWith('award_workout_xp', {
+        p_workout_log_id: 'workout-uuid-1'
       });
 
-      expect(service.athleteRank()?.xpTotal).toBe(300);
-      expect(service.athleteRank()?.setsXp).toBe(150);
+      expect(service.athleteRank()?.xpTotal).toBe(262);
+      expect(service.athleteRank()?.progressXp).toBe(250);
     });
   });
 });

@@ -179,44 +179,33 @@ export class RankService {
     };
   }
 
-  // ─── AddXP ────────────────────────────────────────────────────────────────
+  // ─── Award Workout XP (cálculo autoritativo en servidor) ─────────────────
 
-  async addXP(params: {
-    daysXp: number;
-    setsXp: number;
-    progressXp: number;
-  }): Promise<void> {
+  async awardWorkoutXP(workoutLogId: string): Promise<void> {
     const userId = this.auth.user()?.id;
     if (!userId) {
-      console.error('[RankService] addXP: no hay userId');
+      console.error('[RankService] awardWorkoutXP: no hay userId');
       return;
     }
 
-    // Auto-load si no hay datos
     if (!this.athleteRank()) {
-      console.log('[RankService] Datos de rango ausentes. Intentando carga forzada...');
       await this.load(userId);
     }
 
     const cur = this.athleteRank();
     const prevFull = cur ? this.calcFullRank(cur.xpTotal) : null;
 
-    const { data, error } = await this.sb.rpc('increment_athlete_xp', {
-      p_days_xp: params.daysXp,
-      p_sets_xp: params.setsXp,
-      p_progress_xp: params.progressXp,
+    const { data, error } = await this.sb.rpc('award_workout_xp', {
+      p_workout_log_id: workoutLogId,
     });
 
     if (error) {
-      console.error('[RankService] Error al incrementar XP en backend:', error);
+      console.error('[RankService] Error al calcular XP en backend:', error);
       return;
     }
 
-    const rankData = data as AthleteRank | null;
+    const rankData = data as (AthleteRank & { awardedXp?: number; alreadyAwarded?: boolean }) | null;
     if (rankData) {
-      const newTotal = rankData.xpTotal;
-      const newLevel = rankData.rankLevel;
-
       this.athleteRank.set({
         xpTotal: rankData.xpTotal,
         rankLevel: rankData.rankLevel,
@@ -225,9 +214,9 @@ export class RankService {
         progressXp: rankData.progressXp,
       });
 
-      if (prevFull) {
-        const newFull = this.calcFullRank(newTotal);
-        const didLevelUp = newLevel > prevFull.rank.level;
+      if (prevFull && !rankData.alreadyAwarded && (rankData.awardedXp ?? 0) > 0) {
+        const newFull = this.calcFullRank(rankData.xpTotal);
+        const didLevelUp = rankData.rankLevel > prevFull.rank.level;
         const didDivUp = !didLevelUp && newFull.division > prevFull.division;
 
         if (didLevelUp || didDivUp) {
