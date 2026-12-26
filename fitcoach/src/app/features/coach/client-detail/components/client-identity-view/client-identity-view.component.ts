@@ -338,17 +338,16 @@ export class ClientIdentityViewComponent implements OnInit {
     const current = this.unlockedFrames();
     if (current.includes(frameId)) return;
 
-    const newList = [...current, frameId];
-    
-    const { error } = await supabase
-      .from('profiles')
-      .update({ unlocked_frames: newList })
-      .eq('id', this.clientId);
+    const { data, error } = await supabase.rpc('grant_client_frame', {
+      p_client_id: this.clientId,
+      p_frame_id: frameId,
+    });
 
     if (!error) {
-      this.unlockedFrames.set(newList);
+      this.unlockedFrames.set(Array.isArray(data) ? data : [...current, frameId]);
       this.toast.success('¡Premio otorgado!', `${this.clientName} ha recibido el marco "${frameName}".`);
     } else {
+      console.error('[ClientIdentityView] Error otorgando marco:', error.message);
       this.toast.error('Error', 'No se pudo otorgar el premio en este momento.');
     }
   }

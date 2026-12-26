@@ -1,6 +1,4 @@
-import {
-  Component, OnInit, inject, signal
-} from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,11 +12,16 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, FcButtonDirective, FcIconComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    FcButtonDirective,
+    FcIconComponent,
+  ],
   template: `
     <main class="register-screen">
       <div class="register-card">
-
         <!-- Logo -->
         <div class="logo">
           <span class="logo-icon">💪</span>
@@ -26,7 +29,6 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
         </div>
 
         @switch (step()) {
-
           @case ('validating') {
             <div class="state-center">
               <div class="spinner"></div>
@@ -45,9 +47,13 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
 
           @case ('form') {
             <h2 class="form-title">Crea tu cuenta</h2>
-            <p class="form-sub">Código de acceso: <strong>{{ code() }}</strong></p>
+            <p class="form-sub">
+              Código de acceso: <strong>{{ code() }}</strong>
+            </p>
 
-            <label class="field-label" for="reg-form-name">Nombre completo</label>
+            <label class="field-label" for="reg-form-name"
+              >Nombre completo</label
+            >
             <input
               id="reg-form-name"
               class="field-input"
@@ -93,20 +99,29 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
                 type="button"
                 class="password-toggle-btn"
                 (click)="showPassword.set(!showPassword())"
-                [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                [attr.aria-label]="
+                  showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'
+                "
                 [attr.aria-pressed]="showPassword()"
               >
-                <fc-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="20" aria-hidden="true"></fc-icon>
+                <fc-icon
+                  [name]="showPassword() ? 'eye-off' : 'eye'"
+                  [size]="20"
+                  aria-hidden="true"
+                ></fc-icon>
               </button>
             </div>
 
             @if (error()) {
-              <p id="register-error" class="error-msg" role="alert">{{ error() }}</p>
+              <p id="register-error" class="error-msg" role="alert">
+                {{ error() }}
+              </p>
             }
 
             <button
               type="button"
-              fcButton fullWidth
+              fcButton
+              fullWidth
               [disabled]="loading() || !isValid()"
               (click)="register()"
             >
@@ -122,10 +137,12 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
             <div class="state-center">
               <div class="success-circle">✓</div>
               <h2>¡Bienvenido!</h2>
-              <p>Tu cuenta está lista. Tu entrenador te asignará tu rutina en breve.</p>
+              <p>
+                Tu cuenta está lista. Tu entrenador te asignará tu rutina en
+                breve.
+              </p>
             </div>
           }
-
         }
       </div>
     </main>
@@ -133,30 +150,36 @@ type Step = 'validating' | 'invalid' | 'form' | 'success';
   styleUrl: './register.component.scss',
 })
 export class RegisterComponent implements OnInit {
-  private route  = inject(ActivatedRoute);
+  private route = inject(ActivatedRoute);
   private router = inject(Router);
   private invSvc = inject(InvitationService);
-  private sb     = inject(SupabaseService).client;
+  private sb = inject(SupabaseService).client;
 
-  step         = signal<Step>('validating');
-  code         = signal('');
+  step = signal<Step>('validating');
+  code = signal('');
   prefillEmail = signal('');
-  error        = signal('');
-  loading      = signal(false);
+  error = signal('');
+  loading = signal(false);
   showPassword = signal(false);
 
-  name     = '';
-  email    = '';
+  name = '';
+  email = '';
   password = '';
 
   async ngOnInit() {
     const codeParam = this.route.snapshot.queryParamMap.get('code') ?? '';
     this.code.set(codeParam.toUpperCase());
 
-    if (!codeParam) { this.step.set('invalid'); return; }
+    if (!codeParam) {
+      this.step.set('invalid');
+      return;
+    }
 
     const invitation = await this.invSvc.validateCode(codeParam);
-    if (!invitation) { this.step.set('invalid'); return; }
+    if (!invitation) {
+      this.step.set('invalid');
+      return;
+    }
 
     // Pre-rellenar email si el coach lo especificó
     if (invitation.client_email) {
@@ -168,9 +191,11 @@ export class RegisterComponent implements OnInit {
   }
 
   isValid(): boolean {
-    return this.name.trim().length >= 2
-      && this.email.includes('@')
-      && this.password.length >= 8;
+    return (
+      this.name.trim().length >= 2 &&
+      this.email.includes('@') &&
+      this.password.length >= 8
+    );
   }
 
   async register() {
@@ -181,23 +206,21 @@ export class RegisterComponent implements OnInit {
     try {
       // 1. Crear usuario en Supabase Auth
       const { data, error: authError } = await this.sb.auth.signUp({
-        email:    this.email.trim(),
+        email: this.email.trim(),
         password: this.password,
         options: {
-          data: { full_name: this.name.trim(), role: 'client' }
-        }
+          data: { full_name: this.name.trim(), role: 'client' },
+        },
       });
 
       if (authError) throw authError;
       if (!data.user) throw new Error('Error creando usuario');
 
-      // 2. Crear perfil en profiles
-      const { error: profileError } = await this.sb.from('profiles').upsert({
-        id:        data.user.id,
-        full_name: this.name.trim(),
-        email:     this.email.trim(),
-        role:      'client',
-      });
+      // 2. Actualizar nombre en el perfil creado por el trigger handle_new_user (sin tocar role)
+      const { error: profileError } = await this.sb
+        .from('profiles')
+        .update({ full_name: this.name.trim() })
+        .eq('id', data.user.id);
 
       if (profileError) throw profileError;
 
@@ -207,12 +230,11 @@ export class RegisterComponent implements OnInit {
       // 4. Éxito — redirigir tras 2 segundos
       this.step.set('success');
       setTimeout(() => this.router.navigate(['/client']), 2000); // Redirigir a la ruta del cliente
-
     } catch (e: any) {
       this.error.set(
         e.message?.includes('already registered')
           ? 'Este email ya tiene una cuenta. Inicia sesión.'
-          : 'Error al crear la cuenta. Inténtalo de nuevo.'
+          : 'Error al crear la cuenta. Inténtalo de nuevo.',
       );
       this.loading.set(false);
     }

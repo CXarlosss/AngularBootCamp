@@ -517,14 +517,19 @@ export class BannerSelectorComponent implements OnInit {
     this.saving.set(true);
     this.saveSuccess.set(false);
 
-    await this.sb
+    const { error } = await this.sb
       .from('profiles')
       .update({
-        banner_color:     this.selectedColor(),
-        banner_pattern:   this.selectedPattern(),
-        unlocked_banners: this.unlockedIds(),
+        banner_color:   this.selectedColor(),
+        banner_pattern: this.selectedPattern(),
       })
       .eq('id', userId);
+
+    if (error) {
+      console.error('[BannerSelector] Error guardando banner:', error.message);
+      this.saving.set(false);
+      return;
+    }
 
     this.savedColor.set(this.selectedColor());
     this.savedPattern.set(this.selectedPattern());
