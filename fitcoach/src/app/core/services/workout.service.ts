@@ -70,38 +70,42 @@ export class WorkoutService {
   }
 
   /**
-   * Guarda el log detallado de ejercicios y series.
+   * Guarda el log detallado de ejercicios y series de forma idempotente.
+   * Genera UUIDs en cliente si faltan, sube workout_logs antes que set_logs
+   * y propaga cualquier error para evitar pérdidas silenciosas.
    */
   async saveWorkoutLog(log: WorkoutLog): Promise<void> {
     console.log('Guardando workout log:', log);
 
+    const workoutId = log.id || crypto.randomUUID();
+    const loggedDateStr =
+      log.loggedDate instanceof Date
+        ? log.loggedDate.toISOString().split('T')[0]
+        : typeof log.loggedDate === 'string'
+          ? (log.loggedDate as string).split('T')[0]
+          : new Date().toISOString().split('T')[0];
+
     const { error: wError } = await this.sb.from('workout_logs').upsert(
       {
-        id: log.id,
+        id: workoutId,
         client_id: log.clientId,
         assigned_routine_id: log.assignedRoutineId,
         day_id: log.dayId,
-        logged_date:
-          log.loggedDate instanceof Date
-            ? log.loggedDate.toISOString().split('T')[0]
-            : typeof log.loggedDate === 'string'
-              ? (log.loggedDate as any).split('T')[0]
-              : new Date().toISOString().split('T')[0],
+        logged_date: loggedDateStr,
         completed: log.completed,
       },
       { onConflict: 'id' },
     );
 
-    // ← NO hacer throw — dejar que el flujo continúe
     if (wError) {
       console.error('[WorkoutService] workout_logs error:', wError.message);
-      return; // salir pero NO lanzar excepción
+      throw wError;
     }
 
     if (log.sets.length > 0) {
-      const setsToInsert = log.sets.map((s) => ({
-        id: s.id,
-        workout_log_id: log.id,
+      const setsToUpsert = log.sets.map((s) => ({
+        id: s.id || crypto.randomUUID(),
+        workout_log_id: workoutId,
         exercise_id: s.exerciseId,
         exercise_name: s.exerciseName,
         set_number: s.setNumber,
@@ -116,15 +120,15 @@ export class WorkoutService {
 
       const { error: sError } = await this.sb
         .from('set_logs')
-        .insert(setsToInsert);
+        .upsert(setsToUpsert, { onConflict: 'id' });
 
       if (sError) {
-        // ← Log del error pero NO throw — continuar con XP y completed_days
         console.error('[WorkoutService] set_logs error:', sError.message);
         console.error(
           '[WorkoutService] Primer set:',
-          JSON.stringify(setsToInsert[0]),
+          JSON.stringify(setsToUpsert[0]),
         );
+        throw sError;
       }
     }
   }

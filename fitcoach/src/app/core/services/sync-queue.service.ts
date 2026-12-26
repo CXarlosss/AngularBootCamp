@@ -1,39 +1,90 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject, OnDestroy } from '@angular/core';
 import { OfflineStorageService } from './offline-storage.service';
-import { inject } from '@angular/core';
 import { supabase } from '../supabase.client';
+
+export type SyncQueueItemType = 'workout_session' | 'telemetry_batch' | 'data';
 
 export interface SyncQueueItem {
   id?: number;
-  type: 'workout_session' | 'telemetry_batch' | 'data';
+  type: SyncQueueItemType;
   payload: any;
   timestamp: number;
   attempts: number;
   nextAttemptAt?: number;
+  lastError?: string;
+  lastAttemptAt?: number;
+  status?: 'pending' | 'failed';
 }
 
+export type SyncStatus = 'offline' | 'syncing' | 'error' | 'pending' | 'online';
+
 @Injectable({ providedIn: 'root' })
-export class SyncQueueService {
+export class SyncQueueService implements OnDestroy {
   private storage = inject(OfflineStorageService);
   private supabase = supabase;
-  
-  public isSyncing = signal(false);
-  public isOnline = signal(navigator.onLine);
-  public pendingCount = signal(0);
 
-  
+  private readonly NON_CRITICAL_MAX_ATTEMPTS = 3;
+  private readonly MAX_BACKOFF_MS = 5 * 60 * 1000; // 5 minutos máximo entre reintentos automáticos
+
+  public isSyncing = signal(false);
+  public isOnline = signal(typeof navigator !== 'undefined' ? navigator.onLine : true);
+  public pendingCount = signal(0);
+  public pendingWorkoutsCount = signal(0);
+  public failedWorkoutsCount = signal(0);
+  public lastSyncError = signal<string | null>(null);
+  public recoveredWorkoutsCount = signal(0);
+
   private currentSyncId: string | null = null;
+  private retryTimer: ReturnType<typeof setTimeout> | null = null;
   private handlers = new Map<string, (payload: any) => Promise<boolean>>();
 
+  private readonly onOnlineHandler = () => {
+    this.isOnline.set(true);
+    this.processQueue();
+  };
+
+  private readonly onOfflineHandler = () => {
+    this.isOnline.set(false);
+    this.clearRetryTimer();
+  };
+
   constructor() {
-    window.addEventListener('online', () => {
-      this.isOnline.set(true);
-      this.processQueue();
-    });
-    window.addEventListener('offline', () => this.isOnline.set(false));
-    
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', this.onOnlineHandler);
+      window.addEventListener('offline', this.onOfflineHandler);
+    }
+
     this.registerDefaultHandlers();
-    this.updatePendingCount();
+    void this.updatePendingCount();
+  }
+
+  ngOnDestroy(): void {
+    this.clearRetryTimer();
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('online', this.onOnlineHandler);
+      window.removeEventListener('offline', this.onOfflineHandler);
+    }
+  }
+
+  private isCriticalItem(item: Pick<SyncQueueItem, 'type'>): boolean {
+    return item.type === 'workout_session';
+  }
+
+  private ensureWorkoutPayloadIds(payload: any): boolean {
+    let mutated = false;
+    if (payload?.workout && !payload.workout.id) {
+      payload.workout.id = crypto.randomUUID();
+      mutated = true;
+    }
+    if (Array.isArray(payload?.sets)) {
+      for (const s of payload.sets) {
+        if (s && !s.id) {
+          s.id = crypto.randomUUID();
+          mutated = true;
+        }
+      }
+    }
+    return mutated;
   }
 
   private registerDefaultHandlers() {
@@ -49,28 +100,31 @@ export class SyncQueueService {
 
     this.handlers.set('workout_session', async (payload) => {
       console.log('[SyncQueue] Processing workout_session handler:', payload);
-      
-      // 1. Crear workout_log (con upsert para evitar errores de duplicación si ya se procesó parcialmente)
+
+      // 1. Subir workout_log primero con upsert idempotente por id
       const { data: workout, error: workoutError } = await this.supabase
         .from('workout_logs')
-        .upsert({
-          id: payload.workout.id,
-          client_id: payload.workout.client_id,
-          assigned_routine_id: payload.workout.assigned_routine_id,
-          day_id: payload.workout.day_id,
-          logged_date: payload.workout.logged_date,
-          completed: payload.workout.completed
-        })
+        .upsert(
+          {
+            id: payload.workout.id,
+            client_id: payload.workout.client_id,
+            assigned_routine_id: payload.workout.assigned_routine_id,
+            day_id: payload.workout.day_id,
+            logged_date: payload.workout.logged_date,
+            completed: payload.workout.completed
+          },
+          { onConflict: 'id' }
+        )
         .select()
         .single();
-      
+
       if (workoutError) {
         console.error('[SyncQueue] Error upserting workout_log:', workoutError);
-        return false;
+        throw workoutError;
       }
-      
-      // 2. Crear sets con el ID real del log
-      const setsWithWorkoutId = payload.sets.map((s: any) => ({
+
+      // 2. Subir set_logs referenciando el workout_log ya confirmado (upsert idempotente por id)
+      const setsWithWorkoutId = (payload.sets ?? []).map((s: any) => ({
         id: s.id,
         workout_log_id: workout.id,
         exercise_id: s.exercise_id,
@@ -81,15 +135,16 @@ export class SyncQueueService {
         completed_at: s.completed_at,
         notes: s.notes
       }));
-      
-      // Upsert de series para evitar duplicidad si reintenta
-      const { error: setsError } = await this.supabase
-        .from('set_logs')
-        .upsert(setsWithWorkoutId);
-      
-      if (setsError) {
-        console.error('[SyncQueue] Error al sincronizar set_logs:', setsError);
-        throw setsError;
+
+      if (setsWithWorkoutId.length > 0) {
+        const { error: setsError } = await this.supabase
+          .from('set_logs')
+          .upsert(setsWithWorkoutId, { onConflict: 'id' });
+
+        if (setsError) {
+          console.error('[SyncQueue] Error al sincronizar set_logs:', setsError);
+          throw setsError;
+        }
       }
 
       // 3. Marcar el día como completado en completed_days
@@ -151,13 +206,12 @@ export class SyncQueueService {
         if (rankError) {
           console.error('[SyncQueue] Error fetching rank for XP:', rankError);
         } else if (rank) {
-          // Idempotency check: si este workout ya sumó XP, lo ignoramos para evitar duplicidades
           if (rank.last_sync_workout_id === payload.workout.id) {
             console.log('[SyncQueue] XP already applied for this workout. Skipping athlete_ranks update.');
           } else {
-            const daysXp = payload.xp.daysXp || 0;
-            const setsXp = payload.xp.setsXp || 0;
-            const progressXp = payload.xp.progressXp || 0;
+            const daysXp = payload.xp?.daysXp || 0;
+            const setsXp = payload.xp?.setsXp || 0;
+            const progressXp = payload.xp?.progressXp || 0;
             const xpToAdd = daysXp + setsXp + progressXp;
             const newTotal = (rank.xp_total || 0) + xpToAdd;
 
@@ -189,9 +243,9 @@ export class SyncQueueService {
               .eq('client_id', payload.workout.client_id);
           }
         } else {
-          const daysXp = payload.xp.daysXp || 0;
-          const setsXp = payload.xp.setsXp || 0;
-          const progressXp = payload.xp.progressXp || 0;
+          const daysXp = payload.xp?.daysXp || 0;
+          const setsXp = payload.xp?.setsXp || 0;
+          const progressXp = payload.xp?.progressXp || 0;
           const xpToAdd = daysXp + setsXp + progressXp;
 
           const RANKS_FORMULA = [
@@ -231,19 +285,94 @@ export class SyncQueueService {
     });
   }
 
+  /**
+   * Rescata entrenamientos que hayan quedado atrapados en sync_dead_letter
+   * (versiones anteriores de la PWA) y los devuelve a sync_queue sin borrar IndexedDB.
+   */
+  async recoverDeadLetterWorkouts(): Promise<number> {
+    let deadItems: any[] = [];
+    try {
+      deadItems = await this.storage.getAll('sync_dead_letter');
+    } catch (e) {
+      console.warn('[SyncQueue] No se pudo leer sync_dead_letter:', e);
+      return 0;
+    }
+
+    const trappedWorkouts = deadItems.filter(
+      (item) =>
+        item?.type === 'workout_session' ||
+        (item?.payload?.workout && Array.isArray(item?.payload?.sets))
+    );
+
+    if (trappedWorkouts.length === 0) {
+      return 0;
+    }
+
+    const currentQueue = await this.storage.getAll('sync_queue');
+    const existingWorkoutIds = new Set(
+      currentQueue
+        .filter((i) => i.type === 'workout_session' && i.payload?.workout?.id)
+        .map((i) => i.payload.workout.id)
+    );
+
+    let recovered = 0;
+
+    for (const dead of trappedWorkouts) {
+      try {
+        const payload = dead.payload;
+        this.ensureWorkoutPayloadIds(payload);
+        const workoutId = payload?.workout?.id;
+
+        if (!workoutId || !existingWorkoutIds.has(workoutId)) {
+          await this.storage.addItem('sync_queue', {
+            type: 'workout_session',
+            payload,
+            timestamp: dead.timestamp || Date.now(),
+            attempts: 0,
+            nextAttemptAt: 0,
+            status: 'pending'
+          });
+          if (workoutId) {
+            existingWorkoutIds.add(workoutId);
+          }
+          recovered++;
+        }
+
+        // Solo borrar de sync_dead_letter una vez confirmado en sync_queue
+        if (dead.id !== undefined) {
+          await this.storage.deleteItem('sync_dead_letter', dead.id);
+        }
+      } catch (e) {
+        console.error('[SyncQueue] Error rescatando entrenamiento de sync_dead_letter:', e);
+      }
+    }
+
+    if (recovered > 0) {
+      console.log(`[SyncQueue] Rescatados ${recovered} entrenamiento(s) desde sync_dead_letter.`);
+      this.recoveredWorkoutsCount.update((c) => c + recovered);
+      await this.updatePendingCount();
+    }
+
+    return recovered;
+  }
+
   async checkConnectionDynamic(): Promise<boolean> {
-    if (!navigator.onLine) {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
       this.isOnline.set(false);
       return false;
     }
     try {
-      // Ping real y liviano con CORS habilitado consultando la base de datos de Supabase.
-      // Si estamos offline físicamente, fetch fallará y lanzará una excepción.
-      await this.supabase
+      const { error } = await this.supabase
         .from('athlete_ranks')
         .select('client_id')
         .limit(1);
-      
+
+      if (error && this.isNetworkError(error)) {
+        console.warn('[SyncQueue] Dynamic network ping returned network error:', error.message);
+        this.isOnline.set(false);
+        return false;
+      }
+
       this.isOnline.set(true);
       return true;
     } catch (e) {
@@ -253,110 +382,188 @@ export class SyncQueueService {
     }
   }
 
-  async enqueue(type: 'workout_session' | 'telemetry_batch' | 'data', payload: any) {
+  private isNetworkError(error: any): boolean {
+    const msg = String(error?.message ?? error ?? '').toLowerCase();
+    return (
+      msg.includes('failed to fetch') ||
+      msg.includes('networkerror') ||
+      msg.includes('network request failed') ||
+      msg.includes('load failed') ||
+      msg.includes('err_internet_disconnected')
+    );
+  }
+
+  async enqueue(type: SyncQueueItemType, payload: any) {
+    if (type === 'workout_session') {
+      this.ensureWorkoutPayloadIds(payload);
+    }
+
     await this.storage.addItem('sync_queue', {
       type,
       payload,
       timestamp: Date.now(),
       attempts: 0,
-      nextAttemptAt: 0
+      nextAttemptAt: 0,
+      status: 'pending'
     });
-    this.updatePendingCount();
-    
+    await this.updatePendingCount();
+
     const online = await this.checkConnectionDynamic();
     if (online) {
-      this.processQueue();
+      void this.processQueue();
     }
   }
 
   async flushPending(): Promise<void> {
+    await this.recoverDeadLetterWorkouts();
+
     const pending = await this.storage.getAll('sync_queue');
-    if (pending.length === 0) return;
-    
+    if (pending.length === 0) {
+      await this.updatePendingCount();
+      return;
+    }
+
     console.log(`[SyncQueue] Recuperando ${pending.length} items de sesión anterior`);
     await this.processQueue();
   }
-  
+
   async attemptUrgentFlush(): Promise<void> {
     const pending = await this.storage.getAll('sync_queue');
-    if (pending.length > 20) {
-      console.log('[SyncQueue] Cola grande, skip flush urgente');
+    const hasWorkouts = pending.some((item) => this.isCriticalItem(item));
+
+    if (!hasWorkouts && pending.length > 20) {
+      console.log('[SyncQueue] Cola grande sin entrenamientos, skip flush urgente');
       return;
     }
     await this.processQueue();
   }
 
-  async processQueue(): Promise<void> {
-    // Evitar ejecuciones duplicadas
+  /**
+   * Reintento manual iniciado por el atleta desde la UI:
+   * rescata dead-letter, limpia el cooldown de todos los ítems pendientes y procesa ya.
+   */
+  async retryFailed(): Promise<void> {
+    this.clearRetryTimer();
+    await this.recoverDeadLetterWorkouts();
+
+    const items: SyncQueueItem[] = await this.storage.getAll('sync_queue');
+    for (const item of items) {
+      if ((item.nextAttemptAt && item.nextAttemptAt > 0) || item.status === 'failed') {
+        item.nextAttemptAt = 0;
+        await this.storage.updateItem('sync_queue', item);
+      }
+    }
+
+    await this.updatePendingCount();
+    await this.processQueue(true);
+  }
+
+  async processQueue(forceImmediate = false): Promise<void> {
     if (this.isSyncing()) return;
-    
-    // Check dinámico de red antes de procesar
+
     const online = await this.checkConnectionDynamic();
     if (!online) return;
-    
+
+    this.clearRetryTimer();
+
     const syncId = `sync_${Date.now()}_${Math.random()}`;
     this.currentSyncId = syncId;
     this.isSyncing.set(true);
-    
+
+    let earliestNextAttemptAt: number | null = null;
+    const trackNextAttempt = (ts: number) => {
+      if (earliestNextAttemptAt === null || ts < earliestNextAttemptAt) {
+        earliestNextAttemptAt = ts;
+      }
+    };
+
     try {
-      const items = await this.storage.getAll('sync_queue');
+      const items: SyncQueueItem[] = await this.storage.getAll('sync_queue');
       if (items.length === 0) {
-        // Limpiar el estado de sincronización de manera explícita antes de salir
-        this.isSyncing.set(false);
-        this.currentSyncId = null;
         return;
       }
-      
-      // Ordenar por timestamp (FIFO)
-      items.sort((a, b) => a.timestamp - b.timestamp);
-      
+
+      // Priorizar entrenamientos (workout_session) por delante de telemetría; FIFO dentro de cada grupo
+      items.sort((a, b) => {
+        const aCrit = this.isCriticalItem(a) ? 0 : 1;
+        const bCrit = this.isCriticalItem(b) ? 0 : 1;
+        if (aCrit !== bCrit) return aCrit - bCrit;
+        return (a.timestamp || 0) - (b.timestamp || 0);
+      });
+
       const now = Date.now();
-      
+
       for (const item of items) {
-        // Verificar preemption
         if (this.currentSyncId !== syncId) {
           console.warn('[SyncQueue] Sync preempted by newer instance');
           return;
         }
-        
-        // Verificar si el item está en cooldown de reintento (backoff)
-        if (item.nextAttemptAt && item.nextAttemptAt > now) {
-          console.log(`[SyncQueue] Skipping item ${item.id} (in cooldown for another ${Math.round((item.nextAttemptAt - now) / 1000)}s)`);
+
+        // Respetar backoff exponencial salvo en reintento manual (forceImmediate)
+        if (!forceImmediate && item.nextAttemptAt && item.nextAttemptAt > now) {
+          trackNextAttempt(item.nextAttemptAt);
+          console.log(
+            `[SyncQueue] Skipping item ${item.id} (in cooldown for another ${Math.round((item.nextAttemptAt - now) / 1000)}s)`
+          );
           continue;
         }
-        
-        // Verificar red dinámica antes de procesar la siguiente microtarea
+
         const stillOnline = await this.checkConnectionDynamic();
         if (!stillOnline) {
           console.log('[SyncQueue] Connection lost during sync loop, pausing queue processing');
           return;
         }
-        
+
         const handler = this.handlers.get(item.type);
         if (!handler) continue;
-        
+
+        // Asegurar UUIDs persistidos antes de enviar para que cualquier reintento sea 100% idempotente
+        if (this.isCriticalItem(item) && this.ensureWorkoutPayloadIds(item.payload)) {
+          await this.storage.updateItem('sync_queue', item);
+        }
+
         const handleFailure = async (reason: string) => {
           item.attempts = (item.attempts || 0) + 1;
-          if (item.attempts >= 3) {
-            console.error(`[SyncQueue] Item ${item.id} exceeded max attempts (3). Moving to Dead-Letter store.`);
+          item.lastError = reason;
+          item.lastAttemptAt = Date.now();
+
+          if (this.isCriticalItem(item)) {
+            // NUNCA descartar ni ocultar un entrenamiento: backoff exponencial con tope y reintento programado
+            const backoffDelay = Math.min(Math.pow(2, item.attempts) * 5000, this.MAX_BACKOFF_MS);
+            item.nextAttemptAt = Date.now() + backoffDelay;
+            item.status = 'failed';
+            await this.storage.updateItem('sync_queue', item);
+            trackNextAttempt(item.nextAttemptAt);
+            this.lastSyncError.set(reason);
+            console.warn(
+              `[SyncQueue] Workout item ${item.id} failed (attempt ${item.attempts}). Kept safely in queue; retrying in ${Math.round(backoffDelay / 1000)}s. Reason: ${reason}`
+            );
+          } else if (item.attempts >= this.NON_CRITICAL_MAX_ATTEMPTS) {
+            console.error(
+              `[SyncQueue] Non-critical item ${item.id} (${item.type}) exceeded max attempts (${this.NON_CRITICAL_MAX_ATTEMPTS}). Moving to Dead-Letter store.`
+            );
             await this.moveToDeadLetter({ ...item, failureReason: reason });
             await this.storage.deleteItem('sync_queue', item.id);
           } else {
-            // Cooldown exponencial: 5s * 2^intentos (ej: 10s, 20s)
-            const backoffDelay = Math.pow(2, item.attempts) * 5000;
+            const backoffDelay = Math.min(Math.pow(2, item.attempts) * 5000, this.MAX_BACKOFF_MS);
             item.nextAttemptAt = Date.now() + backoffDelay;
-            console.warn(`[SyncQueue] Item ${item.id} failed. Attempt ${item.attempts}/3. Retrying in ${backoffDelay / 1000}s. Reason: ${reason}`);
+            item.status = 'failed';
             await this.storage.updateItem('sync_queue', item);
+            trackNextAttempt(item.nextAttemptAt);
+            console.warn(
+              `[SyncQueue] Item ${item.id} failed. Attempt ${item.attempts}/${this.NON_CRITICAL_MAX_ATTEMPTS}. Retrying in ${Math.round(backoffDelay / 1000)}s. Reason: ${reason}`
+            );
           }
-          this.updatePendingCount();
+
+          await this.updatePendingCount();
         };
-        
+
         try {
           const success = await handler(item.payload);
           if (success) {
             console.log(`[SyncQueue] Item ${item.id} synchronized successfully to Supabase.`);
             await this.storage.deleteItem('sync_queue', item.id);
-            this.updatePendingCount();
+            await this.updatePendingCount();
           } else {
             await handleFailure('Handler returned false (database constraint or rollback)');
           }
@@ -369,6 +576,30 @@ export class SyncQueueService {
         this.isSyncing.set(false);
         this.currentSyncId = null;
       }
+
+      await this.updatePendingCount();
+
+      if (earliestNextAttemptAt !== null && this.isOnline()) {
+        this.scheduleNextRetry(earliestNextAttemptAt);
+      }
+    }
+  }
+
+  private scheduleNextRetry(targetTimestamp: number): void {
+    this.clearRetryTimer();
+    const delayMs = Math.max(1000, targetTimestamp - Date.now());
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = null;
+      if (this.isOnline()) {
+        void this.processQueue();
+      }
+    }, delayMs);
+  }
+
+  private clearRetryTimer(): void {
+    if (this.retryTimer !== null) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = null;
     }
   }
 
@@ -380,14 +611,35 @@ export class SyncQueueService {
     });
   }
 
-  private async updatePendingCount() {
-    const items = await this.storage.getAll('sync_queue');
-    this.pendingCount.set(items.length);
+  private async updatePendingCount(): Promise<void> {
+    try {
+      const items: SyncQueueItem[] = await this.storage.getAll('sync_queue');
+      this.pendingCount.set(items.length);
+
+      const workouts = items.filter((i) => this.isCriticalItem(i));
+      this.pendingWorkoutsCount.set(workouts.length);
+
+      const failedWorkouts = workouts.filter((i) => i.status === 'failed' || (i.attempts || 0) > 0);
+      this.failedWorkoutsCount.set(failedWorkouts.length);
+
+      if (failedWorkouts.length === 0) {
+        this.lastSyncError.set(null);
+      } else {
+        const latestErr = failedWorkouts[failedWorkouts.length - 1]?.lastError ?? null;
+        if (latestErr) {
+          this.lastSyncError.set(latestErr);
+        }
+      }
+    } catch (e) {
+      console.warn('[SyncQueue] Error updating pending count:', e);
+    }
   }
 
-  public readonly status = computed(() => {
+  public readonly status = computed<SyncStatus>(() => {
     if (!this.isOnline()) return 'offline';
     if (this.isSyncing()) return 'syncing';
+    if (this.failedWorkoutsCount() > 0) return 'error';
+    if (this.pendingWorkoutsCount() > 0) return 'pending';
     return 'online';
   });
 }

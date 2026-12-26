@@ -9,12 +9,14 @@ import { SyncQueueService } from './core/services/sync-queue.service';
 import { ThemeService } from './core/services/theme.service';
 
 import { PwaPromptComponent } from './shared/components/pwa-prompt/pwa-prompt.component';
+import { OfflineIndicatorComponent } from './shared/components/offline-indicator/offline-indicator.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, PwaPromptComponent],
+  imports: [RouterOutlet, PwaPromptComponent, OfflineIndicatorComponent],
   template: `
+    <app-offline-indicator />
     <router-outlet />
     <app-pwa-prompt />
   `,
@@ -35,7 +37,8 @@ export class App implements OnInit, OnDestroy {
   async ngOnInit() {
     this.themeService.loadPreference();
 
-    // 1. RECUPERACIÓN DE SESIÓN ANTERIOR
+    // 1. RECUPERACIÓN DE SESIÓN ANTERIOR (siempre rescatar dead-letter aunque arranque sin red)
+    await this.syncQueue.recoverDeadLetterWorkouts();
     if (navigator.onLine) {
       await this.syncQueue.flushPending();
     }
@@ -82,6 +85,11 @@ export class App implements OnInit, OnDestroy {
           // Fallback a IndexedDB
         });
       }
+    } else if (document.visibilityState === 'visible' && navigator.onLine) {
+      // Al volver a primer plano (especialmente iOS Safari sin Background Sync), reintentar cola pendiente
+      this.syncQueue.flushPending().catch(() => {
+        // Fallback a IndexedDB
+      });
     }
   }
 

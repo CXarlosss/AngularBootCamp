@@ -28,12 +28,22 @@ export class OfflineStorageService {
     if (storeName === 'sync_queue') {
       const current = await this.getAll('sync_queue');
       if (current.length >= this.MAX_QUEUE_ITEMS) {
-        // Eliminar el más antiguo (FIFO)
-        const oldest = current.sort((a, b) => a.timestamp - b.timestamp)[0];
-        await this.deleteItem('sync_queue', oldest.id);
+        // Nunca expulsar un entrenamiento por límite FIFO: solo evictar ítems no críticos (p. ej. telemetría)
+        const nonCritical = current
+          .filter((i) => i.type !== 'workout_session')
+          .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+        if (nonCritical.length > 0) {
+          await this.deleteItem('sync_queue', nonCritical[0].id);
+        } else if (item.type !== 'workout_session') {
+          // Si la cola está llena exclusivamente de entrenamientos, descartar la telemetría entrante
+          console.warn('[OfflineStorage] sync_queue llena de entrenamientos; omitiendo ítem no crítico:', item.type);
+          return null;
+        }
+        // Si tanto la cola como el ítem entrante son workout_session, permitir superar el límite antes que perder datos
       }
     }
-    
+
     const db = await this.getDB();
     return db.add(storeName, { ...item, timestamp: item.timestamp || Date.now(), attempts: item.attempts || 0 });
   }
