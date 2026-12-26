@@ -4,6 +4,7 @@ import { from, Observable, forkJoin, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { ClientKPIs, WeekDay, ExerciseProgress } from './client-detail.types';
 import { WeightEntry } from '../../../shared/components/weight-chart/weight-chart.component';
+import { exerciseGroupingKey } from '../../../core/models/exercise-catalog.model';
 
 @Injectable({ providedIn: 'root' })
 export class CoachClientService {
@@ -140,6 +141,8 @@ export class CoachClientService {
       this.sb
         .from('set_logs')
         .select(`
+          exercise_id,
+          catalog_exercise_id,
           weight_kg,
           reps_done,
           completed_at,
@@ -165,13 +168,15 @@ export class CoachClientService {
           if (w <= 0 && r <= 0) continue; // Ignorar registros ficticios de 0kg
 
           const name: string = row.exercise_name || 'Sin nombre';
-          if (!byExercise.has(name)) {
-            byExercise.set(name, { name, sets: [] });
+          const key = exerciseGroupingKey(row.catalog_exercise_id, name, row.exercise_id);
+          if (!byExercise.has(key)) {
+            // Al venir ordenado DESC por completed_at, el primer nombre encontrado es el más reciente
+            byExercise.set(key, { name, sets: [] });
           }
-          byExercise.get(name)!.sets.push({
+          byExercise.get(key)!.sets.push({
             weight: w,
             reps: r,
-            created_at: row.created_at,
+            created_at: row.completed_at,
           });
         }
 

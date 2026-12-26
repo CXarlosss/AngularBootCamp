@@ -1,6 +1,7 @@
 import { signalStore, withState, withComputed, withMethods, patchState } from '@ngrx/signals';
 import { inject, computed } from '@angular/core';
 import { WorkoutLog, SetLog } from '../core/models/workout-log.model';
+import { exerciseGroupingKey, matchesExercise } from '../core/models/exercise-catalog.model';
 import { WorkoutService } from '../core/services/workout.service';
 import { v4 as uuid } from 'uuid';
 import { AuthService } from '../core/auth/auth.service';
@@ -42,7 +43,14 @@ export const WorkoutStore = signalStore(
     toastSvc = inject(ToastService)
   ) => ({
 
-    async startWorkout(assignedRoutineId: string, routineId: string, clientId: string, dayId: string, assignedStartDate?: string | Date): Promise<void> {
+    async startWorkout(
+      assignedRoutineId: string,
+      routineId: string,
+      clientId: string,
+      dayId: string,
+      assignedStartDate?: string | Date,
+      snapshot?: { routineName?: string | null; dayLabel?: string | null; dayNumber?: number | null }
+    ): Promise<void> {
       // 1. Verificación de seguridad: ¿Ya se marcó este día como completado en la BD o en memoria?
       // Esto evita que al refrescar o volver atrás se reabra un día terminado.
       const localDone = store.history().some(h => h.dayId === dayId && h.assignedRoutineId === assignedRoutineId && h.completed);
@@ -65,7 +73,15 @@ export const WorkoutStore = signalStore(
           // Recuperar solo si es el mismo cliente, mismo día y mismo día calendario
           if (log.dayId === dayId && log.clientId === clientId && logDateStr === todayStr && !log.completed) {
             console.log('[WorkoutStore] Recuperando sesión activa de hoy');
-            patchState(store, { activeLog: { ...log, loggedDate: new Date(log.loggedDate) } });
+            patchState(store, {
+              activeLog: {
+                ...log,
+                loggedDate: new Date(log.loggedDate),
+                routineNameSnapshot: log.routineNameSnapshot ?? snapshot?.routineName ?? null,
+                dayLabelSnapshot: log.dayLabelSnapshot ?? snapshot?.dayLabel ?? null,
+                dayNumberSnapshot: log.dayNumberSnapshot ?? snapshot?.dayNumber ?? null,
+              }
+            });
             return;
           } else {
             console.log('[WorkoutStore] Descartando sesión antigua o de otro día');
@@ -89,6 +105,9 @@ export const WorkoutStore = signalStore(
         completed: false,
         sets: [],
         exerciseNotes: {},
+        routineNameSnapshot: snapshot?.routineName ?? null,
+        dayLabelSnapshot: snapshot?.dayLabel ?? null,
+        dayNumberSnapshot: snapshot?.dayNumber ?? null,
       };
       patchState(store, { activeLog: log });
       localStorage.setItem('active_workout', JSON.stringify(log));
@@ -257,22 +276,26 @@ export const WorkoutStore = signalStore(
       const setsXp = log.sets.length;
       let progressXp = 0;
 
-      const exerciseWeights = new Map<string, number>();
+      const exerciseWeights = new Map<string, { weight: number; sample: SetLog }>();
       log.sets.forEach(s => {
-        const cur = exerciseWeights.get(s.exerciseId) ?? 0;
-        if ((s.weightKg ?? 0) > cur) exerciseWeights.set(s.exerciseId, s.weightKg ?? 0);
+        const key = exerciseGroupingKey(s.catalogExerciseId, s.exerciseName, s.exerciseId);
+        const cur = exerciseWeights.get(key);
+        const w = s.weightKg ?? 0;
+        if (!cur || w > cur.weight) {
+          exerciseWeights.set(key, { weight: w, sample: s });
+        }
       });
 
-      exerciseWeights.forEach((weight, exId) => {
-        const exerciseName = log.sets.find(s => s.exerciseId === exId)?.exerciseName;
-        const name = exerciseName?.trim().toLowerCase();
-        
+      exerciseWeights.forEach(({ weight, sample }, exKey) => {
         let lastSets: SetLog[] = [];
         for (const h of store.history()) {
           if (h.id === log.id) continue;
-          const found = h.sets.filter(s => 
-            s.exerciseId === exId || 
-            (name && s.exerciseName.trim().toLowerCase() === name)
+          const found = h.sets.filter(s =>
+            matchesExercise(s, {
+              exerciseId: sample.exerciseId,
+              catalogExerciseId: sample.catalogExerciseId,
+              exerciseName: sample.exerciseName,
+            })
           );
           if (found.length > 0) {
             lastSets = found;
@@ -285,7 +308,7 @@ export const WorkoutStore = signalStore(
           if (weight > lastMaxWeight) {
             const improvement = weight - lastMaxWeight;
             progressXp += Math.floor(improvement * 50);
-            console.log(`[RANK] Mejora local en ${exId} (${exerciseName}): +${improvement}kg = +${improvement * 50}XP`);
+            console.log(`[RANK] Mejora local en ${exKey} (${sample.exerciseName}): +${improvement}kg = +${improvement * 50}XP`);
           }
         }
       });
@@ -317,7 +340,7 @@ export const WorkoutStore = signalStore(
         }
       }
 
-      // 3. Crear el payload robusto para la cola de sincronización offline-first
+      // 3. Crear el payload robusto para la cola de sincronización offline-first (con snapshots congelados)
       const payload = {
         workout: {
           id: log.id,
@@ -328,17 +351,24 @@ export const WorkoutStore = signalStore(
           logged_date: log.loggedDate instanceof Date 
             ? log.loggedDate.toISOString() 
             : (log.loggedDate as any),
-          completed: true
+          completed: true,
+          routine_name_snapshot: log.routineNameSnapshot ?? null,
+          day_label_snapshot: log.dayLabelSnapshot ?? (dayLabel || null),
+          day_number_snapshot: log.dayNumberSnapshot ?? null,
         },
         label: dayLabel,
         sets: log.sets.map(s => ({
           id: s.id,
           exercise_id: s.exerciseId,
+          catalog_exercise_id: s.catalogExerciseId ?? null,
           exercise_name: s.exerciseName,
           set_number: s.setNumber,
           weight_kg: s.weightKg,
           reps_done: s.repsDone,
           notes: s.notes || null,
+          prescribed_sets: s.prescribedSets ?? null,
+          prescribed_reps: s.prescribedReps ?? null,
+          prescribed_weight_kg: s.prescribedWeightKg ?? null,
           completed_at: s.completedAt instanceof Date 
             ? s.completedAt.toISOString() 
             : (s.completedAt as any) || new Date().toISOString()
@@ -399,23 +429,23 @@ export const WorkoutStore = signalStore(
     },
 
     // Obtener el último peso registrado para este ejercicio en el historial
-    getLastPerformance(exerciseId: string, exerciseName?: string): SetLog | null {
-      const name = exerciseName?.trim().toLowerCase();
+    getLastPerformance(
+      exerciseId: string,
+      exerciseName?: string,
+      catalogExerciseId?: string | null
+    ): SetLog | null {
+      const target = { exerciseId, exerciseName, catalogExerciseId };
       // 1. Mirar en la sesión activa primero (por si ya hizo una serie antes)
       const activeSets = store.activeLog()?.sets ?? [];
-      const lastActive = activeSets.filter(s => 
-        (s.weightKg > 0 || s.repsDone > 0) &&
-        (s.exerciseId === exerciseId || 
-        (name && s.exerciseName.trim().toLowerCase() === name))
+      const lastActive = activeSets.filter(s =>
+        (s.weightKg > 0 || s.repsDone > 0) && matchesExercise(s, target)
       ).slice(-1)[0];
       if (lastActive) return lastActive;
 
       // 2. Si no, mirar en el historial
       for (const log of store.history()) {
-        const set = log.sets.find(s => 
-          (s.weightKg > 0 || s.repsDone > 0) &&
-          (s.exerciseId === exerciseId || 
-          (name && s.exerciseName.trim().toLowerCase() === name))
+        const set = log.sets.find(s =>
+          (s.weightKg > 0 || s.repsDone > 0) && matchesExercise(s, target)
         );
         if (set) return set;
       }
@@ -426,16 +456,18 @@ export const WorkoutStore = signalStore(
       patchState(store, { activeLog: null });
     },
 
-    allLogsForExercise(exerciseId: string, exerciseName?: string): { date: Date, sets: SetLog[] }[] {
-      const name = exerciseName?.trim().toLowerCase();
+    allLogsForExercise(
+      exerciseId: string,
+      exerciseName?: string,
+      catalogExerciseId?: string | null
+    ): { date: Date, sets: SetLog[] }[] {
+      const target = { exerciseId, exerciseName, catalogExerciseId };
       const results: { date: Date, sets: SetLog[] }[] = [];
       
       // Include active workout
       const active = store.activeLog();
       if (active) {
-         const activeSets = active.sets.filter(s => 
-           s.exerciseId === exerciseId || (name && s.exerciseName.trim().toLowerCase() === name)
-         );
+         const activeSets = active.sets.filter(s => matchesExercise(s, target));
          if (activeSets.length > 0) {
             results.push({ date: active.loggedDate instanceof Date ? active.loggedDate : new Date(active.loggedDate), sets: activeSets });
          }
@@ -443,9 +475,7 @@ export const WorkoutStore = signalStore(
 
       // Include history
       for (const log of store.history()) {
-        const found = log.sets.filter(s => 
-          s.exerciseId === exerciseId || (name && s.exerciseName.trim().toLowerCase() === name)
-        );
+        const found = log.sets.filter(s => matchesExercise(s, target));
         if (found.length > 0) {
           results.push({
              date: log.loggedDate instanceof Date ? log.loggedDate : new Date(log.loggedDate),

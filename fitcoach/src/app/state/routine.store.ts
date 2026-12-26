@@ -134,11 +134,12 @@ export const RoutineStore = signalStore(
 
     // ── Gestión de ejercicios ─────────────────────────────────
 
-    addExercise(dayId: string, name: string): void {
+    addExercise(dayId: string, name: string, catalogExerciseId?: string | null): void {
       const d = store.draft();
       if (!d) return;
       const exercise: Exercise = {
         id: uuid(),
+        catalogExerciseId: catalogExerciseId ?? null,
         name,
         sets: 3,
         reps: 10,

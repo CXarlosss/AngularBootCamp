@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { supabase } from '../supabase.client';
 import { AuthService } from '../auth/auth.service';
 import { calcWeightImproved } from './progress.utils';
+import { exerciseGroupingKey } from '../models/exercise-catalog.model';
 
 export interface ProgressStats {
   adherencePercent: number;
@@ -153,13 +154,14 @@ export class ProgressService {
 
     if (!logs?.length) return null;
 
-    // Paso 2: set_logs — ✅ weight_kg, completed_at
+    // Paso 2: set_logs — ✅ weight_kg, completed_at, catalog_exercise_id
     const { data: sets, error } = await this.sb
       .from('set_logs')
       .select(`
-        exercise_id, 
+        exercise_id,
+        catalog_exercise_id,
         exercise_name,
-        weight_kg, 
+        weight_kg,
         completed_at
       `)
       .in('workout_log_id', logs.map(l => l.id))
@@ -170,7 +172,7 @@ export class ProgressService {
 
     const byExercise = new Map<string, number[]>();
     for (const s of sets) {
-      const key = s.exercise_name?.trim().toLowerCase() || s.exercise_id;
+      const key = exerciseGroupingKey(s.catalog_exercise_id, s.exercise_name, s.exercise_id);
       if (!byExercise.has(key)) byExercise.set(key, []);
       byExercise.get(key)!.push(Number(s.weight_kg ?? 0));
     }
@@ -196,9 +198,10 @@ export class ProgressService {
     const { data: sets, error } = await this.sb
       .from('set_logs')
       .select(`
-        exercise_id, 
+        exercise_id,
+        catalog_exercise_id,
         exercise_name,
-        weight_kg, 
+        weight_kg,
         completed_at
       `)
       .in('workout_log_id', logs.map(l => l.id))
@@ -209,7 +212,7 @@ export class ProgressService {
 
     const setsByExercise = new Map<string, any[]>();
     for (const s of sets) {
-      const key = s.exercise_name?.trim().toLowerCase() || s.exercise_id;
+      const key = exerciseGroupingKey(s.catalog_exercise_id, s.exercise_name, s.exercise_id);
       if (!setsByExercise.has(key)) setsByExercise.set(key, []);
       setsByExercise.get(key)!.push(s);
     }
@@ -248,30 +251,43 @@ export class ProgressService {
   async getExerciseProgress(clientId: string): Promise<any[]> {
     const { data } = await this.sb
       .from('set_logs')
-      .select('weight_kg, reps_done, exercise_name, completed_at, workout_logs(logged_date)')
+      .select('exercise_id, catalog_exercise_id, weight_kg, reps_done, exercise_name, completed_at, workout_logs(logged_date)')
       .eq('workout_logs.client_id', clientId);
 
-    const map = new Map<string, any[]>();
+    const map = new Map<string, { label: string; latestTime: number; dataPoints: any[] }>();
     for (const row of data || []) {
       const name = row.exercise_name;
       if (!name) continue;
-      if (!map.has(name)) map.set(name, []);
-      
+
       const dateStr = (row.workout_logs as any)?.logged_date || row.completed_at;
       if (!dateStr) continue;
+
+      const dateObj = new Date(dateStr);
+      const time = dateObj.getTime();
+      const key = exerciseGroupingKey(row.catalog_exercise_id, name, row.exercise_id);
+
+      let group = map.get(key);
+      if (!group) {
+        group = { label: name, latestTime: time, dataPoints: [] };
+        map.set(key, group);
+      } else if (time >= group.latestTime) {
+        // Mostrar siempre el nombre más reciente del ejercicio en la gráfica
+        group.label = name;
+        group.latestTime = time;
+      }
 
       const weight = Number(row.weight_kg ?? 0);
       const reps = Number(row.reps_done ?? 0);
 
-      map.get(name)!.push({
-        date: new Date(dateStr),
+      group.dataPoints.push({
+        date: dateObj,
         maxWeight: weight,
         estimated1RM: Math.round(weight * (1 + reps / 30)),
         totalVol: weight * reps
       });
     }
 
-    return [...map.entries()].map(([name, dataPoints]) => ({ name, dataPoints }));
+    return [...map.values()].map(({ label, dataPoints }) => ({ name: label, dataPoints }));
   }
 
   async getWeeklyAdherence(clientId: string): Promise<number[]> {

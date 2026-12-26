@@ -101,7 +101,7 @@ export class SyncQueueService implements OnDestroy {
     this.handlers.set('workout_session', async (payload) => {
       console.log('[SyncQueue] Processing workout_session handler:', payload);
 
-      // 1. Subir workout_log primero con upsert idempotente por id
+      // 1. Subir workout_log primero con upsert idempotente por id (incluye snapshots congelados)
       const { data: workout, error: workoutError } = await this.supabase
         .from('workout_logs')
         .upsert(
@@ -111,7 +111,10 @@ export class SyncQueueService implements OnDestroy {
             assigned_routine_id: payload.workout.assigned_routine_id,
             day_id: payload.workout.day_id,
             logged_date: payload.workout.logged_date,
-            completed: payload.workout.completed
+            completed: payload.workout.completed,
+            routine_name_snapshot: payload.workout.routine_name_snapshot ?? null,
+            day_label_snapshot: payload.workout.day_label_snapshot ?? payload.label ?? null,
+            day_number_snapshot: payload.workout.day_number_snapshot ?? null,
           },
           { onConflict: 'id' }
         )
@@ -128,10 +131,14 @@ export class SyncQueueService implements OnDestroy {
         id: s.id,
         workout_log_id: workout.id,
         exercise_id: s.exercise_id,
+        catalog_exercise_id: s.catalog_exercise_id ?? null,
         exercise_name: s.exercise_name,
         set_number: s.set_number,
         weight_kg: s.weight_kg,
         reps_done: s.reps_done,
+        prescribed_sets: s.prescribed_sets ?? null,
+        prescribed_reps: s.prescribed_reps ?? null,
+        prescribed_weight_kg: s.prescribed_weight_kg ?? null,
         completed_at: s.completed_at,
         notes: s.notes
       }));

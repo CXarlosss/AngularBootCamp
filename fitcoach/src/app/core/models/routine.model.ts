@@ -1,5 +1,6 @@
 export interface Exercise {
   id: string;
+  catalogExerciseId?: string | null;
   name: string;
   sets: number;
   reps: number;

@@ -14,6 +14,7 @@ import { HapticService } from '../../../core/services/haptic.service';
 import { WakeLockService } from '../../../core/services/wake-lock.service';
 import { AssignedRoutine, Exercise, RoutineDay } from '../../../core/models/routine.model';
 import { SetLog } from '../../../core/models/workout-log.model';
+import { matchesExercise } from '../../../core/models/exercise-catalog.model';
 import { FormsModule } from '@angular/forms';
 import { TelemetryService } from '../../../core/services/telemetry.service';
 import { SyncQueueService } from '../../../core/services/sync-queue.service';
@@ -537,19 +538,27 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   activeExerciseHistory = computed(() => {
     const state = this.activeExerciseState();
     return state
-      ? this.exerciseHistorySvc.getExerciseHistory(state.exercise.id, state.exercise.name)
+      ? this.exerciseHistorySvc.getExerciseHistory(
+          state.exercise.id,
+          state.exercise.name,
+          state.exercise.catalogExerciseId
+        )
       : null;
   });
 
   // Computed para las sugerencias del ejercicio activo
   activeSuggestion = computed(() => {
     const ex = this.activeExerciseState()?.exercise;
-    return ex ? this.suggestionSvc.getSuggestion(ex.id, ex.reps, ex.name) : null;
+    return ex
+      ? this.suggestionSvc.getSuggestion(ex.id, ex.reps, ex.name, ex.catalogExerciseId)
+      : null;
   });
 
   activePrediction = computed(() => {
     const ex = this.activeExerciseState()?.exercise;
-    return ex ? this.suggestionSvc.predictPR(ex.id, ex.name) : null;
+    return ex
+      ? this.suggestionSvc.predictPR(ex.id, ex.name, ex.catalogExerciseId)
+      : null;
   });
 
   // Map de notas por exerciseId (en memoria durante el workout)
@@ -732,7 +741,18 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
             return; // Detener inicialización si ya está hecho
           } else {
             console.log('[TodayWorkout] Iniciando nueva sesión de entrenamiento...');
-            this.workoutStore.startWorkout(assigned.id, assigned.routineId, clientId, day.id, assigned.startDate);
+            this.workoutStore.startWorkout(
+              assigned.id,
+              assigned.routineId,
+              clientId,
+              day.id,
+              assigned.startDate,
+              {
+                routineName: assigned.routine?.name ?? null,
+                dayLabel: day.label ?? null,
+                dayNumber: day.dayNumber ?? null,
+              }
+            );
             this.subscribeToDayCompletion(clientId, day.id);
           }
         }
@@ -785,23 +805,29 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   lastSet(state: ExerciseState): SetLog | null {
     const sessionLast = state.completedSets[state.completedSets.length - 1];
     if (sessionLast) return sessionLast;
-    // Si es la primera serie de la sesión, buscamos en el historial
-    return this.workoutStore.getLastPerformance(state.exercise.id, state.exercise.name);
+    // Si es la primera serie de la sesión, buscamos en el historial por catalogExerciseId con fallback
+    return this.workoutStore.getLastPerformance(
+      state.exercise.id,
+      state.exercise.name,
+      state.exercise.catalogExerciseId
+    );
   }
 
   getLoadHistory(exerciseId: string) {
     const state = this.exerciseStates().find(s => s.exercise.id === exerciseId);
-    const exerciseName = state?.exercise.name;
-    if (!exerciseName) return [];
+    const exercise = state?.exercise;
+    if (!exercise?.name) return [];
 
-    const name = exerciseName.trim().toLowerCase();
     const history = this.workoutStore.history();
     const result: { date: Date; maxWeight: number; setsCount: number; volume: number }[] = [];
 
     for (const log of history) {
-      const exerciseSets = log.sets.filter(s => 
-        s.exerciseId === exerciseId || 
-        s.exerciseName.trim().toLowerCase() === name
+      const exerciseSets = log.sets.filter(s =>
+        matchesExercise(s, {
+          exerciseId: exercise.id,
+          catalogExerciseId: exercise.catalogExerciseId,
+          exerciseName: exercise.name,
+        })
       );
       if (exerciseSets.length > 0) {
         const maxWeight = Math.max(...exerciseSets.map(s => s.weightKg ?? 0));
@@ -869,7 +895,13 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   ): Promise<void> {
     console.log('[TodayWorkout] Recibida serie para:', exercise.name, set);
     try {
-      await this.workoutStore.logSet(set);
+      await this.workoutStore.logSet({
+        ...set,
+        catalogExerciseId: set.catalogExerciseId ?? exercise.catalogExerciseId ?? null,
+        prescribedSets: set.prescribedSets ?? exercise.sets ?? null,
+        prescribedReps: set.prescribedReps ?? (exercise.reps != null ? String(exercise.reps) : null),
+        prescribedWeightKg: set.prescribedWeightKg ?? exercise.targetWeight ?? null,
+      });
     } catch (err) {
       if (err instanceof WorkoutBlockedError) {
         this.isDayBlockedRemotely.set(true);
@@ -972,12 +1004,16 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
             const name = exState?.exercise.name || 'Ejercicio';
             await this.workoutStore.logSet({
               exerciseId: exId,
+              catalogExerciseId: exState?.exercise.catalogExerciseId ?? null,
               exerciseName: name,
               setNumber: 1,
               weightKg: 0,
               repsDone: 0,
               completedAt: new Date(),
-              notes: note
+              notes: note,
+              prescribedSets: exState?.exercise.sets ?? null,
+              prescribedReps: exState?.exercise.reps != null ? String(exState.exercise.reps) : null,
+              prescribedWeightKg: exState?.exercise.targetWeight ?? null,
             });
           }
         });

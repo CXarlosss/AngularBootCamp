@@ -93,6 +93,9 @@ export class WorkoutService {
         day_id: log.dayId,
         logged_date: loggedDateStr,
         completed: log.completed,
+        routine_name_snapshot: log.routineNameSnapshot ?? null,
+        day_label_snapshot: log.dayLabelSnapshot ?? null,
+        day_number_snapshot: log.dayNumberSnapshot ?? null,
       },
       { onConflict: 'id' },
     );
@@ -107,10 +110,14 @@ export class WorkoutService {
         id: s.id || crypto.randomUUID(),
         workout_log_id: workoutId,
         exercise_id: s.exerciseId,
+        catalog_exercise_id: s.catalogExerciseId ?? null,
         exercise_name: s.exerciseName,
         set_number: s.setNumber,
         weight_kg: s.weightKg,
         reps_done: s.repsDone,
+        prescribed_sets: s.prescribedSets ?? null,
+        prescribed_reps: s.prescribedReps ?? null,
+        prescribed_weight_kg: s.prescribedWeightKg ?? null,
         completed_at:
           s.completedAt instanceof Date
             ? s.completedAt.toISOString()
@@ -221,13 +228,18 @@ export class WorkoutService {
   async getClientHistory(clientId: string): Promise<WorkoutLog[]> {
     const { data, error } = await this.sb
       .from('workout_logs')
-      .select('*, sets:set_logs(*)')
+      .select(`
+        *,
+        routine_days ( label, day_number ),
+        assigned_routines ( routines ( name ) ),
+        sets:set_logs(*)
+      `)
       .eq('client_id', clientId)
       .order('logged_date', { ascending: false });
 
     if (error) throw error;
 
-    return (data || []).map((w) => ({
+    return (data || []).map((w: any) => ({
       id: w.id,
       clientId: w.client_id,
       assignedRoutineId: w.assigned_routine_id,
@@ -235,15 +247,22 @@ export class WorkoutService {
       dayId: w.day_id,
       loggedDate: new Date(w.logged_date),
       completed: w.completed,
+      routineNameSnapshot: w.routine_name_snapshot ?? w.assigned_routines?.routines?.name ?? null,
+      dayLabelSnapshot: w.day_label_snapshot ?? w.routine_days?.label ?? null,
+      dayNumberSnapshot: w.day_number_snapshot ?? w.routine_days?.day_number ?? null,
       sets: (w.sets || []).map((s: any) => ({
         id: s.id,
         exerciseId: s.exercise_id,
+        catalogExerciseId: s.catalog_exercise_id ?? null,
         exerciseName: s.exercise_name,
         setNumber: s.set_number,
         weightKg: Number(s.weight_kg ?? 0),
         repsDone: Number(s.reps_done ?? 0),
         completedAt: new Date(s.completed_at),
         notes: s.notes,
+        prescribedSets: s.prescribed_sets ?? null,
+        prescribedReps: s.prescribed_reps ?? null,
+        prescribedWeightKg: s.prescribed_weight_kg != null ? Number(s.prescribed_weight_kg) : null,
       })),
     }));
   }

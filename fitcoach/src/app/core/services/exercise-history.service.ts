@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { WorkoutStore } from '../../state/workout.store';
 import { SetLog } from '../models/workout-log.model';
+import { matchesExercise } from '../models/exercise-catalog.model';
 
 export interface WeeklyStats {
   weekLabel: string;
@@ -23,8 +24,12 @@ export interface ExerciseHistoryContext {
 export class ExerciseHistoryService {
   private workoutStore = inject(WorkoutStore);
 
-  getExerciseHistory(exerciseId: string, exerciseName?: string): ExerciseHistoryContext {
-    const rawLogs = this.workoutStore.allLogsForExercise(exerciseId, exerciseName);
+  getExerciseHistory(
+    exerciseId: string,
+    exerciseName?: string,
+    catalogExerciseId?: string | null
+  ): ExerciseHistoryContext {
+    const rawLogs = this.workoutStore.allLogsForExercise(exerciseId, exerciseName, catalogExerciseId);
     if (!rawLogs || rawLogs.length === 0) {
       return {
         thisWeek: null,
@@ -83,8 +88,8 @@ export class ExerciseHistoryService {
     });
 
     const activeLog = this.workoutStore.activeLog();
-    const activeSets = activeLog?.sets.filter(s => 
-      s.exerciseId === exerciseId || (exerciseName && s.exerciseName.trim().toLowerCase() === exerciseName.trim().toLowerCase())
+    const activeSets = activeLog?.sets.filter(s =>
+      matchesExercise(s, { exerciseId, exerciseName, catalogExerciseId })
     ) || [];
 
     let thisWeek: WeeklyStats | null = null;

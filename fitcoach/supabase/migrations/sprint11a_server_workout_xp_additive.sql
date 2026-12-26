@@ -143,7 +143,7 @@ BEGIN
       USING ERRCODE = '22023';
   END IF;
 
-  SELECT wl.id, wl.client_id, wl.logged_date::date AS logged_date, wl.completed
+  SELECT wl.id, wl.client_id, wl.logged_date::date AS logged_date, wl.created_at, wl.completed
   INTO v_workout
   FROM public.workout_logs wl
   WHERE wl.id = p_workout_log_id;
@@ -242,7 +242,13 @@ BEGIN
           WHERE wl_prev.client_id = v_uid
             AND wl_prev.id <> p_workout_log_id
             AND wl_prev.completed = true
-            AND wl_prev.logged_date <= v_workout.logged_date
+            AND (
+              wl_prev.logged_date::date < v_workout.logged_date
+              OR (
+                wl_prev.logged_date::date = v_workout.logged_date
+                AND wl_prev.created_at < v_workout.created_at
+              )
+            )
             AND TRIM(LOWER(sl_prev.exercise_name)) = r_ex.norm_name
             AND sl_prev.reps_done BETWEEN 1 AND c_max_reps
             AND sl_prev.weight_kg > 0

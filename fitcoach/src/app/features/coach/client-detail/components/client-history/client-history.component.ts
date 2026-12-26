@@ -2,13 +2,18 @@ import { Component, Input, OnInit, signal, ChangeDetectionStrategy } from '@angu
 import { CommonModule, DatePipe } from '@angular/common';
 import { supabase } from '../../../../../core/supabase.client';
 import { FcIconComponent } from '../../../../../../app/shared/components/icon/fc-icon.component';
+import { exerciseGroupingKey } from '../../../../../core/models/exercise-catalog.model';
 
 interface SetLog {
   exercise: string;
+  catalogExerciseId?: string | null;
   weight: number | null;
   reps: number;
   set_number: number;
   notes?: string | null;
+  prescribedSets?: number | null;
+  prescribedReps?: string | null;
+  prescribedWeightKg?: number | null;
 }
 
 interface SessionLog {
@@ -16,6 +21,7 @@ interface SessionLog {
   date: string;
   dayName: string;
   routineName: string;
+  sessionTitle: string;
   duration: number | null;
   sets: SetLog[];
   expanded: boolean;
@@ -52,7 +58,7 @@ interface SessionLog {
                 <span class="session-date tabular-nums">
                   {{ session.date | date:'EEE d MMM' }}
                 </span>
-                <span class="session-routine">{{ session.routineName || 'Sesión completada' }}</span>
+                <span class="session-routine">{{ session.sessionTitle }}</span>
               </div>
               <div class="session-right">
                 @if (session.duration) {
@@ -78,9 +84,14 @@ interface SessionLog {
                   <span>Series</span>
                   <span class="text-right">Mejor</span>
                 </div>
-                @for (group of groupedSets(session); track group.exercise) {
+                @for (group of groupedSets(session); track group.key) {
                   <div class="exercise-row">
-                    <span class="ex-name">{{ group.exercise }}</span>
+                    <div class="ex-name-wrap">
+                      <span class="ex-name">{{ group.exercise }}</span>
+                      @if (group.prescribedLabel) {
+                        <span class="ex-prescribed tabular-nums">Pautado: {{ group.prescribedLabel }}</span>
+                      }
+                    </div>
                     <span class="ex-sets tabular-nums">{{ group.sets.length }} series</span>
                     <span class="ex-best tabular-nums">
                       {{ group.best.weight != null ? group.best.weight + ' kg' : '' }}
@@ -234,10 +245,22 @@ interface SessionLog {
       border-bottom: none;
     }
 
+    .ex-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
     .ex-name {
       color: var(--text);
       font-weight: var(--font-weight-semibold);
       overflow-wrap: anywhere;
+    }
+
+    .ex-prescribed {
+      font-size: 11px;
+      color: var(--text-subtle);
     }
 
     .ex-sets {
@@ -325,11 +348,20 @@ export class ClientHistoryComponent implements OnInit {
         logged_date,
         duration_seconds,
         day_id,
+        routine_name_snapshot,
+        day_label_snapshot,
+        day_number_snapshot,
+        routine_days ( label, day_number ),
+        assigned_routines ( routines ( name ) ),
         set_logs (
           set_number,
           weight_kg,
           reps_done,
           exercise_name,
+          catalog_exercise_id,
+          prescribed_sets,
+          prescribed_reps,
+          prescribed_weight_kg,
           notes
         )
       `)
@@ -343,23 +375,52 @@ export class ClientHistoryComponent implements OnInit {
       return;
     }
 
-    const mapped: SessionLog[] = (data as any[]).map(log => ({
-      id: log.id,
-      date: log.logged_date,
-      dayName: 'Entrenamiento',
-      routineName: '',
-      duration: log.duration_seconds
-        ? Math.round(log.duration_seconds / 60)
-        : null,
-      sets: (log.set_logs ?? []).map((s: any) => ({
-        exercise: s.exercise_name ?? 'Ejercicio',
-        weight: s.weight_kg,
-        reps: s.reps_done,
-        set_number: s.set_number,
-        notes: s.notes,
-      })),
-      expanded: false,
-    }));
+    const mapped: SessionLog[] = (data as any[]).map(log => {
+      const routineName =
+        log.routine_name_snapshot ??
+        log.assigned_routines?.routines?.name ??
+        '';
+      const dayLabel =
+        log.day_label_snapshot ??
+        log.routine_days?.label ??
+        '';
+      const dayNumber =
+        log.day_number_snapshot ??
+        log.routine_days?.day_number ??
+        null;
+
+      const dayPart = dayLabel
+        ? (dayNumber ? `Día ${dayNumber}: ${dayLabel}` : dayLabel)
+        : (dayNumber ? `Día ${dayNumber}` : '');
+
+      const sessionTitle =
+        routineName && dayPart
+          ? `${routineName} · ${dayPart}`
+          : routineName || dayPart || 'Entrenamiento';
+
+      return {
+        id: log.id,
+        date: log.logged_date,
+        dayName: dayLabel || 'Entrenamiento',
+        routineName,
+        sessionTitle,
+        duration: log.duration_seconds
+          ? Math.round(log.duration_seconds / 60)
+          : null,
+        sets: (log.set_logs ?? []).map((s: any) => ({
+          exercise: s.exercise_name ?? 'Ejercicio',
+          catalogExerciseId: s.catalog_exercise_id ?? null,
+          weight: s.weight_kg,
+          reps: s.reps_done,
+          set_number: s.set_number,
+          notes: s.notes,
+          prescribedSets: s.prescribed_sets ?? null,
+          prescribedReps: s.prescribed_reps ?? null,
+          prescribedWeightKg: s.prescribed_weight_kg != null ? Number(s.prescribed_weight_kg) : null,
+        })),
+        expanded: false,
+      };
+    });
 
     this.sessions.set(mapped);
     this.loading.set(false);
@@ -374,12 +435,28 @@ export class ClientHistoryComponent implements OnInit {
   }
 
   groupedSets(session: SessionLog) {
-    const map = new Map<string, { exercise: string; sets: SetLog[]; best: SetLog }>();
+    const map = new Map<string, { key: string; exercise: string; sets: SetLog[]; best: SetLog; prescribedLabel: string }>();
     for (const set of session.sets) {
-      if (!map.has(set.exercise)) {
-        map.set(set.exercise, { exercise: set.exercise, sets: [], best: set });
+      const key = exerciseGroupingKey(set.catalogExerciseId, set.exercise);
+      if (!map.has(key)) {
+        const parts: string[] = [];
+        if (set.prescribedSets && set.prescribedReps) {
+          parts.push(`${set.prescribedSets}×${set.prescribedReps}`);
+        } else if (set.prescribedSets) {
+          parts.push(`${set.prescribedSets} series`);
+        }
+        if (set.prescribedWeightKg != null && set.prescribedWeightKg > 0) {
+          parts.push(`${set.prescribedWeightKg} kg`);
+        }
+        map.set(key, {
+          key,
+          exercise: set.exercise,
+          sets: [],
+          best: set,
+          prescribedLabel: parts.join(' · '),
+        });
       }
-      const group = map.get(set.exercise)!;
+      const group = map.get(key)!;
       group.sets.push(set);
       if ((set.weight ?? 0) > (group.best.weight ?? 0)) {
         group.best = set;

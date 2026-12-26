@@ -21,7 +21,7 @@ export class ClientRoutineService {
           routine_days (
             id, day_number, label,
             routine_exercises (
-              id, exercise_name, sets, reps,
+              id, catalog_exercise_id, exercise_name, sets, reps,
               target_weight, rest_seconds, notes
             )
           )
@@ -53,13 +53,14 @@ export class ClientRoutineService {
           dayNumber: d.day_number,
           label:     d.label,
           exercises: (d.routine_exercises ?? []).map((e: any): Exercise => ({
-            id:           e.id,
-            name:         e.exercise_name,
-            sets:          e.sets,
-            reps:          e.reps,
-            targetWeight:  e.target_weight ?? undefined,
-            restSeconds:   e.rest_seconds,
-            notes:         e.notes ?? '',
+            id:                e.id,
+            catalogExerciseId: e.catalog_exercise_id ?? null,
+            name:              e.exercise_name,
+            sets:              e.sets,
+            reps:              e.reps,
+            targetWeight:      e.target_weight ?? undefined,
+            restSeconds:       e.rest_seconds,
+            notes:             e.notes ?? '',
           })),
         })),
     };

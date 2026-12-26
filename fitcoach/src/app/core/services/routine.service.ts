@@ -34,14 +34,15 @@ export class RoutineService {
         const exerciseId = ex.id && ex.id.trim() !== '' ? ex.id : crypto.randomUUID();
 
         const { error: exError } = await this.sb.from('routine_exercises').upsert({
-          id:            exerciseId,
-          day_id:        day.id,
-          exercise_name: ex.name,
-          sets:          ex.sets,
-          reps:          ex.reps,
-          target_weight: ex.targetWeight ?? null,
-          rest_seconds:  ex.restSeconds,
-          notes:         ex.notes ?? '',
+          id:                  exerciseId,
+          day_id:              day.id,
+          catalog_exercise_id: ex.catalogExerciseId ?? null,
+          exercise_name:       ex.name,
+          sets:                ex.sets,
+          reps:                ex.reps,
+          target_weight:       ex.targetWeight ?? null,
+          rest_seconds:        ex.restSeconds,
+          notes:               ex.notes ?? '',
         });
 
         if (exError) {
@@ -134,13 +135,14 @@ export class RoutineService {
           dayNumber: d.day_number,
           label:     d.label,
           exercises: (d.routine_exercises ?? []).map((e: any): Exercise => ({
-            id:           e.id,
-            name:         e.exercise_name,
-            sets:         e.sets,
-            reps:         e.reps,
-            targetWeight: e.target_weight ?? undefined,
-            restSeconds:  e.rest_seconds,
-            notes:        e.notes,
+            id:                e.id,
+            catalogExerciseId: e.catalog_exercise_id ?? null,
+            name:              e.exercise_name,
+            sets:              e.sets,
+            reps:              e.reps,
+            targetWeight:      e.target_weight ?? undefined,
+            restSeconds:       e.rest_seconds,
+            notes:             e.notes,
           })),
         })),
     };

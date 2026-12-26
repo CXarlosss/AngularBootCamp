@@ -11,6 +11,8 @@ import { ExerciseRowComponent } from './exercise-row.component';
 import { AssignModalComponent } from './assign-modal.component';
 import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 import { Routine } from '../../../core/models/routine.model';
+import { CatalogExercise } from '../../../core/models/exercise-catalog.model';
+import { ExerciseCatalogService } from '../../../core/services/exercise-catalog.service';
 
 @Component({
   selector: 'fc-routine-builder',
@@ -135,15 +137,26 @@ import { Routine } from '../../../core/models/routine.model';
               class="field-input"
             />
             <div class="exercise-library">
-              @for (ex of filteredLibrary(); track ex) {
+              @for (ex of filteredLibrary(); track ex.id) {
                 <button
                   type="button"
                   class="library-item"
-                  (click)="addFromLibrary(ex)"
+                  (click)="addFromCatalogItem(ex)"
                   [disabled]="!store.activeDay()"
                 >
                   <fc-icon name="plus" [size]="14" aria-hidden="true"></fc-icon>
-                  <span>{{ ex }}</span>
+                  <span>{{ ex.name }}</span>
+                </button>
+              }
+              @if (canQuickCreateLibrary()) {
+                <button
+                  type="button"
+                  class="library-item library-create-btn"
+                  (click)="createAndAddExercise(exerciseSearch(), true)"
+                  [disabled]="!store.activeDay() || creatingExercise()"
+                >
+                  <fc-icon name="plus" [size]="14" aria-hidden="true"></fc-icon>
+                  <span>Crear "{{ exerciseSearch().trim() }}"</span>
                 </button>
               }
             </div>
@@ -233,26 +246,78 @@ import { Routine } from '../../../core/models/routine.model';
                 </div>
               }
 
-              <!-- Añadir ejercicio personalizado o abrir catálogo móvil -->
+              <!-- Autocomplete del catálogo + creación rápida personalizada -->
               <div class="add-exercise-bar">
-                <div class="add-exercise-row">
-                  <label class="sr-only" [for]="'custom-ex-' + day.id">Añadir ejercicio personalizado</label>
-                  <input
-                    #customExInput
-                    [id]="'custom-ex-' + day.id"
-                    type="text"
-                    placeholder="Nombre del ejercicio personalizado..."
-                    class="field-input custom-ex-input"
-                    (keydown.enter)="addCustom(day.id, customExInput)"
-                  />
-                  <button
-                    type="button"
-                    class="btn-add"
-                    (click)="addCustom(day.id, customExInput)"
-                  >
-                    <fc-icon name="plus" [size]="16" aria-hidden="true"></fc-icon>
-                    <span>Añadir</span>
-                  </button>
+                <div class="autocomplete-wrap">
+                  <div class="add-exercise-row">
+                    <label class="sr-only" [for]="'custom-ex-' + day.id">Buscar o crear ejercicio</label>
+                    <input
+                      #customExInput
+                      [id]="'custom-ex-' + day.id"
+                      type="text"
+                      role="combobox"
+                      aria-autocomplete="list"
+                      [attr.aria-expanded]="showAutocomplete()"
+                      [attr.aria-controls]="'ex-autocomplete-list-' + day.id"
+                      autocomplete="off"
+                      placeholder="Buscar ejercicio en catálogo o crear uno nuevo..."
+                      class="field-input custom-ex-input"
+                      [ngModel]="autocompleteQuery()"
+                      (ngModelChange)="onAutocompleteInput($event)"
+                      (focus)="showAutocomplete.set(true)"
+                      (blur)="onAutocompleteBlur()"
+                      (keydown.enter)="addFromAutocompleteEnter(day.id)"
+                      (keydown.escape)="showAutocomplete.set(false)"
+                    />
+                    <button
+                      type="button"
+                      class="btn-add"
+                      [disabled]="!autocompleteQuery().trim() || creatingExercise()"
+                      (click)="addFromAutocompleteEnter(day.id)"
+                    >
+                      <fc-icon name="plus" [size]="16" aria-hidden="true"></fc-icon>
+                      <span>{{ creatingExercise() ? 'Creando...' : 'Añadir' }}</span>
+                    </button>
+                  </div>
+
+                  @if (showAutocomplete() && (autocompleteMatches().length > 0 || canQuickCreateAutocomplete())) {
+                    <ul
+                      [id]="'ex-autocomplete-list-' + day.id"
+                      class="autocomplete-dropdown"
+                      role="listbox"
+                      aria-label="Sugerencias del catálogo de ejercicios"
+                    >
+                      @for (ex of autocompleteMatches(); track ex.id) {
+                        <li role="option">
+                          <button
+                            type="button"
+                            class="autocomplete-option"
+                            (mousedown)="$event.preventDefault()"
+                            (click)="selectAutocompleteItem(day.id, ex)"
+                          >
+                            <span class="autocomplete-name">{{ ex.name }}</span>
+                            @if (ex.muscleGroup) {
+                              <span class="autocomplete-meta">{{ ex.muscleGroup }}</span>
+                            }
+                          </button>
+                        </li>
+                      }
+                      @if (canQuickCreateAutocomplete()) {
+                        <li role="option">
+                          <button
+                            type="button"
+                            class="autocomplete-option autocomplete-create"
+                            [disabled]="creatingExercise()"
+                            (mousedown)="$event.preventDefault()"
+                            (click)="createAndAddExercise(autocompleteQuery(), false, day.id)"
+                          >
+                            <fc-icon name="plus" [size]="15" aria-hidden="true"></fc-icon>
+                            <span>Crear ejercicio personalizado "{{ autocompleteQuery().trim() }}"</span>
+                          </button>
+                        </li>
+                      }
+                    </ul>
+                  }
                 </div>
 
                 <button
@@ -322,14 +387,25 @@ import { Routine } from '../../../core/models/routine.model';
           />
 
           <div class="catalog-grid">
-            @for (ex of filteredLibrary(); track ex) {
+            @for (ex of filteredLibrary(); track ex.id) {
               <button
                 type="button"
                 class="library-item"
-                (click)="addFromCatalog(ex)"
+                (click)="addFromCatalogModalItem(ex)"
               >
                 <fc-icon name="plus" [size]="15" aria-hidden="true"></fc-icon>
-                <span>{{ ex }}</span>
+                <span>{{ ex.name }}</span>
+              </button>
+            }
+            @if (canQuickCreateLibrary()) {
+              <button
+                type="button"
+                class="library-item library-create-btn"
+                [disabled]="creatingExercise()"
+                (click)="createAndAddExercise(exerciseSearch(), true)"
+              >
+                <fc-icon name="plus" [size]="15" aria-hidden="true"></fc-icon>
+                <span>Crear "{{ exerciseSearch().trim() }}"</span>
               </button>
             }
           </div>
@@ -348,32 +424,40 @@ import { Routine } from '../../../core/models/routine.model';
   styleUrl: './routine-builder.component.css'
 })
 export class RoutineBuilderComponent implements OnInit {
-  store  = inject(RoutineStore);
-  auth   = inject(AuthService);
-  router = inject(Router);
+  store      = inject(RoutineStore);
+  auth       = inject(AuthService);
+  router     = inject(Router);
+  catalogSvc = inject(ExerciseCatalogService);
 
   @ViewChild('assignTrigger') assignTrigger?: ElementRef<HTMLButtonElement>;
   @ViewChild('catalogTrigger') catalogTrigger?: ElementRef<HTMLButtonElement>;
   @ViewChild('catalogDialog') catalogDialog?: ElementRef<HTMLElement>;
 
-  showAssignModal  = signal(false);
-  showCatalogModal = signal(false);
-  exerciseSearch   = signal('');
-
-  private library = [
-    'Press banca', 'Press banca inclinado', 'Aperturas con mancuernas',
-    'Fondos en paralelas', 'Sentadilla', 'Sentadilla búlgara', 'Prensa de piernas',
-    'Peso muerto', 'Hip thrust', 'Zancadas', 'Curl femoral', 'Extensión de cuádriceps',
-    'Dominadas', 'Remo con barra', 'Remo con mancuerna', 'Jalón al pecho',
-    'Press militar', 'Elevaciones laterales', 'Face pull', 'Curl de bíceps',
-    'Extensión de tríceps', 'Fondos en banco', 'Plancha', 'Crunch',
-    'Cardio HIIT', 'Caminata en cinta', 'Bicicleta estática',
-  ];
+  showAssignModal   = signal(false);
+  showCatalogModal  = signal(false);
+  exerciseSearch    = signal('');
+  autocompleteQuery = signal('');
+  showAutocomplete  = signal(false);
+  creatingExercise  = signal(false);
 
   filteredLibrary = computed(() => {
-    const q = this.exerciseSearch().toLowerCase().trim();
-    if (!q) return this.library.slice(0, 10);
-    return this.library.filter(e => e.toLowerCase().includes(q)).slice(0, 12);
+    const q = this.exerciseSearch();
+    return this.catalogSvc.search(q, q.trim() ? 14 : 10);
+  });
+
+  autocompleteMatches = computed(() => {
+    const q = this.autocompleteQuery();
+    return this.catalogSvc.search(q, 8);
+  });
+
+  canQuickCreateLibrary = computed(() => {
+    const q = this.exerciseSearch().trim();
+    return q.length >= 2 && !this.catalogSvc.findExactMatch(q);
+  });
+
+  canQuickCreateAutocomplete = computed(() => {
+    const q = this.autocompleteQuery().trim();
+    return q.length >= 2 && !this.catalogSvc.findExactMatch(q);
   });
 
   @HostListener('document:keydown', ['$event'])
@@ -406,27 +490,78 @@ export class RoutineBuilderComponent implements OnInit {
       this.store.newDraft(coachId);
       this.store.loadTemplates(coachId);
     }
+    void this.catalogSvc.load();
   }
 
   loadTemplate(template: Routine): void {
     this.store.loadDraftFromTemplate(template);
   }
 
-  addFromLibrary(name: string): void {
+  addFromCatalogItem(ex: CatalogExercise): void {
     const day = this.store.activeDay();
-    if (day) this.store.addExercise(day.id, name);
+    if (day) this.store.addExercise(day.id, ex.name, ex.id);
   }
 
-  addFromCatalog(name: string): void {
-    this.addFromLibrary(name);
+  addFromCatalogModalItem(ex: CatalogExercise): void {
+    this.addFromCatalogItem(ex);
     this.closeCatalogModal();
   }
 
-  addCustom(dayId: string, input: HTMLInputElement): void {
-    const name = input.value.trim();
-    if (!name) return;
-    this.store.addExercise(dayId, name);
-    input.value = '';
+  onAutocompleteInput(value: string): void {
+    this.autocompleteQuery.set(value);
+    this.showAutocomplete.set(true);
+  }
+
+  onAutocompleteBlur(): void {
+    setTimeout(() => this.showAutocomplete.set(false), 150);
+  }
+
+  selectAutocompleteItem(dayId: string, ex: CatalogExercise): void {
+    this.store.addExercise(dayId, ex.name, ex.id);
+    this.autocompleteQuery.set('');
+    this.showAutocomplete.set(false);
+  }
+
+  async addFromAutocompleteEnter(dayId: string): Promise<void> {
+    const query = this.autocompleteQuery().trim();
+    if (!query || this.creatingExercise()) return;
+
+    const exact = this.catalogSvc.findExactMatch(query);
+    if (exact) {
+      this.selectAutocompleteItem(dayId, exact);
+      return;
+    }
+
+    await this.createAndAddExercise(query, false, dayId);
+  }
+
+  async createAndAddExercise(rawName: string, closeModal = false, targetDayId?: string): Promise<void> {
+    const cleanName = rawName.trim().replace(/\s+/g, ' ');
+    const dayId = targetDayId ?? this.store.activeDay()?.id;
+    const coachId = this.auth.profile()?.id;
+    if (!cleanName || !dayId || this.creatingExercise()) return;
+
+    this.creatingExercise.set(true);
+    try {
+      if (coachId) {
+        const created = await this.catalogSvc.createCustomExercise(cleanName, coachId);
+        this.store.addExercise(dayId, created.name, created.id);
+      } else {
+        this.store.addExercise(dayId, cleanName, null);
+      }
+    } catch (e) {
+      console.error('[RoutineBuilder] Error creando ejercicio personalizado:', e);
+      // Fallback para no bloquear al coach si falla la red
+      this.store.addExercise(dayId, cleanName, null);
+    } finally {
+      this.creatingExercise.set(false);
+      this.autocompleteQuery.set('');
+      this.showAutocomplete.set(false);
+      if (closeModal) {
+        this.exerciseSearch.set('');
+        this.closeCatalogModal();
+      }
+    }
   }
 
   moveExercise(dayId: string, fromIndex: number, direction: -1 | 1): void {

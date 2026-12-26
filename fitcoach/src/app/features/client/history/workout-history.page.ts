@@ -4,6 +4,7 @@ import { WorkoutStore } from '../../../state/workout.store';
 import { AuthService } from '../../../core/auth/auth.service';
 import { WorkoutDetailModalComponent } from './workout-detail-modal.component';
 import { WorkoutLog } from '../../../core/models/workout-log.model';
+import { exerciseGroupingKey } from '../../../core/models/exercise-catalog.model';
 import { HistoryEmptyStateComponent } from './history-empty-state.component';
 import { Router } from '@angular/router';
 import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
@@ -55,7 +56,7 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
                 </div>
                 <div class="hc-title-group">
                   <h2 class="hc-title">{{ log.loggedDate | date:'fullDate' }}</h2>
-                  <span class="hc-subtitle">Completado ✓</span>
+                  <span class="hc-subtitle">{{ getSessionLabel(log) }}</span>
                 </div>
                 <fc-icon name="arrow-right" [size]="18" class="hc-arrow" aria-hidden="true"></fc-icon>
               </div>
@@ -107,8 +108,23 @@ export class WorkoutHistoryPageComponent implements OnInit {
     }
   }
 
+  getSessionLabel(log: WorkoutLog): string {
+    const routine = log.routineNameSnapshot?.trim();
+    const day = log.dayLabelSnapshot?.trim();
+    const dayPart = day
+      ? (log.dayNumberSnapshot ? `Día ${log.dayNumberSnapshot}: ${day}` : day)
+      : (log.dayNumberSnapshot ? `Día ${log.dayNumberSnapshot}` : '');
+
+    if (routine && dayPart) return `${routine} · ${dayPart}`;
+    if (routine) return routine;
+    if (dayPart) return dayPart;
+    return 'Entrenamiento · Completado ✓';
+  }
+
   getExerciseCount(log: WorkoutLog): number {
-    return new Set(log.sets.map(s => s.exerciseId || s.exerciseName)).size;
+    return new Set(
+      log.sets.map(s => exerciseGroupingKey(s.catalogExerciseId, s.exerciseName, s.exerciseId))
+    ).size;
   }
 
   getSessionVolume(log: WorkoutLog): number {

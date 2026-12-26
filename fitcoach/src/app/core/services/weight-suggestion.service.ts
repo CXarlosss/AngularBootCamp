@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { WorkoutStore } from '../../state/workout.store';
 import { SetLog } from '../models/workout-log.model';
+import { matchesExercise } from '../models/exercise-catalog.model';
 
 export interface WeightSuggestion {
   progressionType: 'increase_weight' | 'increase_reps' | 'maintain' | 'deload';
@@ -30,8 +31,13 @@ export interface PRPrediction {
 export class WeightSuggestionService {
   private workoutStore = inject(WorkoutStore);
 
-  getSuggestion(exerciseId: string, targetRepsInput: number | string = 8, exerciseName?: string): WeightSuggestion | null {
-    const rawLogs = this.workoutStore.allLogsForExercise(exerciseId, exerciseName);
+  getSuggestion(
+    exerciseId: string,
+    targetRepsInput: number | string = 8,
+    exerciseName?: string,
+    catalogExerciseId?: string | null
+  ): WeightSuggestion | null {
+    const rawLogs = this.workoutStore.allLogsForExercise(exerciseId, exerciseName, catalogExerciseId);
     if (!rawLogs || rawLogs.length < 1) return null; // Need at least last week
 
     const sortedLogs = [...rawLogs].sort((a, b) => b.date.getTime() - a.date.getTime());
@@ -41,8 +47,8 @@ export class WeightSuggestionService {
     if (validLogs.length === 0) return null;
 
     const activeLog = this.workoutStore.activeLog();
-    const activeSets = activeLog?.sets.filter(s => 
-      s.exerciseId === exerciseId || (exerciseName && s.exerciseName.trim().toLowerCase() === exerciseName.trim().toLowerCase())
+    const activeSets = activeLog?.sets.filter(s =>
+      matchesExercise(s, { exerciseId, exerciseName, catalogExerciseId })
     ) || [];
 
     // Si hay una sesión activa con series en curso hoy, la última sesión histórica es la previa
@@ -133,8 +139,12 @@ export class WeightSuggestionService {
     };
   }
 
-  predictPR(exerciseId: string, exerciseName?: string): PRPrediction | null {
-    const rawLogs = this.workoutStore.allLogsForExercise(exerciseId, exerciseName);
+  predictPR(
+    exerciseId: string,
+    exerciseName?: string,
+    catalogExerciseId?: string | null
+  ): PRPrediction | null {
+    const rawLogs = this.workoutStore.allLogsForExercise(exerciseId, exerciseName, catalogExerciseId);
     if (!rawLogs) return null;
 
     const validLogs = rawLogs.filter(log => log.sets && log.sets.length > 0)
