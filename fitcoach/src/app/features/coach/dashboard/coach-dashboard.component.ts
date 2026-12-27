@@ -4,7 +4,9 @@ import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { UnreadMessagesService } from '../../messages/unread-messages.service';
 import { CoachDashboardService } from './coach-dashboard.service';
+import { CoachAlertsService } from '../../../core/services/coach-alerts.service';
 import { ClientCardComponent } from './components/client-card/client-card.component';
+import { CoachAlertsPanelComponent } from './components/coach-alerts-panel/coach-alerts-panel.component';
 import { supabase } from '../../../core/supabase.client';
 import { InviteModalComponent } from './invite-modal/invite-modal.component';
 import { FcCardComponent, FcCardActionsDirective } from '../../../shared/components/card/fc-card.component';
@@ -14,13 +16,14 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
 @Component({
   selector: 'fc-coach-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, ClientCardComponent, InviteModalComponent, FcCardComponent, FcCardActionsDirective, FcButtonDirective, FcIconComponent],
+  imports: [CommonModule, RouterLink, ClientCardComponent, CoachAlertsPanelComponent, InviteModalComponent, FcCardComponent, FcCardActionsDirective, FcButtonDirective, FcIconComponent],
   templateUrl: './coach-dashboard.component.html',
   styleUrl: './coach-dashboard.component.css',
 })
 export class CoachDashboardComponent implements OnInit, OnDestroy {
   private auth = inject(AuthService);
   private dashboard = inject(CoachDashboardService);
+  readonly alertsSvc = inject(CoachAlertsService);
   readonly unreadSvc = inject(UnreadMessagesService);
   private sb = supabase;
   private router = inject(Router);
@@ -53,11 +56,12 @@ export class CoachDashboardComponent implements OnInit, OnDestroy {
 
   async initializeDashboard(coachId: string) {
     try {
-      // Cargar todo en paralelo
-      const [clientsData, _] = await Promise.all([
+      // Cargar todo en paralelo (incluyendo alertas accionables del coach)
+      const [clientsData] = await Promise.all([
         this.dashboard.getClients(coachId),
         this.unreadSvc.loadUnread(coachId),
-        this.loadStats(coachId)
+        this.loadStats(coachId),
+        this.alertsSvc.loadAlerts(),
       ]);
 
       this.clients.set(clientsData);
