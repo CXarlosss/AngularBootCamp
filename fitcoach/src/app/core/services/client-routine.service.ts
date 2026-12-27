@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { supabase } from '../supabase.client';
-import { AssignedRoutine, Routine, RoutineDay, Exercise } from '../models/routine.model';
+import { AssignedRoutine, Routine, RoutineDay, Exercise, ExerciseOverride, applyExerciseOverride } from '../models/routine.model';
 import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -16,6 +16,11 @@ export class ClientRoutineService {
       .from('assigned_routines')
       .select(`
         id, client_id, start_date, status,
+        assigned_exercise_overrides (
+          id, assigned_routine_id, routine_exercise_id,
+          sets, reps, target_weight, rest_seconds,
+          target_rpe, target_rir, notes
+        ),
         routines (
           id, name, goal, coach_id, is_template, created_at,
           routine_days (
@@ -38,6 +43,22 @@ export class ClientRoutineService {
     if (error || !data) return null;
     if (!data.routines) return null;
 
+    const overridesByExercise = new Map<string, ExerciseOverride>();
+    for (const ov of ((data as any).assigned_exercise_overrides ?? [])) {
+      overridesByExercise.set(ov.routine_exercise_id, {
+        id: ov.id,
+        assignedRoutineId: ov.assigned_routine_id,
+        routineExerciseId: ov.routine_exercise_id,
+        sets: ov.sets ?? null,
+        reps: ov.reps ?? null,
+        targetWeight: ov.target_weight != null ? Number(ov.target_weight) : null,
+        restSeconds: ov.rest_seconds ?? null,
+        targetRpe: ov.target_rpe != null ? Number(ov.target_rpe) : null,
+        targetRir: ov.target_rir ?? null,
+        notes: ov.notes ?? null,
+      });
+    }
+
     const r = data.routines as any;
     const routine: Routine = {
       id:         r.id,
@@ -52,16 +73,19 @@ export class ClientRoutineService {
           id:        d.id,
           dayNumber: d.day_number,
           label:     d.label,
-          exercises: (d.routine_exercises ?? []).map((e: any): Exercise => ({
-            id:                e.id,
-            catalogExerciseId: e.catalog_exercise_id ?? null,
-            name:              e.exercise_name,
-            sets:              e.sets,
-            reps:              e.reps,
-            targetWeight:      e.target_weight ?? undefined,
-            restSeconds:       e.rest_seconds,
-            notes:             e.notes ?? '',
-          })),
+          exercises: (d.routine_exercises ?? []).map((e: any): Exercise => {
+            const base: Exercise = {
+              id:                e.id,
+              catalogExerciseId: e.catalog_exercise_id ?? null,
+              name:              e.exercise_name,
+              sets:              e.sets,
+              reps:              e.reps,
+              targetWeight:      e.target_weight != null ? Number(e.target_weight) : undefined,
+              restSeconds:       e.rest_seconds,
+              notes:             e.notes ?? '',
+            };
+            return applyExerciseOverride(base, overridesByExercise.get(e.id));
+          }),
         })),
     };
 

@@ -899,7 +899,10 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
         ...set,
         catalogExerciseId: set.catalogExerciseId ?? exercise.catalogExerciseId ?? null,
         prescribedSets: set.prescribedSets ?? exercise.sets ?? null,
-        prescribedReps: set.prescribedReps ?? (exercise.reps != null ? String(exercise.reps) : null),
+        prescribedReps:
+          set.prescribedReps ??
+          exercise.repsLabel ??
+          (exercise.reps != null ? String(exercise.reps) : null),
         prescribedWeightKg: set.prescribedWeightKg ?? exercise.targetWeight ?? null,
       });
     } catch (err) {
@@ -1012,7 +1015,9 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
               completedAt: new Date(),
               notes: note,
               prescribedSets: exState?.exercise.sets ?? null,
-              prescribedReps: exState?.exercise.reps != null ? String(exState.exercise.reps) : null,
+              prescribedReps:
+                exState?.exercise.repsLabel ??
+                (exState?.exercise.reps != null ? String(exState.exercise.reps) : null),
               prescribedWeightKg: exState?.exercise.targetWeight ?? null,
             });
           }

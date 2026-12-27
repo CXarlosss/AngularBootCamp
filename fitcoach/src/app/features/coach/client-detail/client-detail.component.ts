@@ -10,10 +10,11 @@ import { ClientProgressComponent } from './components/client-progress/client-pro
 import { ClientPhotosComponent } from './components/client-photos/client-photos.component';
 import { ClientHistoryComponent } from './components/client-history/client-history.component';
 import { ClientIdentityViewComponent } from './components/client-identity-view/client-identity-view.component';
+import { ClientRoutineOverridesComponent } from './components/client-routine-overrides/client-routine-overrides.component';
 import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
 import { supabase } from '../../../core/supabase.client';
 
-type Tab = 'summary' | 'progress' | 'photos' | 'history' | 'identity';
+type Tab = 'summary' | 'routine' | 'progress' | 'photos' | 'history' | 'identity';
 
 export function computeClientInitials(name: string | null | undefined): string {
   if (!name || name === 'Cargando...') return '';
@@ -32,7 +33,8 @@ export function computeClientInitials(name: string | null | undefined): string {
     ClientProgressComponent,
     ClientPhotosComponent,
     ClientHistoryComponent,
-    ClientIdentityViewComponent
+    ClientIdentityViewComponent,
+    ClientRoutineOverridesComponent
   ],
   template: `
     <div class="detail-screen">
@@ -123,6 +125,9 @@ export function computeClientInitials(name: string | null | undefined): string {
                 [weightHistory]="weightHistory()"
                 [loading]="loading()"
                 [clientId]="clientId()" />
+            }
+            @case ('routine') {
+              <app-client-routine-overrides [clientId]="clientId()" />
             }
             @case ('progress') {
               <app-client-progress [clientId]="clientId()" />
@@ -422,6 +427,7 @@ export class ClientDetailComponent implements OnInit {
 
   tabs: { key: Tab; label: string }[] = [
     { key: 'summary', label: 'Resumen' },
+    { key: 'routine', label: 'Rutina' },
     { key: 'progress', label: 'Progreso' },
     { key: 'photos', label: 'Fotos' },
     { key: 'history', label: 'Historial' },
