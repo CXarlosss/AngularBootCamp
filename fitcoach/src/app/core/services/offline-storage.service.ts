@@ -4,7 +4,7 @@ import { openDB, IDBPDatabase } from 'idb';
 @Injectable({ providedIn: 'root' })
 export class OfflineStorageService {
   private readonly DB_NAME = 'fitcoach_offline_db';
-  private readonly DB_VERSION = 2;
+  private readonly DB_VERSION = 3;
   private readonly MAX_QUEUE_ITEMS = 100;
   private readonly MAX_CACHE_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 días
 
@@ -19,6 +19,9 @@ export class OfflineStorageService {
         }
         if (!db.objectStoreNames.contains('workout_cache')) {
           db.createObjectStore('workout_cache', { keyPath: 'slug' });
+        }
+        if (!db.objectStoreNames.contains('progression_cache')) {
+          db.createObjectStore('progression_cache', { keyPath: 'userId' });
         }
       },
     });
@@ -56,6 +59,11 @@ export class OfflineStorageService {
   async deleteItem(storeName: string, id: any): Promise<void> {
     const db = await this.getDB();
     await db.delete(storeName, id);
+  }
+
+  async getItem<T = any>(storeName: string, key: any): Promise<T | undefined> {
+    const db = await this.getDB();
+    return db.get(storeName, key);
   }
 
   async updateItem(storeName: string, item: any): Promise<any> {

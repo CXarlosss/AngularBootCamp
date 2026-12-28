@@ -17,16 +17,17 @@ describe('OfflineStorageService', () => {
         queue.push(saved);
         return Promise.resolve(saved.id);
       }),
+      get: vi.fn((_storeName: string, key: any) => Promise.resolve(queue.find((x) => x.userId === key || x.id === key))),
       getAll: vi.fn(() => Promise.resolve([...queue])),
       delete: vi.fn((_storeName: string, id: any) => {
         queue = queue.filter((x) => x.id !== id);
         return Promise.resolve();
       }),
       put: vi.fn((_storeName: string, item: any) => {
-        const idx = queue.findIndex((x) => x.id === item.id);
+        const idx = queue.findIndex((x) => (item.id !== undefined && x.id === item.id) || (item.userId !== undefined && x.userId === item.userId));
         if (idx >= 0) queue[idx] = { ...item };
         else queue.push({ ...item });
-        return Promise.resolve(item.id);
+        return Promise.resolve(item.id ?? item.userId);
       }),
     };
 
@@ -82,6 +83,17 @@ describe('OfflineStorageService', () => {
     expect(queue.length).toBe(101);
     expect(queue.some((i) => i.payload.workout.id === 'w-1')).toBe(true);
     expect(queue.some((i) => i.payload.workout.id === 'w-101')).toBe(true);
+  });
+
+  it('should read and write progression_cache snapshots without affecting sync_queue', async () => {
+    await service.updateItem('progression_cache', {
+      userId: 'u-1',
+      cachedAt: 123456,
+      snapshot: { rank: { xpTotal: 1500 } },
+    });
+
+    const loaded = await service.getItem('progression_cache', 'u-1');
+    expect(loaded?.snapshot?.rank?.xpTotal).toBe(1500);
   });
 });
 

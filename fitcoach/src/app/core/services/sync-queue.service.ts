@@ -35,6 +35,7 @@ export class SyncQueueService implements OnDestroy {
   public recoveredWorkoutsCount = signal(0);
 
   private currentSyncId: string | null = null;
+  private pendingRescan = false;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
   private authSub: { unsubscribe: () => void } | null = null;
   private handlers = new Map<string, (payload: any) => Promise<boolean>>();
@@ -437,7 +438,10 @@ export class SyncQueueService implements OnDestroy {
   }
 
   async processQueue(forceImmediate = false): Promise<void> {
-    if (this.isSyncing()) return;
+    if (this.isSyncing()) {
+      this.pendingRescan = true;
+      return;
+    }
 
     // Si no hay sesión autenticada aún, pausar sin gastar intentos ni disparar 401
     const authed = await this.hasAuthenticatedSession();
@@ -561,6 +565,13 @@ export class SyncQueueService implements OnDestroy {
 
       await this.updatePendingCount();
 
+      if (this.pendingRescan && this.isOnline()) {
+        this.pendingRescan = false;
+        void this.processQueue();
+        return;
+      }
+      this.pendingRescan = false;
+
       if (earliestNextAttemptAt !== null && this.isOnline()) {
         this.scheduleNextRetry(earliestNextAttemptAt);
       }
@@ -596,18 +607,33 @@ export class SyncQueueService implements OnDestroy {
   private async updatePendingCount(): Promise<void> {
     try {
       const items: SyncQueueItem[] = await this.storage.getAll('sync_queue');
-      this.pendingCount.set(items.length);
+      let trappedDeadWorkouts: any[] = [];
+      try {
+        const deadItems: any[] = await this.storage.getAll('sync_dead_letter');
+        trappedDeadWorkouts = (deadItems ?? []).filter(
+          (item) =>
+            item?.type === 'workout_session' ||
+            (item?.payload?.workout && Array.isArray(item?.payload?.sets))
+        );
+      } catch {
+        // Ignorar si un entorno de test no provee sync_dead_letter
+      }
+
+      this.pendingCount.set(items.length + trappedDeadWorkouts.length);
 
       const workouts = items.filter((i) => this.isCriticalItem(i));
-      this.pendingWorkoutsCount.set(workouts.length);
+      this.pendingWorkoutsCount.set(workouts.length + trappedDeadWorkouts.length);
 
       const failedWorkouts = workouts.filter((i) => i.status === 'failed' || (i.attempts || 0) > 0);
-      this.failedWorkoutsCount.set(failedWorkouts.length);
+      this.failedWorkoutsCount.set(failedWorkouts.length + trappedDeadWorkouts.length);
 
-      if (failedWorkouts.length === 0) {
+      if (failedWorkouts.length === 0 && trappedDeadWorkouts.length === 0) {
         this.lastSyncError.set(null);
       } else {
-        const latestErr = failedWorkouts[failedWorkouts.length - 1]?.lastError ?? null;
+        const latestErr =
+          failedWorkouts[failedWorkouts.length - 1]?.lastError ??
+          trappedDeadWorkouts[trappedDeadWorkouts.length - 1]?.reason ??
+          null;
         if (latestErr) {
           this.lastSyncError.set(latestErr);
         }

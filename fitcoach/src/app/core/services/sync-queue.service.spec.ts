@@ -543,4 +543,77 @@ describe('SyncQueueService', () => {
       substituted_from_catalog_id: 'cat-bench',
     });
   });
+
+  it('should preserve all queued workouts across offline periods, mid-sync disconnects, and concurrent enqueues without losing any session', async () => {
+    let online = false;
+    vi.spyOn(service, 'checkConnectionDynamic').mockImplementation(async () => {
+      service.isOnline.set(online);
+      return online;
+    });
+
+    const syncedWorkoutIds: string[] = [];
+    let releaseFirstSync!: () => void;
+    const firstSyncBlocked = new Promise<void>((resolve) => {
+      releaseFirstSync = resolve;
+    });
+
+    let calls = 0;
+    (service as any).handlers.set('workout_session', async (payload: any) => {
+      calls++;
+      if (calls === 1) {
+        await firstSyncBlocked;
+      }
+      if (calls === 2) {
+        // Simular caída de red durante el segundo entrenamiento
+        online = false;
+        throw new Error('Failed to fetch');
+      }
+      syncedWorkoutIds.push(payload.workout.id);
+      return true;
+    });
+
+    // 1. Encolar 2 entrenamientos estando offline
+    await service.enqueue('workout_session', {
+      workout: { id: 'w-offline-1', client_id: 'c-1', completed: true },
+      sets: [{ id: 's-off-1', exercise_name: 'Sentadilla', weight_kg: 100, reps_done: 5 }],
+    });
+    await service.enqueue('workout_session', {
+      workout: { id: 'w-offline-2', client_id: 'c-1', completed: true },
+      sets: [{ id: 's-off-2', exercise_name: 'Press banca', weight_kg: 80, reps_done: 8 }],
+    });
+
+    expect(service.pendingWorkoutsCount()).toBe(2);
+    expect(syncedWorkoutIds).toEqual([]);
+
+    // 2. Recuperar conexión e iniciar sincronización del primero
+    online = true;
+    const firstPass = service.processQueue();
+
+    // 3. Mientras se sincroniza el primero, el atleta guarda un 3.er entreno concurrentemente
+    await service.enqueue('workout_session', {
+      workout: { id: 'w-concurrent-3', client_id: 'c-1', completed: true },
+      sets: [{ id: 's-off-3', exercise_name: 'Peso muerto', weight_kg: 140, reps_done: 3 }],
+    });
+
+    releaseFirstSync();
+    await firstPass;
+
+    // El primero sincronizó; el segundo falló por caída de red y el tercero sigue intacto en la cola
+    expect(syncedWorkoutIds).toEqual(['w-offline-1']);
+    expect(stores['sync_dead_letter'].length).toBe(0);
+    expect(stores['sync_queue'].map((i) => i.payload.workout.id)).toEqual([
+      'w-offline-2',
+      'w-concurrent-3',
+    ]);
+
+    // 4. Vuelve la conexión y se reintenta: los 2 entrenamientos restantes sincronizan sin pérdida
+    online = true;
+    await service.retryFailed();
+
+    expect(syncedWorkoutIds).toEqual(['w-offline-1', 'w-offline-2', 'w-concurrent-3']);
+    expect(stores['sync_queue'].length).toBe(0);
+    expect(stores['sync_dead_letter'].length).toBe(0);
+    expect(service.pendingWorkoutsCount()).toBe(0);
+    expect(service.failedWorkoutsCount()).toBe(0);
+  });
 });
