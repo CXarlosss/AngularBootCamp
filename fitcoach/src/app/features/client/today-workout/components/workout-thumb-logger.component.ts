@@ -15,21 +15,40 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       <!-- Cabecera de la serie activa -->
       <div class="logger-header">
         <div class="set-indicator">
-          <span class="set-pill">Serie {{ setNumber() }}</span>
-          <span class="set-target">de {{ totalSets() }}</span>
+          @if (isWarmup()) {
+            <span class="set-pill warmup-pill">Calentamiento</span>
+            <span class="set-target">no cuenta como efectiva</span>
+          } @else {
+            <span class="set-pill">Serie {{ setNumber() }}</span>
+            <span class="set-target">de {{ totalSets() }}</span>
+          }
         </div>
 
-        @if (previousSet(); as prev) {
+        <div class="header-actions">
           <button
             type="button"
-            class="prefill-btn"
-            (click)="prefillFromPrevious()"
-            aria-label="Última vez: {{ prev.weightKg }}kg × {{ prev.repsDone }}, cargar valores de serie anterior"
+            class="warmup-toggle-btn"
+            [class.active]="isWarmup()"
+            [attr.aria-pressed]="isWarmup() ? 'true' : 'false'"
+            (click)="toggleWarmup()"
+            aria-label="Marcar esta serie como calentamiento"
           >
-            <fc-icon name="rotate-ccw" [size]="13" aria-hidden="true"></fc-icon>
-            <span>Última vez: {{ prev.weightKg }}kg × {{ prev.repsDone }}</span>
+            <fc-icon name="flame" [size]="13" aria-hidden="true"></fc-icon>
+            <span>Calentamiento</span>
           </button>
-        }
+
+          @if (previousSet(); as prev) {
+            <button
+              type="button"
+              class="prefill-btn"
+              (click)="prefillFromPrevious()"
+              aria-label="Última vez: {{ prev.weightKg }}kg × {{ prev.repsDone }}, cargar valores de serie anterior"
+            >
+              <fc-icon name="rotate-ccw" [size]="13" aria-hidden="true"></fc-icon>
+              <span>Última vez: {{ prev.weightKg }}kg × {{ prev.repsDone }}</span>
+            </button>
+          }
+        </div>
       </div>
 
       <!-- Zona de Controles principales en la zona del pulgar -->
@@ -125,6 +144,69 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
         </div>
       </div>
 
+      <!-- Selector rápido opcional de RPE / RIR (cero fricción, solo series efectivas) -->
+      @if (!isWarmup()) {
+        <div class="effort-row">
+          <div class="effort-header">
+            <div class="effort-mode-switch" role="group" aria-label="Tipo de esfuerzo opcional">
+              <button
+                type="button"
+                class="effort-mode-btn"
+                [class.active]="effortMode() === 'rpe'"
+                (click)="setEffortMode('rpe')"
+              >
+                RPE
+              </button>
+              <button
+                type="button"
+                class="effort-mode-btn"
+                [class.active]="effortMode() === 'rir'"
+                (click)="setEffortMode('rir')"
+              >
+                RIR
+              </button>
+            </div>
+            <span class="effort-hint">
+              @if (effortMode() === 'rpe' && targetRpe() != null) {
+                Obj. RPE {{ targetRpe() }}
+              } @else if (effortMode() === 'rir' && targetRir() != null) {
+                Obj. RIR {{ targetRir() }}
+              } @else {
+                Opcional
+              }
+            </span>
+          </div>
+
+          <div class="effort-chips" role="group" [attr.aria-label]="effortMode() === 'rpe' ? 'Seleccionar RPE opcional' : 'Seleccionar RIR opcional'">
+            @if (effortMode() === 'rpe') {
+              @for (val of rpeOptions; track val) {
+                <button
+                  type="button"
+                  class="effort-chip tabular-nums"
+                  [class.selected]="selectedRpe() === val"
+                  [attr.aria-pressed]="selectedRpe() === val ? 'true' : 'false'"
+                  (click)="toggleRpe(val)"
+                >
+                  {{ val }}
+                </button>
+              }
+            } @else {
+              @for (val of rirOptions; track val) {
+                <button
+                  type="button"
+                  class="effort-chip tabular-nums"
+                  [class.selected]="selectedRir() === val"
+                  [attr.aria-pressed]="selectedRir() === val ? 'true' : 'false'"
+                  (click)="toggleRir(val)"
+                >
+                  {{ val }}
+                </button>
+              }
+            }
+          </div>
+        </div>
+      }
+
       <!-- Notas opcionales colapsables -->
       @if (showNotes()) {
         <div class="notes-wrap">
@@ -157,12 +239,12 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
         <button
           type="button"
           class="btn-hecho"
-          [disabled]="weight() <= 0 || reps() <= 0"
+          [disabled]="(!isWarmup() && weight() <= 0) || reps() <= 0"
           (click)="logSet()"
-          aria-label="Hecho, registrar serie completada"
+          [attr.aria-label]="isWarmup() ? 'Registrar serie de calentamiento' : 'Hecho, registrar serie completada'"
         >
-          <fc-icon name="check" [size]="20" aria-hidden="true"></fc-icon>
-          <span>Hecho</span>
+          <fc-icon [name]="isWarmup() ? 'flame' : 'check'" [size]="20" aria-hidden="true"></fc-icon>
+          <span>{{ isWarmup() ? 'Registrar calentamiento' : 'Hecho' }}</span>
         </button>
       </div>
     </div>
@@ -210,6 +292,127 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       border: 1px solid var(--border);
       padding: var(--space-1) var(--space-2-5);
       border-radius: var(--radius-full);
+    }
+
+    .set-pill.warmup-pill {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #f59e0b;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1-5);
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+
+    .warmup-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 6px 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+    }
+
+    .warmup-toggle-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #f59e0b;
+    }
+
+    .warmup-toggle-btn:focus-visible,
+    .effort-mode-btn:focus-visible,
+    .effort-chip:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    .effort-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: var(--space-2-5) var(--space-3);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .effort-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .effort-mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .effort-mode-btn {
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: var(--font-weight-bold);
+      cursor: pointer;
+    }
+
+    .effort-mode-btn.active {
+      background: var(--badge-accent-bg);
+      color: var(--badge-accent-text);
+    }
+
+    .effort-hint {
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-subtle);
+    }
+
+    .effort-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .effort-chip {
+      flex: 1 1 42px;
+      min-height: 36px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      cursor: pointer;
+    }
+
+    .effort-chip.selected {
+      background: var(--badge-accent-bg);
+      border-color: var(--accent-text);
+      color: var(--badge-accent-text);
     }
 
     .set-target {
@@ -581,15 +784,24 @@ export class WorkoutThumbLoggerComponent {
   previousSet = input<SetLog | null>(null);
   targetWeight = input<number | null>(null);
   targetReps   = input<number | null>(null);
+  targetRpe    = input<number | null>(null);
+  targetRir    = input<number | null>(null);
 
   setLogged = output<Omit<SetLog, 'id'>>();
 
   private haptic = inject(HapticService);
 
+  readonly rpeOptions = [7, 8, 8.5, 9, 9.5, 10] as const;
+  readonly rirOptions = [3, 2, 1, 0] as const;
+
   weight = signal(0);
   reps   = signal(10);
   notes  = signal('');
   showNotes = signal(false);
+  isWarmup = signal(false);
+  effortMode = signal<'rpe' | 'rir'>('rpe');
+  selectedRpe = signal<number | null>(null);
+  selectedRir = signal<number | null>(null);
 
   constructor() {
     effect(() => {
@@ -606,6 +818,44 @@ export class WorkoutThumbLoggerComponent {
         }
       }
     });
+
+    effect(() => {
+      if (this.targetRir() != null && this.targetRpe() == null) {
+        this.effortMode.set('rir');
+      } else if (this.targetRpe() != null) {
+        this.effortMode.set('rpe');
+      }
+    });
+  }
+
+  toggleWarmup(): void {
+    this.haptic.trigger('light');
+    this.isWarmup.update(v => !v);
+    if (this.isWarmup()) {
+      this.selectedRpe.set(null);
+      this.selectedRir.set(null);
+    }
+  }
+
+  setEffortMode(mode: 'rpe' | 'rir'): void {
+    this.effortMode.set(mode);
+    if (mode === 'rpe') {
+      this.selectedRir.set(null);
+    } else {
+      this.selectedRpe.set(null);
+    }
+  }
+
+  toggleRpe(val: number): void {
+    this.haptic.trigger('light');
+    this.selectedRir.set(null);
+    this.selectedRpe.update(cur => (cur === val ? null : val));
+  }
+
+  toggleRir(val: number): void {
+    this.haptic.trigger('light');
+    this.selectedRpe.set(null);
+    this.selectedRir.update(cur => (cur === val ? null : val));
   }
 
   prefillFromPrevious(): void {
@@ -641,16 +891,23 @@ export class WorkoutThumbLoggerComponent {
   }
 
   logSet(): void {
-    this.haptic.trigger('medium');
+    const warmup = this.isWarmup();
+    this.haptic.trigger(warmup ? 'light' : 'medium');
     this.setLogged.emit({
       exerciseId:   this.exerciseId(),
       exerciseName: this.exerciseName(),
-      setNumber:    this.setNumber(),
+      setNumber:    warmup ? 0 : this.setNumber(),
       weightKg:     this.weight(),
       repsDone:     this.reps(),
       completedAt:  new Date(),
+      isWarmup:     warmup,
+      actualRpe:    warmup ? null : this.selectedRpe(),
+      actualRir:    warmup ? null : this.selectedRir(),
       notes:        this.notes().trim() || undefined,
     });
+    this.isWarmup.set(false);
+    this.selectedRpe.set(null);
+    this.selectedRir.set(null);
     this.notes.set('');
     this.showNotes.set(false);
   }

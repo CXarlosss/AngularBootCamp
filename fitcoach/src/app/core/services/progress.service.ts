@@ -154,7 +154,7 @@ export class ProgressService {
 
     if (!logs?.length) return null;
 
-    // Paso 2: set_logs — ✅ weight_kg, completed_at, catalog_exercise_id
+    // Paso 2: set_logs — ✅ weight_kg, completed_at, catalog_exercise_id, is_warmup
     const { data: sets, error } = await this.sb
       .from('set_logs')
       .select(`
@@ -162,6 +162,7 @@ export class ProgressService {
         catalog_exercise_id,
         exercise_name,
         weight_kg,
+        is_warmup,
         completed_at
       `)
       .in('workout_log_id', logs.map(l => l.id))
@@ -172,6 +173,7 @@ export class ProgressService {
 
     const byExercise = new Map<string, number[]>();
     for (const s of sets) {
+      if (s.is_warmup) continue;
       const key = exerciseGroupingKey(s.catalog_exercise_id, s.exercise_name, s.exercise_id);
       if (!byExercise.has(key)) byExercise.set(key, []);
       byExercise.get(key)!.push(Number(s.weight_kg ?? 0));
@@ -202,6 +204,7 @@ export class ProgressService {
         catalog_exercise_id,
         exercise_name,
         weight_kg,
+        is_warmup,
         completed_at
       `)
       .in('workout_log_id', logs.map(l => l.id))
@@ -212,6 +215,7 @@ export class ProgressService {
 
     const setsByExercise = new Map<string, any[]>();
     for (const s of sets) {
+      if (s.is_warmup) continue;
       const key = exerciseGroupingKey(s.catalog_exercise_id, s.exercise_name, s.exercise_id);
       if (!setsByExercise.has(key)) setsByExercise.set(key, []);
       setsByExercise.get(key)!.push(s);
@@ -251,11 +255,12 @@ export class ProgressService {
   async getExerciseProgress(clientId: string): Promise<any[]> {
     const { data } = await this.sb
       .from('set_logs')
-      .select('exercise_id, catalog_exercise_id, weight_kg, reps_done, exercise_name, completed_at, workout_logs(logged_date)')
+      .select('exercise_id, catalog_exercise_id, weight_kg, reps_done, is_warmup, exercise_name, completed_at, workout_logs(logged_date)')
       .eq('workout_logs.client_id', clientId);
 
     const map = new Map<string, { label: string; latestTime: number; dataPoints: any[] }>();
     for (const row of data || []) {
+      if (row.is_warmup) continue;
       const name = row.exercise_name;
       if (!name) continue;
 

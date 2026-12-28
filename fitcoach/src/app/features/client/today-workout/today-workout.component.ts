@@ -14,7 +14,7 @@ import { HapticService } from '../../../core/services/haptic.service';
 import { WakeLockService } from '../../../core/services/wake-lock.service';
 import { AssignedRoutine, Exercise, RoutineDay } from '../../../core/models/routine.model';
 import { SetLog } from '../../../core/models/workout-log.model';
-import { matchesExercise } from '../../../core/models/exercise-catalog.model';
+import { CatalogExercise, matchesExercise } from '../../../core/models/exercise-catalog.model';
 import { FormsModule } from '@angular/forms';
 import { TelemetryService } from '../../../core/services/telemetry.service';
 import { SyncQueueService } from '../../../core/services/sync-queue.service';
@@ -28,12 +28,17 @@ import { WorkoutRestTimerComponent } from './components/workout-rest-timer.compo
 import { WorkoutSetEditorModalComponent } from './components/workout-set-editor-modal.component';
 import { WorkoutThumbLoggerComponent } from './components/workout-thumb-logger.component';
 import { WorkoutCompletedSetsComponent } from './components/workout-completed-sets.component';
+import { ExerciseSubstituteControlComponent } from './components/exercise-substitute-control.component';
 
 interface ExerciseState {
-  exercise:      Exercise;
-  completedSets: SetLog[];
-  isActive:      boolean;
-  isDone:        boolean;
+  exercise:         Exercise;
+  originalExercise: Exercise;
+  isSubstituted:    boolean;
+  completedSets:    SetLog[];
+  workingSets:      SetLog[];
+  warmupSets:       SetLog[];
+  isActive:         boolean;
+  isDone:           boolean;
 }
 
 @Component({
@@ -51,7 +56,8 @@ interface ExerciseState {
     WorkoutRestTimerComponent,
     WorkoutSetEditorModalComponent,
     WorkoutThumbLoggerComponent,
-    WorkoutCompletedSetsComponent
+    WorkoutCompletedSetsComponent,
+    ExerciseSubstituteControlComponent
   ],
   template: `
     <div class="workout-screen">
@@ -185,12 +191,22 @@ interface ExerciseState {
                   </div>
 
                   <div class="ex-sets-summary tabular-nums">
-                    <span class="sets-done">{{ activeState.completedSets.length }}</span>
+                    <span class="sets-done">{{ activeState.workingSets.length }}</span>
                     <span class="sets-total">/{{ activeState.exercise.sets }}</span>
                   </div>
                 </div>
 
                 <div class="workspace-body">
+                  <!-- Sustitución rápida en sesión desde el catálogo (nunca muta la rutina pautada) -->
+                  @if (!workoutStore.activeLog()?.completed) {
+                    <fc-exercise-substitute-control
+                      [originalExerciseName]="activeState.originalExercise.name"
+                      [currentCatalogId]="activeState.exercise.catalogExerciseId ?? null"
+                      [isSubstituted]="activeState.isSubstituted"
+                      (selected)="onSubstituteSelected($event, activeState)"
+                      (restored)="onSubstituteRestored(activeState)"
+                    />
+                  }
                   <!-- Nota del entrenador arriba (colapsable si supera 2 líneas) -->
                   @if (activeState.exercise.notes) {
                     <div class="coach-note-callout">
@@ -236,14 +252,16 @@ interface ExerciseState {
                       />
 
                       <fc-workout-thumb-logger
-                        [setNumber]="activeState.completedSets.length + 1"
+                        [setNumber]="activeState.workingSets.length + 1"
                         [totalSets]="activeState.exercise.sets"
                         [exerciseId]="activeState.exercise.id"
                         [exerciseName]="activeState.exercise.name"
                         [previousSet]="lastSet(activeState)"
-                        [targetWeight]="activeState.exercise.targetWeight ?? null"
+                        [targetWeight]="activeState.isSubstituted ? null : (activeState.exercise.targetWeight ?? null)"
                         [targetReps]="activeState.exercise.reps"
-                        (setLogged)="onSetLogged($event, activeState.exercise)"
+                        [targetRpe]="activeState.exercise.targetRpe ?? null"
+                        [targetRir]="activeState.exercise.targetRir ?? null"
+                        (setLogged)="onSetLogged($event, activeState)"
                       />
                     </div>
                   } @else if (activeState.isDone) {
@@ -426,7 +444,7 @@ interface ExerciseState {
                           </span>
                         }
                         <div class="ex-sets-summary tabular-nums">
-                          <span class="sets-done">{{ state.completedSets.length }}</span>
+                          <span class="sets-done">{{ state.workingSets.length }}</span>
                           <span class="sets-total">/{{ state.exercise.sets }}</span>
                         </div>
                       </div>
@@ -537,28 +555,37 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
 
   activeExerciseHistory = computed(() => {
     const state = this.activeExerciseState();
-    return state
-      ? this.exerciseHistorySvc.getExerciseHistory(
-          state.exercise.id,
-          state.exercise.name,
-          state.exercise.catalogExerciseId
-        )
-      : null;
+    if (!state) return null;
+    const lookupId = state.isSubstituted ? '' : state.exercise.id;
+    return this.exerciseHistorySvc.getExerciseHistory(
+      lookupId,
+      state.exercise.name,
+      state.exercise.catalogExerciseId
+    );
   });
 
   // Computed para las sugerencias del ejercicio activo
   activeSuggestion = computed(() => {
-    const ex = this.activeExerciseState()?.exercise;
-    return ex
-      ? this.suggestionSvc.getSuggestion(ex.id, ex.reps, ex.name, ex.catalogExerciseId)
-      : null;
+    const state = this.activeExerciseState();
+    if (!state) return null;
+    const lookupId = state.isSubstituted ? '' : state.exercise.id;
+    return this.suggestionSvc.getSuggestion(
+      lookupId,
+      state.exercise.reps,
+      state.exercise.name,
+      state.exercise.catalogExerciseId
+    );
   });
 
   activePrediction = computed(() => {
-    const ex = this.activeExerciseState()?.exercise;
-    return ex
-      ? this.suggestionSvc.predictPR(ex.id, ex.name, ex.catalogExerciseId)
-      : null;
+    const state = this.activeExerciseState();
+    if (!state) return null;
+    const lookupId = state.isSubstituted ? '' : state.exercise.id;
+    return this.suggestionSvc.predictPR(
+      lookupId,
+      state.exercise.name,
+      state.exercise.catalogExerciseId
+    );
   });
 
   // Map de notas por exerciseId (en memoria durante el workout)
@@ -650,14 +677,29 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
     const log  = this.workoutStore.activeLog();
     if (!day) return [];
 
-    return day.exercises.map((exercise, i) => {
+    return day.exercises.map((originalExercise, i) => {
+      const sub = log?.substitutedExercises?.[originalExercise.id];
+      const exercise: Exercise = sub
+        ? {
+            ...originalExercise,
+            name: sub.name,
+            catalogExerciseId: sub.catalogExerciseId,
+          }
+        : originalExercise;
+
       const completedSets = (log?.sets ?? []).filter(
-        s => s.exerciseId === exercise.id
+        s => s.exerciseId === originalExercise.id
       );
-      const isDone = completedSets.length >= (Number(exercise.sets) || 0);
+      const workingSets = completedSets.filter(s => !s.isWarmup);
+      const warmupSets = completedSets.filter(s => !!s.isWarmup);
+      const isDone = workingSets.length >= (Number(exercise.sets) || 0);
       return {
         exercise,
+        originalExercise,
+        isSubstituted: Boolean(sub),
         completedSets,
+        workingSets,
+        warmupSets,
         isActive: i === this.activeExerciseIndex(),
         isDone
       };
@@ -672,7 +714,10 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
     const states = this.exerciseStates();
     if (!states.length) return 0;
     const totalSets    = states.reduce((s, e) => s + Number(e.exercise.sets || 0), 0);
-    const completedSets = states.reduce((s, e) => s + e.completedSets.length, 0);
+    const completedSets = states.reduce(
+      (s, e) => s + Math.min(e.workingSets.length, Number(e.exercise.sets || 0)),
+      0
+    );
     return totalSets > 0 ? Math.round((completedSets / totalSets) * 100) : 0;
   });
 
@@ -686,11 +731,12 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   );
 
   totalSets = computed(() =>
-    this.workoutStore.activeLog()?.sets.length ?? 0
+    (this.workoutStore.activeLog()?.sets ?? []).filter(s => !s.isWarmup).length
   );
 
   totalVolume = computed(() =>
     (this.workoutStore.activeLog()?.sets ?? [])
+      .filter(s => !s.isWarmup)
       .reduce((sum, s) => sum + s.weightKg * s.repsDone, 0)
   );
 
@@ -797,17 +843,24 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   }
 
   isExerciseDone(state: ExerciseState): boolean {
-    const actualLength = state.completedSets.length;
+    const actualLength = state.workingSets.length;
     const targetSets   = Number(state.exercise.sets) || 0;
     return actualLength >= targetSets;
   }
 
   lastSet(state: ExerciseState): SetLog | null {
-    const sessionLast = state.completedSets[state.completedSets.length - 1];
+    const matchingSessionSets = state.workingSets.filter(s =>
+      matchesExercise(s, {
+        exerciseId: state.isSubstituted ? '' : state.exercise.id,
+        catalogExerciseId: state.exercise.catalogExerciseId,
+        exerciseName: state.exercise.name,
+      })
+    );
+    const sessionLast = matchingSessionSets[matchingSessionSets.length - 1];
     if (sessionLast) return sessionLast;
-    // Si es la primera serie de la sesión, buscamos en el historial por catalogExerciseId con fallback
+    // Si es la primera serie efectiva de la sesión, buscamos en el historial por catalogExerciseId con fallback
     return this.workoutStore.getLastPerformance(
-      state.exercise.id,
+      state.isSubstituted ? '' : state.exercise.id,
       state.exercise.name,
       state.exercise.catalogExerciseId
     );
@@ -823,6 +876,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
 
     for (const log of history) {
       const exerciseSets = log.sets.filter(s =>
+        !s.isWarmup &&
         matchesExercise(s, {
           exerciseId: exercise.id,
           catalogExerciseId: exercise.catalogExerciseId,
@@ -885,19 +939,49 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
     this.haptic.trigger('success');
   }
 
+  onSubstituteSelected(catalogEx: CatalogExercise, state: ExerciseState): void {
+    // Si eligió el mismo ejercicio original, simplemente restaurar
+    if (
+      state.originalExercise.catalogExerciseId &&
+      catalogEx.id === state.originalExercise.catalogExerciseId
+    ) {
+      this.workoutStore.substituteExercise(state.originalExercise.id, null);
+    } else {
+      this.workoutStore.substituteExercise(state.originalExercise.id, {
+        catalogExerciseId: catalogEx.id,
+        name: catalogEx.name,
+        originalCatalogId: state.originalExercise.catalogExerciseId ?? null,
+      });
+    }
+    this.haptic.trigger('light');
+  }
+
+  onSubstituteRestored(state: ExerciseState): void {
+    this.workoutStore.substituteExercise(state.originalExercise.id, null);
+    this.haptic.trigger('light');
+  }
+
   setsForExercise(exerciseId: string) {
     return (this.workoutStore.activeLog()?.sets ?? []).filter(s => s.exerciseId === exerciseId);
   }
 
   async onSetLogged(
     set: Omit<SetLog, 'id'>,
-    exercise: Exercise
+    state: ExerciseState
   ): Promise<void> {
+    const exercise = state.exercise;
+    const isWarmup = Boolean(set.isWarmup);
     console.log('[TodayWorkout] Recibida serie para:', exercise.name, set);
     try {
       await this.workoutStore.logSet({
         ...set,
         catalogExerciseId: set.catalogExerciseId ?? exercise.catalogExerciseId ?? null,
+        isWarmup,
+        actualRpe: set.actualRpe ?? null,
+        actualRir: set.actualRir ?? null,
+        substitutedFromCatalogId: state.isSubstituted
+          ? (state.originalExercise.catalogExerciseId ?? null)
+          : null,
         prescribedSets: set.prescribedSets ?? exercise.sets ?? null,
         prescribedReps:
           set.prescribedReps ??
@@ -915,19 +999,21 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
       }
       throw err;
     }
-    this.haptic.trigger('success'); // Feedback físico al completar serie
 
-    const completed = this.setsForExercise(exercise.id).length + 1;
-    const target = Number(exercise.sets) || 0;
+    if (!isWarmup) {
+      this.haptic.trigger('success'); // Feedback físico al completar serie efectiva
 
-    // Feedback visual y háptico al terminar series
-    if (completed >= target) {
-      this.haptic.trigger('heavy');
-    }
-    
-    // El descanso se inicia siempre para mantener el ritmo, pero NO avanzamos
-    if (exercise.restSeconds > 0) {
-      this.timer.start(exercise.restSeconds);
+      const workingCompleted = this.setsForExercise(exercise.id).filter(s => !s.isWarmup).length;
+      const target = Number(exercise.sets) || 0;
+
+      if (workingCompleted >= target) {
+        this.haptic.trigger('heavy');
+      }
+
+      // El descanso se inicia en series efectivas para mantener el ritmo
+      if (exercise.restSeconds > 0) {
+        this.timer.start(exercise.restSeconds);
+      }
     }
 
     // Telemetry
@@ -935,7 +1021,11 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
       exercise_id: exercise.id,
       weight: set.weightKg,
       reps: set.repsDone,
-      input_method: 'quick-log' // Asumimos quick-log en esta vista
+      is_warmup: isWarmup,
+      actual_rpe: set.actualRpe ?? null,
+      actual_rir: set.actualRir ?? null,
+      substituted: state.isSubstituted,
+      input_method: 'quick-log'
     });
   }
 

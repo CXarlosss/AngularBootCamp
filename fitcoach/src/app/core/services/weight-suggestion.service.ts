@@ -42,13 +42,15 @@ export class WeightSuggestionService {
 
     const sortedLogs = [...rawLogs].sort((a, b) => b.date.getTime() - a.date.getTime());
     
-    // To be safe, we'll grab the last session with actual sets.
-    const validLogs = sortedLogs.filter(log => log.sets && log.sets.length > 0);
+    // Filtrar solo sesiones con series efectivas (excluye calentamientos)
+    const validLogs = sortedLogs
+      .map(log => ({ ...log, sets: (log.sets ?? []).filter(s => !s.isWarmup) }))
+      .filter(log => log.sets.length > 0);
     if (validLogs.length === 0) return null;
 
     const activeLog = this.workoutStore.activeLog();
     const activeSets = activeLog?.sets.filter(s =>
-      matchesExercise(s, { exerciseId, exerciseName, catalogExerciseId })
+      !s.isWarmup && matchesExercise(s, { exerciseId, exerciseName, catalogExerciseId })
     ) || [];
 
     // Si hay una sesión activa con series en curso hoy, la última sesión histórica es la previa
@@ -147,8 +149,10 @@ export class WeightSuggestionService {
     const rawLogs = this.workoutStore.allLogsForExercise(exerciseId, exerciseName, catalogExerciseId);
     if (!rawLogs) return null;
 
-    const validLogs = rawLogs.filter(log => log.sets && log.sets.length > 0)
-                             .sort((a, b) => a.date.getTime() - b.date.getTime());
+    const validLogs = rawLogs
+      .map(log => ({ ...log, sets: (log.sets ?? []).filter(s => !s.isWarmup) }))
+      .filter(log => log.sets.length > 0)
+      .sort((a, b) => a.date.getTime() - b.date.getTime());
     
     if (validLogs.length < 3) return null; // Need at least 3 data points for regression
 

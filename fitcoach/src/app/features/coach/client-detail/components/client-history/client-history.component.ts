@@ -10,6 +10,10 @@ interface SetLog {
   weight: number | null;
   reps: number;
   set_number: number;
+  isWarmup?: boolean;
+  actualRpe?: number | null;
+  actualRir?: number | null;
+  substitutedFromCatalogId?: string | null;
   notes?: string | null;
   prescribedSets?: number | null;
   prescribedReps?: string | null;
@@ -87,15 +91,28 @@ interface SessionLog {
                 @for (group of groupedSets(session); track group.key) {
                   <div class="exercise-row">
                     <div class="ex-name-wrap">
-                      <span class="ex-name">{{ group.exercise }}</span>
+                      <span class="ex-name">
+                        {{ group.exercise }}
+                        @if (group.hasSubstitution) {
+                          <span class="ex-tag-sub">Sustituido</span>
+                        }
+                      </span>
                       @if (group.prescribedLabel) {
                         <span class="ex-prescribed tabular-nums">Pautado: {{ group.prescribedLabel }}</span>
                       }
                     </div>
-                    <span class="ex-sets tabular-nums">{{ group.sets.length }} series</span>
+                    <span class="ex-sets tabular-nums">
+                      {{ group.workingCount }} series
+                      @if (group.warmupCount > 0) {
+                        <span class="ex-warmup-count">+{{ group.warmupCount }} cal.</span>
+                      }
+                    </span>
                     <span class="ex-best tabular-nums">
                       {{ group.best.weight != null ? group.best.weight + ' kg' : '' }}
                       × {{ group.best.reps }}
+                      @if (group.bestEffortLabel) {
+                        <span class="ex-effort">{{ group.bestEffortLabel }}</span>
+                      }
                     </span>
                   </div>
                   @if (hasNotes(group)) {
@@ -256,6 +273,27 @@ interface SessionLog {
       color: var(--text);
       font-weight: var(--font-weight-semibold);
       overflow-wrap: anywhere;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ex-tag-sub {
+      font-size: 10px;
+      font-weight: var(--font-weight-bold);
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      background: var(--badge-accent-bg);
+      color: var(--badge-accent-text);
+    }
+
+    .ex-warmup-count,
+    .ex-effort {
+      display: block;
+      font-size: 10px;
+      color: var(--text-subtle);
+      font-weight: var(--font-weight-medium);
     }
 
     .ex-prescribed {
@@ -357,6 +395,10 @@ export class ClientHistoryComponent implements OnInit {
           set_number,
           weight_kg,
           reps_done,
+          is_warmup,
+          actual_rpe,
+          actual_rir,
+          substituted_from_catalog_id,
           exercise_name,
           catalog_exercise_id,
           prescribed_sets,
@@ -413,6 +455,10 @@ export class ClientHistoryComponent implements OnInit {
           weight: s.weight_kg,
           reps: s.reps_done,
           set_number: s.set_number,
+          isWarmup: Boolean(s.is_warmup),
+          actualRpe: s.actual_rpe != null ? Number(s.actual_rpe) : null,
+          actualRir: s.actual_rir != null ? Number(s.actual_rir) : null,
+          substitutedFromCatalogId: s.substituted_from_catalog_id ?? null,
           notes: s.notes,
           prescribedSets: s.prescribed_sets ?? null,
           prescribedReps: s.prescribed_reps ?? null,
@@ -435,7 +481,18 @@ export class ClientHistoryComponent implements OnInit {
   }
 
   groupedSets(session: SessionLog) {
-    const map = new Map<string, { key: string; exercise: string; sets: SetLog[]; best: SetLog; prescribedLabel: string }>();
+    const map = new Map<string, {
+      key: string;
+      exercise: string;
+      sets: SetLog[];
+      best: SetLog;
+      workingCount: number;
+      warmupCount: number;
+      hasSubstitution: boolean;
+      bestEffortLabel: string;
+      prescribedLabel: string;
+    }>();
+
     for (const set of session.sets) {
       const key = exerciseGroupingKey(set.catalogExerciseId, set.exercise);
       if (!map.has(key)) {
@@ -453,15 +510,42 @@ export class ClientHistoryComponent implements OnInit {
           exercise: set.exercise,
           sets: [],
           best: set,
+          workingCount: 0,
+          warmupCount: 0,
+          hasSubstitution: false,
+          bestEffortLabel: '',
           prescribedLabel: parts.join(' · '),
         });
       }
       const group = map.get(key)!;
       group.sets.push(set);
-      if ((set.weight ?? 0) > (group.best.weight ?? 0)) {
-        group.best = set;
+      if (set.isWarmup) {
+        group.warmupCount++;
+      } else {
+        group.workingCount++;
+      }
+      if (set.substitutedFromCatalogId) {
+        group.hasSubstitution = true;
       }
     }
+
+    for (const group of map.values()) {
+      const workingSets = group.sets.filter(s => !s.isWarmup);
+      const pool = workingSets.length > 0 ? workingSets : group.sets;
+      let best = pool[0];
+      for (const s of pool) {
+        if ((s.weight ?? 0) > (best.weight ?? 0) || ((s.weight ?? 0) === (best.weight ?? 0) && s.reps > best.reps)) {
+          best = s;
+        }
+      }
+      group.best = best;
+      if (best.actualRpe != null) {
+        group.bestEffortLabel = `RPE ${best.actualRpe}`;
+      } else if (best.actualRir != null) {
+        group.bestEffortLabel = `RIR ${best.actualRir}`;
+      }
+    }
+
     return Array.from(map.values());
   }
 

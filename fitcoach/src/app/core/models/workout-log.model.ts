@@ -8,9 +8,19 @@ export interface SetLog {
   repsDone: number;
   completedAt: Date;
   notes?: string;
+  isWarmup?: boolean;
+  actualRpe?: number | null;
+  actualRir?: number | null;
+  substitutedFromCatalogId?: string | null;
   prescribedSets?: number | null;
   prescribedReps?: string | null;
   prescribedWeightKg?: number | null;
+}
+
+export interface SubstitutedExerciseInfo {
+  catalogExerciseId: string;
+  name: string;
+  originalCatalogId: string | null;
 }
 
 export interface WorkoutLog {
@@ -23,6 +33,7 @@ export interface WorkoutLog {
   completed: boolean;
   sets: SetLog[];
   exerciseNotes?: Record<string, string>;
+  substitutedExercises?: Record<string, SubstitutedExerciseInfo>;
   routineNameSnapshot?: string | null;
   dayLabelSnapshot?: string | null;
   dayNumberSnapshot?: number | null;

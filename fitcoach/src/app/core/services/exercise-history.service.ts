@@ -51,8 +51,10 @@ export class ExerciseHistoryService {
     // Filter out dummy/empty sessions (like feedback-only sets with 0kg)
     const sessions = sortedLogs
       .map(log => {
-        // Filtrar series reales (ignorar series ficticias de notas con 0kg o 0 reps)
-        const realSets = log.sets.filter(s => (s.weightKg ?? 0) > 0 || (s.repsDone ?? 0) > 0);
+        // Filtrar series efectivas reales (ignorar calentamientos y series ficticias de notas con 0kg/0 reps)
+        const realSets = log.sets.filter(
+          s => !s.isWarmup && ((s.weightKg ?? 0) > 0 || (s.repsDone ?? 0) > 0)
+        );
         if (realSets.length === 0) return null;
 
         const maxWeight = Math.max(...realSets.map(s => s.weightKg || 0));
@@ -89,7 +91,7 @@ export class ExerciseHistoryService {
 
     const activeLog = this.workoutStore.activeLog();
     const activeSets = activeLog?.sets.filter(s =>
-      matchesExercise(s, { exerciseId, exerciseName, catalogExerciseId })
+      !s.isWarmup && matchesExercise(s, { exerciseId, exerciseName, catalogExerciseId })
     ) || [];
 
     let thisWeek: WeeklyStats | null = null;

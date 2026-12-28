@@ -104,8 +104,16 @@ export class SyncQueueService implements OnDestroy {
 
   private registerDefaultHandlers() {
     this.handlers.set('telemetry_batch', async (payload: any[]) => {
-      console.log('[SyncQueue] Processing telemetry_batch handler:', payload.length, 'events');
-      const { error } = await this.supabase.from('analytics_events').insert(payload);
+      const validEvents = (Array.isArray(payload) ? payload : []).filter((e: any) =>
+        Boolean(e?.user_id)
+      );
+      if (validEvents.length === 0) {
+        // Descartar silenciosamente eventos antiguos sin user_id (de PWAs previas al fix de /auth/login)
+        return true;
+      }
+
+      console.log('[SyncQueue] Processing telemetry_batch handler:', validEvents.length, 'events');
+      const { error } = await this.supabase.from('analytics_events').insert(validEvents);
       if (error) {
         console.error('[SyncQueue] Error inserting telemetry_batch:', error);
         return false;
@@ -151,6 +159,10 @@ export class SyncQueueService implements OnDestroy {
         set_number: s.set_number,
         weight_kg: s.weight_kg,
         reps_done: s.reps_done,
+        is_warmup: Boolean(s.is_warmup),
+        actual_rpe: s.actual_rpe ?? null,
+        actual_rir: s.actual_rir ?? null,
+        substituted_from_catalog_id: s.substituted_from_catalog_id ?? null,
         prescribed_sets: s.prescribed_sets ?? null,
         prescribed_reps: s.prescribed_reps ?? null,
         prescribed_weight_kg: s.prescribed_weight_kg ?? null,

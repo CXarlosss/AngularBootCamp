@@ -396,4 +396,151 @@ describe('SyncQueueService', () => {
     expect(stores['sync_queue'].length).toBe(1);
     expect(stores['sync_queue'][0].attempts).toBe(0);
   });
+
+  it('should silently drop stale unauthenticated telemetry_batch events missing user_id', async () => {
+    vi.spyOn(service, 'checkConnectionDynamic').mockResolvedValue(true);
+    const insertMock = vi.fn(() => Promise.resolve({ error: null }));
+    (service as any).supabase = {
+      from: vi.fn(() => ({ insert: insertMock })),
+    };
+
+    stores['sync_queue'].push({
+      id: nextIds['sync_queue']++,
+      type: 'telemetry_batch',
+      payload: [{ event_name: 'app_opened', properties: {} }],
+      timestamp: Date.now() - 1000,
+      attempts: 0,
+      nextAttemptAt: 0,
+    });
+
+    await service.processQueue();
+
+    expect(insertMock).not.toHaveBeenCalled();
+    expect(stores['sync_queue'].length).toBe(0);
+  });
+
+  it('should forward warmup, RPE/RIR, and substitution fields and default legacy payloads safely', async () => {
+    vi.spyOn(service, 'checkConnectionDynamic').mockResolvedValue(true);
+    let capturedSets: any[] = [];
+
+    (service as any).supabase = {
+      rpc: vi.fn(() => Promise.resolve({ data: {}, error: null })),
+      from: vi.fn((table: string) => {
+        if (table === 'workout_logs') {
+          return {
+            upsert: vi.fn(() => ({
+              select: () => ({
+                single: () => Promise.resolve({ data: { id: 'w-real-1' }, error: null }),
+              }),
+            })),
+          };
+        }
+        if (table === 'set_logs') {
+          return {
+            upsert: vi.fn((rows: any[]) => {
+              capturedSets = rows;
+              return Promise.resolve({ error: null });
+            }),
+          };
+        }
+        if (table === 'completed_days') {
+          return { upsert: vi.fn(() => Promise.resolve({ error: null })) };
+        }
+        if (table === 'profiles') {
+          return {
+            select: () => ({
+              eq: () => ({
+                single: () => Promise.resolve({ data: null, error: null }),
+              }),
+            }),
+          };
+        }
+        return {};
+      }),
+    };
+
+    stores['sync_queue'].push({
+      id: nextIds['sync_queue']++,
+      type: 'workout_session',
+      payload: {
+        workout: {
+          id: 'w-real-1',
+          client_id: 'c-1',
+          assigned_routine_id: 'ar-1',
+          routine_id: 'r-1',
+          day_id: 'd-1',
+          logged_date: '2026-12-28',
+          completed: true,
+        },
+        label: 'Empuje',
+        sets: [
+          {
+            id: 's-legacy',
+            exercise_id: 'ex-1',
+            exercise_name: 'Press banca',
+            set_number: 1,
+            weight_kg: 80,
+            reps_done: 8,
+            completed_at: '2026-12-28T10:00:00Z',
+          },
+          {
+            id: 's-warmup',
+            exercise_id: 'ex-1',
+            catalog_exercise_id: 'cat-db-press',
+            exercise_name: 'Press mancuernas',
+            set_number: 0,
+            weight_kg: 20,
+            reps_done: 12,
+            is_warmup: true,
+            actual_rpe: null,
+            actual_rir: null,
+            substituted_from_catalog_id: 'cat-bench',
+            completed_at: '2026-12-28T09:55:00Z',
+          },
+          {
+            id: 's-rpe',
+            exercise_id: 'ex-1',
+            catalog_exercise_id: 'cat-db-press',
+            exercise_name: 'Press mancuernas',
+            set_number: 1,
+            weight_kg: 32,
+            reps_done: 8,
+            is_warmup: false,
+            actual_rpe: 8.5,
+            actual_rir: 1,
+            substituted_from_catalog_id: 'cat-bench',
+            completed_at: '2026-12-28T10:05:00Z',
+          },
+        ],
+      },
+      timestamp: Date.now() - 1000,
+      attempts: 0,
+      nextAttemptAt: 0,
+    });
+
+    await service.processQueue();
+
+    expect(capturedSets.length).toBe(3);
+    expect(capturedSets[0]).toMatchObject({
+      id: 's-legacy',
+      is_warmup: false,
+      actual_rpe: null,
+      actual_rir: null,
+      substituted_from_catalog_id: null,
+    });
+    expect(capturedSets[1]).toMatchObject({
+      id: 's-warmup',
+      is_warmup: true,
+      actual_rpe: null,
+      actual_rir: null,
+      substituted_from_catalog_id: 'cat-bench',
+    });
+    expect(capturedSets[2]).toMatchObject({
+      id: 's-rpe',
+      is_warmup: false,
+      actual_rpe: 8.5,
+      actual_rir: 1,
+      substituted_from_catalog_id: 'cat-bench',
+    });
+  });
 });

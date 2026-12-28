@@ -13,7 +13,7 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       <div class="completed-sets-card">
         <div class="sets-header">
           <span class="sets-title">
-            Series completadas ({{ sets().length }})
+            Series completadas ({{ workingCount() }}@if (warmupCount() > 0) { · +{{ warmupCount() }} cal. })
           </span>
 
           @if (sets().length > 3) {
@@ -34,12 +34,18 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
             <button
               type="button"
               class="set-chip-btn"
+              [class.is-warmup]="set.isWarmup"
               (click)="editSet.emit(set)"
-              [attr.aria-label]="set.setNumber + ' · ' + set.weightKg + 'kg × ' + set.repsDone + ' ✓, editar serie'"
+              [attr.aria-label]="(set.isWarmup ? 'Calentamiento' : 'Serie ' + set.setNumber) + ' · ' + set.weightKg + 'kg × ' + set.repsDone + ' ✓, editar serie'"
             >
-              <span class="set-index">{{ set.setNumber }}</span>
+              <span class="set-index" [class.warmup-badge]="set.isWarmup">{{ set.isWarmup ? 'C' : set.setNumber }}</span>
               <span class="set-sep">·</span>
               <span class="set-metric tabular-nums">{{ set.weightKg }}kg × {{ set.repsDone }}</span>
+              @if (set.actualRpe != null) {
+                <span class="set-effort tabular-nums">RPE {{ set.actualRpe }}</span>
+              } @else if (set.actualRir != null) {
+                <span class="set-effort tabular-nums">RIR {{ set.actualRir }}</span>
+              }
               <span class="set-check">✓</span>
             </button>
           }
@@ -156,6 +162,26 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
       color: var(--text-subtle);
     }
 
+    .set-chip-btn.is-warmup {
+      border-style: dashed;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .set-index.warmup-badge {
+      color: #f59e0b;
+      font-weight: var(--font-weight-extrabold);
+    }
+
+    .set-effort {
+      font-size: 10px;
+      font-weight: var(--font-weight-bold);
+      padding: 1px 5px;
+      border-radius: var(--radius-full);
+      background: var(--badge-accent-bg);
+      color: var(--badge-accent-text);
+    }
+
     .set-sep {
       color: var(--text-subtle);
     }
@@ -182,6 +208,14 @@ export class WorkoutCompletedSetsComponent {
   editSet = output<SetLog>();
 
   isCollapsed = signal(false);
+
+  workingCount(): number {
+    return this.sets().filter(s => !s.isWarmup).length;
+  }
+
+  warmupCount(): number {
+    return this.sets().filter(s => !!s.isWarmup).length;
+  }
 
   visibleSets(): SetLog[] {
     const list = this.sets();

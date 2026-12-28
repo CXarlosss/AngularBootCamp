@@ -145,6 +145,7 @@ export class CoachClientService {
           catalog_exercise_id,
           weight_kg,
           reps_done,
+          is_warmup,
           completed_at,
           exercise_name,
           workout_logs!inner(client_id)
@@ -163,6 +164,7 @@ export class CoachClientService {
         }>();
 
         for (const row of data as any[]) {
+          if (row.is_warmup) continue;
           const w = Number(row.weight_kg ?? 0);
           const r = Number(row.reps_done ?? 0);
           if (w <= 0 && r <= 0) continue; // Ignorar registros ficticios de 0kg

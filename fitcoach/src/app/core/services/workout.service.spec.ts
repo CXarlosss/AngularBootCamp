@@ -51,6 +51,10 @@ describe('WorkoutService.saveWorkoutLog', () => {
           setNumber: 1,
           weightKg: 80,
           repsDone: 8,
+          isWarmup: false,
+          actualRpe: 8.5,
+          actualRir: 2,
+          substitutedFromCatalogId: 'cat-orig',
           prescribedSets: 4,
           prescribedReps: '8',
           prescribedWeightKg: 77.5,
@@ -73,6 +77,10 @@ describe('WorkoutService.saveWorkoutLog', () => {
     expect(calls[1].payload[0].id).toBe('s-123');
     expect(calls[1].payload[0].workout_log_id).toBe('w-123');
     expect(calls[1].payload[0].catalog_exercise_id).toBe('cat-bench');
+    expect(calls[1].payload[0].is_warmup).toBe(false);
+    expect(calls[1].payload[0].actual_rpe).toBe(8.5);
+    expect(calls[1].payload[0].actual_rir).toBe(2);
+    expect(calls[1].payload[0].substituted_from_catalog_id).toBe('cat-orig');
     expect(calls[1].payload[0].prescribed_sets).toBe(4);
     expect(calls[1].payload[0].prescribed_reps).toBe('8');
     expect(calls[1].payload[0].prescribed_weight_kg).toBe(77.5);
