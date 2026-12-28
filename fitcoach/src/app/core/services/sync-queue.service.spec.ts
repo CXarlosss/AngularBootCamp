@@ -61,6 +61,7 @@ describe('SyncQueueService', () => {
     });
 
     service = TestBed.inject(SyncQueueService);
+    vi.spyOn(service, 'hasAuthenticatedSession').mockResolvedValue(true);
   });
 
   afterEach(() => {
@@ -373,5 +374,26 @@ describe('SyncQueueService', () => {
 
     expect(callOrder).toEqual(['workout_logs:id', 'set_logs:id', 'rpc:award_workout_xp:w-order-1']);
     expect(stores['sync_queue'].length).toBe(0);
+  });
+
+  it('should pause processQueue without burning attempts when unauthenticated', async () => {
+    vi.spyOn(service, 'hasAuthenticatedSession').mockResolvedValue(false);
+    const handler = vi.fn().mockResolvedValue(true);
+    (service as any).handlers.set('workout_session', handler);
+
+    stores['sync_queue'].push({
+      id: nextIds['sync_queue']++,
+      type: 'workout_session',
+      payload: { workout: { id: 'w-unauth', client_id: 'c-1', completed: true }, sets: [] },
+      timestamp: Date.now() - 1000,
+      attempts: 0,
+      nextAttemptAt: 0,
+    });
+
+    await service.processQueue();
+
+    expect(handler).not.toHaveBeenCalled();
+    expect(stores['sync_queue'].length).toBe(1);
+    expect(stores['sync_queue'][0].attempts).toBe(0);
   });
 });

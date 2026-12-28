@@ -23,10 +23,16 @@ export class TelemetryService {
    * @param properties Metadatos adicionales
    */
   track(eventName: string, properties: Record<string, any> = {}): void {
+    const userId = this.auth.user()?.id;
+    // No encolar eventos de analytics sin sesión autenticada (evita 401/42501 RLS en /auth/login)
+    if (!userId) {
+      return;
+    }
+
     console.log('[Telemetry] Tracking:', eventName, properties);
 
     const event = {
-      user_id: this.auth.user()?.id, // Crítico para RLS
+      user_id: userId, // Crítico para RLS
       event_name: eventName,
       properties: {
         ...properties,

@@ -36,6 +36,7 @@ export class SyncQueueService implements OnDestroy {
 
   private currentSyncId: string | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
+  private authSub: { unsubscribe: () => void } | null = null;
   private handlers = new Map<string, (payload: any) => Promise<boolean>>();
 
   private readonly onOnlineHandler = () => {
@@ -54,12 +55,26 @@ export class SyncQueueService implements OnDestroy {
       window.addEventListener('offline', this.onOfflineHandler);
     }
 
+    // Al iniciar sesión o renovar token, vaciar automáticamente la cola pendiente
+    try {
+      const { data } = this.supabase.auth.onAuthStateChange((event, session) => {
+        if (session && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED')) {
+          void this.flushPending();
+        }
+      });
+      this.authSub = data?.subscription ?? null;
+    } catch {
+      // Ignorar en entornos de test sin auth mockeado
+    }
+
     this.registerDefaultHandlers();
     void this.updatePendingCount();
   }
 
   ngOnDestroy(): void {
     this.clearRetryTimer();
+    this.authSub?.unsubscribe();
+    this.authSub = null;
     if (typeof window !== 'undefined') {
       window.removeEventListener('online', this.onOnlineHandler);
       window.removeEventListener('offline', this.onOfflineHandler);
@@ -290,11 +305,28 @@ export class SyncQueueService implements OnDestroy {
     return recovered;
   }
 
+  async hasAuthenticatedSession(): Promise<boolean> {
+    try {
+      const { data } = await this.supabase.auth.getSession();
+      return !!data?.session;
+    } catch {
+      return false;
+    }
+  }
+
   async checkConnectionDynamic(): Promise<boolean> {
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       this.isOnline.set(false);
       return false;
     }
+
+    // No consultar athlete_ranks sin sesión autenticada (evita 401 innecesarios en /auth/login)
+    const authed = await this.hasAuthenticatedSession();
+    if (!authed) {
+      this.isOnline.set(true);
+      return true;
+    }
+
     try {
       const { error } = await this.supabase
         .from('athlete_ranks')
@@ -394,6 +426,10 @@ export class SyncQueueService implements OnDestroy {
 
   async processQueue(forceImmediate = false): Promise<void> {
     if (this.isSyncing()) return;
+
+    // Si no hay sesión autenticada aún, pausar sin gastar intentos ni disparar 401
+    const authed = await this.hasAuthenticatedSession();
+    if (!authed) return;
 
     const online = await this.checkConnectionDynamic();
     if (!online) return;
