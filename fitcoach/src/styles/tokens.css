@@ -292,9 +292,12 @@
 }
 
 /* ==========================================================================
-   TEMA CLARO
+   TEMA CLARO (solo activo en tema "actual")
    ========================================================================== */
-[data-theme='light'] {
+:root:not([data-ui-theme]) [data-theme='light'],
+:root:not([data-ui-theme])[data-theme='light'],
+html[data-ui-theme='actual'][data-theme='light'],
+html[data-ui-theme='actual'] [data-theme='light'] {
   --bg:             #f8fafc;
   --bg-subtle:      #f1f5f9;
   --surface:        #ffffff;

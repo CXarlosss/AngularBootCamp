@@ -357,6 +357,17 @@
 
 fc-card.profile-card { display: block; margin: 0; }
 
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.setting-divider {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
 .glass-setting-item {
   display: flex;
   flex-wrap: wrap;
@@ -365,9 +376,34 @@ fc-card.profile-card { display: block; margin: 0; }
   gap: var(--space-3);
 }
 
-.setting-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 140px; }
+.setting-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 160px; }
 .setting-title { font-size: var(--font-size-md); font-weight: 700; color: var(--text); }
 .setting-sub { font-size: var(--font-size-sm); color: var(--text-subtle); }
+
+.ui-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--touch-target-gap);
+  flex: 1 1 240px;
+}
+
+.soon-tag {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  text-transform: none;
+}
+
+.theme-palette-note {
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
 
 .theme-switcher {
   display: grid;
@@ -387,6 +423,11 @@ fc-card.profile-card { display: block; margin: 0; }
   font-size: var(--font-size-sm);
   font-weight: 700;
   cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 }
 
 .ts-btn.active {

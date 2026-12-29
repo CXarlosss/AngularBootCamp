@@ -17,6 +17,38 @@
     <link rel="preload" href="/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/chakra-petch-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      (function () {
+        try {
+          var allowed = { actual: 1, retro: 1 };
+          var rawUi = localStorage.getItem('fc_ui_theme');
+          var uiTheme = rawUi && allowed[rawUi] ? rawUi : 'actual';
+          var root = document.documentElement;
+          root.setAttribute('data-ui-theme', uiTheme);
+
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (uiTheme === 'retro') {
+            root.removeAttribute('data-theme');
+            if (meta) meta.setAttribute('content', '#0B0F1A');
+            return;
+          }
+
+          var pref = localStorage.getItem('theme_preference') || 'system';
+          var isLight =
+            pref === 'light' ||
+            (pref === 'system' &&
+              window.matchMedia &&
+              !window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isLight) {
+            root.setAttribute('data-theme', 'light');
+            if (meta) meta.setAttribute('content', '#f8fafc');
+          } else {
+            root.removeAttribute('data-theme');
+            if (meta) meta.setAttribute('content', '#09090B');
+          }
+        } catch (_) {}
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

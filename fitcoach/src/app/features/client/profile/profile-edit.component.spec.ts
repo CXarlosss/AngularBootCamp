@@ -80,7 +80,15 @@ describe('ProfileEditComponent (Pantalla 2 — Perfil)', () => {
         ProgressionService,
         { provide: SupabaseService, useValue: mockSb },
         { provide: AuthService, useValue: { user: signal({ id: 'c-1' }), profile: signal({ id: 'c-1', fullName: 'Carlos Atleta', role: 'client' }), logout: vi.fn(), loadProfile: vi.fn(() => Promise.resolve()) } },
-        { provide: ThemeService, useValue: { preference: signal('dark'), setPreference: vi.fn() } },
+        {
+          provide: ThemeService,
+          useValue: {
+            preference: signal('dark'),
+            uiTheme: signal('actual'),
+            setPreference: vi.fn(),
+            setUiTheme: vi.fn(),
+          },
+        },
         { provide: OfflineStorageService, useValue: { getItem: vi.fn(() => Promise.resolve(undefined)), updateItem: vi.fn(() => Promise.resolve()) } },
         { provide: SyncQueueService, useValue: { enqueue: vi.fn(() => Promise.resolve()) } },
       ],
@@ -131,6 +139,9 @@ describe('ProfileEditComponent (Pantalla 2 — Perfil)', () => {
     expect(text).toContain('Próximamente');
     expect(text).toContain('Recompensas');
     expect(text).toContain('Editor de perfil');
+    expect(text).toContain('Estilo de interfaz');
+    expect(text).toContain('Actual');
+    expect(text).toContain('Retro');
     expect(text).toContain('Claro');
     expect(text).toContain('Oscuro');
   });

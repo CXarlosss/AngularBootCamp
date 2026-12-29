@@ -43,7 +43,7 @@
   overflow-x: hidden;
   background: var(--surface, #18181B);
   border: 1px solid var(--border, #334155);
-  border-radius: 22px;
+  border-radius: var(--radius-xl, 22px);
   padding: var(--space-4) var(--space-4) var(--space-5);
   text-align: center;
   color: var(--text, #F8FAFC);
@@ -205,7 +205,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px;
-  border-radius: 16px;
+  border-radius: var(--radius-lg, 16px);
   background: var(--bg, #09090B);
   border: 1px solid var(--border, #334155);
   text-align: left;
@@ -496,7 +496,7 @@
 .uc-btn-primary {
   min-height: 46px;
   padding: 10px 18px;
-  border-radius: 14px;
+  border-radius: var(--radius-md, 14px);
   border: none;
   background: linear-gradient(90deg, #10B981 0%, #22D3EE 100%);
   color: #09090B;
@@ -519,7 +519,7 @@
 .uc-btn-ghost {
   min-height: 44px;
   padding: 10px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-md, 14px);
   background: transparent;
   border: 1px solid var(--border, #334155);
   color: var(--text-muted, #CBD5E1);

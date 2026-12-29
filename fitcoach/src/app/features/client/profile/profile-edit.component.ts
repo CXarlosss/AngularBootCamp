@@ -11,6 +11,7 @@ import { HexEmblemComponent } from '../../../shared/components/hex-emblem/hex-em
 import {
   ThemeService,
   ThemePreference,
+  UI_THEMES,
 } from '../../../core/services/theme.service';
 import { FcCardComponent } from '../../../shared/components/card/fc-card.component';
 import { FcIconComponent } from '../../../shared/components/icon/fc-icon.component';
@@ -224,47 +225,82 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
           </a>
         </nav>
 
-        <!-- 5. Ajustes de App (conserva Modo claro / Sistema / Oscuro) -->
+        <!-- 5. Ajustes de App (Temas de interfaz + Modo claro/sistema/oscuro en Actual) -->
         <fc-card title="Ajustes de App" class="profile-card">
-          <div class="glass-setting-item">
-            <div class="setting-text">
-              <span class="setting-title" id="theme-label">Tema visual</span>
-              <span class="setting-sub">
-                @if (themeService.preference() === 'dark') { Modo oscuro }
-                @else if (themeService.preference() === 'light') { Modo claro }
-                @else { Según el sistema }
-              </span>
+          <div class="settings-stack">
+            <div class="glass-setting-item">
+              <div class="setting-text">
+                <span class="setting-title" id="ui-theme-label">Estilo de interfaz</span>
+                <span class="setting-sub">
+                  {{ activeUiThemeDescription() }}
+                </span>
+              </div>
+
+              <div class="ui-theme-grid" role="group" aria-labelledby="ui-theme-label">
+                @for (theme of uiThemes; track theme.id) {
+                  <button
+                    type="button"
+                    class="ts-btn font-display"
+                    [class.active]="themeService.uiTheme() === theme.id"
+                    [disabled]="!theme.available"
+                    [attr.aria-pressed]="themeService.uiTheme() === theme.id"
+                    (click)="themeService.setUiTheme(theme.id)"
+                  >
+                    <span>{{ theme.label }}</span>
+                    @if (!theme.available) {
+                      <span class="soon-tag">Pronto</span>
+                    }
+                  </button>
+                }
+              </div>
             </div>
 
-            <div class="theme-switcher" role="group" aria-labelledby="theme-label">
-              <button
-                type="button"
-                class="ts-btn"
-                [class.active]="themeService.preference() === 'light'"
-                [attr.aria-pressed]="themeService.preference() === 'light'"
-                (click)="themeService.setPreference('light')"
-              >
-                Claro
-              </button>
-              <button
-                type="button"
-                class="ts-btn"
-                [class.active]="themeService.preference() === 'system'"
-                [attr.aria-pressed]="themeService.preference() === 'system'"
-                (click)="themeService.setPreference('system')"
-              >
-                Sistema
-              </button>
-              <button
-                type="button"
-                class="ts-btn"
-                [class.active]="themeService.preference() === 'dark'"
-                [attr.aria-pressed]="themeService.preference() === 'dark'"
-                (click)="themeService.setPreference('dark')"
-              >
-                Oscuro
-              </button>
-            </div>
+            @if (themeService.uiTheme() === 'actual') {
+              <div class="glass-setting-item setting-divider">
+                <div class="setting-text">
+                  <span class="setting-title" id="theme-label">Tema visual</span>
+                  <span class="setting-sub">
+                    @if (themeService.preference() === 'dark') { Modo oscuro }
+                    @else if (themeService.preference() === 'light') { Modo claro }
+                    @else { Según el sistema }
+                  </span>
+                </div>
+
+                <div class="theme-switcher" role="group" aria-labelledby="theme-label">
+                  <button
+                    type="button"
+                    class="ts-btn"
+                    [class.active]="themeService.preference() === 'light'"
+                    [attr.aria-pressed]="themeService.preference() === 'light'"
+                    (click)="themeService.setPreference('light')"
+                  >
+                    Claro
+                  </button>
+                  <button
+                    type="button"
+                    class="ts-btn"
+                    [class.active]="themeService.preference() === 'system'"
+                    [attr.aria-pressed]="themeService.preference() === 'system'"
+                    (click)="themeService.setPreference('system')"
+                  >
+                    Sistema
+                  </button>
+                  <button
+                    type="button"
+                    class="ts-btn"
+                    [class.active]="themeService.preference() === 'dark'"
+                    [attr.aria-pressed]="themeService.preference() === 'dark'"
+                    (click)="themeService.setPreference('dark')"
+                  >
+                    Oscuro
+                  </button>
+                </div>
+              </div>
+            } @else {
+              <p class="theme-palette-note">
+                El tema <strong>Retro</strong> usa su propia paleta de alto contraste. Cambia a <strong>Actual</strong> para usar Claro/Sistema/Oscuro.
+              </p>
+            }
           </div>
         </fc-card>
 
@@ -287,8 +323,14 @@ export class ProfileEditComponent implements OnInit {
   themeService = inject(ThemeService);
 
   readonly divisions = DIVISIONS;
+  readonly uiThemes = UI_THEMES;
   profile = this.profileSvc.profile;
   isCoach = signal(false);
+
+  readonly activeUiThemeDescription = computed(() => {
+    const id = this.themeService.uiTheme();
+    return UI_THEMES.find((t) => t.id === id)?.description ?? '';
+  });
 
   readonly equippedBannerColor = computed(
     () => this.progression.equipped().color || this.profile()?.banner_color || 'color_gris_acero'

@@ -1,0 +1,204 @@
+/* ==========================================================================
+   FITCOACH UI THEMES (data-ui-theme="actual|retro|clasico|dragon" en <html>)
+   Mismos componentes, distinta piel: solo cambian tokens CSS.
+   Regla inviolable: series, pesos, reps y cronómetro SIEMPRE en Outfit tabular-nums.
+   ========================================================================== */
+
+/* ── Fuente Display Retro Autoalojada Offline: Silkscreen (400 y 700) ── */
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/silkscreen-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/silkscreen-400-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/silkscreen-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/silkscreen-700-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ── Garantía de legibilidad: cifras de entrenamiento siempre en Outfit + tabular-nums ── */
+.timer-display,
+.weight-input,
+.reps-input,
+.set-badge,
+.set-stepper-val,
+input[type='number'] {
+  font-family: var(--font-sans) !important;
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* ==========================================================================
+   TEMA RETRO (data-ui-theme="retro" en <html>)
+   Paleta propia arcade WCAG AA (≥ 4.5:1), esquinas rectas, sombras duras,
+   fuente pixel en títulos/rangos y Outfit legible en cuerpo/entreno.
+   ========================================================================== */
+html[data-ui-theme='retro'],
+html[data-ui-theme='retro'] body {
+  /* Tipografía: solo cambia la fuente de títulos/rangos */
+  --font-display: 'Silkscreen', 'Chakra Petch', ui-monospace, monospace;
+
+  /* Superficies y fondo CRT oscuro (contraste AAA con #F8FAFC) */
+  --bg:             #0B0F1A;
+  --bg-subtle:      #101728;
+  --surface:        #161F33;
+  --surface-2:      #1E2A45;
+  --surface-hover:  #263659;
+  --surface-active: #2E426B;
+
+  /* Bordes pixel nítidos */
+  --border:         #4B6288;
+  --border-subtle:  #2D3D5C;
+  --border-focus:   #4ADE80;
+
+  /* Texto con contraste WCAG AA/AAA verificado sobre #161F33 y #0B0F1A */
+  --text:           #F8FAFC; /* ~16.2:1 */
+  --text-muted:     #CBD5E1; /* ~10.8:1 */
+  --text-subtle:    #94A3B8; /* ~5.7:1 */
+  --text-disabled:  #64748B;
+
+  /* Acento arcade verde/cian/dorado */
+  --accent:          #15803D; /* 5.13:1 con #FFFFFF */
+  --accent-hover:    #166534;
+  --accent-active:   #14532D;
+  --accent-contrast: #FFFFFF;
+  --accent-text:     #4ADE80; /* 10.4:1 sobre #161F33 */
+  --accent-vibrant:  #4ADE80;
+  --accent-subtle:   rgba(74, 222, 128, 0.16);
+  --accent-glow:     4px 4px 0px #000000;
+  --cyan-text:       #38BDF8; /* 8.6:1 sobre #161F33 */
+
+  /* Progreso segmentado estilo barra de energía 8-bit */
+  --progress-start:    #4ADE80;
+  --progress-end:      #FACC15;
+  --progress-gradient: repeating-linear-gradient(
+    90deg,
+    #4ADE80 0 8px,
+    #16A34A 8px 10px,
+    #38BDF8 10px 18px,
+    #0284C7 18px 20px
+  );
+
+  /* Focus ring nítido */
+  --focus-ring-color:  #FACC15;
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+
+  /* Badges, rarezas y navegación */
+  --badge-bg-subtle:    #1E2A45;
+  --badge-text:         #F8FAFC;
+  --badge-border:       #4B6288;
+  --badge-accent-bg:    rgba(74, 222, 128, 0.18);
+  --badge-accent-text:  #4ADE80;
+  --badge-warning-bg:   rgba(250, 204, 21, 0.18);
+  --badge-warning-text: #FDE047;
+  --badge-danger-bg:    rgba(248, 113, 113, 0.18);
+  --badge-danger-text:  #FCA5A5;
+  --badge-info-bg:      rgba(56, 189, 248, 0.18);
+  --badge-info-text:    #7DD3FC;
+
+  --rarity-rare-text:      #60A5FA;
+  --rarity-epic-text:      #38BDF8;
+  --rarity-legendary-text: #F472B6;
+  --legacy-pill-bg:        rgba(250, 204, 21, 0.18);
+  --legacy-pill-text:      #FDE047;
+  --legacy-pill-border:    #EAB308;
+
+  --nav-active-bg:   rgba(74, 222, 128, 0.18);
+  --nav-active-text: #4ADE80;
+
+  /* Geometría Retro: esquinas rectas + sombras duras desplazadas */
+  --radius-sm:   0px;
+  --radius-md:   0px;
+  --radius-lg:   0px;
+  --radius-xl:   0px;
+  --radius-full: 2px;
+
+  --shadow-sm:    3px 3px 0px #000000;
+  --shadow-md:    4px 4px 0px #000000;
+  --shadow-lg:    6px 6px 0px #000000;
+  --glass-surface:#121A2B;
+  --glass-card:   #161F33;
+  --glass-card-hover: #1E2A45;
+  --glass-border: #4B6288;
+  --glass-shadow: 4px 4px 0px #000000;
+
+  /* Aliases retrocompatibles */
+  --c-bg-base:        var(--bg);
+  --c-bg:             var(--bg);
+  --c-surface:        var(--surface);
+  --c-surface-2:      var(--surface-2);
+  --c-border:         var(--border);
+  --c-text-1:         var(--text);
+  --c-text-2:         var(--text-muted);
+  --c-text-3:         var(--text-subtle);
+  --c-text-4:         var(--text-subtle);
+  --c-green:          var(--accent-text);
+  --c-accent-emerald: var(--accent-vibrant);
+  --c-glass-surface:  var(--glass-surface);
+  --c-glass-card:     var(--glass-card);
+  --c-glass-border:   var(--glass-border);
+  --c-shadow-sm:      var(--shadow-sm);
+  --c-shadow-md:      var(--shadow-md);
+  --c-shadow-lg:      var(--shadow-lg);
+}
+
+/* Textura sutil de rejilla pixel estática (sin animación -> respeta reduced-motion) */
+html[data-ui-theme='retro'] body {
+  background-image: radial-gradient(rgba(74, 222, 128, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Ajuste fino de tracking en Silkscreen para evitar desbordes a 390px */
+html[data-ui-theme='retro'] .font-display {
+  letter-spacing: -0.02em;
+}
+
+html[data-ui-theme='retro'] .fc-card,
+html[data-ui-theme='retro'] .rank-hero,
+html[data-ui-theme='retro'] .rank-tile,
+html[data-ui-theme='retro'] .rank-progress-card,
+html[data-ui-theme='retro'] .season-card,
+html[data-ui-theme='retro'] .menu-item,
+html[data-ui-theme='retro'] .cosmetic-card,
+html[data-ui-theme='retro'] .reward-card,
+html[data-ui-theme='retro'] .uc-modal {
+  box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui-theme='retro'] *,
+  html[data-ui-theme='retro'] *::before,
+  html[data-ui-theme='retro'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
