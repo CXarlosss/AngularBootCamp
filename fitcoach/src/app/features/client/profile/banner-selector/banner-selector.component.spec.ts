@@ -2,7 +2,7 @@ import * as ngCore from '@angular/core';
 import { CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { Router } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { BannerSelectorComponent } from './banner-selector.component';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { RankService } from '../../../../core/services/rank.service';
@@ -231,10 +231,12 @@ describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
     expect(progression.usingLegacyFallback()).toBe(true);
     const equippedBefore = { ...progression.equipped() };
 
-    const olivaCard = Array.from(fixture.nativeElement.querySelectorAll('button.cosmetic-card')).find((b: any) =>
-      b.textContent?.includes('Verde oliva')
+    // Sin sprint17a, Verde oliva NO se inventa como desbloqueado; elegimos Gris acero (siempre disponible)
+    expect(progression.isUnlocked('color_verde_oliva')).toBe(false);
+    const grisCard = Array.from(fixture.nativeElement.querySelectorAll('button.cosmetic-card')).find((b: any) =>
+      b.textContent?.includes('Gris acero')
     ) as HTMLButtonElement;
-    olivaCard.click();
+    grisCard.click();
     fixture.detectChanges();
 
     const saveBtn = fixture.nativeElement.querySelector('button.save-equip-btn') as HTMLButtonElement;
@@ -250,6 +252,38 @@ describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
     );
     expect(mockSyncQueue.enqueue).not.toHaveBeenCalled();
     expect(progression.equipped()).toEqual(equippedBefore);
+  });
+
+  it('opens directly on the Marco tab when navigated from /client/profile/frames (?tab=frame) preserving Legado frames', async () => {
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [BannerSelectorComponent],
+      providers: [
+        RankService,
+        ProgressionService,
+        { provide: SupabaseService, useValue: mockSb },
+        { provide: AuthService, useValue: { user: signal({ id: 'c-1' }), profile: signal({ id: 'c-1', fullName: 'Carlos Atleta', role: 'client' }), loadProfile: vi.fn(() => Promise.resolve()) } },
+        { provide: ProfileService, useValue: { profile: signal({ id: 'c-1', full_name: 'Carlos Atleta' }), load: vi.fn(() => Promise.resolve({ id: 'c-1', full_name: 'Carlos Atleta' })) } },
+        { provide: OfflineStorageService, useValue: { getItem: vi.fn(() => Promise.resolve(undefined)), updateItem: vi.fn(() => Promise.resolve()) } },
+        { provide: SyncQueueService, useValue: mockSyncQueue },
+        { provide: ToastService, useValue: mockToast },
+        { provide: Router, useValue: { navigate: vi.fn() } },
+        { provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: convertToParamMap({ tab: 'frame' }) } } },
+      ],
+    })
+      .overrideComponent(BannerSelectorComponent, {
+        remove: { imports: [FcIconComponent], styleUrl: './banner-selector.component.scss' },
+        add: { schemas: [CUSTOM_ELEMENTS_SCHEMA] },
+      })
+      .compileComponents();
+
+    const fixture = TestBed.createComponent(BannerSelectorComponent);
+    await fixture.componentInstance.ngOnInit();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.activeTab()).toBe('frame');
+    expect(fixture.nativeElement.textContent).toContain('Plata');
+    expect(fixture.nativeElement.textContent).toContain('Legado');
   });
 });
 

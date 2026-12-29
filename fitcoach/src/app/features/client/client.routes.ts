@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import { ClientLayoutComponent } from './client-layout.component';
 import { workoutDayGuard } from '../../core/guards/workout-day.guard';
 
@@ -61,10 +62,18 @@ export const CLIENT_ROUTES: Routes = [
             .then(m => m.RankPageComponent),
       },
       {
-        path: 'profile/frames',
+        path: 'rewards',
         loadComponent: () =>
-          import('./profile/frame-selector/frame-selector.component')
-            .then(m => m.FrameSelectorComponent),
+          import('./rewards/rewards-page.component')
+            .then(m => m.RewardsPageComponent),
+      },
+      {
+        path: 'profile/frames',
+        pathMatch: 'full',
+        redirectTo: () =>
+          inject(Router).createUrlTree(['/client/profile/banner'], {
+            queryParams: { tab: 'frame' },
+          }),
       },
       {
         path: 'profile/banner',

@@ -1,12 +1,13 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ProfileService } from './profile.service';
-import { AvatarFrameComponent } from '../../../shared/components/avatar-frame/avatar-frame.component';
 import { InitialsPipe } from '../../../shared/pipes/initials.pipe';
-import { RankService } from '../../../core/services/rank.service';
+import { RankService, DIVISIONS } from '../../../core/services/rank.service';
+import { ProgressionService } from '../../../core/services/progression.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ProfileBannerComponent } from './profile-banner/profile-banner.component';
+import { HexEmblemComponent } from '../../../shared/components/hex-emblem/hex-emblem.component';
 import {
   ThemeService,
   ThemePreference,
@@ -17,11 +18,13 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
 @Component({
   selector: 'app-profile-edit',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
     InitialsPipe,
     RouterModule,
     ProfileBannerComponent,
+    HexEmblemComponent,
     FcCardComponent,
     FcIconComponent,
   ],
@@ -29,29 +32,43 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
   template: `
     <div class="client-dash">
       <header class="client-header">
-        <a class="back-btn" [routerLink]="isCoach() ? '/coach/dashboard' : '/client/dashboard'" aria-label="Volver al inicio">
+        <a
+          class="back-btn"
+          [routerLink]="isCoach() ? '/coach/dashboard' : '/client/dashboard'"
+          aria-label="Volver al inicio"
+        >
           <fc-icon name="arrow-left" [size]="20" aria-hidden="true"></fc-icon>
         </a>
-        <h1 class="page-title">Perfil y ajustes</h1>
+        <div class="header-titles">
+          <h1 class="page-title font-display">Perfil</h1>
+          <p class="header-sub">Identidad, progreso y personalización</p>
+        </div>
+        <a class="header-edit-btn font-display" routerLink="/client/profile/banner">
+          <fc-icon name="palette" [size]="15" aria-hidden="true"></fc-icon>
+          <span>Editor</span>
+        </a>
       </header>
 
       <div class="profile-scroll">
-        <!-- Banner Reutilizado con hueco reservado anti-CLS -->
-        <div class="banner-wrap">
+        <!-- 1. Banner personalizado + Marco equipado + Título -->
+        <section class="banner-wrap" aria-label="Banner de perfil">
           @if (profile(); as p) {
             <app-profile-banner
+              size="lg"
               [name]="p.full_name"
               [initials]="p.full_name | initials"
-              [rankLevel]="rankSvc.fullRank()?.rank?.level ?? 0"
               [rankName]="rankSvc.fullRank()?.rank?.name ?? 'Recluta'"
               [rankEmoji]="rankSvc.fullRank()?.rank?.symbol ?? '★'"
               [divLabel]="rankSvc.fullRank()?.divLabel ?? ''"
               [xpTotal]="rankSvc.athleteRank()?.xpTotal ?? 0"
               [goal]="profileSvc.goalLabel(p.goal)"
               [goalEmoji]="profileSvc.goalEmoji(p.goal)"
-              [bannerColor]="p.banner_color ?? 'c0'"
-              [bannerPattern]="p.banner_pattern ?? 'p0'"
-              [equippedFrame]="p.equipped_frame ?? null" />
+              [bannerColor]="equippedBannerColor()"
+              [bannerPattern]="equippedBannerTexture()"
+              [bannerPreset]="progression.equipped().banner"
+              [equippedFrame]="equippedFrameId()"
+              [equippedTitle]="progression.equipped().title"
+            />
           } @else {
             <div class="banner-skeleton" aria-hidden="true">
               <div class="banner-skeleton-avatar"></div>
@@ -61,67 +78,195 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
               </div>
             </div>
           }
-        </div>
+        </section>
 
-        <!-- Card de Rango Detallada -->
-        <fc-card class="profile-card">
-          <div class="xp-container">
-            <div class="xp-header tabular-nums">
-              <span class="xp-level-lbl font-display">{{ rankSvc.formatRankLabel(rankSvc.fullRank()) }}</span>
-              <span class="xp-total-lbl font-display">{{ (rankSvc.athleteRank()?.xpTotal ?? 0) | number }} XP</span>
-            </div>
-            <div class="xp-bar-bg" role="progressbar" aria-label="Progreso al siguiente rango"
-                 aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="safePct(rankSvc.fullRank()?.pct)">
-              <div class="xp-bar-fill" [style.width.%]="safePct(rankSvc.fullRank()?.pct)"></div>
-            </div>
-            <p class="xp-next tabular-nums">Faltan {{ (rankSvc.fullRank()?.xpToNext ?? 0) | number }} XP para el siguiente rango</p>
-          </div>
-        </fc-card>
+        <!-- 2. Emblema hexagonal + Progreso de rango -->
+        @if (rankSvc.fullRank(); as fr) {
+          <section
+            class="rank-progress-card fc-diagonal-shine"
+            [style.--rank-accent]="fr.rank.color"
+            aria-label="Progreso de rango permanente"
+          >
+            <div class="rank-top">
+              <fc-hex-emblem
+                [rank]="fr.rank"
+                size="md"
+                [shine]="true"
+                [divisionLabel]="fr.divLabel"
+              />
 
+              <div class="rank-info">
+                <div class="rank-name-row">
+                  <h2 class="rank-name font-display">{{ rankSvc.formatRankLabel(fr) }}</h2>
+                  <span class="rank-xp-pill font-display tabular-nums">
+                    {{ (rankSvc.athleteRank()?.xpTotal ?? 0) | number }} XP
+                  </span>
+                </div>
+                <p class="rank-title">{{ fr.rank.title }}</p>
+
+                @if (fr.hasDivisions && fr.division !== null) {
+                  <div class="div-pips" aria-hidden="true">
+                    @for (d of divisions; track d; let i = $index) {
+                      <span
+                        class="div-pip font-display"
+                        [class.active]="i <= fr.division"
+                        [class.current]="i === fr.division"
+                      >
+                        {{ d }}
+                      </span>
+                    }
+                  </div>
+                } @else {
+                  <span class="legend-pill font-display">Sin divisiones · Cima</span>
+                }
+              </div>
+            </div>
+
+            <div class="xp-container">
+              <div class="xp-header tabular-nums">
+                <span class="xp-pct font-display">
+                  @if (fr.divLabel) {
+                    {{ safePct(fr.pct) }}% en Div. {{ fr.divLabel }}
+                  } @else {
+                    100% · Leyenda
+                  }
+                </span>
+                @if (fr.nextLabel) {
+                  <span class="xp-next-lbl">Faltan {{ fr.xpToNext | number }} XP para {{ fr.nextLabel }}</span>
+                } @else {
+                  <span class="xp-next-lbl">Rango máximo permanente</span>
+                }
+              </div>
+
+              <div
+                class="xp-bar-bg"
+                role="progressbar"
+                aria-label="Progreso al siguiente rango"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                [attr.aria-valuenow]="safePct(fr.pct)"
+              >
+                <div class="xp-bar-fill" [style.width.%]="safePct(fr.pct)"></div>
+              </div>
+            </div>
+
+            <a class="rank-link-row" routerLink="/client/rank">
+              <span>Ver carrera completa (8 rangos)</span>
+              <fc-icon name="chevron-right" [size]="16" aria-hidden="true"></fc-icon>
+            </a>
+          </section>
+        }
+
+        <!-- 3. Liga de temporada y Reto semanal (honesto: sin datos inventados antes de Fase 5) -->
+        <section class="season-grid" aria-label="Liga de temporada y reto semanal">
+          <article class="season-card">
+            <div class="season-card-head">
+              <span class="season-icon league" aria-hidden="true">
+                <fc-icon name="trophy" [size]="18"></fc-icon>
+              </span>
+              <span class="season-pill font-display">Próximamente</span>
+            </div>
+            <h3 class="season-title font-display">Liga de temporada</h3>
+            <p class="season-copy">
+              Temporadas de 8–12 semanas (Bronce a Élite) con marco exclusivo. Tu rango permanente nunca se reinicia.
+            </p>
+          </article>
+
+          <article class="season-card">
+            <div class="season-card-head">
+              <span class="season-icon challenge" aria-hidden="true">
+                <fc-icon name="flame" [size]="18"></fc-icon>
+              </span>
+              <span class="season-pill font-display">Próximamente</span>
+            </div>
+            <h3 class="season-title font-display">Reto semanal</h3>
+            <p class="season-copy">
+              Objetivos semanales validados en servidor para desbloquear colecciones Militar, Neón y Fantasía.
+            </p>
+          </article>
+        </section>
+
+        <!-- 4. Accesos directos: Recompensas, Editor y Marcos -->
+        <h2 class="section-lbl font-display">Progresión y personalización</h2>
+
+        <nav class="nav-cards" aria-label="Progresión y personalización">
+          <a class="menu-item" routerLink="/client/rewards">
+            <span class="menu-icon rewards" aria-hidden="true">
+              <fc-icon name="award" [size]="20"></fc-icon>
+            </span>
+            <span class="menu-text">
+              <span class="menu-title">Recompensas</span>
+              <span class="menu-sub">{{ rewardsSummarySub() }}</span>
+            </span>
+            <fc-icon name="chevron-right" [size]="18" class="menu-arrow" aria-hidden="true"></fc-icon>
+          </a>
+
+          <a class="menu-item" routerLink="/client/profile/banner">
+            <span class="menu-icon editor" aria-hidden="true">
+              <fc-icon name="palette" [size]="20"></fc-icon>
+            </span>
+            <span class="menu-text">
+              <span class="menu-title">Editor de perfil</span>
+              <span class="menu-sub">Color, textura, marco y banner con vista previa</span>
+            </span>
+            <fc-icon name="chevron-right" [size]="18" class="menu-arrow" aria-hidden="true"></fc-icon>
+          </a>
+
+          <a class="menu-item" routerLink="/client/profile/frames">
+            <span class="menu-icon frames" aria-hidden="true">
+              <fc-icon name="shield" [size]="20"></fc-icon>
+            </span>
+            <span class="menu-text">
+              <span class="menu-title">Marcos y Legado</span>
+              <span class="menu-sub">Abre el Editor en la pestaña Marco sin perder ítems antiguos</span>
+            </span>
+            <fc-icon name="chevron-right" [size]="18" class="menu-arrow" aria-hidden="true"></fc-icon>
+          </a>
+        </nav>
+
+        <!-- 5. Ajustes de App (conserva Modo claro / Sistema / Oscuro) -->
         <fc-card title="Ajustes de App" class="profile-card">
           <div class="glass-setting-item">
             <div class="setting-text">
               <span class="setting-title" id="theme-label">Tema visual</span>
               <span class="setting-sub">
-                @if(themeService.preference() === 'dark') { Modo oscuro }
-                @else if(themeService.preference() === 'light') { Modo claro }
+                @if (themeService.preference() === 'dark') { Modo oscuro }
+                @else if (themeService.preference() === 'light') { Modo claro }
                 @else { Según el sistema }
               </span>
             </div>
 
             <div class="theme-switcher" role="group" aria-labelledby="theme-label">
-              <button type="button" class="ts-btn" [class.active]="themeService.preference() === 'light'"
-                      [attr.aria-pressed]="themeService.preference() === 'light'" (click)="themeService.setPreference('light')">Claro</button>
-              <button type="button" class="ts-btn" [class.active]="themeService.preference() === 'system'"
-                      [attr.aria-pressed]="themeService.preference() === 'system'" (click)="themeService.setPreference('system')">Sistema</button>
-              <button type="button" class="ts-btn" [class.active]="themeService.preference() === 'dark'"
-                      [attr.aria-pressed]="themeService.preference() === 'dark'" (click)="themeService.setPreference('dark')">Oscuro</button>
+              <button
+                type="button"
+                class="ts-btn"
+                [class.active]="themeService.preference() === 'light'"
+                [attr.aria-pressed]="themeService.preference() === 'light'"
+                (click)="themeService.setPreference('light')"
+              >
+                Claro
+              </button>
+              <button
+                type="button"
+                class="ts-btn"
+                [class.active]="themeService.preference() === 'system'"
+                [attr.aria-pressed]="themeService.preference() === 'system'"
+                (click)="themeService.setPreference('system')"
+              >
+                Sistema
+              </button>
+              <button
+                type="button"
+                class="ts-btn"
+                [class.active]="themeService.preference() === 'dark'"
+                [attr.aria-pressed]="themeService.preference() === 'dark'"
+                (click)="themeService.setPreference('dark')"
+              >
+                Oscuro
+              </button>
             </div>
           </div>
         </fc-card>
-
-        <!-- Opciones de Personalización -->
-        <h2 class="section-lbl">Personalización</h2>
-
-        <nav class="nav-cards" aria-label="Personalización">
-          <a class="menu-item" routerLink="frames">
-            <span class="menu-icon" aria-hidden="true"><fc-icon name="user" [size]="20"></fc-icon></span>
-            <span class="menu-text">
-              <span class="menu-title">Marcos de avatar</span>
-              <span class="menu-sub">Cambia el estilo de tu foto</span>
-            </span>
-            <fc-icon name="chevron-right" [size]="18" class="menu-arrow" aria-hidden="true"></fc-icon>
-          </a>
-
-          <a class="menu-item" routerLink="banner">
-            <span class="menu-icon" aria-hidden="true"><fc-icon name="palette" [size]="20"></fc-icon></span>
-            <span class="menu-text">
-              <span class="menu-title">Banner de perfil</span>
-              <span class="menu-sub">Colores y patrones de fondo</span>
-            </span>
-            <fc-icon name="chevron-right" [size]="18" class="menu-arrow" aria-hidden="true"></fc-icon>
-          </a>
-        </nav>
 
         <div class="logout-wrap">
           <button type="button" class="logout-btn" (click)="auth.logout()">
@@ -138,21 +283,45 @@ export class ProfileEditComponent implements OnInit {
   auth = inject(AuthService);
   profileSvc = inject(ProfileService);
   rankSvc = inject(RankService);
+  progression = inject(ProgressionService);
   themeService = inject(ThemeService);
+
+  readonly divisions = DIVISIONS;
   profile = this.profileSvc.profile;
   isCoach = signal(false);
 
-  async ngOnInit() {
-    await this.rankSvc.load();
-    await this.profileSvc.load();
+  readonly equippedBannerColor = computed(
+    () => this.progression.equipped().color || this.profile()?.banner_color || 'color_gris_acero'
+  );
 
-    // Detectar si es coach para el botón de volver
-    const role = (this.auth as any).userRole?.() ?? 'client';
+  readonly equippedBannerTexture = computed(
+    () => this.progression.equipped().texture ?? this.profile()?.banner_pattern ?? null
+  );
+
+  readonly equippedFrameId = computed(
+    () => this.progression.equipped().frame || this.profile()?.equipped_frame || 'none'
+  );
+
+  readonly rewardsSummarySub = computed(() => {
+    if (this.progression.usingLegacyFallback()) {
+      return 'Catálogo oficial y tus cosméticos «Legado»';
+    }
+    const all = this.progression.getAllRewards();
+    const unlocked = all.filter((r) => r.unlocked).length;
+    return `${unlocked} de ${all.length} desbloqueadas · requisitos y colecciones`;
+  });
+
+  async ngOnInit() {
+    await Promise.all([this.profileSvc.load(), this.progression.load()]);
+
+    const role = (this.auth as any).userRole?.() ?? this.auth.profile()?.role ?? 'client';
     this.isCoach.set(role === 'coach');
   }
 
   safePct(val: number | null | undefined): number {
-    return typeof val === 'number' && Number.isFinite(val) ? Math.round(Math.min(100, Math.max(0, val))) : 0;
+    return typeof val === 'number' && Number.isFinite(val)
+      ? Math.round(Math.min(100, Math.max(0, val)))
+      : 0;
   }
 
   onThemeChange(event: Event) {

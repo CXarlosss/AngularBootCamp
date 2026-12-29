@@ -16,6 +16,27 @@ import {
 
 export type EditorTab = 'color' | 'texture' | 'frame' | 'banner';
 
+export interface RewardProgress {
+  current: number;
+  target: number;
+  pct: number;
+  label: string;
+}
+
+export interface RewardCatalogEntry {
+  id: string;
+  slot: EditorTab | 'title';
+  name: string;
+  rarity: CosmeticRarity;
+  sourceType: 'rank' | 'milestone' | 'collection' | 'legacy';
+  collectionId: CollectionId | null;
+  unlocked: boolean;
+  equipped: boolean;
+  isLegacy: boolean;
+  requirementLabel: string;
+  progress: RewardProgress | null;
+}
+
 export interface EquipCosmeticsResult {
   equipped: EquippedCosmetics;
   queuedOffline: boolean;
@@ -160,6 +181,161 @@ export class ProgressionService {
     }
 
     return items;
+  }
+
+  /**
+   * Lista completa de recompensas para /client/rewards.
+   * Sin sprint17a (usingLegacyFallback), NUNCA inventa desbloqueos ni barras de progreso.
+   */
+  getAllRewards(): RewardCatalogEntry[] {
+    const eq = this.equipped();
+    const isLegacyFallback = this.usingLegacyFallback();
+    const rank = this.rankSvc.athleteRank();
+    const entries: RewardCatalogEntry[] = [];
+    const catalogIds = new Set<string>();
+
+    const isEquippedId = (id: string, slot: EditorTab | 'title'): boolean => {
+      switch (slot) {
+        case 'color':
+          return eq.color === id && !eq.banner;
+        case 'texture':
+          return eq.texture === id && !eq.banner;
+        case 'frame':
+          return eq.frame === id;
+        case 'banner':
+          return eq.banner === id;
+        case 'title':
+          return eq.title === id;
+      }
+    };
+
+    const computeRealProgress = (
+      item: (typeof COSMETIC_CATALOG)[number],
+      unlocked: boolean
+    ): RewardProgress | null => {
+      if (unlocked || isLegacyFallback || !rank) return null;
+
+      if (item.sourceType === 'rank' && item.requiredXp !== null && item.requiredXp > 0) {
+        const current = Math.min(rank.xpTotal, item.requiredXp);
+        const pct = Math.min(100, Math.max(0, Math.round((current / item.requiredXp) * 100)));
+        return {
+          current,
+          target: item.requiredXp,
+          pct,
+          label: `${current.toLocaleString('es-ES')} / ${item.requiredXp.toLocaleString('es-ES')} XP`,
+        };
+      }
+
+      if (item.sourceType === 'milestone' && item.milestoneThreshold && item.milestoneThreshold > 0) {
+        if (item.milestoneMetric === 'days_xp') {
+          const targetSessions = Math.round(item.milestoneThreshold / 10);
+          const currentSessions = Math.min(Math.floor(rank.daysXp / 10), targetSessions);
+          const pct = Math.min(100, Math.max(0, Math.round((currentSessions / targetSessions) * 100)));
+          return {
+            current: currentSessions,
+            target: targetSessions,
+            pct,
+            label: `${currentSessions} / ${targetSessions} sesiones`,
+          };
+        }
+        if (item.milestoneMetric === 'sets_xp') {
+          const currentSets = Math.min(rank.setsXp, item.milestoneThreshold);
+          const pct = Math.min(100, Math.max(0, Math.round((currentSets / item.milestoneThreshold) * 100)));
+          return {
+            current: currentSets,
+            target: item.milestoneThreshold,
+            pct,
+            label: `${currentSets} / ${item.milestoneThreshold} series`,
+          };
+        }
+        // active_weeks (Holograma) no viene en snapshot aún: no inventar progreso
+        return null;
+      }
+
+      // Colecciones (Fase 5): no inventar progreso
+      return null;
+    };
+
+    for (const item of COSMETIC_CATALOG) {
+      catalogIds.add(item.id);
+      const unlocked = this.isUnlocked(item.id);
+      entries.push({
+        id: item.id,
+        slot: item.slot,
+        name: item.name,
+        rarity: item.rarity,
+        sourceType: item.sourceType === 'rank' || item.sourceType === 'milestone' || item.sourceType === 'collection'
+          ? item.sourceType
+          : 'rank',
+        collectionId: item.collectionId,
+        unlocked,
+        equipped: isEquippedId(item.id, item.slot),
+        isLegacy: false,
+        requirementLabel: item.requirementLabel,
+        progress: computeRealProgress(item, unlocked),
+      });
+    }
+
+    // Ítems antiguos poseídos en BD marcados como «Legado»
+    const seenLegacy = new Set<string>();
+    for (const u of this.unlocks()) {
+      if (catalogIds.has(u.cosmeticId) || seenLegacy.has(u.cosmeticId)) continue;
+      if (u.cosmeticId === 'none' || u.cosmeticId === 'p0') continue;
+
+      const meta = getLegacyCosmeticMeta(u.cosmeticId);
+      const inferredSlot: EditorTab =
+        meta?.editorSlot ?? (u.slot === 'legacy_frame' || u.slot === 'frame' ? 'frame' : 'color');
+
+      seenLegacy.add(u.cosmeticId);
+      entries.push({
+        id: u.cosmeticId,
+        slot: inferredSlot,
+        name: meta?.name ?? u.cosmeticId,
+        rarity: 'common',
+        sourceType: 'legacy',
+        collectionId: null,
+        unlocked: true,
+        equipped: isEquippedId(u.cosmeticId, inferredSlot),
+        isLegacy: true,
+        requirementLabel: 'Cosmético guardado previamente (Legado)',
+        progress: null,
+      });
+    }
+
+    return entries;
+  }
+
+  async equipSingleReward(item: Pick<RewardCatalogEntry, 'id' | 'slot'>): Promise<EquipCosmeticsResult> {
+    const eq = this.equipped();
+    const next = {
+      color: eq.color || 'color_gris_acero',
+      texture: eq.texture ?? null,
+      frame: eq.frame || 'none',
+      banner: eq.banner ?? null,
+      title: eq.title ?? null,
+    };
+
+    switch (item.slot) {
+      case 'color':
+        next.color = item.id;
+        next.banner = null;
+        break;
+      case 'texture':
+        next.texture = item.id;
+        next.banner = null;
+        break;
+      case 'frame':
+        next.frame = item.id;
+        break;
+      case 'banner':
+        next.banner = item.id;
+        break;
+      case 'title':
+        next.title = item.id;
+        break;
+    }
+
+    return this.equipCosmetics(next);
   }
 
   async load(userId?: string): Promise<void> {
@@ -365,31 +541,11 @@ export class ProgressionService {
     const coachFlag = prof?.role === 'coach';
     this.isCoach.set(coachFlag);
 
-    const xpTotal = this.rankSvc.athleteRank()?.xpTotal ?? 0;
-    const daysXp = this.rankSvc.athleteRank()?.daysXp ?? 0;
-    const setsXp = this.rankSvc.athleteRank()?.setsXp ?? 0;
     const nowIso = new Date().toISOString();
-
     const unlocksMap = new Map<string, UserCosmeticUnlock>();
 
-    // Desbloqueos calculados desde XP/hitos actuales (espejo de sprint17a)
-    for (const item of COSMETIC_CATALOG) {
-      const earnedByRank = item.sourceType === 'rank' && item.requiredXp !== null && xpTotal >= item.requiredXp;
-      const earnedByDays = item.sourceType === 'milestone' && item.milestoneMetric === 'days_xp' && daysXp >= (item.milestoneThreshold ?? Infinity);
-      const earnedBySets = item.sourceType === 'milestone' && item.milestoneMetric === 'sets_xp' && setsXp >= (item.milestoneThreshold ?? Infinity);
-
-      if (earnedByRank || earnedByDays || earnedBySets) {
-        unlocksMap.set(item.id, {
-          cosmeticId: item.id,
-          slot: item.slot,
-          unlockSource: item.sourceType,
-          unlockedAt: nowIso,
-          seenAt: nowIso,
-        });
-      }
-    }
-
-    // Preservar ítems antiguos (Legado)
+    // Sin sprint17a en servidor: NO inventar desbloqueos de rango ni hitos.
+    // Solo preservar ítems reales ya guardados en profiles como «Legado».
     const legacyFrames: string[] = [
       ...(Array.isArray(prof?.unlocked_frames) ? prof.unlocked_frames : []),
       ...(prof?.equipped_frame && prof.equipped_frame !== 'none' ? [prof.equipped_frame] : []),

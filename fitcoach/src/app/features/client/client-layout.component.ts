@@ -56,6 +56,16 @@ import { FcIconComponent } from '../../shared/components/icon/fc-icon.component'
             <span>Progreso</span>
           </a>
 
+          <a routerLink="/client/rank" routerLinkActive="active" class="sidebar-link">
+            <fc-icon name="trophy" [size]="20" aria-hidden="true"></fc-icon>
+            <span>Carrera</span>
+          </a>
+
+          <a routerLink="/client/rewards" routerLinkActive="active" class="sidebar-link">
+            <fc-icon name="award" [size]="20" aria-hidden="true"></fc-icon>
+            <span>Recompensas</span>
+          </a>
+
           <a routerLink="/client/chat" routerLinkActive="active" class="sidebar-link">
             <div class="icon-wrap">
               <fc-icon name="message-square" [size]="20" aria-hidden="true"></fc-icon>

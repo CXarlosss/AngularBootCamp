@@ -1,4 +1,4 @@
-/* Profile Edit — 100% tokens.css, 320px–1920px, WCAG 2.2 AA */
+/* Perfil (Pantalla 2) — Tokens base #09090B/#18181B/#334155 + modo claro preservado */
 .client-dash, .client-dash * { box-sizing: border-box; }
 
 .client-dash {
@@ -27,11 +27,42 @@
   z-index: 10;
 }
 
+.header-titles {
+  flex: 1;
+  min-width: 0;
+}
+
 .page-title {
   margin: 0;
   font-size: var(--font-size-fluid-xl);
-  font-weight: var(--font-weight-extrabold);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--text);
+  line-height: 1.15;
+}
+
+.header-sub {
+  margin: 2px 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--text-subtle);
+}
+
+.header-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: var(--badge-accent-bg);
+  color: var(--badge-accent-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .back-btn {
@@ -51,7 +82,7 @@
 .profile-scroll {
   flex: 1;
   width: 100%;
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
   padding: var(--space-4) var(--space-3);
   display: flex;
@@ -62,13 +93,13 @@
 .banner-wrap {
   width: 100%;
   min-width: 0;
-  min-height: 106px;
+  min-height: 112px;
 }
 
 .banner-skeleton {
   width: 100%;
-  min-height: 106px;
-  border-radius: var(--radius-lg);
+  min-height: 112px;
+  border-radius: var(--radius-lg, 18px);
   background: var(--surface);
   border: 1px solid var(--border);
   padding: var(--space-3) var(--space-4);
@@ -78,57 +109,121 @@
 }
 
 .banner-skeleton-avatar {
-  width: 52px;
-  height: 52px;
-  aspect-ratio: 1 / 1;
+  width: 56px;
+  height: 56px;
   border-radius: var(--radius-full);
   background: var(--surface-2);
   flex-shrink: 0;
 }
 
-.banner-skeleton-lines {
-  flex: 1;
+.banner-skeleton-lines { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); }
+.banner-skeleton-title { width: 52%; height: 22px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.banner-skeleton-pill { width: 38%; height: 22px; border-radius: var(--radius-full); background: var(--surface-2); }
+
+/* ── Tarjeta de progreso de rango con emblema hexagonal ── */
+.rank-progress-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl, 20px);
+  overflow: hidden;
 }
 
-.banner-skeleton-title {
-  width: 52%;
-  height: 22px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
+.rank-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
-.banner-skeleton-pill {
-  width: 38%;
-  height: 22px;
+.rank-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rank-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rank-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rank-xp-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
-  background: var(--surface-2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: #22D3EE;
 }
 
-fc-card.profile-card { display: block; margin: 0; }
+.rank-title {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
 
-.xp-container { display: flex; flex-direction: column; gap: var(--space-3); }
+.div-pips {
+  display: flex;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.div-pip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-subtle);
+  &.active { border-color: var(--rank-accent, #10B981); color: var(--text); }
+  &.current { background: rgba(16, 185, 129, 0.16); border-color: #10B981; color: #10B981; }
+}
+
+.legend-pill {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(240, 171, 252, 0.16);
+  border: 1px solid rgba(240, 171, 252, 0.45);
+  color: #F0ABFC;
+}
+
+.xp-container { display: flex; flex-direction: column; gap: var(--space-2); }
 
 .xp-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 20px;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  color: var(--text);
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: var(--font-size-xs);
 }
 
-.xp-total-lbl {
-  min-width: 84px;
-  text-align: right;
-}
+.xp-pct { font-weight: 700; color: var(--text); }
+.xp-next-lbl { color: var(--text-muted); }
 
 .xp-bar-bg {
   height: 10px;
-  background: var(--surface-2);
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -136,29 +231,95 @@ fc-card.profile-card { display: block; margin: 0; }
 
 .xp-bar-fill {
   height: 100%;
-  background: var(--accent-vibrant);
+  background: linear-gradient(90deg, #10B981 0%, #22D3EE 100%);
   border-radius: inherit;
   transition: width var(--duration-slow) var(--ease-out);
 }
 
-.xp-next {
-  min-height: 18px;
-  font-size: var(--font-size-xs);
-  color: var(--text-subtle);
-  text-align: center;
-  margin: 0;
+.rank-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-2-5);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #22D3EE;
+  text-decoration: none;
 }
 
+/* ── Liga de temporada y Reto semanal (Fase 5 — sin datos inventados) ── */
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.season-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 18px);
+  min-width: 0;
+}
+
+.season-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.season-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  &.league { background: rgba(250, 204, 21, 0.14); color: #FACC15; border: 1px solid rgba(250, 204, 21, 0.35); }
+  &.challenge { background: rgba(34, 211, 238, 0.14); color: #22D3EE; border: 1px solid rgba(34, 211, 238, 0.35); }
+}
+
+.season-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.season-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.season-copy {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* ── Accesos directos y ajustes ── */
 .section-lbl {
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
+  font-weight: 700;
   color: var(--text-subtle);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin: var(--space-2) 0 0;
+  margin: var(--space-1) 0 0;
 }
 
-.nav-cards { display: flex; flex-direction: column; gap: var(--space-3); }
+.nav-cards { display: flex; flex-direction: column; gap: var(--space-2-5); }
 
 .menu-item {
   width: 100%;
@@ -166,53 +327,35 @@ fc-card.profile-card { display: block; margin: 0; }
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-3-5, 14px);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  cursor: pointer;
+  border-radius: var(--radius-lg, 18px);
   text-align: left;
   text-decoration: none;
   color: var(--text);
-  transition: background var(--duration-fast) var(--ease-standard);
+  transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) ease;
 }
 
 .menu-icon {
-  width: var(--touch-target-min);
-  height: var(--touch-target-min);
-  background: var(--badge-accent-bg);
-  color: var(--badge-accent-text);
-  border-radius: var(--radius-md);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  &.rewards { background: rgba(240, 171, 252, 0.14); color: #F0ABFC; }
+  &.editor { background: var(--badge-accent-bg); color: var(--badge-accent-text); }
+  &.frames { background: rgba(34, 211, 238, 0.14); color: #22D3EE; }
 }
 
-.menu-text { flex: 1; display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
-.menu-title { font-size: var(--font-size-md); font-weight: var(--font-weight-bold); color: var(--text); }
-.menu-sub { font-size: var(--font-size-sm); color: var(--text-subtle); }
-.menu-arrow { color: var(--text-subtle); }
+.menu-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.menu-title { font-size: var(--font-size-md); font-weight: 700; color: var(--text); }
+.menu-sub { font-size: var(--font-size-xs); color: var(--text-muted); }
+.menu-arrow { color: var(--text-subtle); flex-shrink: 0; }
 
-.logout-wrap { padding: var(--space-4) 0; }
-
-.logout-btn {
-  width: 100%;
-  min-height: var(--input-min-height);
-  padding: var(--space-3) var(--space-4);
-  background: var(--badge-danger-bg);
-  border: 1px solid var(--danger-text);
-  border-radius: var(--radius-lg);
-  color: var(--badge-danger-text);
-  font-family: inherit;
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-bold);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  cursor: pointer;
-}
+fc-card.profile-card { display: block; margin: 0; }
 
 .glass-setting-item {
   display: flex;
@@ -223,27 +366,26 @@ fc-card.profile-card { display: block; margin: 0; }
 }
 
 .setting-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 140px; }
-.setting-title { font-size: var(--font-size-md); font-weight: var(--font-weight-bold); color: var(--text); }
+.setting-title { font-size: var(--font-size-md); font-weight: 700; color: var(--text); }
 .setting-sub { font-size: var(--font-size-sm); color: var(--text-subtle); }
 
 .theme-switcher {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--touch-target-gap);
-  flex: 1 1 260px;
+  flex: 1 1 240px;
 }
 
 .ts-btn {
   min-height: var(--touch-target-min);
-  min-width: var(--touch-target-min);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-2-5);
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   color: var(--text-muted);
   font-family: inherit;
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -253,12 +395,38 @@ fc-card.profile-card { display: block; margin: 0; }
   color: var(--badge-accent-text);
 }
 
+.logout-wrap { padding: var(--space-2) 0 var(--space-4); }
+
+.logout-btn {
+  width: 100%;
+  min-height: var(--input-min-height);
+  padding: var(--space-3) var(--space-4);
+  background: var(--badge-danger-bg);
+  border: 1px solid var(--danger-text);
+  border-radius: var(--radius-lg, 18px);
+  color: var(--badge-danger-text);
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
 .back-btn:focus-visible,
+.header-edit-btn:focus-visible,
+.rank-link-row:focus-visible,
 .menu-item:focus-visible,
 .logout-btn:focus-visible,
 .ts-btn:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
+}
+
+@media (max-width: 350px) {
+  .season-grid { grid-template-columns: 1fr; }
 }
 
 @media (hover: hover) {
@@ -271,5 +439,8 @@ fc-card.profile-card { display: block; margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .client-dash * { transition: none !important; animation: none !important; }
+  .client-dash *, .client-dash *::before, .client-dash *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

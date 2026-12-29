@@ -7,7 +7,7 @@ import {
   computed,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { RankService } from '../../../../core/services/rank.service';
 import {
@@ -255,6 +255,7 @@ interface TabDef {
 })
 export class BannerSelectorComponent implements OnInit {
   readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute, { optional: true });
   readonly auth = inject(AuthService);
   readonly rankSvc = inject(RankService);
   readonly progression = inject(ProgressionService);
@@ -324,6 +325,16 @@ export class BannerSelectorComponent implements OnInit {
   );
 
   async ngOnInit(): Promise<void> {
+    const requestedTab = this.route?.snapshot?.queryParamMap?.get('tab');
+    if (
+      requestedTab === 'color' ||
+      requestedTab === 'texture' ||
+      requestedTab === 'frame' ||
+      requestedTab === 'banner'
+    ) {
+      this.activeTab.set(requestedTab);
+    }
+
     await Promise.all([this.profileSvc.load(), this.progression.load()]);
     this.syncSelectionFromEquipped();
   }

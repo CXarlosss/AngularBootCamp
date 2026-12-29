@@ -136,7 +136,7 @@ describe('ProgressionService (Editor cosmetics & equip_cosmetics)', () => {
     ).rejects.toThrow('Elemento bloqueado');
   });
 
-  it('falls back cleanly when sprint17a is not applied yet (42883)', async () => {
+  it('falls back cleanly when sprint17a is not applied yet (42883) without inventing unlocks or progress', async () => {
     mockSb.rpc.mockResolvedValueOnce({ data: null, error: { code: '42883', message: 'function does not exist' } });
     mockSb.maybeSingle.mockResolvedValueOnce({
       data: {
@@ -153,10 +153,48 @@ describe('ProgressionService (Editor cosmetics & equip_cosmetics)', () => {
     await service.load('client-1');
 
     expect(service.usingLegacyFallback()).toBe(true);
-    expect(service.isUnlocked('color_verde_oliva')).toBe(true);
+    // Solo los ítems reales guardados en BD (Legado) + color base están desbloqueados
+    expect(service.isUnlocked('color_gris_acero')).toBe(true);
     expect(service.isUnlocked('silver')).toBe(true);
     expect(service.isUnlocked('fav_coach')).toBe(true);
+    expect(service.isUnlocked('c2')).toBe(true);
+    // Nunca inventa desbloqueos de rango ni hitos sin sprint17a
+    expect(service.isUnlocked('color_verde_oliva')).toBe(false);
+    expect(service.isUnlocked('banner_carbono')).toBe(false);
     expect(service.isUnlocked('frame_holografico')).toBe(false);
+    // Nunca inventa barras de progreso sin sprint17a
+    const rewards = service.getAllRewards();
+    expect(rewards.every((r) => r.progress === null)).toBe(true);
+  });
+
+  it('computes real server-backed progress in getAllRewards when sprint17a is applied and never invents active_weeks or collection progress', async () => {
+    mockSb.rpc.mockResolvedValueOnce({
+      data: {
+        rank: { xpTotal: 2200, rankLevel: 1, rankDivision: 2, rankId: 'soldado', daysXp: 120, setsXp: 480, progressXp: 1600 },
+        equipped: { color: 'color_verde_oliva', texture: null, frame: 'none', banner: null, title: null },
+        unlocks: [
+          { cosmeticId: 'color_gris_acero', slot: 'color', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+          { cosmeticId: 'color_verde_oliva', slot: 'color', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+        ],
+        unseenUnlocks: [],
+        migrationSummaryPending: false,
+        migrationUnlocks: [],
+      },
+      error: null,
+    });
+
+    await service.load('client-1');
+
+    const rewards = service.getAllRewards();
+    const carbono = rewards.find((r) => r.id === 'banner_carbono')!;
+    const neon = rewards.find((r) => r.id === 'banner_neon')!;
+    const holograma = rewards.find((r) => r.id === 'banner_holograma')!;
+    const camuflaje = rewards.find((r) => r.id === 'banner_camuflaje')!;
+
+    expect(carbono.progress).toMatchObject({ current: 12, target: 15 });
+    expect(neon.progress).toMatchObject({ current: 480, target: 500 });
+    expect(holograma.progress).toBeNull();
+    expect(camuflaje.progress).toBeNull();
   });
 
   it('enqueues cosmetic_equip when saving offline with sprint17a available and reports queuedOffline', async () => {
