@@ -20,16 +20,24 @@
     <script>
       (function () {
         try {
-          var allowed = { actual: 1, retro: 1 };
+          var allowed = { actual: 1, retro: 1, clasico: 1, dragon: 1 };
           var rawUi = localStorage.getItem('fc_ui_theme');
           var uiTheme = rawUi && allowed[rawUi] ? rawUi : 'actual';
           var root = document.documentElement;
           root.setAttribute('data-ui-theme', uiTheme);
 
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var embersPref = localStorage.getItem('fc_dragon_embers');
+          var embersOn = uiTheme === 'dragon' && !reduced && embersPref !== '0';
+          root.setAttribute('data-dragon-embers', embersOn ? 'on' : 'off');
+
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (uiTheme === 'retro') {
+          if (uiTheme !== 'actual') {
             root.removeAttribute('data-theme');
-            if (meta) meta.setAttribute('content', '#0B0F1A');
+            if (meta) {
+              var themeColors = { retro: '#2B1B3D', clasico: '#F7F1E3', dragon: '#2A0808' };
+              meta.setAttribute('content', themeColors[uiTheme] || '#09090B');
+            }
             return;
           }
 

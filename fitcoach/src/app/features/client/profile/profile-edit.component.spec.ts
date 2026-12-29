@@ -85,8 +85,10 @@ describe('ProfileEditComponent (Pantalla 2 — Perfil)', () => {
           useValue: {
             preference: signal('dark'),
             uiTheme: signal('actual'),
+            dragonEmbers: signal(true),
             setPreference: vi.fn(),
             setUiTheme: vi.fn(),
+            toggleDragonEmbers: vi.fn(),
           },
         },
         { provide: OfflineStorageService, useValue: { getItem: vi.fn(() => Promise.resolve(undefined)), updateItem: vi.fn(() => Promise.resolve()) } },

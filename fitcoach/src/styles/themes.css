@@ -4,40 +4,55 @@
    Regla inviolable: series, pesos, reps y cronómetro SIEMPRE en Outfit tabular-nums.
    ========================================================================== */
 
-/* ── Fuente Display Retro Autoalojada Offline: Silkscreen (400 y 700) ── */
+/* ── Fuentes Display Autoalojadas Offline ── */
 @font-face {
-  font-family: 'Silkscreen';
+  font-family: 'VT323';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/silkscreen-400.woff2') format('woff2');
+  src: url('/fonts/vt323.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
-  font-family: 'Silkscreen';
+  font-family: 'VT323';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/silkscreen-400-ext.woff2') format('woff2');
+  src: url('/fonts/vt323-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Silkscreen';
+  font-family: 'Playfair Display';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600 700;
   font-display: swap;
-  src: url('/fonts/silkscreen-700.woff2') format('woff2');
+  src: url('/fonts/playfair-display.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/playfair-display-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Silkscreen';
+  font-family: 'Cinzel';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600 700;
   font-display: swap;
-  src: url('/fonts/silkscreen-700-ext.woff2') format('woff2');
+  src: url('/fonts/cinzel.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/cinzel-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -53,152 +68,565 @@ input[type='number'] {
   font-feature-settings: "tnum" 1, "zero" 1;
 }
 
+/* Mantener la app por encima de fondos/brasas decorativas del body */
+app-root {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+/* Permitir que los fondos temáticos del body (scanlines, crema, escamas/brasas) se vean detrás de las tarjetas */
+html[data-ui-theme='retro'] .app-layout,
+html[data-ui-theme='retro'] .client-dash,
+html[data-ui-theme='retro'] .rank-page,
+html[data-ui-theme='retro'] .rewards-screen,
+html[data-ui-theme='retro'] .editor-screen,
+html[data-ui-theme='clasico'] .app-layout,
+html[data-ui-theme='clasico'] .client-dash,
+html[data-ui-theme='clasico'] .rank-page,
+html[data-ui-theme='clasico'] .rewards-screen,
+html[data-ui-theme='clasico'] .editor-screen,
+html[data-ui-theme='dragon'] .app-layout,
+html[data-ui-theme='dragon'] .client-dash,
+html[data-ui-theme='dragon'] .rank-page,
+html[data-ui-theme='dragon'] .rewards-screen,
+html[data-ui-theme='dragon'] .editor-screen {
+  background: transparent;
+}
+
 /* ==========================================================================
-   TEMA RETRO (data-ui-theme="retro" en <html>)
-   Paleta propia arcade WCAG AA (≥ 4.5:1), esquinas rectas, sombras duras,
-   fuente pixel en títulos/rangos y Outfit legible en cuerpo/entreno.
+   1. TEMA RETRO (data-ui-theme="retro") — Arcade de 8 bits
+   Fondo #2B1B3D con líneas de píxel, superficie #3D2A55, borde 4px #FFD166,
+   texto #FFF3D6, acento #FF6B6B, radios 0, sombra 6px 6px 0 #000, VT323.
    ========================================================================== */
 html[data-ui-theme='retro'],
 html[data-ui-theme='retro'] body {
-  /* Tipografía: solo cambia la fuente de títulos/rangos */
-  --font-display: 'Silkscreen', 'Chakra Petch', ui-monospace, monospace;
+  --font-display: 'VT323', 'Chakra Petch', ui-monospace, monospace;
 
-  /* Superficies y fondo CRT oscuro (contraste AAA con #F8FAFC) */
-  --bg:             #0B0F1A;
-  --bg-subtle:      #101728;
-  --surface:        #161F33;
-  --surface-2:      #1E2A45;
-  --surface-hover:  #263659;
-  --surface-active: #2E426B;
+  --bg:             #2B1B3D;
+  --bg-subtle:      #231533;
+  --surface:        #3D2A55;
+  --surface-2:      #4B3568;
+  --surface-hover:  #563D76;
+  --surface-active: #624785;
 
-  /* Bordes pixel nítidos */
-  --border:         #4B6288;
-  --border-subtle:  #2D3D5C;
-  --border-focus:   #4ADE80;
+  --border:         #FFD166;
+  --border-subtle:  rgba(255, 209, 102, 0.55);
+  --border-focus:   #FFD166;
 
-  /* Texto con contraste WCAG AA/AAA verificado sobre #161F33 y #0B0F1A */
-  --text:           #F8FAFC; /* ~16.2:1 */
-  --text-muted:     #CBD5E1; /* ~10.8:1 */
-  --text-subtle:    #94A3B8; /* ~5.7:1 */
-  --text-disabled:  #64748B;
+  --text:           #FFF3D6; /* ~12.4:1 sobre #3D2A55 (AAA) */
+  --text-muted:     #F5E2B8; /* ~9.9:1 */
+  --text-subtle:    #DEC69A; /* ~6.9:1 (AA) */
+  --text-disabled:  #9C86B8;
 
-  /* Acento arcade verde/cian/dorado */
-  --accent:          #15803D; /* 5.13:1 con #FFFFFF */
-  --accent-hover:    #166534;
-  --accent-active:   #14532D;
-  --accent-contrast: #FFFFFF;
-  --accent-text:     #4ADE80; /* 10.4:1 sobre #161F33 */
-  --accent-vibrant:  #4ADE80;
-  --accent-subtle:   rgba(74, 222, 128, 0.16);
-  --accent-glow:     4px 4px 0px #000000;
-  --cyan-text:       #38BDF8; /* 8.6:1 sobre #161F33 */
+  --accent:          #FF6B6B;
+  --accent-hover:    #FF5252;
+  --accent-active:   #E84848;
+  --accent-contrast: #1F0F2E; /* ~6.2:1 sobre #FF6B6B (AA) */
+  --accent-text:     #FFD166; /* ~9.0:1 sobre #3D2A55 (AAA) */
+  --accent-vibrant:  #FF6B6B;
+  --accent-subtle:   rgba(255, 107, 107, 0.22);
+  --accent-glow:     6px 6px 0px #000000;
+  --cyan-text:       #7CE8FF; /* ~9.2:1 sobre #3D2A55 */
 
-  /* Progreso segmentado estilo barra de energía 8-bit */
-  --progress-start:    #4ADE80;
-  --progress-end:      #FACC15;
+  --progress-start:    #FF6B6B;
+  --progress-end:      #FFD166;
   --progress-gradient: repeating-linear-gradient(
     90deg,
-    #4ADE80 0 8px,
-    #16A34A 8px 10px,
-    #38BDF8 10px 18px,
-    #0284C7 18px 20px
+    #FF6B6B 0 10px,
+    #E84848 10px 12px,
+    #FFD166 12px 22px,
+    #EAB308 22px 24px
   );
 
-  /* Focus ring nítido */
-  --focus-ring-color:  #FACC15;
+  --focus-ring-color:  #FFD166;
   --focus-ring-width:  2px;
   --focus-ring-offset: 2px;
-  --focus-ring-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+  --focus-ring-shadow: 0 0 0 3px rgba(255, 209, 102, 0.45);
 
-  /* Badges, rarezas y navegación */
-  --badge-bg-subtle:    #1E2A45;
-  --badge-text:         #F8FAFC;
-  --badge-border:       #4B6288;
-  --badge-accent-bg:    rgba(74, 222, 128, 0.18);
-  --badge-accent-text:  #4ADE80;
-  --badge-warning-bg:   rgba(250, 204, 21, 0.18);
-  --badge-warning-text: #FDE047;
-  --badge-danger-bg:    rgba(248, 113, 113, 0.18);
-  --badge-danger-text:  #FCA5A5;
-  --badge-info-bg:      rgba(56, 189, 248, 0.18);
-  --badge-info-text:    #7DD3FC;
+  --badge-bg-subtle:    #2B1B3D;
+  --badge-text:         #FFF3D6;
+  --badge-border:       #FFD166;
+  --badge-accent-bg:    rgba(255, 107, 107, 0.24);
+  --badge-accent-text:  #FFF3D6;
+  --badge-warning-bg:   rgba(255, 209, 102, 0.2);
+  --badge-warning-text: #FFD166;
+  --badge-danger-bg:    rgba(255, 107, 107, 0.24);
+  --badge-danger-text:  #FFE4E4;
+  --badge-info-bg:      rgba(124, 232, 255, 0.18);
+  --badge-info-text:    #7CE8FF;
 
-  --rarity-rare-text:      #60A5FA;
-  --rarity-epic-text:      #38BDF8;
-  --rarity-legendary-text: #F472B6;
-  --legacy-pill-bg:        rgba(250, 204, 21, 0.18);
-  --legacy-pill-text:      #FDE047;
-  --legacy-pill-border:    #EAB308;
+  --rarity-rare-text:      #7CE8FF;
+  --rarity-epic-text:      #FFD166;
+  --rarity-legendary-text: #FF8FA3;
+  --legacy-pill-bg:        rgba(255, 209, 102, 0.2);
+  --legacy-pill-text:      #FFD166;
+  --legacy-pill-border:    #FFD166;
 
-  --nav-active-bg:   rgba(74, 222, 128, 0.18);
-  --nav-active-text: #4ADE80;
+  --nav-active-bg:   rgba(255, 107, 107, 0.28);
+  --nav-active-text: #FFD166;
 
-  /* Geometría Retro: esquinas rectas + sombras duras desplazadas */
   --radius-sm:   0px;
   --radius-md:   0px;
   --radius-lg:   0px;
   --radius-xl:   0px;
-  --radius-full: 2px;
+  --radius-full: 0px;
 
-  --shadow-sm:    3px 3px 0px #000000;
-  --shadow-md:    4px 4px 0px #000000;
+  --shadow-sm:    4px 4px 0px #000000;
+  --shadow-md:    6px 6px 0px #000000;
   --shadow-lg:    6px 6px 0px #000000;
-  --glass-surface:#121A2B;
-  --glass-card:   #161F33;
-  --glass-card-hover: #1E2A45;
-  --glass-border: #4B6288;
-  --glass-shadow: 4px 4px 0px #000000;
+  --glass-surface:#2B1B3D;
+  --glass-card:   #3D2A55;
+  --glass-card-hover: #4B3568;
+  --glass-border: #FFD166;
+  --glass-shadow: 6px 6px 0px #000000;
 
-  /* Aliases retrocompatibles */
-  --c-bg-base:        var(--bg);
-  --c-bg:             var(--bg);
-  --c-surface:        var(--surface);
-  --c-surface-2:      var(--surface-2);
-  --c-border:         var(--border);
-  --c-text-1:         var(--text);
-  --c-text-2:         var(--text-muted);
-  --c-text-3:         var(--text-subtle);
-  --c-text-4:         var(--text-subtle);
-  --c-green:          var(--accent-text);
+  --c-bg-base: var(--bg);
+  --c-bg: var(--bg);
+  --c-surface: var(--surface);
+  --c-surface-2: var(--surface-2);
+  --c-border: var(--border);
+  --c-text-1: var(--text);
+  --c-text-2: var(--text-muted);
+  --c-text-3: var(--text-subtle);
+  --c-text-4: var(--text-subtle);
+  --c-green: var(--accent-text);
   --c-accent-emerald: var(--accent-vibrant);
-  --c-glass-surface:  var(--glass-surface);
-  --c-glass-card:     var(--glass-card);
-  --c-glass-border:   var(--glass-border);
-  --c-shadow-sm:      var(--shadow-sm);
-  --c-shadow-md:      var(--shadow-md);
-  --c-shadow-lg:      var(--shadow-lg);
+  --c-glass-surface: var(--glass-surface);
+  --c-glass-card: var(--glass-card);
+  --c-glass-border: var(--glass-border);
+  --c-shadow-sm: var(--shadow-sm);
+  --c-shadow-md: var(--shadow-md);
+  --c-shadow-lg: var(--shadow-lg);
 }
 
-/* Textura sutil de rejilla pixel estática (sin animación -> respeta reduced-motion) */
 html[data-ui-theme='retro'] body {
-  background-image: radial-gradient(rgba(74, 222, 128, 0.1) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-color: #2B1B3D;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 209, 102, 0.05) 0px,
+      rgba(255, 209, 102, 0.05) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  background-attachment: fixed;
 }
 
-/* Ajuste fino de tracking en Silkscreen para evitar desbordes a 390px */
+/* VT323 solo tiene peso 400: evitar faux-bold borroso y dar realce arcade nítido */
 html[data-ui-theme='retro'] .font-display {
-  letter-spacing: -0.02em;
+  letter-spacing: 0.04em;
+  font-weight: 400 !important;
+  font-synthesis: none;
+}
+html[data-ui-theme='retro'] h1.font-display,
+html[data-ui-theme='retro'] h2.font-display {
+  font-size: 1.45em;
+  line-height: 1.05;
 }
 
+/* Borde 4px #FFD166 y sombra dura 6px 6px 0 #000 en tarjetas y modales */
 html[data-ui-theme='retro'] .fc-card,
 html[data-ui-theme='retro'] .rank-hero,
 html[data-ui-theme='retro'] .rank-tile,
+html[data-ui-theme='retro'] .rank-tile.is-done,
+html[data-ui-theme='retro'] .rank-tile.is-locked,
 html[data-ui-theme='retro'] .rank-progress-card,
 html[data-ui-theme='retro'] .season-card,
 html[data-ui-theme='retro'] .menu-item,
 html[data-ui-theme='retro'] .cosmetic-card,
 html[data-ui-theme='retro'] .reward-card,
+html[data-ui-theme='retro'] .summary-card,
 html[data-ui-theme='retro'] .uc-modal {
+  border: 4px solid #FFD166;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+html[data-ui-theme='retro'] .rank-tile.is-active {
+  border: 4px solid #FF6B6B;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+html[data-ui-theme='retro'] .hero-xp-pill,
+html[data-ui-theme='retro'] .header-edit-btn {
+  border-color: #FFD166;
+}
+
+/* Botones arcade que se hunden al pulsar */
+html[data-ui-theme='retro'] button:not(:disabled),
+html[data-ui-theme='retro'] a.header-edit-btn,
+html[data-ui-theme='retro'] a.editor-cta,
+html[data-ui-theme='retro'] a.back-btn {
+  transition: transform 60ms steps(2), box-shadow 60ms steps(2);
+}
+
+html[data-ui-theme='retro'] .save-equip-btn:not(:disabled),
+html[data-ui-theme='retro'] .uc-btn-primary:not(:disabled),
+html[data-ui-theme='retro'] .equip-btn:not(:disabled) {
+  background: #FF6B6B;
+  color: #1F0F2E;
+  border: 4px solid #FFD166;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+html[data-ui-theme='retro'] button:not(:disabled):active,
+html[data-ui-theme='retro'] a.menu-item:active,
+html[data-ui-theme='retro'] a.header-edit-btn:active,
+html[data-ui-theme='retro'] a.editor-cta:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px #000000 !important;
+}
+
+/* ==========================================================================
+   2. TEMA CLÁSICO (data-ui-theme="clasico") — Club deportivo elegante
+   Fondo crema #F7F1E3 → #EDE3CC, superficie #FFFDF7, borde 1px #B89B5E,
+   texto azul marino #1F2A44, acento dorado oscuro #7A5A14, radios 6px,
+   sombras suaves, títulos en Playfair Display, sin neones ni brillos.
+   ========================================================================== */
+html[data-ui-theme='clasico'],
+html[data-ui-theme='clasico'] body {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  --bg:             #F2E9D5;
+  --bg-subtle:      #EDE3CC;
+  --surface:        #FFFDF7;
+  --surface-2:      #F7F1E3;
+  --surface-hover:  #EDE3CC;
+  --surface-active: #E3D6B8;
+
+  --border:         #B89B5E;
+  --border-subtle:  rgba(184, 155, 94, 0.48);
+  --border-focus:   #7A5A14;
+
+  --text:           #1F2A44; /* ~13.8:1 sobre #FFFDF7 (AAA) */
+  --text-muted:     #364667; /* ~8.8:1 */
+  --text-subtle:    #4E5D7E; /* ~6.0:1 (AA) */
+  --text-disabled:  #828DA6;
+
+  --accent:          #7A5A14; /* ~6.4:1 con #FFFDF7 (AA) */
+  --accent-hover:    #63480F;
+  --accent-active:   #4E380B;
+  --accent-contrast: #FFFDF7;
+  --accent-text:     #7A5A14; /* ~6.4:1 sobre #FFFDF7 */
+  --accent-vibrant:  #7A5A14;
+  --accent-subtle:   rgba(122, 90, 20, 0.11);
+  --accent-glow:     none;
+  --cyan-text:       #1F2A44;
+
+  --progress-start:    #7A5A14;
+  --progress-end:      #B89B5E;
+  --progress-gradient: linear-gradient(90deg, #7A5A14 0%, #B89B5E 100%);
+
+  --focus-ring-color:  #7A5A14;
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-shadow: 0 0 0 3px rgba(122, 90, 20, 0.25);
+
+  --badge-bg-subtle:    #F7F1E3;
+  --badge-text:         #1F2A44;
+  --badge-border:       #B89B5E;
+  --badge-accent-bg:    #F4EBD3;
+  --badge-accent-text:  #5C430E; /* ~8.5:1 */
+  --badge-warning-bg:   #F7ECCE;
+  --badge-warning-text: #6B4D0E;
+  --badge-danger-bg:    #FBE9E7;
+  --badge-danger-text:  #8A241C;
+  --badge-info-bg:      #EAEFF7;
+  --badge-info-text:    #1F2A44;
+
+  --rarity-rare-text:      #1F3A68;
+  --rarity-epic-text:      #5C430E;
+  --rarity-legendary-text: #6E2B3B;
+  --legacy-pill-bg:        #F4EBD3;
+  --legacy-pill-text:      #5C430E;
+  --legacy-pill-border:    #B89B5E;
+
+  --nav-active-bg:   rgba(122, 90, 20, 0.12);
+  --nav-active-text: #7A5A14;
+
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   6px;
+  --radius-xl:   6px;
+  --radius-full: 6px;
+
+  --shadow-sm:    0 1px 4px rgba(31, 42, 68, 0.06);
+  --shadow-md:    0 4px 14px rgba(31, 42, 68, 0.08);
+  --shadow-lg:    0 10px 26px rgba(31, 42, 68, 0.12);
+  --glass-surface: rgba(255, 253, 247, 0.94);
+  --glass-card:    #FFFDF7;
+  --glass-card-hover: #F7F1E3;
+  --glass-border:  #B89B5E;
+  --glass-shadow:  0 4px 14px rgba(31, 42, 68, 0.08);
+
+  --c-bg-base: var(--bg);
+  --c-bg: var(--bg);
+  --c-surface: var(--surface);
+  --c-surface-2: var(--surface-2);
+  --c-border: var(--border);
+  --c-text-1: var(--text);
+  --c-text-2: var(--text-muted);
+  --c-text-3: var(--text-subtle);
+  --c-text-4: var(--text-subtle);
+  --c-green: var(--accent-text);
+  --c-accent-emerald: var(--accent-vibrant);
+  --c-glass-surface: var(--glass-surface);
+  --c-glass-card: var(--glass-card);
+  --c-glass-border: var(--glass-border);
+  --c-shadow-sm: var(--shadow-sm);
+  --c-shadow-md: var(--shadow-md);
+  --c-shadow-lg: var(--shadow-lg);
+}
+
+html[data-ui-theme='clasico'] body {
+  background: linear-gradient(180deg, #F7F1E3 0%, #EDE3CC 100%);
+  background-attachment: fixed;
+}
+
+/* Clásico: sin neones ni brillos */
+html[data-ui-theme='clasico'] .fc-diagonal-shine::after,
+html[data-ui-theme='clasico'] .rank-glow,
+html[data-ui-theme='clasico'] .uc-emblem-glow,
+html[data-ui-theme='clasico'] .uc-rays {
+  display: none !important;
+}
+
+html[data-ui-theme='clasico'] .save-equip-btn:not(:disabled),
+html[data-ui-theme='clasico'] .uc-btn-primary:not(:disabled) {
+  background: #7A5A14;
+  color: #FFFDF7;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-ui-theme='clasico'] .xp-bar-fill,
+html[data-ui-theme='clasico'] .summary-bar-fill,
+html[data-ui-theme='clasico'] .mini-bar-fill {
+  background: linear-gradient(90deg, #7A5A14 0%, #B89B5E 100%);
+}
+
+html[data-ui-theme='clasico'] .fc-card,
+html[data-ui-theme='clasico'] .rank-hero,
+html[data-ui-theme='clasico'] .rank-tile,
+html[data-ui-theme='clasico'] .rank-tile.is-done,
+html[data-ui-theme='clasico'] .rank-tile.is-locked,
+html[data-ui-theme='clasico'] .rank-progress-card,
+html[data-ui-theme='clasico'] .season-card,
+html[data-ui-theme='clasico'] .menu-item,
+html[data-ui-theme='clasico'] .cosmetic-card,
+html[data-ui-theme='clasico'] .reward-card,
+html[data-ui-theme='clasico'] .uc-modal {
+  border-width: 1px;
+  border-color: #B89B5E;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-ui-theme='clasico'] .rank-tile.is-active {
+  border: 1px solid #7A5A14;
   box-shadow: var(--shadow-md);
 }
 
+html[data-ui-theme='clasico'] .hero-xp-pill,
+html[data-ui-theme='clasico'] .header-edit-btn {
+  border-color: #B89B5E;
+}
+
+/* ==========================================================================
+   3. TEMA DRAGÓN (data-ui-theme="dragon") — Fantasía épica
+   Fondo #2A0808 → #0D0303 con escamas sutiles y brasas #EA580C abajo,
+   superficie #220B0B, borde doble #D4A043, texto #FBEBD0, acento #D4A043,
+   esquinas 22px 4px, títulos en Cinzel, brasas flotantes opcionales detrás.
+   ========================================================================== */
+html[data-ui-theme='dragon'],
+html[data-ui-theme='dragon'] body {
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+
+  --bg:             #190505;
+  --bg-subtle:      #140404;
+  --surface:        #220B0B;
+  --surface-2:      #2F1010;
+  --surface-hover:  #3C1616;
+  --surface-active: #4A1C1C;
+
+  --border:         #D4A043;
+  --border-subtle:  rgba(212, 160, 67, 0.42);
+  --border-focus:   #D4A043;
+
+  --text:           #FBEBD0; /* ~14.9:1 sobre #220B0B (AAA) */
+  --text-muted:     #E5C89C; /* ~10.4:1 */
+  --text-subtle:    #C7A474; /* ~6.6:1 (AA) */
+  --text-disabled:  #8A6B52;
+
+  --accent:          #D4A043;
+  --accent-hover:    #E0B057;
+  --accent-active:   #BA8934;
+  --accent-contrast: #190505; /* ~8.6:1 sobre #D4A043 (AAA) */
+  --accent-text:     #F0C66E; /* ~10.8:1 sobre #220B0B */
+  --accent-vibrant:  #D4A043;
+  --accent-subtle:   rgba(212, 160, 67, 0.16);
+  --accent-glow:     0 0 18px rgba(234, 88, 12, 0.28);
+  --cyan-text:       #F5B959; /* ~9.6:1 sobre #220B0B */
+
+  --progress-start:    #EA580C;
+  --progress-end:      #D4A043;
+  --progress-gradient: linear-gradient(90deg, #991B1B 0%, #EA580C 52%, #D4A043 100%);
+
+  --focus-ring-color:  #D4A043;
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-shadow: 0 0 0 3px rgba(212, 160, 67, 0.38);
+
+  --badge-bg-subtle:    #2F1010;
+  --badge-text:         #FBEBD0;
+  --badge-border:       rgba(212, 160, 67, 0.5);
+  --badge-accent-bg:    rgba(212, 160, 67, 0.18);
+  --badge-accent-text:  #FBEBD0;
+  --badge-warning-bg:   rgba(234, 88, 12, 0.24);
+  --badge-warning-text: #FDBA74;
+  --badge-danger-bg:    rgba(220, 38, 38, 0.24);
+  --badge-danger-text:  #FECACA;
+  --badge-info-bg:      rgba(212, 160, 67, 0.16);
+  --badge-info-text:    #F5D08A;
+
+  --rarity-rare-text:      #93C5FD;
+  --rarity-epic-text:      #F5B959;
+  --rarity-legendary-text: #FDBA74;
+  --legacy-pill-bg:        rgba(212, 160, 67, 0.18);
+  --legacy-pill-text:      #F5D08A;
+  --legacy-pill-border:    #D4A043;
+
+  --nav-active-bg:   rgba(212, 160, 67, 0.18);
+  --nav-active-text: #F0C66E;
+
+  --radius-sm:   10px 3px;
+  --radius-md:   16px 4px;
+  --radius-lg:   22px 4px;
+  --radius-xl:   22px 4px;
+  --radius-full: 14px 4px;
+
+  --shadow-sm:    0 3px 10px rgba(0, 0, 0, 0.5);
+  --shadow-md:    0 8px 24px rgba(0, 0, 0, 0.62);
+  --shadow-lg:    0 14px 40px rgba(0, 0, 0, 0.72);
+  --glass-surface: rgba(34, 11, 11, 0.9);
+  --glass-card:    rgba(34, 11, 11, 0.92);
+  --glass-card-hover: #351313;
+  --glass-border:  rgba(212, 160, 67, 0.65);
+  --glass-shadow:  0 10px 30px rgba(0, 0, 0, 0.65);
+
+  --c-bg-base: var(--bg);
+  --c-bg: var(--bg);
+  --c-surface: var(--surface);
+  --c-surface-2: var(--surface-2);
+  --c-border: var(--border);
+  --c-text-1: var(--text);
+  --c-text-2: var(--text-muted);
+  --c-text-3: var(--text-subtle);
+  --c-text-4: var(--text-subtle);
+  --c-green: var(--accent-text);
+  --c-accent-emerald: var(--accent-vibrant);
+  --c-glass-surface: var(--glass-surface);
+  --c-glass-card: var(--glass-card);
+  --c-glass-border: var(--glass-border);
+  --c-shadow-sm: var(--shadow-sm);
+  --c-shadow-md: var(--shadow-md);
+  --c-shadow-lg: var(--shadow-lg);
+}
+
+/* Fondo Dragón: #2A0808 -> #0D0303 + escamas sutiles + resplandor de brasas #EA580C abajo */
+html[data-ui-theme='dragon'] body {
+  background-color: #0D0303;
+  background-image:
+    radial-gradient(ellipse 92% 40% at 50% 100%, rgba(234, 88, 12, 0.32) 0%, rgba(234, 88, 12, 0.1) 42%, transparent 74%),
+    radial-gradient(circle at 50% 0%, transparent 56%, rgba(212, 160, 67, 0.08) 57%, rgba(127, 29, 29, 0.16) 62%, transparent 64%),
+    radial-gradient(circle at 0% 50%, transparent 56%, rgba(212, 160, 67, 0.06) 57%, rgba(127, 29, 29, 0.14) 62%, transparent 64%),
+    linear-gradient(180deg, #2A0808 0%, #160404 52%, #0D0303 100%);
+  background-size: 100% 100%, 34px 34px, 34px 34px, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Borde doble #D4A043 y esquinas 22px 4px en tarjetas/modales */
+html[data-ui-theme='dragon'] .fc-card,
+html[data-ui-theme='dragon'] .rank-hero,
+html[data-ui-theme='dragon'] .rank-tile,
+html[data-ui-theme='dragon'] .rank-tile.is-done,
+html[data-ui-theme='dragon'] .rank-tile.is-active,
+html[data-ui-theme='dragon'] .rank-tile.is-locked,
+html[data-ui-theme='dragon'] .rank-progress-card,
+html[data-ui-theme='dragon'] .season-card,
+html[data-ui-theme='dragon'] .menu-item,
+html[data-ui-theme='dragon'] .cosmetic-card,
+html[data-ui-theme='dragon'] .reward-card,
+html[data-ui-theme='dragon'] .summary-card,
+html[data-ui-theme='dragon'] .uc-modal {
+  border: 3px double #D4A043;
+  border-radius: 22px 4px;
+  box-shadow: var(--shadow-md);
+}
+
+html[data-ui-theme='dragon'] .hero-xp-pill,
+html[data-ui-theme='dragon'] .header-edit-btn {
+  border-color: rgba(212, 160, 67, 0.72);
+}
+
+html[data-ui-theme='dragon'] .save-equip-btn:not(:disabled),
+html[data-ui-theme='dragon'] .uc-btn-primary:not(:disabled) {
+  background: linear-gradient(90deg, #EA580C 0%, #D4A043 100%);
+  color: #190505;
+  border-radius: 16px 4px;
+}
+
+html[data-ui-theme='dragon'] .xp-bar-fill,
+html[data-ui-theme='dragon'] .summary-bar-fill,
+html[data-ui-theme='dragon'] .mini-bar-fill {
+  background: linear-gradient(90deg, #991B1B 0%, #EA580C 52%, #D4A043 100%);
+}
+
+/* Brasas flotantes opcionales en CSS: estrictamente detrás de app-root (z-index: 0),
+   en la franja inferior y bordes laterales -> NUNCA pasan sobre el texto */
+html[data-ui-theme='dragon'][data-dragon-embers='on'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.5px 2.5px at 7% 92%, rgba(253, 186, 116, 0.85), transparent 70%),
+    radial-gradient(2px 2px at 14% 78%, rgba(234, 88, 12, 0.78), transparent 70%),
+    radial-gradient(3px 3px at 91% 88%, rgba(251, 146, 60, 0.82), transparent 70%),
+    radial-gradient(2px 2px at 86% 72%, rgba(212, 160, 67, 0.75), transparent 70%),
+    radial-gradient(2.5px 2.5px at 26% 96%, rgba(234, 88, 12, 0.72), transparent 70%),
+    radial-gradient(2px 2px at 74% 94%, rgba(253, 186, 116, 0.76), transparent 70%);
+  background-repeat: no-repeat;
+  animation: fcDragonEmbersRise 9s ease-in-out infinite;
+}
+
+@keyframes fcDragonEmbersRise {
+  0%   { transform: translateY(0); opacity: 0.45; }
+  50%  { transform: translateY(-28px); opacity: 0.9; }
+  100% { transform: translateY(-54px); opacity: 0.25; }
+}
+
+/* ── Respeto estricto a prefers-reduced-motion en todos los temas ── */
 @media (prefers-reduced-motion: reduce) {
-  html[data-ui-theme='retro'] *,
-  html[data-ui-theme='retro'] *::before,
-  html[data-ui-theme='retro'] *::after {
+  html[data-ui-theme='dragon'] body::before {
+    display: none !important;
+    animation: none !important;
+  }
+  html[data-ui-theme='retro'] button:active,
+  html[data-ui-theme='retro'] a:active {
+    transform: none !important;
+  }
+  html[data-ui-theme] *,
+  html[data-ui-theme] *::before,
+  html[data-ui-theme] *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
-

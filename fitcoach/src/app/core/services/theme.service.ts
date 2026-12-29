@@ -22,25 +22,32 @@ export const UI_THEMES: readonly UiThemeMeta[] = [
   {
     id: 'retro',
     label: 'Retro',
-    description: 'Esquinas rectas, sombras duras y fuente pixel',
+    description: 'Arcade 8 bits · borde dorado, VT323 y botones con hundimiento',
     available: true,
   },
   {
     id: 'clasico',
     label: 'Clásico',
-    description: 'Próximamente',
-    available: false,
+    description: 'Club deportivo elegante · crema, azul marino y Playfair Display',
+    available: true,
   },
   {
     id: 'dragon',
     label: 'Dragón',
-    description: 'Próximamente',
-    available: false,
+    description: 'Fantasía épica · escamas, borde doble dorado, Cinzel y brasas',
+    available: true,
   },
 ] as const;
 
 const UI_THEME_STORAGE_KEY = 'fc_ui_theme';
 const COLOR_PREF_STORAGE_KEY = 'theme_preference';
+const DRAGON_EMBERS_STORAGE_KEY = 'fc_dragon_embers';
+
+const THEME_META_COLORS: Record<Exclude<UiThemeId, 'actual'>, string> = {
+  retro: '#2B1B3D',
+  clasico: '#F7F1E3',
+  dragon: '#2A0808',
+};
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -49,10 +56,12 @@ export class ThemeService {
 
   private readonly currentPreference = signal<ThemePreference>(this.readInitialPreference());
   private readonly currentUiTheme = signal<UiThemeId>(this.readInitialUiTheme());
+  private readonly currentDragonEmbers = signal<boolean>(this.readInitialDragonEmbers());
   private hasAppliedInitial = false;
 
   readonly preference = this.currentPreference.asReadonly();
   readonly uiTheme = this.currentUiTheme.asReadonly();
+  readonly dragonEmbers = this.currentDragonEmbers.asReadonly();
   readonly availableThemes = UI_THEMES;
   readonly supportsColorScheme = computed(() => this.currentUiTheme() === 'actual');
 
@@ -60,27 +69,26 @@ export class ThemeService {
     effect(() => {
       const ui = this.currentUiTheme();
       const pref = this.currentPreference();
+      const embers = this.currentDragonEmbers();
       const allowTransition = this.hasAppliedInitial;
       this.hasAppliedInitial = true;
-      this.applyTheme(ui, pref, allowTransition);
+      this.applyTheme(ui, pref, embers, allowTransition);
     });
 
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
       mediaQuery.addEventListener?.('change', () => {
         if (this.currentUiTheme() === 'actual' && this.currentPreference() === 'system') {
-          this.applyTheme('actual', 'system', false);
+          this.applyTheme('actual', 'system', this.currentDragonEmbers(), false);
         }
       });
     }
   }
 
   async loadPreference(): Promise<void> {
-    const localUi = this.readInitialUiTheme();
-    this.currentUiTheme.set(localUi);
-
-    const localPref = this.readInitialPreference();
-    this.currentPreference.set(localPref);
+    this.currentUiTheme.set(this.readInitialUiTheme());
+    this.currentPreference.set(this.readInitialPreference());
+    this.currentDragonEmbers.set(this.readInitialDragonEmbers());
 
     const user = this.auth.user();
     if (!user) return;
@@ -127,7 +135,21 @@ export class ThemeService {
     this.safeSetStorage(UI_THEME_STORAGE_KEY, theme);
   }
 
-  private applyTheme(ui: UiThemeId, pref: ThemePreference, allowTransition: boolean): void {
+  setDragonEmbers(enabled: boolean): void {
+    this.currentDragonEmbers.set(enabled);
+    this.safeSetStorage(DRAGON_EMBERS_STORAGE_KEY, enabled ? '1' : '0');
+  }
+
+  toggleDragonEmbers(): void {
+    this.setDragonEmbers(!this.currentDragonEmbers());
+  }
+
+  private applyTheme(
+    ui: UiThemeId,
+    pref: ThemePreference,
+    embers: boolean,
+    allowTransition: boolean
+  ): void {
     if (typeof document === 'undefined') return;
 
     let activeMode: 'light' | 'dark' = 'dark';
@@ -143,10 +165,19 @@ export class ThemeService {
       }
     }
 
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const updateDOM = () => {
       const root = document.documentElement;
       const body = document.body;
       root.setAttribute('data-ui-theme', ui);
+      root.setAttribute(
+        'data-dragon-embers',
+        ui === 'dragon' && embers && !reducedMotion ? 'on' : 'off'
+      );
 
       if (ui === 'actual' && activeMode === 'light') {
         root.setAttribute('data-theme', 'light');
@@ -159,15 +190,14 @@ export class ThemeService {
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
         const color =
-          ui === 'retro' ? '#0B0F1A' : activeMode === 'light' ? '#f8fafc' : '#09090B';
+          ui === 'actual'
+            ? activeMode === 'light'
+              ? '#f8fafc'
+              : '#09090B'
+            : THEME_META_COLORS[ui];
         meta.setAttribute('content', color);
       }
     };
-
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const canStartViewTransition =
       allowTransition &&
@@ -193,7 +223,8 @@ export class ThemeService {
 
   private readInitialUiTheme(): UiThemeId {
     try {
-      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(UI_THEME_STORAGE_KEY) : null;
+      const raw =
+        typeof localStorage !== 'undefined' ? localStorage.getItem(UI_THEME_STORAGE_KEY) : null;
       const match = UI_THEMES.find((t) => t.id === raw && t.available);
       return match ? match.id : 'actual';
     } catch {
@@ -203,10 +234,21 @@ export class ThemeService {
 
   private readInitialPreference(): ThemePreference {
     try {
-      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(COLOR_PREF_STORAGE_KEY) : null;
+      const raw =
+        typeof localStorage !== 'undefined' ? localStorage.getItem(COLOR_PREF_STORAGE_KEY) : null;
       return this.isValidColorPref(raw) ? raw : 'system';
     } catch {
       return 'system';
+    }
+  }
+
+  private readInitialDragonEmbers(): boolean {
+    try {
+      const raw =
+        typeof localStorage !== 'undefined' ? localStorage.getItem(DRAGON_EMBERS_STORAGE_KEY) : null;
+      return raw !== '0';
+    } catch {
+      return true;
     }
   }
 

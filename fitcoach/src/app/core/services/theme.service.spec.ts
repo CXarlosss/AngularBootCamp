@@ -80,30 +80,56 @@ describe('ThemeService (data-ui-theme + Retro + startViewTransition guard)', () 
     expect(document.body.getAttribute('data-theme')).toBeNull();
   });
 
-  it('switches to data-ui-theme="retro", persists offline in localStorage, and clears data-theme="light"', () => {
+  it('switches across retro, clasico, and dragon, persists offline, toggles dragon embers, and restores actual light mode', () => {
     const svc = TestBed.inject(ThemeService);
     svc.setPreference('light');
     TestBed.flushEffects();
     expect(document.body.getAttribute('data-theme')).toBe('light');
 
+    // Retro
     svc.setUiTheme('retro');
     TestBed.flushEffects();
-
     expect(svc.uiTheme()).toBe('retro');
     expect(localStorage.getItem('fc_ui_theme')).toBe('retro');
     expect(document.documentElement.getAttribute('data-ui-theme')).toBe('retro');
     expect(document.documentElement.getAttribute('data-theme')).toBeNull();
     expect(document.body.getAttribute('data-theme')).toBeNull();
 
-    // Ignora temas aún no disponibles (clasico / dragon)
+    // Clásico
+    svc.setUiTheme('clasico');
+    TestBed.flushEffects();
+    expect(svc.uiTheme()).toBe('clasico');
+    expect(localStorage.getItem('fc_ui_theme')).toBe('clasico');
+    expect(document.documentElement.getAttribute('data-ui-theme')).toBe('clasico');
+    expect(document.documentElement.getAttribute('data-dragon-embers')).toBe('off');
+
+    // Dragón + brasas opcionales
     svc.setUiTheme('dragon');
-    expect(svc.uiTheme()).toBe('retro');
+    TestBed.flushEffects();
+    expect(svc.uiTheme()).toBe('dragon');
+    expect(document.documentElement.getAttribute('data-ui-theme')).toBe('dragon');
+    expect(document.documentElement.getAttribute('data-dragon-embers')).toBe('on');
+
+    svc.toggleDragonEmbers();
+    TestBed.flushEffects();
+    expect(localStorage.getItem('fc_dragon_embers')).toBe('0');
+    expect(document.documentElement.getAttribute('data-dragon-embers')).toBe('off');
 
     // Al volver a "actual", recupera automáticamente el modo claro guardado
     svc.setUiTheme('actual');
     TestBed.flushEffects();
     expect(document.documentElement.getAttribute('data-ui-theme')).toBe('actual');
     expect(document.body.getAttribute('data-theme')).toBe('light');
+  });
+
+  it('disables dragon embers automatically under prefers-reduced-motion: reduce', () => {
+    mockMatchMedia({ dark: true, reduced: true });
+    const svc = TestBed.inject(ThemeService);
+    svc.setUiTheme('dragon');
+    TestBed.flushEffects();
+
+    expect(document.documentElement.getAttribute('data-ui-theme')).toBe('dragon');
+    expect(document.documentElement.getAttribute('data-dragon-embers')).toBe('off');
   });
 
   it('hydrates persisted retro theme synchronously on startup without flicker', () => {

@@ -296,9 +296,26 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
                   </button>
                 </div>
               </div>
+            } @else if (themeService.uiTheme() === 'dragon') {
+              <div class="glass-setting-item setting-divider">
+                <div class="setting-text">
+                  <span class="setting-title" id="embers-label">Brasas flotantes</span>
+                  <span class="setting-sub">Efecto opcional detrás del contenido (se desactiva con movimiento reducido)</span>
+                </div>
+                <button
+                  type="button"
+                  class="ts-btn"
+                  [class.active]="themeService.dragonEmbers()"
+                  [attr.aria-pressed]="themeService.dragonEmbers()"
+                  aria-labelledby="embers-label"
+                  (click)="themeService.toggleDragonEmbers()"
+                >
+                  {{ themeService.dragonEmbers() ? 'Activas' : 'Desactivadas' }}
+                </button>
+              </div>
             } @else {
               <p class="theme-palette-note">
-                El tema <strong>Retro</strong> usa su propia paleta de alto contraste. Cambia a <strong>Actual</strong> para usar Claro/Sistema/Oscuro.
+                El tema <strong>{{ activeUiThemeLabel() }}</strong> usa su propia paleta. Cambia a <strong>Actual</strong> para usar Claro/Sistema/Oscuro.
               </p>
             }
           </div>
@@ -326,6 +343,11 @@ export class ProfileEditComponent implements OnInit {
   readonly uiThemes = UI_THEMES;
   profile = this.profileSvc.profile;
   isCoach = signal(false);
+
+  readonly activeUiThemeLabel = computed(() => {
+    const id = this.themeService.uiTheme();
+    return UI_THEMES.find((t) => t.id === id)?.label ?? 'Actual';
+  });
 
   readonly activeUiThemeDescription = computed(() => {
     const id = this.themeService.uiTheme();
