@@ -75,23 +75,42 @@ app-root {
   display: block;
 }
 
-/* Permitir que los fondos temáticos del body (scanlines, crema, escamas/brasas) se vean detrás de las tarjetas */
+/* Permitir que los fondos temáticos del body (scanlines, crema, escamas/brasas y brasas flotantes)
+   se vean detrás de las tarjetas en cliente y entrenador sin tapar body::before/::after */
+html[data-ui-theme='retro'] fc-client-layout,
+html[data-ui-theme='retro'] fc-coach-layout,
 html[data-ui-theme='retro'] .app-layout,
+html[data-ui-theme='retro'] .dash-layout,
 html[data-ui-theme='retro'] .client-dash,
+html[data-ui-theme='retro'] .workout-screen,
 html[data-ui-theme='retro'] .rank-page,
 html[data-ui-theme='retro'] .rewards-screen,
 html[data-ui-theme='retro'] .editor-screen,
+html[data-ui-theme='retro'] .history-page,
+html[data-ui-theme='retro'] .progress-screen,
+html[data-ui-theme='clasico'] fc-client-layout,
+html[data-ui-theme='clasico'] fc-coach-layout,
 html[data-ui-theme='clasico'] .app-layout,
+html[data-ui-theme='clasico'] .dash-layout,
 html[data-ui-theme='clasico'] .client-dash,
+html[data-ui-theme='clasico'] .workout-screen,
 html[data-ui-theme='clasico'] .rank-page,
 html[data-ui-theme='clasico'] .rewards-screen,
 html[data-ui-theme='clasico'] .editor-screen,
+html[data-ui-theme='clasico'] .history-page,
+html[data-ui-theme='clasico'] .progress-screen,
+html[data-ui-theme='dragon'] fc-client-layout,
+html[data-ui-theme='dragon'] fc-coach-layout,
 html[data-ui-theme='dragon'] .app-layout,
+html[data-ui-theme='dragon'] .dash-layout,
 html[data-ui-theme='dragon'] .client-dash,
+html[data-ui-theme='dragon'] .workout-screen,
 html[data-ui-theme='dragon'] .rank-page,
 html[data-ui-theme='dragon'] .rewards-screen,
-html[data-ui-theme='dragon'] .editor-screen {
-  background: transparent;
+html[data-ui-theme='dragon'] .editor-screen,
+html[data-ui-theme='dragon'] .history-page,
+html[data-ui-theme='dragon'] .progress-screen {
+  background: transparent !important;
 }
 
 /* ==========================================================================
@@ -632,9 +651,9 @@ html[data-ui-theme='dragon'] body {
 html[data-ui-theme='dragon'] body {
   background-color: #0D0303;
   background-image:
-    radial-gradient(ellipse 92% 40% at 50% 100%, rgba(234, 88, 12, 0.32) 0%, rgba(234, 88, 12, 0.1) 42%, transparent 74%),
-    radial-gradient(circle at 50% 0%, transparent 56%, rgba(212, 160, 67, 0.08) 57%, rgba(127, 29, 29, 0.16) 62%, transparent 64%),
-    radial-gradient(circle at 0% 50%, transparent 56%, rgba(212, 160, 67, 0.06) 57%, rgba(127, 29, 29, 0.14) 62%, transparent 64%),
+    radial-gradient(ellipse 100% 42% at 50% 100%, rgba(234, 88, 12, 0.42) 0%, rgba(234, 88, 12, 0.14) 44%, transparent 76%),
+    radial-gradient(circle at 50% 0%, transparent 54%, rgba(212, 160, 67, 0.12) 56%, rgba(127, 29, 29, 0.22) 62%, transparent 65%),
+    radial-gradient(circle at 0% 50%, transparent 54%, rgba(212, 160, 67, 0.09) 56%, rgba(127, 29, 29, 0.18) 62%, transparent 65%),
     linear-gradient(180deg, #2A0808 0%, #160404 52%, #0D0303 100%);
   background-size: 100% 100%, 34px 34px, 34px 34px, 100% 100%;
   background-attachment: fixed;
@@ -710,33 +729,56 @@ html[data-ui-theme='dragon'] .mini-bar-fill {
 }
 
 /* Brasas flotantes opcionales en CSS: estrictamente detrás de app-root (z-index: 0),
-   en la franja inferior y bordes laterales -> NUNCA pasan sobre el texto */
-html[data-ui-theme='dragon'][data-dragon-embers='on'] body::before {
+   en márgenes y huecos entre tarjetas -> NUNCA pasan sobre el texto */
+html[data-ui-theme='dragon'][data-dragon-embers='on'] body::before,
+html[data-ui-theme='dragon'][data-dragon-embers='on'] body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(2.5px 2.5px at 7% 92%, rgba(253, 186, 116, 0.85), transparent 70%),
-    radial-gradient(2px 2px at 14% 78%, rgba(234, 88, 12, 0.78), transparent 70%),
-    radial-gradient(3px 3px at 91% 88%, rgba(251, 146, 60, 0.82), transparent 70%),
-    radial-gradient(2px 2px at 86% 72%, rgba(212, 160, 67, 0.75), transparent 70%),
-    radial-gradient(2.5px 2.5px at 26% 96%, rgba(234, 88, 12, 0.72), transparent 70%),
-    radial-gradient(2px 2px at 74% 94%, rgba(253, 186, 116, 0.76), transparent 70%);
   background-repeat: no-repeat;
-  animation: fcDragonEmbersRise 9s ease-in-out infinite;
+}
+
+html[data-ui-theme='dragon'][data-dragon-embers='on'] body::before {
+  background-image:
+    radial-gradient(4px 4px at 3% 88%, rgba(253, 186, 116, 0.95), rgba(234, 88, 12, 0.45) 55%, transparent 75%),
+    radial-gradient(3.5px 3.5px at 97% 84%, rgba(251, 146, 60, 0.95), rgba(234, 88, 12, 0.45) 55%, transparent 75%),
+    radial-gradient(3px 3px at 2% 62%, rgba(234, 88, 12, 0.9), transparent 72%),
+    radial-gradient(3.5px 3.5px at 98% 58%, rgba(253, 186, 116, 0.9), transparent 72%),
+    radial-gradient(4px 4px at 18% 82%, rgba(251, 146, 60, 0.88), rgba(234, 88, 12, 0.4) 55%, transparent 75%),
+    radial-gradient(4px 4px at 82% 79%, rgba(253, 186, 116, 0.9), rgba(234, 88, 12, 0.4) 55%, transparent 75%),
+    radial-gradient(3.5px 3.5px at 48% 86%, rgba(234, 88, 12, 0.88), transparent 72%);
+  animation: fcDragonEmbersRise 7.5s ease-in-out infinite;
+}
+
+html[data-ui-theme='dragon'][data-dragon-embers='on'] body::after {
+  background-image:
+    radial-gradient(3px 3px at 4% 74%, rgba(251, 191, 36, 0.9), transparent 72%),
+    radial-gradient(3.5px 3.5px at 96% 70%, rgba(234, 88, 12, 0.92), transparent 72%),
+    radial-gradient(3px 3px at 31% 90%, rgba(253, 186, 116, 0.85), transparent 72%),
+    radial-gradient(3px 3px at 67% 88%, rgba(251, 146, 60, 0.88), transparent 72%),
+    radial-gradient(2.5px 2.5px at 9% 46%, rgba(251, 191, 36, 0.78), transparent 72%),
+    radial-gradient(2.5px 2.5px at 92% 42%, rgba(234, 88, 12, 0.82), transparent 72%);
+  animation: fcDragonEmbersRiseSlow 11s ease-in-out infinite;
 }
 
 @keyframes fcDragonEmbersRise {
-  0%   { transform: translateY(0); opacity: 0.45; }
-  50%  { transform: translateY(-28px); opacity: 0.9; }
-  100% { transform: translateY(-54px); opacity: 0.25; }
+  0%   { transform: translateY(12px) translateX(0); opacity: 0.35; }
+  45%  { transform: translateY(-24px) translateX(4px); opacity: 0.95; }
+  100% { transform: translateY(-68px) translateX(-3px); opacity: 0.15; }
+}
+
+@keyframes fcDragonEmbersRiseSlow {
+  0%   { transform: translateY(16px) translateX(0); opacity: 0.3; }
+  50%  { transform: translateY(-30px) translateX(-5px); opacity: 0.85; }
+  100% { transform: translateY(-76px) translateX(4px); opacity: 0.12; }
 }
 
 /* ── Respeto estricto a prefers-reduced-motion en todos los temas ── */
 @media (prefers-reduced-motion: reduce) {
-  html[data-ui-theme='dragon'] body::before {
+  html[data-ui-theme='dragon'] body::before,
+  html[data-ui-theme='dragon'] body::after {
     display: none !important;
     animation: none !important;
   }
