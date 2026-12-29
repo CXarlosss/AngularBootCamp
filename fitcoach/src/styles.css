@@ -1,6 +1,7 @@
 /* styles.css */
 @import './styles/tokens.css';
 @import './styles/client-theme.css';
+@import './styles/cosmetics.css';
 @import './app/features/client/profile/frames.css';
 @import './app/shared/components/button/fc-button.css';
 

@@ -1,0 +1,192 @@
+import * as ngCore from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { Router } from '@angular/router';
+import { BannerSelectorComponent } from './banner-selector.component';
+import { AuthService } from '../../../../core/auth/auth.service';
+import { RankService } from '../../../../core/services/rank.service';
+import { ProgressionService } from '../../../../core/services/progression.service';
+import { ProfileService } from '../profile.service';
+import { ToastService } from '../../../../shared/services/toast/toast.service';
+import { SupabaseService } from '../../../../core/supabase.service';
+import { OfflineStorageService } from '../../../../core/services/offline-storage.service';
+import { SyncQueueService } from '../../../../core/services/sync-queue.service';
+import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.component';
+
+describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
+  let progression: ProgressionService;
+  let mockSb: any;
+
+  beforeEach(async () => {
+    const resolveResources = (ngCore as Record<string, any>)['\u0275resolveComponentResources'];
+    if (typeof resolveResources === 'function') {
+      await resolveResources(() => Promise.resolve(''));
+    }
+
+    mockSb = {
+      from: vi.fn(() => mockSb),
+      select: vi.fn(() => mockSb),
+      eq: vi.fn(() => mockSb),
+      single: vi.fn(() => Promise.resolve({ data: { id: 'c-1', full_name: 'Carlos Atleta' }, error: null })),
+      maybeSingle: vi.fn(() =>
+        Promise.resolve({
+          data: { xp_total: 2200, rank_level: 1, days_xp: 120, sets_xp: 480, progress_xp: 1600 },
+          error: null,
+        })
+      ),
+      rpc: vi.fn((fn: string) => {
+        if (fn === 'get_progression_snapshot') {
+          return Promise.resolve({
+            data: {
+              rank: { xpTotal: 2200, rankLevel: 1, rankDivision: 2, rankId: 'soldado', daysXp: 120, setsXp: 480, progressXp: 1600 },
+              equipped: { color: 'color_gris_acero', texture: null, frame: 'none', banner: null, title: null },
+              unlocks: [
+                { cosmeticId: 'color_gris_acero', slot: 'color', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+                { cosmeticId: 'color_verde_oliva', slot: 'color', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+                { cosmeticId: 'texture_malla', slot: 'texture', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+                { cosmeticId: 'frame_chapa', slot: 'frame', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+                { cosmeticId: 'silver', slot: 'legacy_frame', unlockSource: 'legacy_import', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+                { cosmeticId: 'c2', slot: 'legacy_banner', unlockSource: 'legacy_import', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              ],
+              unseenUnlocks: [],
+              migrationSummaryPending: false,
+              migrationUnlocks: [],
+            },
+            error: null,
+          });
+        }
+        if (fn === 'equip_cosmetics') {
+          return Promise.resolve({
+            data: { color: 'color_verde_oliva', texture: null, frame: 'none', banner: null, title: null },
+            error: null,
+          });
+        }
+        return Promise.resolve({ data: null, error: null });
+      }),
+    };
+    mockSb.client = mockSb;
+
+    const mockAuth = {
+      user: signal({ id: 'c-1' }),
+      profile: signal({ id: 'c-1', fullName: 'Carlos Atleta', role: 'client' }),
+      loadProfile: vi.fn(() => Promise.resolve()),
+    };
+
+    const mockProfileSvc = {
+      profile: signal({ id: 'c-1', full_name: 'Carlos Atleta' }),
+      load: vi.fn(() => Promise.resolve({ id: 'c-1', full_name: 'Carlos Atleta' })),
+    };
+
+    const mockOffline = {
+      getItem: vi.fn(() => Promise.resolve(undefined)),
+      updateItem: vi.fn(() => Promise.resolve()),
+    };
+
+    await TestBed.configureTestingModule({
+      imports: [BannerSelectorComponent],
+      providers: [
+        RankService,
+        ProgressionService,
+        { provide: SupabaseService, useValue: mockSb },
+        { provide: AuthService, useValue: mockAuth },
+        { provide: ProfileService, useValue: mockProfileSvc },
+        { provide: OfflineStorageService, useValue: mockOffline },
+        { provide: SyncQueueService, useValue: { enqueue: vi.fn(() => Promise.resolve()) } },
+        { provide: ToastService, useValue: { success: vi.fn(), error: vi.fn() } },
+        { provide: Router, useValue: { navigate: vi.fn() } },
+      ],
+    })
+      .overrideComponent(BannerSelectorComponent, {
+        remove: { imports: [FcIconComponent], styleUrl: './banner-selector.component.scss' },
+        add: { schemas: [CUSTOM_ELEMENTS_SCHEMA] },
+      })
+      .compileComponents();
+
+    progression = TestBed.inject(ProgressionService);
+  });
+
+  it('renders sticky preview without "Nivel X", 4 tabs, Legado badge, locked requirements, and single "Guardar y equipar" button', async () => {
+    const fixture = TestBed.createComponent(BannerSelectorComponent);
+    await fixture.componentInstance.ngOnInit();
+    fixture.detectChanges();
+
+    const el: HTMLElement = fixture.nativeElement;
+
+    // 1. Vista previa fija sin «Nivel X»
+    const preview = el.querySelector('.sticky-preview')!;
+    expect(preview).not.toBeNull();
+    expect(preview.textContent).toContain('Soldado II');
+    expect(preview.textContent).not.toMatch(/Nivel\s+\d+/i);
+
+    // 2. 4 pestañas exactas
+    const tabLabels = Array.from(el.querySelectorAll('.editor-tabs [role="tab"] span:first-child')).map((n) =>
+      n.textContent?.trim()
+    );
+    expect(tabLabels).toEqual(['Color', 'Textura', 'Marco', 'Banner']);
+
+    // 3. Legado visible en Color (c2 = Esmeralda) + bloqueado con requisito (Cromo = Cabo IV)
+    expect(el.textContent).toContain('Legado');
+    expect(el.textContent).toContain('Esmeralda');
+    expect(el.textContent).toContain('Cabo IV (3.000 XP)');
+
+    // 4. Botón único «Guardar y equipar» inicialmente deshabilitado
+    const saveBtns = el.querySelectorAll('button.save-equip-btn');
+    expect(saveBtns).toHaveLength(1);
+    expect(saveBtns[0].textContent?.trim()).toBe('Guardar y equipar');
+    expect((saveBtns[0] as HTMLButtonElement).disabled).toBe(true);
+
+    // 5. Seleccionar color bloqueado (Cromo) muestra aviso y mantiene deshabilitado el botón
+    const cromoCard = Array.from(el.querySelectorAll('button.cosmetic-card')).find((b) =>
+      b.textContent?.includes('Cromo')
+    ) as HTMLButtonElement;
+    cromoCard.click();
+    fixture.detectChanges();
+    expect(el.querySelector('.preview-chip.is-locked')?.textContent).toContain('Cabo IV (3.000 XP)');
+    expect((saveBtns[0] as HTMLButtonElement).disabled).toBe(true);
+
+    // 6. Seleccionar color desbloqueado (Verde oliva) habilita «Guardar y equipar» e invoca equip_cosmetics
+    const olivaCard = Array.from(el.querySelectorAll('button.cosmetic-card')).find((b) =>
+      b.textContent?.includes('Verde oliva')
+    ) as HTMLButtonElement;
+    olivaCard.click();
+    fixture.detectChanges();
+    expect((saveBtns[0] as HTMLButtonElement).disabled).toBe(false);
+
+    (saveBtns[0] as HTMLButtonElement).click();
+    await Promise.resolve();
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(mockSb.rpc).toHaveBeenCalledWith('equip_cosmetics', {
+      p_color: 'color_verde_oliva',
+      p_texture: '',
+      p_frame: 'none',
+      p_banner: '',
+      p_title: '',
+    });
+  });
+
+  it('shows Legado badge on old frames in Marco tab and official banners in Banner tab', async () => {
+    const fixture = TestBed.createComponent(BannerSelectorComponent);
+    await fixture.componentInstance.ngOnInit();
+
+    fixture.componentInstance.activeTab.set('frame');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Plata');
+    expect(fixture.nativeElement.textContent).toContain('Legado');
+    expect(fixture.nativeElement.textContent).toContain('Marco holográfico');
+
+    fixture.componentInstance.activeTab.set('banner');
+    fixture.detectChanges();
+    const bannerText = fixture.nativeElement.textContent ?? '';
+    expect(bannerText).toContain('Aurora');
+    expect(bannerText).toContain('Forja');
+    expect(bannerText).toContain('Carbono');
+    expect(bannerText).toContain('Holograma');
+    expect(bannerText).toContain('Neón');
+    expect(bannerText).toContain('Camuflaje');
+    expect(bannerText).toContain('Escamas de dragón');
+    expect(progression.getItemsForTab('banner').length).toBeGreaterThanOrEqual(20);
+  });
+});
+

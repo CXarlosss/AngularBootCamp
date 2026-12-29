@@ -67,8 +67,8 @@ import { FcIconComponent } from '../../../shared/components/icon/fc-icon.compone
         <fc-card class="profile-card">
           <div class="xp-container">
             <div class="xp-header tabular-nums">
-              <span class="xp-level-lbl">Nivel {{ rankSvc.fullRank()?.rank?.level ?? 0 }}</span>
-              <span class="xp-total-lbl">{{ (rankSvc.athleteRank()?.xpTotal ?? 0) | number }} XP</span>
+              <span class="xp-level-lbl font-display">{{ rankSvc.formatRankLabel(rankSvc.fullRank()) }}</span>
+              <span class="xp-total-lbl font-display">{{ (rankSvc.athleteRank()?.xpTotal ?? 0) | number }} XP</span>
             </div>
             <div class="xp-bar-bg" role="progressbar" aria-label="Progreso al siguiente rango"
                  aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="safePct(rankSvc.fullRank()?.pct)">

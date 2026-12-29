@@ -2,7 +2,7 @@ import { Injectable, signal, computed, inject, OnDestroy } from '@angular/core';
 import { OfflineStorageService } from './offline-storage.service';
 import { supabase } from '../supabase.client';
 
-export type SyncQueueItemType = 'workout_session' | 'telemetry_batch' | 'data';
+export type SyncQueueItemType = 'workout_session' | 'telemetry_batch' | 'cosmetic_equip' | 'data';
 
 export interface SyncQueueItem {
   id?: number;
@@ -117,6 +117,27 @@ export class SyncQueueService implements OnDestroy {
       const { error } = await this.supabase.from('analytics_events').insert(validEvents);
       if (error) {
         console.error('[SyncQueue] Error inserting telemetry_batch:', error);
+        return false;
+      }
+      return true;
+    });
+
+    this.handlers.set('cosmetic_equip', async (payload: {
+      color?: string | null;
+      texture?: string | null;
+      frame?: string | null;
+      banner?: string | null;
+      title?: string | null;
+    }) => {
+      const { error } = await this.supabase.rpc('equip_cosmetics', {
+        p_color: payload.color ?? null,
+        p_texture: payload.texture ?? '',
+        p_frame: payload.frame ?? 'none',
+        p_banner: payload.banner ?? '',
+        p_title: payload.title ?? '',
+      });
+      if (error) {
+        console.error('[SyncQueue] Error syncing cosmetic_equip:', error);
         return false;
       }
       return true;

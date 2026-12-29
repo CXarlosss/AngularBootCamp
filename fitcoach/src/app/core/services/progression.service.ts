@@ -1,0 +1,506 @@
+import { Injectable, inject, signal, computed } from '@angular/core';
+import { SupabaseService } from '../supabase.service';
+import { AuthService } from '../auth/auth.service';
+import { RankService } from './rank.service';
+import { OfflineStorageService } from './offline-storage.service';
+import { SyncQueueService } from './sync-queue.service';
+import { COSMETIC_CATALOG } from '../progression/progression.catalog';
+import { getLegacyCosmeticMeta } from '../progression/cosmetic-visuals';
+import {
+  CollectionId,
+  CosmeticRarity,
+  EquippedCosmetics,
+  ProgressionSnapshot,
+  UserCosmeticUnlock,
+} from '../progression/progression.models';
+
+export type EditorTab = 'color' | 'texture' | 'frame' | 'banner';
+
+export interface EditorCosmeticItem {
+  id: string;
+  slot: EditorTab;
+  name: string;
+  rarity: CosmeticRarity;
+  unlocked: boolean;
+  isLegacy: boolean;
+  isClearOption?: boolean;
+  collectionId: CollectionId | null;
+  requirementLabel: string;
+}
+
+const DEFAULT_EQUIPPED: EquippedCosmetics = {
+  color: 'color_gris_acero',
+  texture: null,
+  frame: 'none',
+  banner: null,
+  title: null,
+  legacyColor: null,
+  legacyPattern: null,
+};
+
+@Injectable({ providedIn: 'root' })
+export class ProgressionService {
+  private readonly sb = inject(SupabaseService).client;
+  private readonly auth = inject(AuthService);
+  private readonly rankSvc = inject(RankService);
+  private readonly offlineStorage = inject(OfflineStorageService);
+  private readonly syncQueue = inject(SyncQueueService);
+
+  readonly equipped = signal<EquippedCosmetics>({ ...DEFAULT_EQUIPPED });
+  readonly unlocks = signal<UserCosmeticUnlock[]>([]);
+  readonly isCoach = signal<boolean>(false);
+  readonly loading = signal<boolean>(false);
+  readonly isOfflineSnapshot = signal<boolean>(false);
+  readonly usingLegacyFallback = signal<boolean>(false);
+
+  readonly unlockedIdSet = computed<Set<string>>(() => {
+    const set = new Set<string>(['color_gris_acero', 'none']);
+    for (const u of this.unlocks()) {
+      set.add(u.cosmeticId);
+    }
+    return set;
+  });
+
+  isUnlocked(id: string | null | undefined): boolean {
+    if (!id || id === 'none' || id === 'color_gris_acero') return true;
+    if (this.isCoach()) return true;
+    return this.unlockedIdSet().has(id);
+  }
+
+  getItemsForTab(tab: EditorTab): EditorCosmeticItem[] {
+    const items: EditorCosmeticItem[] = [];
+
+    // Opción explícita para limpiar slots opcionales
+    if (tab === 'texture') {
+      items.push({
+        id: 'none',
+        slot: 'texture',
+        name: 'Sin textura',
+        rarity: 'common',
+        unlocked: true,
+        isLegacy: false,
+        isClearOption: true,
+        collectionId: null,
+        requirementLabel: 'Disponible siempre',
+      });
+    } else if (tab === 'frame') {
+      items.push({
+        id: 'none',
+        slot: 'frame',
+        name: 'Sin marco',
+        rarity: 'common',
+        unlocked: true,
+        isLegacy: false,
+        isClearOption: true,
+        collectionId: null,
+        requirementLabel: 'Disponible siempre',
+      });
+    } else if (tab === 'banner') {
+      items.push({
+        id: 'none',
+        slot: 'banner',
+        name: 'Color + Textura',
+        rarity: 'common',
+        unlocked: true,
+        isLegacy: false,
+        isClearOption: true,
+        collectionId: null,
+        requirementLabel: 'Usa tu combinación personalizada',
+      });
+    }
+
+    // 1. Catálogo oficial (ID y nombre únicos)
+    const catalogIds = new Set<string>();
+    for (const entry of COSMETIC_CATALOG) {
+      catalogIds.add(entry.id);
+      if (entry.slot !== tab) continue;
+      items.push({
+        id: entry.id,
+        slot: tab,
+        name: entry.name,
+        rarity: entry.rarity,
+        unlocked: this.isUnlocked(entry.id),
+        isLegacy: false,
+        collectionId: entry.collectionId,
+        requirementLabel: entry.requirementLabel,
+      });
+    }
+
+    // 2. Ítems antiguos poseídos por el atleta marcados como «Legado»
+    const seenLegacy = new Set<string>();
+    for (const u of this.unlocks()) {
+      if (catalogIds.has(u.cosmeticId) || seenLegacy.has(u.cosmeticId)) continue;
+      if (u.cosmeticId === 'none' || u.cosmeticId === 'p0') continue;
+
+      const meta = getLegacyCosmeticMeta(u.cosmeticId);
+      const inferredSlot: EditorTab =
+        meta?.editorSlot ?? (u.slot === 'legacy_frame' || u.slot === 'frame' ? 'frame' : 'color');
+
+      if (inferredSlot !== tab) continue;
+      seenLegacy.add(u.cosmeticId);
+
+      items.push({
+        id: u.cosmeticId,
+        slot: tab,
+        name: meta?.name ?? u.cosmeticId,
+        rarity: 'common',
+        unlocked: true,
+        isLegacy: true,
+        collectionId: null,
+        requirementLabel: 'Desbloqueado previamente (Legado)',
+      });
+    }
+
+    return items;
+  }
+
+  async load(userId?: string): Promise<void> {
+    const id = userId ?? this.auth.user()?.id;
+    if (!id) return;
+
+    this.loading.set(true);
+
+    // 1. Hidratar desde caché offline local primero
+    const cached = await this.readCache(id);
+    if (cached?.equipped) {
+      this.equipped.set(cached.equipped);
+    }
+    if (cached?.unlocks?.length) {
+      this.unlocks.set(cached.unlocks);
+    }
+    if (typeof cached?.isCoach === 'boolean') {
+      this.isCoach.set(cached.isCoach);
+    }
+
+    await this.rankSvc.load(id);
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      this.isOfflineSnapshot.set(true);
+      this.loading.set(false);
+      return;
+    }
+
+    try {
+      const { data, error } = await this.sb.rpc('get_progression_snapshot');
+
+      if (!error && data) {
+        const snap = data as ProgressionSnapshot;
+        this.usingLegacyFallback.set(false);
+        this.isOfflineSnapshot.set(false);
+
+        if (snap.rank) {
+          this.rankSvc.athleteRank.set(snap.rank);
+        }
+
+        const role = this.auth.profile()?.role;
+        const coachFlag = role === 'coach';
+        this.isCoach.set(coachFlag);
+
+        const resolvedEquipped = this.normalizeEquipped(snap.equipped);
+        const resolvedUnlocks = Array.isArray(snap.unlocks) ? snap.unlocks : [];
+
+        this.equipped.set(resolvedEquipped);
+        this.unlocks.set(resolvedUnlocks);
+
+        await this.writeCache(id, {
+          equipped: resolvedEquipped,
+          unlocks: resolvedUnlocks,
+          isCoach: coachFlag,
+        });
+        return;
+      }
+
+      // Fallback si sprint17a aún no está aplicada en BD (o error recuperable de función ausente)
+      if (this.isMissingRpcError(error)) {
+        await this.loadLegacyFallback(id);
+        return;
+      }
+
+      // Otro error de red: mantener caché local
+      this.isOfflineSnapshot.set(true);
+    } catch {
+      this.isOfflineSnapshot.set(true);
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  async equipCosmetics(next: {
+    color: string;
+    texture: string | null;
+    frame: string;
+    banner: string | null;
+    title?: string | null;
+  }): Promise<EquippedCosmetics> {
+    const userId = this.auth.user()?.id;
+    if (!userId) {
+      throw new Error('No autenticado');
+    }
+
+    const normalized: EquippedCosmetics = {
+      color: next.color && next.color !== 'none' ? next.color : 'color_gris_acero',
+      texture: next.texture && next.texture !== 'none' ? next.texture : null,
+      frame: next.frame || 'none',
+      banner: next.banner && next.banner !== 'none' ? next.banner : null,
+      title: next.title !== undefined ? next.title : this.equipped().title,
+      legacyColor: null,
+      legacyPattern: null,
+    };
+
+    if (!this.isCoach()) {
+      const toValidate = [normalized.color, normalized.texture, normalized.frame, normalized.banner];
+      for (const id of toValidate) {
+        if (id && id !== 'none' && !this.isUnlocked(id)) {
+          throw new Error(`Elemento bloqueado: ${id}`);
+        }
+      }
+    }
+
+    const previous = this.equipped();
+    this.equipped.set(normalized);
+    await this.writeCache(userId, {
+      equipped: normalized,
+      unlocks: this.unlocks(),
+      isCoach: this.isCoach(),
+    });
+
+    // Modo offline: guardar localmente y encolar equip_cosmetics para sincronizar al reconectar
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      await this.syncQueue.enqueue('cosmetic_equip', {
+        color: normalized.color,
+        texture: normalized.texture ?? '',
+        frame: normalized.frame,
+        banner: normalized.banner ?? '',
+        title: normalized.title ?? '',
+      });
+      this.isOfflineSnapshot.set(true);
+      return normalized;
+    }
+
+    try {
+      const { data, error } = await this.sb.rpc('equip_cosmetics', {
+        p_color: normalized.color,
+        p_texture: normalized.texture ?? '',
+        p_frame: normalized.frame,
+        p_banner: normalized.banner ?? '',
+        p_title: normalized.title ?? '',
+      });
+
+      if (!error) {
+        const serverEquipped = this.normalizeEquipped((data as EquippedCosmetics) ?? normalized);
+        this.equipped.set(serverEquipped);
+        await this.writeCache(userId, {
+          equipped: serverEquipped,
+          unlocks: this.unlocks(),
+          isCoach: this.isCoach(),
+        });
+        await this.auth.loadProfile(userId);
+        return serverEquipped;
+      }
+
+      // Fallback compatible cuando sprint17a aún no está aplicada
+      if (this.isMissingRpcError(error)) {
+        const { error: legacyErr } = await this.sb
+          .from('profiles')
+          .update({
+            equipped_frame: normalized.frame,
+            banner_color: normalized.banner ?? normalized.color,
+            banner_pattern: normalized.texture ?? 'p0',
+          })
+          .eq('id', userId);
+
+        if (legacyErr) {
+          this.equipped.set(previous);
+          throw legacyErr;
+        }
+        await this.auth.loadProfile(userId);
+        return normalized;
+      }
+
+      // Error de permisos o validación en servidor -> rollback
+      this.equipped.set(previous);
+      await this.writeCache(userId, {
+        equipped: previous,
+        unlocks: this.unlocks(),
+        isCoach: this.isCoach(),
+      });
+      throw error;
+    } catch (err) {
+      const msg = String((err as any)?.message ?? err ?? '').toLowerCase();
+      if (msg.includes('failed to fetch') || msg.includes('network')) {
+        await this.syncQueue.enqueue('cosmetic_equip', {
+          color: normalized.color,
+          texture: normalized.texture ?? '',
+          frame: normalized.frame,
+          banner: normalized.banner ?? '',
+          title: normalized.title ?? '',
+        });
+        this.isOfflineSnapshot.set(true);
+        return normalized;
+      }
+      this.equipped.set(previous);
+      throw err;
+    }
+  }
+
+  private async loadLegacyFallback(userId: string): Promise<void> {
+    this.usingLegacyFallback.set(true);
+    this.isOfflineSnapshot.set(false);
+
+    const { data: prof } = await this.sb
+      .from('profiles')
+      .select('role, equipped_frame, unlocked_frames, banner_color, banner_pattern, unlocked_banners')
+      .eq('id', userId)
+      .maybeSingle();
+
+    const coachFlag = prof?.role === 'coach';
+    this.isCoach.set(coachFlag);
+
+    const xpTotal = this.rankSvc.athleteRank()?.xpTotal ?? 0;
+    const daysXp = this.rankSvc.athleteRank()?.daysXp ?? 0;
+    const setsXp = this.rankSvc.athleteRank()?.setsXp ?? 0;
+    const nowIso = new Date().toISOString();
+
+    const unlocksMap = new Map<string, UserCosmeticUnlock>();
+
+    // Desbloqueos calculados desde XP/hitos actuales (espejo de sprint17a)
+    for (const item of COSMETIC_CATALOG) {
+      const earnedByRank = item.sourceType === 'rank' && item.requiredXp !== null && xpTotal >= item.requiredXp;
+      const earnedByDays = item.sourceType === 'milestone' && item.milestoneMetric === 'days_xp' && daysXp >= (item.milestoneThreshold ?? Infinity);
+      const earnedBySets = item.sourceType === 'milestone' && item.milestoneMetric === 'sets_xp' && setsXp >= (item.milestoneThreshold ?? Infinity);
+
+      if (earnedByRank || earnedByDays || earnedBySets) {
+        unlocksMap.set(item.id, {
+          cosmeticId: item.id,
+          slot: item.slot,
+          unlockSource: item.sourceType,
+          unlockedAt: nowIso,
+          seenAt: nowIso,
+        });
+      }
+    }
+
+    // Preservar ítems antiguos (Legado)
+    const legacyFrames: string[] = [
+      ...(Array.isArray(prof?.unlocked_frames) ? prof.unlocked_frames : []),
+      ...(prof?.equipped_frame && prof.equipped_frame !== 'none' ? [prof.equipped_frame] : []),
+    ];
+    for (const fid of legacyFrames) {
+      if (fid && fid !== 'none' && !unlocksMap.has(fid)) {
+        unlocksMap.set(fid, {
+          cosmeticId: fid,
+          slot: 'legacy_frame',
+          unlockSource: 'legacy_import',
+          unlockedAt: nowIso,
+          seenAt: nowIso,
+        });
+      }
+    }
+
+    const legacyBanners: string[] = [
+      ...(Array.isArray(prof?.unlocked_banners) ? prof.unlocked_banners : []),
+      ...(prof?.banner_color ? [prof.banner_color] : []),
+      ...(prof?.banner_pattern && prof.banner_pattern !== 'p0' ? [prof.banner_pattern] : []),
+    ];
+    for (const bid of legacyBanners) {
+      if (bid && bid !== 'p0' && !unlocksMap.has(bid)) {
+        unlocksMap.set(bid, {
+          cosmeticId: bid,
+          slot: 'legacy_banner',
+          unlockSource: 'legacy_import',
+          unlockedAt: nowIso,
+          seenAt: nowIso,
+        });
+      }
+    }
+
+    const rawColor = prof?.banner_color ?? null;
+    const isPresetBanner = Boolean(rawColor && rawColor.startsWith('banner_'));
+    const resolvedEquipped: EquippedCosmetics = {
+      color: !isPresetBanner && rawColor ? rawColor : 'color_gris_acero',
+      texture: prof?.banner_pattern && prof.banner_pattern !== 'p0' ? prof.banner_pattern : null,
+      frame: prof?.equipped_frame ?? 'none',
+      banner: isPresetBanner ? rawColor : null,
+      title: null,
+      legacyColor: !isPresetBanner ? rawColor : null,
+      legacyPattern: prof?.banner_pattern ?? null,
+    };
+
+    const resolvedUnlocks = Array.from(unlocksMap.values());
+    this.equipped.set(resolvedEquipped);
+    this.unlocks.set(resolvedUnlocks);
+
+    await this.writeCache(userId, {
+      equipped: resolvedEquipped,
+      unlocks: resolvedUnlocks,
+      isCoach: coachFlag,
+    });
+  }
+
+  private normalizeEquipped(raw?: Partial<EquippedCosmetics> | null): EquippedCosmetics {
+    if (!raw) return { ...DEFAULT_EQUIPPED };
+    const color =
+      raw.color && raw.color !== 'color_gris_acero'
+        ? raw.color
+        : raw.legacyColor && !raw.banner
+          ? raw.legacyColor
+          : raw.color || 'color_gris_acero';
+    const texture =
+      raw.texture ?? (raw.legacyPattern && raw.legacyPattern !== 'p0' ? raw.legacyPattern : null);
+
+    return {
+      color,
+      texture: texture && texture !== 'none' ? texture : null,
+      frame: raw.frame || 'none',
+      banner: raw.banner && raw.banner !== 'none' ? raw.banner : null,
+      title: raw.title && raw.title !== 'none' ? raw.title : null,
+      legacyColor: raw.legacyColor ?? null,
+      legacyPattern: raw.legacyPattern ?? null,
+    };
+  }
+
+  private isMissingRpcError(error: any): boolean {
+    if (!error) return false;
+    const code = String(error.code ?? '');
+    const msg = String(error.message ?? '').toLowerCase();
+    return (
+      code === '42883' ||
+      code === 'PGRST202' ||
+      msg.includes('could not find the function') ||
+      msg.includes('does not exist')
+    );
+  }
+
+  private async readCache(userId: string): Promise<{
+    equipped?: EquippedCosmetics;
+    unlocks?: UserCosmeticUnlock[];
+    isCoach?: boolean;
+  } | null> {
+    try {
+      const entry = await this.offlineStorage.getItem<any>('progression_cache', userId);
+      return entry ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  private async writeCache(
+    userId: string,
+    patch: { equipped: EquippedCosmetics; unlocks: UserCosmeticUnlock[]; isCoach: boolean }
+  ): Promise<void> {
+    try {
+      const existing = (await this.offlineStorage.getItem<any>('progression_cache', userId)) ?? {};
+      await this.offlineStorage.updateItem('progression_cache', {
+        ...existing,
+        userId,
+        cachedAt: Date.now(),
+        equipped: patch.equipped,
+        unlocks: patch.unlocks,
+        isCoach: patch.isCoach,
+      });
+    } catch {
+      // Ignorar si IndexedDB no está disponible
+    }
+  }
+}
+
