@@ -616,4 +616,32 @@ describe('SyncQueueService', () => {
     expect(service.pendingWorkoutsCount()).toBe(0);
     expect(service.failedWorkoutsCount()).toBe(0);
   });
+
+  it('should drop queued cosmetic_equip cleanly without dead-letter or permanent error when sprint17a is not applied (PGRST202)', async () => {
+    vi.spyOn(service, 'checkConnectionDynamic').mockResolvedValue(false);
+
+    // Deduplicación: encolar 2 cambios offline deja solo el más reciente
+    await service.enqueue('cosmetic_equip', { color: 'color_verde_oliva', texture: '', frame: 'none', banner: '', title: '' });
+    await service.enqueue('cosmetic_equip', { color: 'color_cromo', texture: 'texture_malla', frame: 'frame_chapa', banner: '', title: '' });
+
+    expect(stores['sync_queue'].length).toBe(1);
+    expect(stores['sync_queue'][0].payload.color).toBe('color_cromo');
+
+    // Al reconectar contra un servidor sin sprint17a, equip_cosmetics devuelve PGRST202
+    const rpcSpy = vi.fn().mockResolvedValue({
+      data: null,
+      error: { code: 'PGRST202', message: 'Could not find the function public.equip_cosmetics in the schema cache' },
+    });
+    (service as any).supabase = { rpc: rpcSpy };
+    vi.spyOn(service, 'checkConnectionDynamic').mockResolvedValue(true);
+
+    await service.processQueue(true);
+
+    expect(rpcSpy).toHaveBeenCalledTimes(1);
+    expect(stores['sync_queue'].length).toBe(0);
+    expect(stores['sync_dead_letter'].length).toBe(0);
+    expect(service.pendingCount()).toBe(0);
+    expect(service.lastSyncError()).toBeNull();
+    expect(service.status()).toBe('online');
+  });
 });

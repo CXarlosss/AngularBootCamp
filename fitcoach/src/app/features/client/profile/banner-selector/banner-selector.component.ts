@@ -409,14 +409,21 @@ export class BannerSelectorComponent implements OnInit {
     this.saving.set(true);
 
     try {
-      await this.progression.equipCosmetics({
+      const result = await this.progression.equipCosmetics({
         color: this.selectedColor(),
         texture: this.selectedTexture(),
         frame: this.selectedFrame(),
         banner: this.selectedBanner(),
       });
-      await this.profileSvc.load();
-      this.toast.success('Estilo guardado', 'Tu perfil se ha actualizado correctamente.');
+      if (result.queuedOffline) {
+        this.toast.info(
+          'Cambios en cola offline',
+          'Se aplicarán automáticamente al recuperar la conexión.'
+        );
+      } else {
+        await this.profileSvc.load();
+        this.toast.success('Estilo guardado', 'Tu perfil se ha actualizado correctamente.');
+      }
     } catch (err: any) {
       this.toast.error('No se pudo guardar', err?.message || 'Comprueba que todos los elementos estén desbloqueados.');
     } finally {

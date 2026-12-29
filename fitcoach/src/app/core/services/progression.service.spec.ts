@@ -159,24 +159,80 @@ describe('ProgressionService (Editor cosmetics & equip_cosmetics)', () => {
     expect(service.isUnlocked('frame_holografico')).toBe(false);
   });
 
-  it('enqueues cosmetic_equip when saving offline', async () => {
+  it('enqueues cosmetic_equip when saving offline with sprint17a available and reports queuedOffline', async () => {
     service.unlocks.set([
       { cosmeticId: 'color_verde_oliva', slot: 'color', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
     ]);
     const onLineSpy = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
 
-    await service.equipCosmetics({
+    const res = await service.equipCosmetics({
       color: 'color_verde_oliva',
       texture: null,
       frame: 'none',
       banner: null,
     });
 
+    expect(res.queuedOffline).toBe(true);
     expect(mockSyncQueue.enqueue).toHaveBeenCalledWith('cosmetic_equip', expect.objectContaining({
       color: 'color_verde_oliva',
       frame: 'none',
     }));
 
+    onLineSpy.mockRestore();
+  });
+
+  it('refuses false save and never enqueues when sprint17a is not applied (PGRST202 / 42883)', async () => {
+    const initialEquipped = {
+      color: 'color_gris_acero',
+      texture: null,
+      frame: 'silver',
+      banner: null,
+      title: null,
+      legacyColor: 'c2',
+      legacyPattern: 'p1',
+    };
+    service.equipped.set(initialEquipped);
+    service.unlocks.set([
+      { cosmeticId: 'color_gris_acero', slot: 'color', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+      { cosmeticId: 'color_verde_oliva', slot: 'color', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+      { cosmeticId: 'silver', slot: 'legacy_frame', unlockSource: 'legacy_import', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+    ]);
+    cacheStore.set('client-1', { userId: 'client-1', equipped: initialEquipped, unlocks: service.unlocks(), isCoach: false });
+
+    // Caso 1: Online, RPC equip_cosmetics ausente en servidor (PGRST202)
+    mockSb.rpc.mockResolvedValueOnce({
+      data: null,
+      error: { code: 'PGRST202', message: 'Could not find the function public.equip_cosmetics in the schema cache' },
+    });
+
+    await expect(
+      service.equipCosmetics({
+        color: 'color_verde_oliva',
+        texture: null,
+        frame: 'silver',
+        banner: null,
+      })
+    ).rejects.toThrow(/sprint17a/i);
+
+    expect(service.usingLegacyFallback()).toBe(true);
+    expect(service.equipped()).toEqual(initialEquipped);
+    expect(cacheStore.get('client-1')?.equipped).toEqual(initialEquipped);
+    expect(mockSb.update).not.toHaveBeenCalled();
+    expect(mockSyncQueue.enqueue).not.toHaveBeenCalled();
+
+    // Caso 2: Offline cuando ya se sabe que sprint17a no está aplicada -> tampoco encola ni simula guardado
+    const onLineSpy = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    await expect(
+      service.equipCosmetics({
+        color: 'color_verde_oliva',
+        texture: null,
+        frame: 'silver',
+        banner: null,
+      })
+    ).rejects.toThrow(/sprint17a/i);
+
+    expect(service.equipped()).toEqual(initialEquipped);
+    expect(mockSyncQueue.enqueue).not.toHaveBeenCalled();
     onLineSpy.mockRestore();
   });
 });

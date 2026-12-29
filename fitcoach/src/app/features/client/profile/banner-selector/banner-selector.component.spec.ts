@@ -17,6 +17,8 @@ import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.comp
 describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
   let progression: ProgressionService;
   let mockSb: any;
+  let mockToast: { success: ReturnType<typeof vi.fn>; info: ReturnType<typeof vi.fn>; error: ReturnType<typeof vi.fn> };
+  let mockSyncQueue: { enqueue: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
     const resolveResources = (ngCore as Record<string, any>)['\u0275resolveComponentResources'];
@@ -83,6 +85,9 @@ describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
       updateItem: vi.fn(() => Promise.resolve()),
     };
 
+    mockToast = { success: vi.fn(), info: vi.fn(), error: vi.fn() };
+    mockSyncQueue = { enqueue: vi.fn(() => Promise.resolve()) };
+
     await TestBed.configureTestingModule({
       imports: [BannerSelectorComponent],
       providers: [
@@ -92,8 +97,8 @@ describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
         { provide: AuthService, useValue: mockAuth },
         { provide: ProfileService, useValue: mockProfileSvc },
         { provide: OfflineStorageService, useValue: mockOffline },
-        { provide: SyncQueueService, useValue: { enqueue: vi.fn(() => Promise.resolve()) } },
-        { provide: ToastService, useValue: { success: vi.fn(), error: vi.fn() } },
+        { provide: SyncQueueService, useValue: mockSyncQueue },
+        { provide: ToastService, useValue: mockToast },
         { provide: Router, useValue: { navigate: vi.fn() } },
       ],
     })
@@ -187,6 +192,64 @@ describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
     expect(bannerText).toContain('Camuflaje');
     expect(bannerText).toContain('Escamas de dragón');
     expect(progression.getItemsForTab('banner').length).toBeGreaterThanOrEqual(20);
+  });
+
+  it('does NOT show a false save toast or enqueue errors when clicking "Guardar y equipar" without sprint17a applied', async () => {
+    mockSb.rpc.mockImplementation((fn: string) => {
+      if (fn === 'get_progression_snapshot' || fn === 'equip_cosmetics') {
+        return Promise.resolve({
+          data: null,
+          error: { code: '42883', message: `function public.${fn} does not exist` },
+        });
+      }
+      return Promise.resolve({ data: null, error: null });
+    });
+
+    mockSb.maybeSingle.mockImplementation(() =>
+      Promise.resolve({
+        data: {
+          role: 'client',
+          equipped_frame: 'silver',
+          unlocked_frames: ['silver'],
+          banner_color: 'c2',
+          banner_pattern: 'p0',
+          unlocked_banners: ['c2', 'p0'],
+          xp_total: 2200,
+          rank_level: 1,
+          days_xp: 120,
+          sets_xp: 480,
+          progress_xp: 1600,
+        },
+        error: null,
+      })
+    );
+
+    const fixture = TestBed.createComponent(BannerSelectorComponent);
+    await fixture.componentInstance.ngOnInit();
+    fixture.detectChanges();
+
+    expect(progression.usingLegacyFallback()).toBe(true);
+    const equippedBefore = { ...progression.equipped() };
+
+    const olivaCard = Array.from(fixture.nativeElement.querySelectorAll('button.cosmetic-card')).find((b: any) =>
+      b.textContent?.includes('Verde oliva')
+    ) as HTMLButtonElement;
+    olivaCard.click();
+    fixture.detectChanges();
+
+    const saveBtn = fixture.nativeElement.querySelector('button.save-equip-btn') as HTMLButtonElement;
+    expect(saveBtn.disabled).toBe(false);
+    saveBtn.click();
+    await Promise.resolve();
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(mockToast.success).not.toHaveBeenCalled();
+    expect(mockToast.error).toHaveBeenCalledWith(
+      'No se pudo guardar',
+      expect.stringMatching(/sprint17a/i)
+    );
+    expect(mockSyncQueue.enqueue).not.toHaveBeenCalled();
+    expect(progression.equipped()).toEqual(equippedBefore);
   });
 });
 

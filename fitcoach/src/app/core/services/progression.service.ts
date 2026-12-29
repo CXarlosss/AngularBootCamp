@@ -16,6 +16,14 @@ import {
 
 export type EditorTab = 'color' | 'texture' | 'frame' | 'banner';
 
+export interface EquipCosmeticsResult {
+  equipped: EquippedCosmetics;
+  queuedOffline: boolean;
+}
+
+const MISSING_SPRINT17A_EQUIP_MSG =
+  'No se pudo guardar porque la actualización del servidor (sprint17a) aún no está aplicada. Tus cosméticos actuales siguen intactos.';
+
 export interface EditorCosmeticItem {
   id: string;
   slot: EditorTab;
@@ -231,7 +239,7 @@ export class ProgressionService {
     frame: string;
     banner: string | null;
     title?: string | null;
-  }): Promise<EquippedCosmetics> {
+  }): Promise<EquipCosmeticsResult> {
     const userId = this.auth.user()?.id;
     if (!userId) {
       throw new Error('No autenticado');
@@ -256,16 +264,21 @@ export class ProgressionService {
       }
     }
 
-    const previous = this.equipped();
-    this.equipped.set(normalized);
-    await this.writeCache(userId, {
-      equipped: normalized,
-      unlocks: this.unlocks(),
-      isCoach: this.isCoach(),
-    });
+    // Sin sprint17a en servidor: nunca fingir un guardado ni encolar un RPC que fallará al reconectar
+    if (this.usingLegacyFallback()) {
+      throw new Error(MISSING_SPRINT17A_EQUIP_MSG);
+    }
 
-    // Modo offline: guardar localmente y encolar equip_cosmetics para sincronizar al reconectar
+    const previous = this.equipped();
+
+    // Modo offline (con sprint17a disponible): guardar localmente y encolar equip_cosmetics
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      this.equipped.set(normalized);
+      await this.writeCache(userId, {
+        equipped: normalized,
+        unlocks: this.unlocks(),
+        isCoach: this.isCoach(),
+      });
       await this.syncQueue.enqueue('cosmetic_equip', {
         color: normalized.color,
         texture: normalized.texture ?? '',
@@ -274,7 +287,7 @@ export class ProgressionService {
         title: normalized.title ?? '',
       });
       this.isOfflineSnapshot.set(true);
-      return normalized;
+      return { equipped: normalized, queuedOffline: true };
     }
 
     try {
@@ -295,39 +308,34 @@ export class ProgressionService {
           isCoach: this.isCoach(),
         });
         await this.auth.loadProfile(userId);
-        return serverEquipped;
+        return { equipped: serverEquipped, queuedOffline: false };
       }
 
-      // Fallback compatible cuando sprint17a aún no está aplicada
+      // Sin sprint17a aplicada en BD: no simular guardado ni ensuciar la cola ni la caché local
       if (this.isMissingRpcError(error)) {
-        const { error: legacyErr } = await this.sb
-          .from('profiles')
-          .update({
-            equipped_frame: normalized.frame,
-            banner_color: normalized.banner ?? normalized.color,
-            banner_pattern: normalized.texture ?? 'p0',
-          })
-          .eq('id', userId);
-
-        if (legacyErr) {
-          this.equipped.set(previous);
-          throw legacyErr;
-        }
-        await this.auth.loadProfile(userId);
-        return normalized;
+        this.usingLegacyFallback.set(true);
+        this.equipped.set(previous);
+        throw new Error(MISSING_SPRINT17A_EQUIP_MSG);
       }
 
-      // Error de permisos o validación en servidor -> rollback
+      // Error de permisos o validación en servidor -> mantener estado previo intacto
       this.equipped.set(previous);
-      await this.writeCache(userId, {
-        equipped: previous,
-        unlocks: this.unlocks(),
-        isCoach: this.isCoach(),
-      });
       throw error;
     } catch (err) {
       const msg = String((err as any)?.message ?? err ?? '').toLowerCase();
-      if (msg.includes('failed to fetch') || msg.includes('network')) {
+      const isNetworkErr =
+        msg.includes('failed to fetch') ||
+        msg.includes('networkerror') ||
+        msg.includes('network request failed') ||
+        msg.includes('load failed');
+
+      if (isNetworkErr && !this.usingLegacyFallback()) {
+        this.equipped.set(normalized);
+        await this.writeCache(userId, {
+          equipped: normalized,
+          unlocks: this.unlocks(),
+          isCoach: this.isCoach(),
+        });
         await this.syncQueue.enqueue('cosmetic_equip', {
           color: normalized.color,
           texture: normalized.texture ?? '',
@@ -336,8 +344,9 @@ export class ProgressionService {
           title: normalized.title ?? '',
         });
         this.isOfflineSnapshot.set(true);
-        return normalized;
+        return { equipped: normalized, queuedOffline: true };
       }
+
       this.equipped.set(previous);
       throw err;
     }

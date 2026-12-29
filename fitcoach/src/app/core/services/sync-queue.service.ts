@@ -137,6 +137,20 @@ export class SyncQueueService implements OnDestroy {
         p_title: payload.title ?? '',
       });
       if (error) {
+        const code = String((error as any).code ?? '');
+        const msg = String(error.message ?? '').toLowerCase();
+        const isMissingRpc =
+          code === '42883' ||
+          code === 'PGRST202' ||
+          msg.includes('could not find the function') ||
+          msg.includes('does not exist');
+        if (isMissingRpc) {
+          // Sin sprint17a aplicada en servidor: descartar limpiamente sin reintentos ni dead-letter
+          console.warn(
+            '[SyncQueue] equip_cosmetics no existe en servidor (sprint17a pendiente); descartando cosmetic_equip sin error permanente.'
+          );
+          return true;
+        }
         console.error('[SyncQueue] Error syncing cosmetic_equip:', error);
         return false;
       }
@@ -396,6 +410,28 @@ export class SyncQueueService implements OnDestroy {
   async enqueue(type: SyncQueueItemType, payload: any) {
     if (type === 'workout_session') {
       this.ensureWorkoutPayloadIds(payload);
+    }
+
+    // Deduplicar cosmetic_equip: solo importa la última combinación equipada
+    if (type === 'cosmetic_equip') {
+      const existing: SyncQueueItem[] = await this.storage.getAll('sync_queue');
+      const prev = existing.find((i) => i.type === 'cosmetic_equip');
+      if (prev && prev.id !== undefined) {
+        await this.storage.updateItem('sync_queue', {
+          ...prev,
+          payload,
+          timestamp: Date.now(),
+          attempts: 0,
+          nextAttemptAt: 0,
+          status: 'pending',
+        });
+        await this.updatePendingCount();
+        const online = await this.checkConnectionDynamic();
+        if (online) {
+          void this.processQueue();
+        }
+        return;
+      }
     }
 
     await this.storage.addItem('sync_queue', {
