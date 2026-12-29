@@ -1,6 +1,7 @@
 import { Injectable, signal, computed, inject, OnDestroy } from '@angular/core';
 import { OfflineStorageService } from './offline-storage.service';
 import { supabase } from '../supabase.client';
+import { WorkoutXpAwardResult } from '../progression/progression.models';
 
 export type SyncQueueItemType = 'workout_session' | 'telemetry_batch' | 'cosmetic_equip' | 'data';
 
@@ -33,6 +34,7 @@ export class SyncQueueService implements OnDestroy {
   public failedWorkoutsCount = signal(0);
   public lastSyncError = signal<string | null>(null);
   public recoveredWorkoutsCount = signal(0);
+  public lastWorkoutXpAward = signal<WorkoutXpAwardResult | null>(null);
 
   private currentSyncId: string | null = null;
   private pendingRescan = false;
@@ -267,11 +269,13 @@ export class SyncQueueService implements OnDestroy {
 
       // 5. Calcular y otorgar XP en servidor (idempotente por workout_log_id y con límites anti-abuso)
       try {
-        const { error: xpError } = await this.supabase.rpc('award_workout_xp', {
+        const { data: xpData, error: xpError } = await this.supabase.rpc('award_workout_xp', {
           p_workout_log_id: workout.id
         });
         if (xpError) {
           console.error('[SyncQueue] Error awarding server-side XP:', xpError);
+        } else if (xpData && typeof xpData === 'object') {
+          this.lastWorkoutXpAward.set(xpData as WorkoutXpAwardResult);
         }
       } catch (e) {
         console.error('[SyncQueue] Unexpected error awarding server-side XP:', e);

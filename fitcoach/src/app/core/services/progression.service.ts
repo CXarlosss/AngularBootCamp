@@ -11,7 +11,9 @@ import {
   CosmeticRarity,
   EquippedCosmetics,
   ProgressionSnapshot,
+  UnseenCosmeticSummary,
   UserCosmeticUnlock,
+  WorkoutXpAwardResult,
 } from '../progression/progression.models';
 
 export type EditorTab = 'color' | 'texture' | 'frame' | 'banner';
@@ -42,8 +44,16 @@ export interface EquipCosmeticsResult {
   queuedOffline: boolean;
 }
 
+export interface EquipCosmeticsOptions {
+  /** Si es true (p. ej. botón «Equipar ahora» del modal Ascenso), exige confirmación real del servidor */
+  requireServerConfirmation?: boolean;
+}
+
 const MISSING_SPRINT17A_EQUIP_MSG =
   'No se pudo guardar porque la actualización del servidor (sprint17a) aún no está aplicada. Tus cosméticos actuales siguen intactos.';
+
+const SERVER_CONFIRM_OFFLINE_MSG =
+  'Sin conexión: conéctate para confirmar el equipamiento en el servidor.';
 
 export interface EditorCosmeticItem {
   id: string;
@@ -77,6 +87,9 @@ export class ProgressionService {
 
   readonly equipped = signal<EquippedCosmetics>({ ...DEFAULT_EQUIPPED });
   readonly unlocks = signal<UserCosmeticUnlock[]>([]);
+  readonly unseenUnlocks = signal<UnseenCosmeticSummary[]>([]);
+  readonly migrationSummaryPending = signal<boolean>(false);
+  readonly migrationUnlocks = signal<UnseenCosmeticSummary[]>([]);
   readonly isCoach = signal<boolean>(false);
   readonly loading = signal<boolean>(false);
   readonly isOfflineSnapshot = signal<boolean>(false);
@@ -305,7 +318,10 @@ export class ProgressionService {
     return entries;
   }
 
-  async equipSingleReward(item: Pick<RewardCatalogEntry, 'id' | 'slot'>): Promise<EquipCosmeticsResult> {
+  async equipSingleReward(
+    item: Pick<RewardCatalogEntry, 'id' | 'slot'>,
+    options?: EquipCosmeticsOptions
+  ): Promise<EquipCosmeticsResult> {
     const eq = this.equipped();
     const next = {
       color: eq.color || 'color_gris_acero',
@@ -335,7 +351,76 @@ export class ProgressionService {
         break;
     }
 
-    return this.equipCosmetics(next);
+    return this.equipCosmetics(next, options);
+  }
+
+  async markUnlocksSeen(
+    cosmeticIds: string[] | null,
+    markMigrationSummary = false
+  ): Promise<void> {
+    const idSet = new Set(cosmeticIds ?? []);
+    if (markMigrationSummary) {
+      this.migrationSummaryPending.set(false);
+      this.migrationUnlocks.set([]);
+    }
+    if (idSet.size > 0) {
+      this.unseenUnlocks.update((list) => list.filter((u) => !idSet.has(u.id)));
+    } else if (!markMigrationSummary) {
+      this.unseenUnlocks.set([]);
+    }
+
+    if (
+      this.usingLegacyFallback() ||
+      (typeof navigator !== 'undefined' && navigator.onLine === false)
+    ) {
+      return;
+    }
+
+    try {
+      await this.sb.rpc('mark_unlocks_seen', {
+        p_cosmetic_ids: cosmeticIds && cosmeticIds.length > 0 ? cosmeticIds : null,
+        p_mark_migration_summary: markMigrationSummary,
+      });
+    } catch {
+      // No bloquear el cierre del modal por fallo transitorio de red
+    }
+  }
+
+  reconcileWorkoutXpAward(award: WorkoutXpAwardResult): void {
+    this.rankSvc.athleteRank.set({
+      xpTotal: award.xpTotal,
+      rankLevel: award.rankLevel,
+      daysXp: award.daysXp,
+      setsXp: award.setsXp,
+      progressXp: award.progressXp,
+    });
+
+    const newUnlocks = Array.isArray(award.newUnlocks) ? award.newUnlocks : [];
+    if (newUnlocks.length === 0) return;
+
+    const nowIso = new Date().toISOString();
+    const existingIds = new Set(this.unlocks().map((u) => u.cosmeticId));
+    const added: UserCosmeticUnlock[] = [];
+    for (const u of newUnlocks) {
+      if (!existingIds.has(u.id)) {
+        added.push({
+          cosmeticId: u.id,
+          slot: u.slot,
+          unlockSource: u.unlockSource ?? u.sourceType,
+          unlockedAt: nowIso,
+          seenAt: null,
+        });
+      }
+    }
+    if (added.length > 0) {
+      this.unlocks.update((curr) => [...curr, ...added]);
+    }
+
+    const unseenIds = new Set(this.unseenUnlocks().map((u) => u.id));
+    const addedUnseen = newUnlocks.filter((u) => !unseenIds.has(u.id));
+    if (addedUnseen.length > 0) {
+      this.unseenUnlocks.update((curr) => [...curr, ...addedUnseen]);
+    }
   }
 
   async load(userId?: string): Promise<void> {
@@ -385,6 +470,9 @@ export class ProgressionService {
 
         this.equipped.set(resolvedEquipped);
         this.unlocks.set(resolvedUnlocks);
+        this.unseenUnlocks.set(Array.isArray(snap.unseenUnlocks) ? snap.unseenUnlocks : []);
+        this.migrationSummaryPending.set(Boolean(snap.migrationSummaryPending));
+        this.migrationUnlocks.set(Array.isArray(snap.migrationUnlocks) ? snap.migrationUnlocks : []);
 
         await this.writeCache(id, {
           equipped: resolvedEquipped,
@@ -409,17 +497,22 @@ export class ProgressionService {
     }
   }
 
-  async equipCosmetics(next: {
-    color: string;
-    texture: string | null;
-    frame: string;
-    banner: string | null;
-    title?: string | null;
-  }): Promise<EquipCosmeticsResult> {
+  async equipCosmetics(
+    next: {
+      color: string;
+      texture: string | null;
+      frame: string;
+      banner: string | null;
+      title?: string | null;
+    },
+    options?: EquipCosmeticsOptions
+  ): Promise<EquipCosmeticsResult> {
     const userId = this.auth.user()?.id;
     if (!userId) {
       throw new Error('No autenticado');
     }
+
+    const requireServer = Boolean(options?.requireServerConfirmation);
 
     const normalized: EquippedCosmetics = {
       color: next.color && next.color !== 'none' ? next.color : 'color_gris_acero',
@@ -431,11 +524,19 @@ export class ProgressionService {
       legacyPattern: null,
     };
 
+    const previous = this.equipped();
+
     if (!this.isCoach()) {
-      const toValidate = [normalized.color, normalized.texture, normalized.frame, normalized.banner];
-      for (const id of toValidate) {
-        if (id && id !== 'none' && !this.isUnlocked(id)) {
-          throw new Error(`Elemento bloqueado: ${id}`);
+      const checks: Array<{ nextVal: string | null; prevVal: string | null }> = [
+        { nextVal: normalized.color, prevVal: previous.color },
+        { nextVal: normalized.texture, prevVal: previous.texture },
+        { nextVal: normalized.frame, prevVal: previous.frame },
+        { nextVal: normalized.banner, prevVal: previous.banner },
+        { nextVal: normalized.title, prevVal: previous.title },
+      ];
+      for (const { nextVal, prevVal } of checks) {
+        if (nextVal && nextVal !== 'none' && nextVal !== prevVal && !this.isUnlocked(nextVal)) {
+          throw new Error(`Elemento bloqueado: ${nextVal}`);
         }
       }
     }
@@ -445,10 +546,11 @@ export class ProgressionService {
       throw new Error(MISSING_SPRINT17A_EQUIP_MSG);
     }
 
-    const previous = this.equipped();
-
-    // Modo offline (con sprint17a disponible): guardar localmente y encolar equip_cosmetics
+    // Modo offline
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      if (requireServer) {
+        throw new Error(SERVER_CONFIRM_OFFLINE_MSG);
+      }
       this.equipped.set(normalized);
       await this.writeCache(userId, {
         equipped: normalized,
@@ -505,7 +607,7 @@ export class ProgressionService {
         msg.includes('network request failed') ||
         msg.includes('load failed');
 
-      if (isNetworkErr && !this.usingLegacyFallback()) {
+      if (isNetworkErr && !this.usingLegacyFallback() && !requireServer) {
         this.equipped.set(normalized);
         await this.writeCache(userId, {
           equipped: normalized,
@@ -524,6 +626,9 @@ export class ProgressionService {
       }
 
       this.equipped.set(previous);
+      if (isNetworkErr && requireServer) {
+        throw new Error(SERVER_CONFIRM_OFFLINE_MSG);
+      }
       throw err;
     }
   }
@@ -531,6 +636,9 @@ export class ProgressionService {
   private async loadLegacyFallback(userId: string): Promise<void> {
     this.usingLegacyFallback.set(true);
     this.isOfflineSnapshot.set(false);
+    this.unseenUnlocks.set([]);
+    this.migrationSummaryPending.set(false);
+    this.migrationUnlocks.set([]);
 
     const { data: prof } = await this.sb
       .from('profiles')

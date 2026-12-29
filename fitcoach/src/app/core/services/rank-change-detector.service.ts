@@ -1,163 +1,182 @@
 // src/app/core/services/rank-change-detector.service.ts
 
-import { Injectable, inject, signal, effect } from '@angular/core';
-import { Router } from '@angular/router';
-import { ToastService } from '../../shared/services/toast/toast.service';
+import { Injectable, inject, effect } from '@angular/core';
 import { UnlockCelebrationService } from '../../shared/services/unlock-celebration/unlock-celebration.service';
-import { RankService, FullRank } from './rank.service';
-
-interface StoredRankState {
-  tierId: string;
-  division: string | null;
-  xpTotal: number;
-  timestamp: number;
-}
+import { RankService } from './rank.service';
+import { ProgressionService } from './progression.service';
+import { SyncQueueService } from './sync-queue.service';
+import {
+  CosmeticRarity,
+  RankId,
+  UnseenCosmeticSummary,
+  WorkoutXpAwardResult,
+} from '../progression/progression.models';
 
 @Injectable({ providedIn: 'root' })
 export class RankChangeDetectorService {
-  private rankSvc = inject(RankService);
-  private toast = inject(ToastService);
-  private celebration = inject(UnlockCelebrationService);
-  private router = inject(Router);
+  private readonly rankSvc = inject(RankService);
+  private readonly progression = inject(ProgressionService);
+  private readonly celebration = inject(UnlockCelebrationService);
+  private readonly syncQueue = inject(SyncQueueService);
 
-  private readonly STORAGE_KEY = 'way_last_rank_state';
+  private initialized = false;
+  private lastAwardHandled: WorkoutXpAwardResult | null = null;
 
   constructor() {
-    // Effect: detectar cambios cada vez que el rank se actualiza
+    // Reaccionar a promociones confirmadas en servidor tras sincronizar un entrenamiento
     effect(() => {
-      const current = this.rankSvc.fullRank();
-      const athlete = this.rankSvc.athleteRank();
-      if (current && athlete) {
-        this.checkForChanges(current, athlete.xpTotal);
-      }
+      const award = this.syncQueue.lastWorkoutXpAward();
+      if (!award || award === this.lastAwardHandled) return;
+      this.lastAwardHandled = award;
+      this.handleWorkoutAward(award);
     });
   }
 
   /**
-   * Llamar esto al iniciar sesión o al entrar al dashboard
+   * Carga snapshot autoritativo de servidor y muestra:
+   * - Un ÚNICO modal resumen si la migración retroactiva está pendiente (sin cascada).
+   * - Un ÚNICO modal de Ascenso agrupado si existen desbloqueos reales sin ver.
+   * Sin sprint17a no inventa modales ni desbloqueos.
    */
-  initialize() {
-    const current = this.rankSvc.fullRank();
-    const athlete = this.rankSvc.athleteRank();
-    if (current && athlete) {
-      this.checkForChanges(current, athlete.xpTotal, true);
+  async initialize(): Promise<void> {
+    if (this.initialized) return;
+    this.initialized = true;
+
+    await this.progression.load();
+    this.evaluateServerSnapshot();
+  }
+
+  evaluateServerSnapshot(): void {
+    // Sin sprint17a aplicada en BD: no mostrar modales ni desbloqueos inventados
+    if (this.progression.usingLegacyFallback()) return;
+
+    const full = this.rankSvc.fullRank();
+    const rank = full?.rank;
+    const rankLabel = this.rankSvc.formatRankLabel(full);
+    const xpTotal = this.rankSvc.athleteRank()?.xpTotal ?? 0;
+
+    // Prioridad 1: ÚNICO modal resumen de migración (jamás cascada con unseenUnlocks)
+    if (this.progression.migrationSummaryPending()) {
+      const migRewards = this.progression.migrationUnlocks();
+      if (migRewards.length > 0) {
+        this.celebration.celebrate({
+          id: `migration_summary_${rank?.id ?? 'recluta'}_${migRewards.length}`,
+          kind: 'migration_summary',
+          type: 'migration',
+          name: rankLabel,
+          emoji: rank?.symbol ?? '★',
+          rarity: this.tierToRarity(rank?.id),
+          rankId: rank?.id ?? 'recluta',
+          rankLabel,
+          divLabel: full?.divLabel ?? null,
+          xpTotal,
+          description:
+            'Tu XP y tus cosméticos anteriores («Legado») siguen intactos. Estas son las recompensas que ya te corresponden por tu rango actual.',
+          migrationRewards: migRewards,
+          unseenIds: migRewards.map((r) => r.id),
+        });
+      }
+      return;
+    }
+
+    // Prioridad 2: desbloqueos reales no vistos -> agrupados en UN solo modal de Ascenso
+    const unseen = this.progression.unseenUnlocks();
+    if (unseen.length > 0) {
+      this.openSinglePromotionModal({
+        rankId: rank?.id ?? 'recluta',
+        rankLabel,
+        rankSymbol: rank?.symbol ?? '★',
+        divLabel: full?.divLabel ?? null,
+        xpTotal,
+        rewards: unseen,
+      });
     }
   }
 
-  private checkForChanges(current: FullRank, xpTotal: number, isInit = false) {
-    const stored = this.getStoredState();
-    
-    if (!stored) {
-      this.saveState(current, xpTotal);
-      return;
-    }
+  handleWorkoutAward(award: WorkoutXpAwardResult): void {
+    if (award.alreadyAwarded) return;
+    this.progression.reconcileWorkoutXpAward(award);
 
-    // Detectar subida de tier
-    if (current.rank.id !== stored.tierId) {
-      this.handleTierUpgrade(stored, current, isInit);
-      this.saveState(current, xpTotal);
-      return;
-    }
-
-    // Detectar subida de división (Leyenda no tiene divisiones)
+    // Si el modal resumen de migración está pendiente o abierto, no lanzar cascada encima
     if (
-      current.divLabel !== null &&
-      stored.division !== null &&
-      current.divLabel !== stored.division &&
-      this.isHigherDivision(current.divLabel, stored.division)
+      this.progression.migrationSummaryPending() ||
+      this.celebration.activeUnlock()?.kind === 'migration_summary'
     ) {
-      this.handleDivisionUpgrade(stored, current, isInit);
-      this.saveState(current, xpTotal);
       return;
     }
 
-    // Solo XP nuevo
-    if (isInit && xpTotal > stored.xpTotal) {
-      const gained = xpTotal - stored.xpTotal;
-      this.toast.info(`+${gained} XP`, '¡Bienvenido de vuelta, Guerrero!');
-    }
+    const rewards = Array.isArray(award.newUnlocks) ? award.newUnlocks : [];
+    if (!award.promoted && rewards.length === 0) return;
 
-    this.saveState(current, xpTotal);
+    const full = this.rankSvc.fullRank();
+    const rank = full?.rank;
+    const rankLabel = this.rankSvc.formatRankLabel(full);
+
+    this.openSinglePromotionModal({
+      rankId: award.rankId ?? rank?.id ?? 'recluta',
+      rankLabel,
+      rankSymbol: rank?.symbol ?? '★',
+      divLabel: full?.divLabel ?? null,
+      xpTotal: award.xpTotal,
+      rewards,
+      isPromotion: Boolean(award.promoted),
+    });
   }
 
-  private handleTierUpgrade(previous: StoredRankState, current: FullRank, isInit: boolean) {
-    const newRank = current.rank;
-    
-    const label = current.divLabel ? `${newRank.name} ${current.divLabel}` : newRank.name;
+  private openSinglePromotionModal(params: {
+    rankId: RankId;
+    rankLabel: string;
+    rankSymbol: string;
+    divLabel: string | null;
+    xpTotal: number;
+    rewards: UnseenCosmeticSummary[];
+    isPromotion?: boolean;
+  }): void {
+    const ordered = [...params.rewards].sort((a, b) => this.rewardPriority(b) - this.rewardPriority(a));
+    const primaryReward = ordered[0] ?? null;
+    const extraRewards = ordered.slice(1);
+    const idsKey = ordered.map((r) => r.id).sort().join(',');
 
     this.celebration.celebrate({
-      id: `rank_${newRank.id}`,
+      id: `ascenso_${params.rankId}_${params.divLabel ?? 'max'}_${idsKey || params.xpTotal}`,
+      kind: 'promotion',
       type: 'rank',
-      name: label,
-      emoji: newRank.symbol,
-      rarity: this.tierToRarity(newRank.id),
-      description: `¡Has ascendido al rango de ${newRank.name}! ${newRank.quote}`,
+      name: params.rankLabel,
+      emoji: params.rankSymbol,
+      rarity: primaryReward?.rarity ?? this.tierToRarity(params.rankId),
+      rankId: params.rankId,
+      rankLabel: params.rankLabel,
+      divLabel: params.divLabel,
+      xpTotal: params.xpTotal,
+      description:
+        params.isPromotion === false && primaryReward
+          ? `Has desbloqueado ${primaryReward.name} por tu constancia entrenando.`
+          : `Has alcanzado ${params.rankLabel}.`,
+      primaryReward,
+      extraRewards,
+      unseenIds: ordered.map((r) => r.id),
     });
-
-    setTimeout(() => {
-      this.toast.unlock(
-        `¡${newRank.symbol} ${newRank.name}!`,
-        `Nivel superado: ${this.getTierName(previous.tierId)}`
-      );
-    }, 800);
-
-    if (isInit) {
-      setTimeout(() => {
-        this.router.navigate(['/client/profile/frames']);
-      }, 5000);
-    }
   }
 
-  private handleDivisionUpgrade(previous: StoredRankState, current: FullRank, isInit: boolean) {
-    if (!current.divLabel) return;
-    this.toast.success(
-      `¡División ${current.divLabel}!`,
-      `Has ascendido en ${current.rank.name}`
-    );
-  }
-
-  private getStoredState(): StoredRankState | null {
-    try {
-      const raw = localStorage.getItem(this.STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  private saveState(full: FullRank, xp: number) {
-    const state: StoredRankState = {
-      tierId: full.rank.id,
-      division: full.divLabel,
-      xpTotal: xp,
-      timestamp: Date.now(),
+  private rewardPriority(item: UnseenCosmeticSummary): number {
+    const slotScore: Record<UnseenCosmeticSummary['slot'], number> = {
+      banner: 5,
+      frame: 4,
+      title: 3,
+      texture: 2,
+      color: 1,
     };
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(state));
-  }
-
-  private getTierName(tierId: string): string {
-    const names: Record<string, string> = {
-      recluta: 'Recluta',
-      soldado: 'Soldado',
-      cabo: 'Cabo',
-      sargento: 'Sargento',
-      teniente: 'Teniente',
-      capitan: 'Capitán',
-      comandante: 'Comandante',
-      leyenda: 'Leyenda',
-      // Compatibilidad con estados guardados en localStorage previos a Fase 2
-      recruit: 'Recluta',
-      legionary: 'Soldado',
-      centurion: 'Cabo',
-      tribune: 'Teniente',
-      demigod: 'Capitán',
-      zeus: 'Leyenda',
+    const rarityScore: Record<CosmeticRarity, number> = {
+      legendary: 40,
+      epic: 30,
+      rare: 20,
+      common: 10,
     };
-    return names[tierId] ?? tierId;
+    return (rarityScore[item.rarity] ?? 0) + (slotScore[item.slot] ?? 0);
   }
 
-  private tierToRarity(tierId: string): 'common' | 'rare' | 'epic' | 'legendary' {
-    const map: Record<string, 'common' | 'rare' | 'epic' | 'legendary'> = {
+  private tierToRarity(tierId?: string): CosmeticRarity {
+    const map: Record<string, CosmeticRarity> = {
       recluta: 'common',
       soldado: 'common',
       cabo: 'rare',
@@ -167,15 +186,12 @@ export class RankChangeDetectorService {
       comandante: 'epic',
       leyenda: 'legendary',
     };
-    return map[tierId] ?? 'common';
+    return (tierId && map[tierId]) || 'common';
   }
 
-  private isHigherDivision(current: string, previous: string): boolean {
-    const order = ['IV', 'III', 'II', 'I'];
-    return order.indexOf(current) > order.indexOf(previous);
-  }
-
-  reset() {
-    localStorage.removeItem(this.STORAGE_KEY);
+  reset(): void {
+    this.initialized = false;
+    this.lastAwardHandled = null;
+    this.celebration.resetSessionGuards();
   }
 }
