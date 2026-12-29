@@ -249,14 +249,61 @@ html[data-ui-theme='retro'] .uc-modal {
   box-shadow: 6px 6px 0px #000000;
 }
 
-html[data-ui-theme='retro'] .rank-tile.is-active {
+html[data-ui-theme='retro'] .rank-tile.is-active,
+html[data-ui-theme='retro'] .cosmetic-card.is-selected,
+html[data-ui-theme='retro'] .reward-card.is-equipped {
   border: 4px solid #FF6B6B;
   box-shadow: 6px 6px 0px #000000;
 }
 
+html[data-ui-theme='retro'] .cosmetic-card.is-locked,
+html[data-ui-theme='retro'] .reward-card.is-locked {
+  border: 4px dashed rgba(255, 209, 102, 0.72);
+  box-shadow: 6px 6px 0px #000000;
+}
+
 html[data-ui-theme='retro'] .hero-xp-pill,
-html[data-ui-theme='retro'] .header-edit-btn {
+html[data-ui-theme='retro'] .header-edit-btn,
+html[data-ui-theme='retro'] .editor-cta {
   border-color: #FFD166;
+}
+
+html[data-ui-theme='retro'] .tab-btn.active,
+html[data-ui-theme='retro'] .status-tab.active,
+html[data-ui-theme='retro'] .cat-chip.active {
+  border-color: #FF6B6B;
+  box-shadow: none;
+}
+
+html[data-ui-theme='retro'] .thumb-badge.check,
+html[data-ui-theme='retro'] .state-icon.check {
+  background: #FF6B6B;
+  color: #1F0F2E;
+}
+
+html[data-ui-theme='retro'] .xp-bar-fill,
+html[data-ui-theme='retro'] .summary-bar-fill,
+html[data-ui-theme='retro'] .mini-bar-fill {
+  background: var(--progress-gradient);
+}
+
+/* Radios 0 estrictos en controles y vistas previas arcade */
+html[data-ui-theme='retro'] .tab-btn,
+html[data-ui-theme='retro'] .status-tab,
+html[data-ui-theme='retro'] .cat-chip,
+html[data-ui-theme='retro'] .card-thumb,
+html[data-ui-theme='retro'] .reward-thumb,
+html[data-ui-theme='retro'] .slot-tag,
+html[data-ui-theme='retro'] .thumb-badge,
+html[data-ui-theme='retro'] .state-icon,
+html[data-ui-theme='retro'] .equip-btn,
+html[data-ui-theme='retro'] .save-equip-btn,
+html[data-ui-theme='retro'] .uc-close-btn,
+html[data-ui-theme='retro'] .uc-rays-toggle,
+html[data-ui-theme='retro'] .uc-reward-preview,
+html[data-ui-theme='retro'] .uc-btn-primary,
+html[data-ui-theme='retro'] .uc-btn-secondary {
+  border-radius: 0 !important;
 }
 
 /* Botones arcade que se hunden al pulsar */
@@ -427,14 +474,57 @@ html[data-ui-theme='clasico'] .uc-modal {
   box-shadow: var(--shadow-sm);
 }
 
-html[data-ui-theme='clasico'] .rank-tile.is-active {
-  border: 1px solid #7A5A14;
+html[data-ui-theme='clasico'] .rank-tile.is-active,
+html[data-ui-theme='clasico'] .cosmetic-card.is-selected,
+html[data-ui-theme='clasico'] .reward-card.is-equipped {
+  border: 2px solid #7A5A14;
   box-shadow: var(--shadow-md);
 }
 
+html[data-ui-theme='clasico'] .cosmetic-card.is-locked,
+html[data-ui-theme='clasico'] .reward-card.is-locked {
+  border: 1px dashed #B89B5E;
+}
+
 html[data-ui-theme='clasico'] .hero-xp-pill,
-html[data-ui-theme='clasico'] .header-edit-btn {
+html[data-ui-theme='clasico'] .header-edit-btn,
+html[data-ui-theme='clasico'] .editor-cta {
   border-color: #B89B5E;
+}
+
+html[data-ui-theme='clasico'] .tab-btn.active,
+html[data-ui-theme='clasico'] .status-tab.active,
+html[data-ui-theme='clasico'] .cat-chip.active {
+  border-color: #7A5A14;
+  box-shadow: none;
+}
+
+html[data-ui-theme='clasico'] .thumb-badge.check,
+html[data-ui-theme='clasico'] .state-icon.check {
+  background: #7A5A14;
+  color: #FFFDF7;
+}
+
+html[data-ui-theme='clasico'] .equip-btn:not(:disabled) {
+  border: 1px solid #B89B5E;
+  background: #F4EBD3;
+  color: #5C430E;
+  border-radius: 6px;
+}
+
+html[data-ui-theme='clasico'] .uc-rarity-legendary,
+html[data-ui-theme='clasico'] .meta-pill.fc-rarity-legendary,
+html[data-ui-theme='clasico'] .pill.fc-rarity-legendary {
+  border-color: rgba(110, 43, 59, 0.45);
+}
+
+html[data-ui-theme='clasico'] .tab-btn,
+html[data-ui-theme='clasico'] .status-tab,
+html[data-ui-theme='clasico'] .card-thumb,
+html[data-ui-theme='clasico'] .reward-thumb,
+html[data-ui-theme='clasico'] .uc-reward-preview,
+html[data-ui-theme='clasico'] .uc-close-btn {
+  border-radius: 6px;
 }
 
 /* ==========================================================================
@@ -569,9 +659,41 @@ html[data-ui-theme='dragon'] .uc-modal {
   box-shadow: var(--shadow-md);
 }
 
+html[data-ui-theme='dragon'] .cosmetic-card.is-selected,
+html[data-ui-theme='dragon'] .reward-card.is-equipped {
+  border: 3px double #F5B959;
+  box-shadow: 0 0 16px rgba(234, 88, 12, 0.32), var(--shadow-md);
+}
+
+html[data-ui-theme='dragon'] .cosmetic-card.is-locked,
+html[data-ui-theme='dragon'] .reward-card.is-locked {
+  border: 2px dashed rgba(212, 160, 67, 0.58);
+}
+
 html[data-ui-theme='dragon'] .hero-xp-pill,
-html[data-ui-theme='dragon'] .header-edit-btn {
+html[data-ui-theme='dragon'] .header-edit-btn,
+html[data-ui-theme='dragon'] .editor-cta {
   border-color: rgba(212, 160, 67, 0.72);
+}
+
+html[data-ui-theme='dragon'] .tab-btn.active,
+html[data-ui-theme='dragon'] .status-tab.active,
+html[data-ui-theme='dragon'] .cat-chip.active {
+  border-color: #D4A043;
+  box-shadow: 0 0 0 1px rgba(212, 160, 67, 0.45);
+}
+
+html[data-ui-theme='dragon'] .thumb-badge.check,
+html[data-ui-theme='dragon'] .state-icon.check {
+  background: #D4A043;
+  color: #190505;
+}
+
+html[data-ui-theme='dragon'] .equip-btn:not(:disabled) {
+  border: 1px solid #D4A043;
+  background: rgba(212, 160, 67, 0.18);
+  color: #FBEBD0;
+  border-radius: 12px 3px;
 }
 
 html[data-ui-theme='dragon'] .save-equip-btn:not(:disabled),
