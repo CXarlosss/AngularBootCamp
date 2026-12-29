@@ -40,7 +40,7 @@
   position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-lg, 18px);
   padding: var(--space-5);
   overflow: hidden;
   cursor: pointer;
@@ -50,7 +50,7 @@
 
   @media (hover: hover) {
     &:hover {
-      border-color: var(--accent-text);
+      border-color: var(--card-accent, var(--accent-vibrant));
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
@@ -120,12 +120,17 @@
 
 .div-badge {
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-extrabold);
-  padding: var(--space-0-5) var(--space-2);
+  font-weight: 700;
+  padding: 2px var(--space-2);
   border-radius: var(--radius-sm);
-  border: 1px solid var(--badge-border);
-  background: var(--badge-accent-bg);
-  color: var(--badge-accent-text);
+  border: 1px solid var(--card-accent, var(--badge-border));
+  background: color-mix(in srgb, var(--card-accent, #10B981) 18%, var(--bg));
+  color: var(--text);
+
+  &.legend {
+    background: linear-gradient(90deg, rgba(240, 171, 252, 0.22), rgba(16, 185, 129, 0.22));
+    border-color: #F0ABFC;
+  }
 }
 
 .rank-title {
@@ -176,7 +181,8 @@
 
 .xp-track {
   height: 8px;
-  background: var(--surface-2);
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
   margin-bottom: var(--space-2);
   position: relative;
@@ -186,6 +192,7 @@
 
 .xp-fill {
   height: 100%;
+  background: var(--progress-gradient, linear-gradient(90deg, #10B981 0%, #22D3EE 100%));
   border-radius: var(--radius-full);
   transition: width var(--duration-slow) var(--ease-out);
 }

@@ -63,6 +63,6 @@ export class AvatarFrameComponent {
   });
 
   rankEmoji = computed(() => {
-    return RANKS[Math.min(this.rankLevel, RANKS.length - 1)]?.emoji ?? '⚔️';
+    return RANKS[Math.min(this.rankLevel, RANKS.length - 1)]?.symbol ?? '★';
   });
 }

@@ -412,10 +412,14 @@ export class ProfileBannerComponent {
   });
 
   rankLevel = computed(() => this.athleteRank()?.rank.level ?? this.rankLevelInput() ?? 0);
-  rankName = computed(() => this.athleteRank()?.rank.name ?? this.rankNameInput() ?? 'Recruta');
-  division = computed(() => this.athleteRank()?.divLabel ?? this.divLabelInput() ?? '');
-  rankColor = computed(() => this.athleteRank()?.rank.color ?? '#3b82f6');
-  rankEmoji = computed(() => this.athleteRank()?.rank.emoji ?? '⚔️');
+  rankName = computed(() => this.athleteRank()?.rank.name ?? this.rankNameInput() ?? 'Recluta');
+  division = computed(() => {
+    const ar = this.athleteRank();
+    if (ar) return ar.divLabel ?? '';
+    return this.divLabelInput() ?? '';
+  });
+  rankColor = computed(() => this.athleteRank()?.rank.color ?? '#A1A1AA');
+  rankEmoji = computed(() => this.athleteRank()?.rank.symbol ?? '★');
 
   equippedFrame = computed(() => this.equippedFrameInput() ?? this.resolvedProfile()?.equipped_frame ?? 'none');
 

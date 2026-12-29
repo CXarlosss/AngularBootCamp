@@ -28,8 +28,8 @@ import { getFrameById } from '../../../../client/profile/frame-catalog';
           <div class="civ-banner-info">
             <h2 class="civ-name">{{ clientName }}</h2>
             <div class="civ-meta">
-              <span class="civ-rank-badge">
-                {{ fullRank()?.rank?.emoji }} {{ fullRank()?.rank?.name }} {{ fullRank()?.divLabel }}
+              <span class="civ-rank-badge font-display">
+                {{ fullRank()?.rank?.symbol }} {{ fullRank()?.rank?.name }}{{ fullRank()?.divLabel ? ' ' + fullRank()?.divLabel : '' }}
               </span>
               <span class="civ-xp tabular-nums">⭐ {{ athleteRank()?.xpTotal || 0 | number }} XP</span>
             </div>
@@ -58,10 +58,16 @@ import { getFrameById } from '../../../../client/profile/frame-catalog';
           <h3 class="civ-card-title">Próximo Hito del Cliente</h3>
           <div class="civ-next-content">
             <div class="civ-next-info">
-              <span class="civ-next-emoji">💎</span>
+              <span class="civ-next-emoji font-display">{{ fullRank()?.rank?.symbol ?? '★' }}</span>
               <div>
-                <p class="civ-next-name">Zafiro (Color)</p>
-                <p class="civ-next-rem">Faltan {{ xpToNextGoal() }} XP</p>
+                <p class="civ-next-name">{{ fullRank()?.nextLabel ?? 'Leyenda alcanzada' }}</p>
+                <p class="civ-next-rem tabular-nums">
+                  @if (fullRank()?.nextLabel) {
+                    Faltan {{ xpToNextGoal() | number }} XP
+                  } @else {
+                    Rango máximo alcanzado
+                  }
+                </p>
               </div>
             </div>
             <div
@@ -297,13 +303,11 @@ export class ClientIdentityViewComponent implements OnInit {
   });
 
   xpToNextGoal = computed(() => {
-    const xp = this.athleteRank()?.xpTotal || 0;
-    return Math.max(0, 2000 - xp); // Objetivo: Zafiro (2000 XP)
+    return this.fullRank()?.xpToNext ?? 0;
   });
 
   goalProgress = computed(() => {
-    const xp = this.athleteRank()?.xpTotal || 0;
-    return Math.min(100, Math.round((xp / 2000) * 100));
+    return this.fullRank()?.pct ?? 0;
   });
 
   hasFrame(id: string): boolean {

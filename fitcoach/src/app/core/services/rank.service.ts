@@ -1,72 +1,95 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { SupabaseService } from '../supabase.service';
 import { AuthService } from '../auth/auth.service';
+import { OfflineStorageService } from './offline-storage.service';
+import {
+  COSMETIC_CATALOG,
+  DIVISION_LABELS,
+  PROGRESSION_RANKS,
+  computeRankState,
+} from '../progression/progression.catalog';
+import {
+  CosmeticCatalogItem,
+  DivisionIndex,
+  DivisionLabel,
+  RankId,
+  RankTierDef,
+  WorkoutXpAwardResult,
+} from '../progression/progression.models';
 
-export interface RankDef {
-  id:       string;
-  level:    number;
-  emoji:    string;
-  name:     string;
-  title:    string;
-  quote:    string;
-  color:    string;
-  xpBase:   number;
-  xpStep:   number; // XP por cada una de las 4 divisiones
+export interface RankDef extends RankTierDef {
+  /** Símbolo de rango (alias retrocompatible de `symbol`) */
+  readonly emoji: string;
+  /** Alias retrocompatible de `xpStart` */
+  readonly xpBase: number;
+  /** Subtítulo corto descriptivo del rango */
+  readonly title: string;
+  /** Frase motivacional */
+  readonly quote: string;
 }
 
 export interface AthleteRank {
-  xpTotal:    number;
-  rankLevel:  number;
-  daysXp:     number;
-  setsXp:     number;
+  xpTotal: number;
+  rankLevel: number;
+  rankDivision?: DivisionIndex | null;
+  rankId?: RankId;
+  daysXp: number;
+  setsXp: number;
   progressXp: number;
 }
 
 export interface FullRank {
-  rank:       RankDef;
-  division:   number;   // 0-3 (0=IV, 3=I)
-  divLabel:   string;   // 'IV','III','II','I'
-  pct:        number;   // % dentro de la división actual
-  xpToNext:   number;
-  nextLabel:  string | null;
+  rank: RankDef;
+  division: DivisionIndex | null;   // 0-3 (IV..I) o null para Leyenda
+  divLabel: DivisionLabel | null;   // 'IV','III','II','I' o null para Leyenda
+  hasDivisions: boolean;
+  pct: number;                      // % dentro de la división actual (100 en Leyenda)
+  xpToNext: number;
+  nextLabel: string | null;
 }
 
-export const DIVISIONS = ['IV', 'III', 'II', 'I'];
+interface CachedProgressionEntry {
+  userId: string;
+  cachedAt: number;
+  rank: AthleteRank;
+}
 
-export const RANKS: RankDef[] = [
-  { id: 'recruit', level:0, emoji:'⚔️', name:'Recruta',
-    title:'Rango I · Nuevo soldado',
-    quote:'"Todo gran guerrero empezó aquí"',
-    color:'#b47828', xpBase:0,     xpStep:125  },
-  { id: 'legionary', level:1, emoji:'🛡️', name:'Legionario',
-    title:'Rango II · Legión Romana',
-    quote:'"Forjado en el campo de batalla"',
-    color:'#1D9E75', xpBase:500,   xpStep:375  },
-  { id: 'centurion', level:2, emoji:'🏛️', name:'Centurión',
-    title:'Rango III · Cien guerreros',
-    quote:'"Líder nato, disciplina de hierro"',
-    color:'#378ADD', xpBase:2000,  xpStep:750  },
-  { id: 'tribune', level:3, emoji:'🔱', name:'Tribuno',
-    title:'Rango IV · Tribuno militar',
-    quote:'"Los dioses observan tu ascenso"',
-    color:'#8B5CF6', xpBase:5000,  xpStep:1750 },
-  { id: 'demigod', level:4, emoji:'⚡', name:'Semidiós',
-    title:'Rango V · Hijo del Olimpo',
-    quote:'"Hércules reconoce tu fuerza"',
-    color:'#D97706', xpBase:12000, xpStep:4500 },
-  { id: 'zeus', level:5, emoji:'👑', name:'Campeón Olímpico',
-    title:'Rango VI · Dios del Olimpo',
-    quote:'"Zeus mismo inclina la cabeza"',
-    color:'#DC2626', xpBase:30000, xpStep:17500 },
-];
+const RANK_COPY: Record<RankId, { title: string; quote: string }> = {
+  recluta:    { title: 'Rango I · Inicio de carrera',    quote: 'Cada repetición construye el hábito.' },
+  soldado:    { title: 'Rango II · Disciplina activa',   quote: 'La constancia convierte el esfuerzo en fuerza.' },
+  cabo:       { title: 'Rango III · Temple de acero',    quote: 'Control en cada serie, precisión en cada carga.' },
+  sargento:   { title: 'Rango IV · Forja de carácter',   quote: 'El progreso real se gana sesión a sesión.' },
+  teniente:   { title: 'Rango V · Vanguardia atlética',  quote: 'Tu estándar marca el ritmo de cada entrenamiento.' },
+  capitan:    { title: 'Rango VI · Dominio total',       quote: 'Liderazgo demostrado bajo la barra.' },
+  comandante: { title: 'Rango VII · Élite táctica',      quote: 'Consistencia implacable en la zona alta.' },
+  leyenda:    { title: 'Rango VIII · Cima sin divisiones', quote: 'Referente absoluto de disciplina y progreso.' },
+};
+
+export const DIVISIONS: readonly DivisionLabel[] = DIVISION_LABELS;
+
+export const RANKS: readonly RankDef[] = PROGRESSION_RANKS.map((tier) => ({
+  ...tier,
+  emoji: tier.symbol,
+  xpBase: tier.xpStart,
+  title: RANK_COPY[tier.id].title,
+  quote: RANK_COPY[tier.id].quote,
+}));
+
+export function formatRankLabel(full: Pick<FullRank, 'rank' | 'divLabel'> | null | undefined): string {
+  if (!full) return 'Recluta IV';
+  return full.divLabel ? `${full.rank.name} ${full.divLabel}` : full.rank.name;
+}
 
 @Injectable({ providedIn: 'root' })
 export class RankService {
-  private sb   = inject(SupabaseService).client;
+  private sb = inject(SupabaseService).client;
   private auth = inject(AuthService);
+  private offlineStorage = inject(OfflineStorageService);
 
   athleteRank = signal<AthleteRank | null>(null);
-  rankedUp    = signal<string | null>(null); 
+  rankedUp = signal<string | null>(null);
+  loading = signal<boolean>(false);
+  isOfflineSnapshot = signal<boolean>(false);
 
   // ─── Computed principal ────────────────────────────────────────────────────
 
@@ -76,115 +99,135 @@ export class RankService {
     return this.calcFullRank(ar.xpTotal);
   });
 
-  // ─── Cálculo ───────────────────────────────────────────────────────────────
+  // ─── Cálculo (espejo 1:1 de compute_rank_state en servidor) ────────────────
 
   calcFullRank(xp: number): FullRank {
-    let ri = 0;
-    for (let i = RANKS.length - 1; i >= 0; i--) {
-      if (xp >= RANKS[i].xpBase) { ri = i; break; }
-    }
-
-    const rank = RANKS[ri];
-    const rel  = xp - rank.xpBase;
-    
-    // División (0 a 3)
-    const di   = Math.min(3, Math.floor(rel / rank.xpStep));
-    const xpInDiv  = rel - (di * rank.xpStep);
-    const pct      = Math.round((xpInDiv / rank.xpStep) * 100);
-    const toNext   = rank.xpStep - xpInDiv;
-
-    let nextLabel: string | null = null;
-    if (di < 3) {
-      nextLabel = `${rank.name} ${DIVISIONS[di + 1]}`;
-    } else if (ri < RANKS.length - 1) {
-      nextLabel = `${RANKS[ri + 1].name} IV`;
-    }
+    const state = computeRankState(xp);
+    const rank = RANKS[state.rankLevel] ?? RANKS[0];
 
     return {
       rank,
-      division:  di,
-      divLabel:  DIVISIONS[di],
-      pct:       Math.min(100, pct),
-      xpToNext:  toNext,
-      nextLabel,
+      division: state.division,
+      divLabel: state.divLabel,
+      hasDivisions: state.hasDivisions,
+      pct: state.pct,
+      xpToNext: state.xpToNext,
+      nextLabel: state.nextLabel,
     };
   }
 
-  // ─── Load ──────────────────────────────────────────────────────────────────
+  formatRankLabel(full: Pick<FullRank, 'rank' | 'divLabel'> | null | undefined): string {
+    return formatRankLabel(full);
+  }
+
+  getRewardsForRank(rankLevel: number): readonly CosmeticCatalogItem[] {
+    return COSMETIC_CATALOG
+      .filter((item) => item.sourceType === 'rank' && item.requiredRankLevel === rankLevel)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
+  }
+
+  // ─── Load (funciona sin sprint17a y sin conexión) ──────────────────────────
 
   async load(userId?: string): Promise<void> {
     const id = userId ?? this.auth.user()?.id;
     if (!id) {
-      console.warn('[RankService] load: no hay id de usuario');
       return;
     }
 
-    console.log('[RankService] Cargando rango para:', id);
-    const { data, error } = await this.sb
-      .from('athlete_ranks')
-      .select('*')
-      .eq('client_id', id)
-      .maybeSingle();
+    this.loading.set(true);
 
-    if (error) {
-      console.error('[RankService] Error cargando rango:', error);
+    // 1. Hidratar desde caché offline local primero para respuesta instantánea sin red
+    const cached = await this.readCachedRank(id);
+    if (cached && !this.athleteRank()) {
+      this.athleteRank.set(cached);
+    }
+
+    // 2. Si estamos sin conexión, conservar caché (o fallback seguro 0 XP) sin fallar
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      this.isOfflineSnapshot.set(true);
+      if (!this.athleteRank()) {
+        this.athleteRank.set(this.normalizeRank({ xpTotal: 0, daysXp: 0, setsXp: 0, progressXp: 0 }));
+      }
+      this.loading.set(false);
       return;
     }
 
-    if (data) {
-      this.athleteRank.set({
-        xpTotal:    data.xp_total,
-        rankLevel:  data.rank_level,
-        daysXp:     data.days_xp,
-        setsXp:     data.sets_xp,
-        progressXp: data.progress_xp,
-      });
-    } else {
-      console.log('[RankService] No existe registro, inicializando vía RPC para:', id);
-      const { data, error: rpcError } = await this.sb.rpc('get_or_create_athlete_rank');
+    try {
+      // Consultar solo columnas base existentes desde sprint11a (funciona con o sin sprint17a)
+      const { data, error } = await this.sb
+        .from('athlete_ranks')
+        .select('xp_total, rank_level, days_xp, sets_xp, progress_xp')
+        .eq('client_id', id)
+        .maybeSingle();
 
-      if (rpcError) {
-        console.error('[RankService] Error al inicializar registro de rango:', rpcError);
+      if (error) {
+        this.handleNetworkFallback(cached);
         return;
       }
 
-      const rankData = data as AthleteRank | null;
-      this.athleteRank.set(
-        rankData ?? {
-          xpTotal: 0,
-          rankLevel: 0,
-          daysXp: 0,
-          setsXp: 0,
-          progressXp: 0,
-        }
-      );
+      if (data) {
+        const normalized = this.normalizeRank({
+          xpTotal: data.xp_total ?? 0,
+          daysXp: data.days_xp ?? 0,
+          setsXp: data.sets_xp ?? 0,
+          progressXp: data.progress_xp ?? 0,
+        });
+        this.athleteRank.set(normalized);
+        this.isOfflineSnapshot.set(false);
+        await this.writeCachedRank(id, normalized);
+        return;
+      }
+
+      // No existe fila aún: inicializar vía RPC existente desde sprint11a
+      const { data: rpcData, error: rpcError } = await this.sb.rpc('get_or_create_athlete_rank');
+      if (rpcError) {
+        this.handleNetworkFallback(cached);
+        return;
+      }
+
+      const rankPayload = rpcData as Partial<AthleteRank> | null;
+      const normalized = this.normalizeRank({
+        xpTotal: rankPayload?.xpTotal ?? 0,
+        daysXp: rankPayload?.daysXp ?? 0,
+        setsXp: rankPayload?.setsXp ?? 0,
+        progressXp: rankPayload?.progressXp ?? 0,
+      });
+      this.athleteRank.set(normalized);
+      this.isOfflineSnapshot.set(false);
+      await this.writeCachedRank(id, normalized);
+    } catch {
+      this.handleNetworkFallback(cached);
+    } finally {
+      this.loading.set(false);
     }
   }
 
   async getAthleteRank(clientId: string): Promise<AthleteRank | null> {
-    const { data } = await this.sb
-      .from('athlete_ranks')
-      .select('*')
-      .eq('client_id', clientId)
-      .maybeSingle();
+    try {
+      const { data, error } = await this.sb
+        .from('athlete_ranks')
+        .select('xp_total, rank_level, days_xp, sets_xp, progress_xp')
+        .eq('client_id', clientId)
+        .maybeSingle();
 
-    if (!data) return null;
+      if (error || !data) return null;
 
-    return {
-      xpTotal:    data.xp_total,
-      rankLevel:  data.rank_level,
-      daysXp:     data.days_xp,
-      setsXp:     data.sets_xp,
-      progressXp: data.progress_xp,
-    };
+      return this.normalizeRank({
+        xpTotal: data.xp_total ?? 0,
+        daysXp: data.days_xp ?? 0,
+        setsXp: data.sets_xp ?? 0,
+        progressXp: data.progress_xp ?? 0,
+      });
+    } catch {
+      return null;
+    }
   }
 
-  // ─── Award Workout XP (cálculo autoritativo en servidor) ─────────────────
+  // ─── Award Workout XP (compatible con payload pre y post sprint17a) ────────
 
   async awardWorkoutXP(workoutLogId: string): Promise<void> {
     const userId = this.auth.user()?.id;
     if (!userId) {
-      console.error('[RankService] awardWorkoutXP: no hay userId');
       return;
     }
 
@@ -199,32 +242,90 @@ export class RankService {
       p_workout_log_id: workoutLogId,
     });
 
-    if (error) {
-      console.error('[RankService] Error al calcular XP en backend:', error);
+    if (error || !data) {
       return;
     }
 
-    const rankData = data as (AthleteRank & { awardedXp?: number; alreadyAwarded?: boolean }) | null;
-    if (rankData) {
-      this.athleteRank.set({
-        xpTotal: rankData.xpTotal,
-        rankLevel: rankData.rankLevel,
-        daysXp: rankData.daysXp,
-        setsXp: rankData.setsXp,
-        progressXp: rankData.progressXp,
-      });
+    const payload = data as Partial<WorkoutXpAwardResult>;
+    const normalized = this.normalizeRank({
+      xpTotal: payload.xpTotal ?? cur?.xpTotal ?? 0,
+      daysXp: payload.daysXp ?? cur?.daysXp ?? 0,
+      setsXp: payload.setsXp ?? cur?.setsXp ?? 0,
+      progressXp: payload.progressXp ?? cur?.progressXp ?? 0,
+    });
 
-      if (prevFull && !rankData.alreadyAwarded && (rankData.awardedXp ?? 0) > 0) {
-        const newFull = this.calcFullRank(rankData.xpTotal);
-        const didLevelUp = rankData.rankLevel > prevFull.rank.level;
-        const didDivUp = !didLevelUp && newFull.division > prevFull.division;
+    this.athleteRank.set(normalized);
+    this.isOfflineSnapshot.set(false);
+    await this.writeCachedRank(userId, normalized);
 
-        if (didLevelUp || didDivUp) {
-          const label = `${newFull.rank.name} ${newFull.divLabel}`;
-          this.rankedUp.set(label);
-          setTimeout(() => this.rankedUp.set(null), 4000);
-        }
+    if (prevFull && !payload.alreadyAwarded && (payload.awardedXp ?? 0) > 0) {
+      const newFull = this.calcFullRank(normalized.xpTotal);
+      const didLevelUp = newFull.rank.level > prevFull.rank.level;
+      const didDivUp =
+        !didLevelUp &&
+        newFull.division !== null &&
+        prevFull.division !== null &&
+        newFull.division > prevFull.division;
+
+      if (didLevelUp || didDivUp) {
+        this.rankedUp.set(formatRankLabel(newFull));
+        setTimeout(() => this.rankedUp.set(null), 4000);
       }
+    }
+  }
+
+  // ─── Helpers privados ──────────────────────────────────────────────────────
+
+  private normalizeRank(raw: {
+    xpTotal: number;
+    daysXp: number;
+    setsXp: number;
+    progressXp: number;
+  }): AthleteRank {
+    const xpTotal = Math.max(0, Math.floor(Number(raw.xpTotal) || 0));
+    const state = computeRankState(xpTotal);
+
+    return {
+      xpTotal,
+      rankLevel: state.rankLevel,
+      rankDivision: state.division,
+      rankId: state.rankId,
+      daysXp: Math.max(0, Math.floor(Number(raw.daysXp) || 0)),
+      setsXp: Math.max(0, Math.floor(Number(raw.setsXp) || 0)),
+      progressXp: Math.max(0, Math.floor(Number(raw.progressXp) || 0)),
+    };
+  }
+
+  private handleNetworkFallback(cached: AthleteRank | null): void {
+    this.isOfflineSnapshot.set(true);
+    if (cached) {
+      this.athleteRank.set(cached);
+    } else if (!this.athleteRank()) {
+      this.athleteRank.set(this.normalizeRank({ xpTotal: 0, daysXp: 0, setsXp: 0, progressXp: 0 }));
+    }
+  }
+
+  private async readCachedRank(userId: string): Promise<AthleteRank | null> {
+    try {
+      const entry = await this.offlineStorage.getItem<CachedProgressionEntry>('progression_cache', userId);
+      if (entry?.rank && typeof entry.rank.xpTotal === 'number') {
+        return this.normalizeRank(entry.rank);
+      }
+    } catch {
+      // Ignorar si IndexedDB no está disponible en el entorno actual
+    }
+    return null;
+  }
+
+  private async writeCachedRank(userId: string, rank: AthleteRank): Promise<void> {
+    try {
+      await this.offlineStorage.updateItem('progression_cache', {
+        userId,
+        cachedAt: Date.now(),
+        rank,
+      });
+    } catch {
+      // Ignorar si IndexedDB no está disponible
     }
   }
 }

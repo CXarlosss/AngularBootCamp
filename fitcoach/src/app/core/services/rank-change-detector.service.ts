@@ -8,7 +8,7 @@ import { RankService, FullRank } from './rank.service';
 
 interface StoredRankState {
   tierId: string;
-  division: string;
+  division: string | null;
   xpTotal: number;
   timestamp: number;
 }
@@ -59,8 +59,13 @@ export class RankChangeDetectorService {
       return;
     }
 
-    // Detectar subida de división
-    if (current.divLabel !== stored.division && this.isHigherDivision(current.divLabel, stored.division)) {
+    // Detectar subida de división (Leyenda no tiene divisiones)
+    if (
+      current.divLabel !== null &&
+      stored.division !== null &&
+      current.divLabel !== stored.division &&
+      this.isHigherDivision(current.divLabel, stored.division)
+    ) {
       this.handleDivisionUpgrade(stored, current, isInit);
       this.saveState(current, xpTotal);
       return;
@@ -78,18 +83,20 @@ export class RankChangeDetectorService {
   private handleTierUpgrade(previous: StoredRankState, current: FullRank, isInit: boolean) {
     const newRank = current.rank;
     
+    const label = current.divLabel ? `${newRank.name} ${current.divLabel}` : newRank.name;
+
     this.celebration.celebrate({
       id: `rank_${newRank.id}`,
       type: 'rank',
-      name: `${newRank.name} ${current.divLabel}`,
-      emoji: newRank.emoji,
+      name: label,
+      emoji: newRank.symbol,
       rarity: this.tierToRarity(newRank.id),
       description: `¡Has ascendido al rango de ${newRank.name}! ${newRank.quote}`,
     });
 
     setTimeout(() => {
       this.toast.unlock(
-        `¡${newRank.emoji} ${newRank.name}!`,
+        `¡${newRank.symbol} ${newRank.name}!`,
         `Nivel superado: ${this.getTierName(previous.tierId)}`
       );
     }, 800);
@@ -102,9 +109,10 @@ export class RankChangeDetectorService {
   }
 
   private handleDivisionUpgrade(previous: StoredRankState, current: FullRank, isInit: boolean) {
+    if (!current.divLabel) return;
     this.toast.success(
       `¡División ${current.divLabel}!`,
-      `Has ascendido en la legión de ${current.rank.name}`
+      `Has ascendido en ${current.rank.name}`
     );
   }
 
@@ -129,24 +137,35 @@ export class RankChangeDetectorService {
 
   private getTierName(tierId: string): string {
     const names: Record<string, string> = {
-      recruit: 'Recruta',
-      legionary: 'Legionario',
-      centurion: 'Centurión',
-      tribune: 'Tribuno',
-      demigod: 'Semidiós',
-      zeus: 'Zeus Eterno',
+      recluta: 'Recluta',
+      soldado: 'Soldado',
+      cabo: 'Cabo',
+      sargento: 'Sargento',
+      teniente: 'Teniente',
+      capitan: 'Capitán',
+      comandante: 'Comandante',
+      leyenda: 'Leyenda',
+      // Compatibilidad con estados guardados en localStorage previos a Fase 2
+      recruit: 'Recluta',
+      legionary: 'Soldado',
+      centurion: 'Cabo',
+      tribune: 'Teniente',
+      demigod: 'Capitán',
+      zeus: 'Leyenda',
     };
     return names[tierId] ?? tierId;
   }
 
   private tierToRarity(tierId: string): 'common' | 'rare' | 'epic' | 'legendary' {
-    const map: Record<string, any> = {
-      recruit: 'common',
-      legionary: 'rare',
-      centurion: 'rare',
-      tribune: 'epic',
-      demigod: 'legendary',
-      zeus: 'legendary',
+    const map: Record<string, 'common' | 'rare' | 'epic' | 'legendary'> = {
+      recluta: 'common',
+      soldado: 'common',
+      cabo: 'rare',
+      sargento: 'rare',
+      teniente: 'epic',
+      capitan: 'epic',
+      comandante: 'epic',
+      leyenda: 'legendary',
     };
     return map[tierId] ?? 'common';
   }

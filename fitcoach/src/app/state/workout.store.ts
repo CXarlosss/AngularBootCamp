@@ -353,18 +353,24 @@ export const WorkoutStore = signalStore(
         const newLevel = newFull.rank.level;
         
         const didLevelUp = newFull.rank.level > prevFull.rank.level;
-        const didDivUp = !didLevelUp && newFull.division > prevFull.division;
+        const didDivUp =
+          !didLevelUp &&
+          newFull.division !== null &&
+          prevFull.division !== null &&
+          newFull.division > prevFull.division;
 
         rankSvc.athleteRank.set({
           xpTotal: newTotal,
           rankLevel: newLevel,
+          rankDivision: newFull.division,
+          rankId: newFull.rank.id,
           daysXp: curRank.daysXp + daysXp,
           setsXp: curRank.setsXp + setsXp,
           progressXp: curRank.progressXp + progressXp
         });
 
         if (didLevelUp || didDivUp) {
-          const label = `${newFull.rank.name} ${newFull.divLabel}`;
+          const label = rankSvc.formatRankLabel(newFull);
           rankSvc.rankedUp.set(label);
           setTimeout(() => rankSvc.rankedUp.set(null), 4000);
         }
