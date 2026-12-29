@@ -116,7 +116,7 @@
 }
 
 .summary-label { font-size: 0.85rem; font-weight: 700; color: var(--text); text-transform: uppercase; }
-.summary-count { font-size: 0.9rem; font-weight: 700; color: #22D3EE; }
+.summary-count { font-size: 0.9rem; font-weight: 700; color: var(--cyan-text); }
 
 .summary-bar {
   height: 8px;
@@ -353,10 +353,10 @@
   color: var(--text-muted);
   border: 1px solid var(--border-subtle);
 
-  &.legacy { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border-color: rgba(245, 158, 11, 0.45); }
-  &.rarity-rare { color: #60A5FA; border-color: rgba(96, 165, 250, 0.35); }
-  &.rarity-epic { color: #22D3EE; border-color: rgba(34, 211, 238, 0.38); }
-  &.rarity-legendary { color: #F0ABFC; border-color: rgba(240, 171, 252, 0.45); }
+  &.legacy { background: var(--legacy-pill-bg); color: var(--legacy-pill-text); border-color: var(--legacy-pill-border); }
+  &.fc-rarity-rare { color: var(--rarity-rare-text); border-color: rgba(96, 165, 250, 0.4); }
+  &.fc-rarity-epic { color: var(--rarity-epic-text); border-color: rgba(34, 211, 238, 0.42); }
+  &.fc-rarity-legendary { color: var(--rarity-legendary-text); border-color: rgba(240, 171, 252, 0.5); }
   &.collection { color: var(--text); }
 }
 
@@ -407,7 +407,7 @@
 .equipped-lbl {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #10B981;
+  color: var(--accent-text);
   text-transform: uppercase;
 }
 

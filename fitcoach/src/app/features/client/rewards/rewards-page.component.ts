@@ -213,7 +213,7 @@ const SLOT_LABELS: Record<RewardCatalogEntry['slot'], string> = {
                     @if (item.isLegacy) {
                       <span class="pill legacy">Legado</span>
                     } @else {
-                      <span class="pill" [class]="'pill rarity-' + item.rarity">
+                      <span class="pill" [class]="'pill fc-rarity-' + item.rarity">
                         {{ rarityLabel(item.rarity) }}
                       </span>
                     }

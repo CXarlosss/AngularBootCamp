@@ -172,6 +172,13 @@
   --progress-start:    #10B981;
   --progress-end:      #22D3EE;
   --progress-gradient: linear-gradient(90deg, #10B981 0%, #22D3EE 100%);
+  --cyan-text:         #22D3EE;
+  --rarity-rare-text:      #60A5FA;
+  --rarity-epic-text:      #22D3EE;
+  --rarity-legendary-text: #F0ABFC;
+  --legacy-pill-bg:        rgba(245, 158, 11, 0.16);
+  --legacy-pill-text:      #FBBF24;
+  --legacy-pill-border:    rgba(245, 158, 11, 0.45);
 
   /* Focus visible de alto impacto */
   --focus-ring-color:  #10B981;
@@ -318,6 +325,15 @@
   --badge-danger-text:  #991b1b; /* 6.9:1 */
   --badge-info-bg:      #e0f2fe;
   --badge-info-text:    #075985; /* 6.7:1 */
+
+  /* Progreso y rarezas en modo claro (WCAG AA ≥ 4.5:1 sobre blanco/gris claro) */
+  --cyan-text:             #0E7490;
+  --rarity-rare-text:      #1D4ED8;
+  --rarity-epic-text:      #0E7490;
+  --rarity-legendary-text: #86198F;
+  --legacy-pill-bg:        #fef3c7;
+  --legacy-pill-text:      #92400e;
+  --legacy-pill-border:    rgba(180, 83, 9, 0.45);
 
   /* Navegación y Shell */
   --nav-height-mobile: 72px;

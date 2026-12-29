@@ -199,7 +199,7 @@ interface TabDef {
                   @if (item.isLegacy) {
                     <span class="meta-pill legacy">Legado</span>
                   } @else if (!item.isClearOption) {
-                    <span class="meta-pill" [class]="'meta-pill rarity-' + item.rarity">
+                    <span class="meta-pill" [class]="'meta-pill fc-rarity-' + item.rarity">
                       {{ rarityLabel(item.rarity) }}
                     </span>
                   }
