@@ -6,7 +6,6 @@ import { WorkoutService } from '../core/services/workout.service';
 import { v4 as uuid } from 'uuid';
 import { AuthService } from '../core/auth/auth.service';
 import { WorkoutEventsService } from '../core/services/workout-events.service';
-import { RankService } from '../core/services/rank.service';
 import { WorkoutBlockedError } from '../core/models/errors.model';
 import { SyncQueueService } from '../core/services/sync-queue.service';
 import { ToastService } from '../shared/services/toast/toast.service';
@@ -15,6 +14,25 @@ interface WorkoutState {
   activeLog: WorkoutLog | null;   // el entrenamiento en curso
   history: WorkoutLog[];
   loading: boolean;
+}
+
+export interface WorkoutRecordHit {
+  exerciseName: string;
+  weightKg: number;
+  previousMaxKg: number;
+  deltaKg: number;
+}
+
+export interface CompletedWorkoutSummary {
+  workoutId: string;
+  dayLabel: string;
+  workingSetsCount: number;
+  warmupSetsCount: number;
+  totalVolumeKg: number;
+  exercisesCompleted: number;
+  records: WorkoutRecordHit[];
+  xpStatus: 'pending' | 'syncing' | 'confirmed';
+  awardedXp: number | null;
 }
 
 export const WorkoutStore = signalStore(
@@ -38,7 +56,6 @@ export const WorkoutStore = signalStore(
     svc = inject(WorkoutService),
     auth = inject(AuthService),
     events = inject(WorkoutEventsService),
-    rankSvc = inject(RankService),
     syncQueue = inject(SyncQueueService),
     toastSvc = inject(ToastService)
   ) => ({
@@ -115,12 +132,12 @@ export const WorkoutStore = signalStore(
       localStorage.setItem('active_workout', JSON.stringify(log));
     },
 
-    // Registrar una serie
-    async logSet(set: Omit<SetLog, 'id'>): Promise<void> {
+    // Registrar una serie y devolver el SetLog creado (con su ID único para «Deshacer» sin duplicados)
+    async logSet(set: Omit<SetLog, 'id'>): Promise<SetLog | null> {
       const log = store.activeLog();
       if (!log) {
         console.warn('[WorkoutStore] No hay sesión activa para registrar la serie');
-        return;
+        return null;
       }
 
       // CAPA 2: Verificación atómica antes de guardar
@@ -133,7 +150,7 @@ export const WorkoutStore = signalStore(
 
       // Copiar cualquier comentario pre-existente en la nueva serie
       const exerciseNote = log.exerciseNotes?.[set.exerciseId];
-      const newSet: SetLog = { ...set, id: uuid(), notes: exerciseNote || undefined };
+      const newSet: SetLog = { ...set, id: uuid(), notes: set.notes || exerciseNote || undefined };
 
       // Limpiar notas en series anteriores del mismo ejercicio
       const updatedSets = log.sets.map(s => {
@@ -147,6 +164,7 @@ export const WorkoutStore = signalStore(
       console.log('[WorkoutStore] Serie registrada. Total series:', updated.sets.length, updated);
       patchState(store, { activeLog: updated });
       localStorage.setItem('active_workout', JSON.stringify(updated));
+      return newSet;
     },
 
     // Corregir el peso de una serie ya registrada
@@ -163,11 +181,15 @@ export const WorkoutStore = signalStore(
       localStorage.setItem('active_workout', JSON.stringify(updated));
     },
 
-    removeSet(setId: string): void {
+    removeSet(setId: string): { removed: SetLog; index: number } | null {
       console.log('[WorkoutStore] Intentando eliminar serie ID:', setId);
       const log = store.activeLog();
-      if (!log) return;
-      
+      if (!log) return null;
+
+      const index = log.sets.findIndex(s => s.id === setId);
+      if (index === -1) return null;
+      const removed = log.sets[index];
+
       const updated = {
         ...log,
         sets: log.sets.filter(s => s.id !== setId),
@@ -176,6 +198,30 @@ export const WorkoutStore = signalStore(
       console.log('[WorkoutStore] Serie eliminada. Quedan:', updated.sets.length);
       patchState(store, { activeLog: updated });
       localStorage.setItem('active_workout', JSON.stringify(updated));
+      return { removed, index };
+    },
+
+    /**
+     * Restaura exactamente una serie eliminada conservando su ID original (idempotente, sin duplicados).
+     */
+    restoreSet(set: SetLog, index?: number): boolean {
+      const log = store.activeLog();
+      if (!log) return false;
+      if (log.sets.some(s => s.id === set.id)) {
+        return false;
+      }
+
+      const nextSets = [...log.sets];
+      const insertAt =
+        typeof index === 'number' && index >= 0 && index <= nextSets.length
+          ? index
+          : nextSets.length;
+      nextSets.splice(insertAt, 0, { ...set });
+
+      const updated = { ...log, sets: nextSets };
+      patchState(store, { activeLog: updated });
+      localStorage.setItem('active_workout', JSON.stringify(updated));
+      return true;
     },
 
     updateExerciseNote(exerciseId: string, notes: string): void {
@@ -286,27 +332,31 @@ export const WorkoutStore = signalStore(
       }
     },
 
-    // Guardar en Supabase y limpiar el estado activo de forma offline-friendly
-    async completeWorkout(dayLabel: string): Promise<void> {
+    // Guardar en Supabase y limpiar el estado activo de forma offline-friendly.
+    // NUNCA inventa XP local sin confirmación del servidor (la XP real llega de award_workout_xp).
+    async completeWorkout(dayLabel: string): Promise<CompletedWorkoutSummary | null> {
       console.log('[WorkoutStore] completeWorkout INICIO (Offline-friendly)');
       const log = store.activeLog();
       const profile = auth.profile();
       if (!log || !profile) {
         console.warn('[WorkoutStore] completeWorkout ABORTADO: No hay log activo o perfil');
-        return;
+        return null;
       }
 
       patchState(store, { loading: true });
       const completed: WorkoutLog = { ...log, completed: true };
 
-      // 1. Calcular el XP de forma local e inmediata (excluyendo series de calentamiento)
-      const workingSets = log.sets.filter(s => !s.isWarmup);
-      const daysXp = 10;
-      const setsXp = workingSets.length;
-      let progressXp = 0;
+      // 1. Métricas reales de la sesión (excluyendo series de calentamiento y filas ficticias de solo nota)
+      const allWorking = log.sets.filter(s => !s.isWarmup && ((s.weightKg ?? 0) > 0 || (s.repsDone ?? 0) > 0));
+      const warmupSetsCount = log.sets.filter(s => Boolean(s.isWarmup)).length;
+      const totalVolumeKg = allWorking.reduce(
+        (sum, set) => sum + (set.weightKg ?? 0) * (set.repsDone ?? 0),
+        0
+      );
 
+      // 2. Detectar récords personales reales frente al historial previo
       const exerciseWeights = new Map<string, { weight: number; sample: SetLog }>();
-      workingSets.forEach(s => {
+      allWorking.forEach(s => {
         const key = exerciseGroupingKey(s.catalogExerciseId, s.exerciseName, s.exerciseId);
         const cur = exerciseWeights.get(key);
         const w = s.weightKg ?? 0;
@@ -315,66 +365,37 @@ export const WorkoutStore = signalStore(
         }
       });
 
-      exerciseWeights.forEach(({ weight, sample }, exKey) => {
-        let lastSets: SetLog[] = [];
+      const records: WorkoutRecordHit[] = [];
+      exerciseWeights.forEach(({ weight, sample }) => {
+        if (weight <= 0) return;
+        let historicalMax = 0;
         for (const h of store.history()) {
           if (h.id === log.id) continue;
           const found = h.sets.filter(s =>
             !s.isWarmup &&
+            (s.weightKg ?? 0) > 0 &&
             matchesExercise(s, {
               exerciseId: sample.exerciseId,
               catalogExerciseId: sample.catalogExerciseId,
               exerciseName: sample.exerciseName,
             })
           );
-          if (found.length > 0) {
-            lastSets = found;
-            break;
+          for (const prevSet of found) {
+            if ((prevSet.weightKg ?? 0) > historicalMax) {
+              historicalMax = prevSet.weightKg ?? 0;
+            }
           }
         }
-        
-        if (lastSets.length > 0) {
-          const lastMaxWeight = Math.max(...lastSets.map(s => s.weightKg ?? 0));
-          if (weight > lastMaxWeight) {
-            const improvement = weight - lastMaxWeight;
-            progressXp += Math.floor(improvement * 50);
-            console.log(`[RANK] Mejora local en ${exKey} (${sample.exerciseName}): +${improvement}kg = +${improvement * 50}XP`);
-          }
+
+        if (historicalMax > 0 && weight > historicalMax) {
+          records.push({
+            exerciseName: sample.exerciseName,
+            weightKg: weight,
+            previousMaxKg: historicalMax,
+            deltaKg: Math.round((weight - historicalMax) * 10) / 10,
+          });
         }
       });
-
-      // 2. Actualizar el rango localmente en memoria de inmediato para dar feedback al atleta
-      const curRank = rankSvc.athleteRank();
-      if (curRank) {
-        const totalXpToAdd = daysXp + setsXp + progressXp;
-        const newTotal = curRank.xpTotal + totalXpToAdd;
-        const prevFull = rankSvc.calcFullRank(curRank.xpTotal);
-        const newFull = rankSvc.calcFullRank(newTotal);
-        const newLevel = newFull.rank.level;
-        
-        const didLevelUp = newFull.rank.level > prevFull.rank.level;
-        const didDivUp =
-          !didLevelUp &&
-          newFull.division !== null &&
-          prevFull.division !== null &&
-          newFull.division > prevFull.division;
-
-        rankSvc.athleteRank.set({
-          xpTotal: newTotal,
-          rankLevel: newLevel,
-          rankDivision: newFull.division,
-          rankId: newFull.rank.id,
-          daysXp: curRank.daysXp + daysXp,
-          setsXp: curRank.setsXp + setsXp,
-          progressXp: curRank.progressXp + progressXp
-        });
-
-        if (didLevelUp || didDivUp) {
-          const label = rankSvc.formatRankLabel(newFull);
-          rankSvc.rankedUp.set(label);
-          setTimeout(() => rankSvc.rankedUp.set(null), 4000);
-        }
-      }
 
       // 3. Crear el payload robusto para la cola de sincronización offline-first (con snapshots congelados)
       const payload = {
@@ -413,31 +434,33 @@ export const WorkoutStore = signalStore(
             ? s.completedAt.toISOString() 
             : (s.completedAt as any) || new Date().toISOString()
         })),
-        xp: {
-          daysXp,
-          setsXp,
-          progressXp
-        }
       };
 
-      // 4. Encolar la sesión de entrenamiento completa
+      // 4. Encolar la sesión de entrenamiento completa (el servidor calcula XP de forma idempotente)
+      const isOnline =
+        typeof syncQueue.isOnline === 'function'
+          ? syncQueue.isOnline()
+          : typeof navigator === 'undefined'
+            ? true
+            : navigator.onLine !== false;
+
+      let enqueuedOk = false;
       try {
         console.log('[WorkoutStore] Encolando sesión de entrenamiento en la sync queue...');
         await syncQueue.enqueue('workout_session', payload);
+        enqueuedOk = true;
       } catch (e) {
         console.error('[WorkoutStore] Error encolando la sesión de entrenamiento:', e);
       }
 
       // 5. Emitir evento para notificar al coach por chat (solo series efectivas)
       if (profile.coachId) {
-        const volume = workingSets
-          .reduce((s, set) => s + (set.weightKg ?? 0) * (set.repsDone ?? 0), 0);
         events.emit({
           clientId:    profile.id,
           coachId:     profile.coachId,
           clientName:  profile.fullName,
-          totalSets:   workingSets.length,
-          totalVolume: volume,
+          totalSets:   allWorking.length,
+          totalVolume: totalVolumeKg,
         });
       }
 
@@ -448,6 +471,29 @@ export const WorkoutStore = signalStore(
         loading: false,
       });
       localStorage.removeItem('active_workout');
+
+      // Comprobar si award_workout_xp ya respondió de inmediato durante enqueue
+      const lastAward =
+        typeof syncQueue.lastWorkoutXpAward === 'function'
+          ? syncQueue.lastWorkoutXpAward()
+          : null;
+      const confirmedImmediately = Boolean(lastAward && lastAward.workoutLogId === log.id);
+
+      return {
+        workoutId: log.id,
+        dayLabel,
+        workingSetsCount: allWorking.length,
+        warmupSetsCount,
+        totalVolumeKg,
+        exercisesCompleted: exerciseWeights.size,
+        records,
+        xpStatus: confirmedImmediately
+          ? 'confirmed'
+          : isOnline && enqueuedOk
+            ? 'syncing'
+            : 'pending',
+        awardedXp: confirmedImmediately ? lastAward!.awardedXp : null,
+      };
     },
 
     async loadHistory(clientId: string): Promise<void> {

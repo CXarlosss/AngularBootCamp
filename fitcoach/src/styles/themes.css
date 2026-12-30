@@ -269,6 +269,7 @@ html[data-ui-theme='retro'] .menu-item,
 html[data-ui-theme='retro'] .cosmetic-card,
 html[data-ui-theme='retro'] .reward-card,
 html[data-ui-theme='retro'] .summary-card,
+html[data-ui-theme='retro'] .undo-dock,
 html[data-ui-theme='retro'] .uc-modal {
   border: 4px solid #FFD166;
   box-shadow: 6px 6px 0px #000000;
@@ -362,6 +363,8 @@ html[data-ui-theme='retro'] a.back-btn {
 
 html[data-ui-theme='retro'] .save-equip-btn:not(:disabled),
 html[data-ui-theme='retro'] .uc-btn-primary:not(:disabled),
+html[data-ui-theme='retro'] .btn-summary-primary:not(:disabled),
+html[data-ui-theme='retro'] .undo-btn:not(:disabled),
 html[data-ui-theme='retro'] .equip-btn:not(:disabled) {
   background: #FF6B6B;
   color: #1F0F2E;
@@ -493,6 +496,7 @@ html[data-ui-theme='clasico'] .uc-rays {
 }
 
 html[data-ui-theme='clasico'] .save-equip-btn:not(:disabled),
+html[data-ui-theme='clasico'] .btn-summary-primary:not(:disabled),
 html[data-ui-theme='clasico'] .uc-btn-primary:not(:disabled) {
   background: #7A5A14;
   color: #FFFDF7;
@@ -515,6 +519,7 @@ html[data-ui-theme='clasico'] .season-card,
 html[data-ui-theme='clasico'] .menu-item,
 html[data-ui-theme='clasico'] .cosmetic-card,
 html[data-ui-theme='clasico'] .reward-card,
+html[data-ui-theme='clasico'] .undo-dock,
 html[data-ui-theme='clasico'] .uc-modal {
   border-width: 1px;
   border-color: #B89B5E;
@@ -711,6 +716,7 @@ html[data-ui-theme='dragon'] .menu-item,
 html[data-ui-theme='dragon'] .cosmetic-card,
 html[data-ui-theme='dragon'] .reward-card,
 html[data-ui-theme='dragon'] .summary-card,
+html[data-ui-theme='dragon'] .undo-dock,
 html[data-ui-theme='dragon'] .uc-modal {
   border: 3px double #D4A043;
   border-radius: 22px 4px;
@@ -772,6 +778,7 @@ html[data-ui-theme='dragon'] .equip-btn:not(:disabled) {
 }
 
 html[data-ui-theme='dragon'] .save-equip-btn:not(:disabled),
+html[data-ui-theme='dragon'] .btn-summary-primary:not(:disabled),
 html[data-ui-theme='dragon'] .uc-btn-primary:not(:disabled) {
   background: linear-gradient(90deg, #EA580C 0%, #D4A043 100%);
   color: #190505;

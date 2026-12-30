@@ -126,6 +126,7 @@ export interface ProgressionSnapshot {
 }
 
 export interface WorkoutXpAwardResult {
+  workoutLogId?: string;
   xpTotal: number;
   rankLevel: number;
   rankDivision: DivisionIndex | null;

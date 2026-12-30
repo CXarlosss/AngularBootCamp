@@ -275,7 +275,10 @@ export class SyncQueueService implements OnDestroy {
         if (xpError) {
           console.error('[SyncQueue] Error awarding server-side XP:', xpError);
         } else if (xpData && typeof xpData === 'object') {
-          this.lastWorkoutXpAward.set(xpData as WorkoutXpAwardResult);
+          this.lastWorkoutXpAward.set({
+            ...(xpData as WorkoutXpAwardResult),
+            workoutLogId: workout.id,
+          });
         }
       } catch (e) {
         console.error('[SyncQueue] Unexpected error awarding server-side XP:', e);

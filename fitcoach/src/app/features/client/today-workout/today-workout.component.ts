@@ -5,9 +5,12 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { RealtimeResilienceService, ChannelHandle } from '../../../core/services/realtime-resilience.service';
 import { supabase } from '../../../core/supabase.client';
 import { WorkoutBlockedError } from '../../../core/models/errors.model';
-import { WorkoutStore } from '../../../state/workout.store';
+import { WorkoutStore, CompletedWorkoutSummary } from '../../../state/workout.store';
 import { ClientRoutineService } from '../../../core/services/client-routine.service';
 import { AuthService } from '../../../core/auth/auth.service';
+import { RankService } from '../../../core/services/rank.service';
+import { computeRankState } from '../../../core/progression/progression.catalog';
+import { ComputedRankState } from '../../../core/progression/progression.models';
 import { RestTimerService } from '../../../core/services/rest-timer.service';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { HapticService } from '../../../core/services/haptic.service';
@@ -29,6 +32,14 @@ import { WorkoutSetEditorModalComponent } from './components/workout-set-editor-
 import { WorkoutThumbLoggerComponent } from './components/workout-thumb-logger.component';
 import { WorkoutCompletedSetsComponent } from './components/workout-completed-sets.component';
 import { ExerciseSubstituteControlComponent } from './components/exercise-substitute-control.component';
+import { WorkoutUndoBarComponent, PendingSetUndo } from './components/workout-undo-bar.component';
+import { WorkoutSummaryComponent } from './components/workout-summary.component';
+
+interface ActiveUndoAction extends PendingSetUndo {
+  set: SetLog;
+  index?: number;
+  startedTimer?: boolean;
+}
 
 interface ExerciseState {
   exercise:         Exercise;
@@ -57,7 +68,9 @@ interface ExerciseState {
     WorkoutSetEditorModalComponent,
     WorkoutThumbLoggerComponent,
     WorkoutCompletedSetsComponent,
-    ExerciseSubstituteControlComponent
+    ExerciseSubstituteControlComponent,
+    WorkoutUndoBarComponent,
+    WorkoutSummaryComponent
   ],
   template: `
     <div class="workout-screen">
@@ -70,7 +83,11 @@ interface ExerciseState {
           <h1 class="workout-title" [attr.title]="todayDay()?.label ?? 'Entrenamiento'">{{ todayDay()?.label ?? 'Entrenamiento' }}</h1>
           <div class="title-row">
             <p class="workout-progress tabular-nums">
-              {{ completedExercises() }} / {{ exerciseStates().length }} ejercicios
+              @if (completedSummary(); as done) {
+                Sesión finalizada · {{ done.workingSetsCount }} {{ done.workingSetsCount === 1 ? 'serie' : 'series' }}
+              } @else {
+                {{ completedExercises() }} / {{ exerciseStates().length }} ejercicios
+              }
             </p>
             <div class="sync-status-indicator">
               @if (realtimeStatus() === 'RECONNECTING') {
@@ -112,7 +129,7 @@ interface ExerciseState {
         </div>
 
         <!-- Anillo de progreso reactivo (Circunferencia: 2 * PI * 18 = 113.1) -->
-        <div class="ring-wrapper overall-ring" [attr.aria-label]="'Progreso del entrenamiento: ' + overallProgress() + '%'">
+        <div class="ring-wrapper overall-ring" [attr.aria-label]="'Progreso del entrenamiento: ' + (completedSummary() ? 100 : overallProgress()) + '%'">
           <svg viewBox="0 0 44 44" width="48" height="48" aria-hidden="true">
             <circle cx="22" cy="22" r="19"
               fill="none" stroke="var(--border)" stroke-width="2.5"/>
@@ -120,14 +137,14 @@ interface ExerciseState {
               fill="none"
               stroke="var(--accent-vibrant)"
               stroke-width="3"
-              [attr.stroke-dasharray]="(overallProgress() / 100 * 119.38) + ' 119.38'"
+              [attr.stroke-dasharray]="((completedSummary() ? 100 : overallProgress()) / 100 * 119.38) + ' 119.38'"
               stroke-dashoffset="29.84"
               stroke-linecap="round"
               transform="rotate(-90 22 22)"
               class="overall-ring-progress"/>
           </svg>
-          <div class="ring-text tabular-nums" [class.complete]="allDone()">
-            @if (allDone()) { ✓ } @else { {{ overallProgress() }}% }
+          <div class="ring-text tabular-nums" [class.complete]="completedSummary() || allDone()">
+            @if (completedSummary() || allDone()) { ✓ } @else { {{ overallProgress() }}% }
           </div>
         </div>
       </header>
@@ -136,7 +153,15 @@ interface ExerciseState {
       <fc-workout-rest-timer />
 
       <div class="workout-content">
-        @if (isLoading()) {
+        @if (completedSummary(); as summary) {
+          <fc-workout-summary
+            [summary]="summary"
+            [rankState]="summaryRankState()"
+            [isOnline]="syncQueue.isOnline()"
+            (viewProgress)="router.navigate(['/client/progress'])"
+            (goHome)="router.navigate(['/client/dashboard'])"
+          />
+        } @else if (isLoading()) {
           <div class="workout-layout" aria-busy="true" aria-label="Cargando entrenamiento">
             <fc-skeleton type="rect" [height]="320" />
             <div class="exercises-list">
@@ -457,8 +482,15 @@ interface ExerciseState {
         }
       </div>
 
+      <!-- ── Barra flotante de Deshacer (5 s tras marcar o borrar una serie) ── -->
+      <fc-workout-undo-bar
+        [action]="pendingUndo()"
+        [raiseAboveTimer]="timer.isRunning()"
+        (undone)="undoLastSetAction()"
+      />
+
       <!-- ── Banner completar ── -->
-      @if ((allDone() || totalSets() > 0 || hasActiveNotes()) && !workoutStore.activeLog()?.completed) {
+      @if (!completedSummary() && (allDone() || totalSets() > 0 || hasActiveNotes()) && !workoutStore.activeLog()?.completed) {
         <div class="complete-banner">
           <div class="complete-stats tabular-nums">
             <span><span class="cs-value">{{ totalSets() }}</span> series</span>
@@ -515,6 +547,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   exerciseHistorySvc = inject(ExerciseHistoryService);
   clientRoutineSvc = inject(ClientRoutineService);
   auth         = inject(AuthService);
+  rankSvc      = inject(RankService);
   timer        = inject(RestTimerService);
   haptic       = inject(HapticService);
   private wakeLock = inject(WakeLockService);
@@ -533,6 +566,21 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   isDayDone     = signal(false);
   isDayBlockedRemotely = signal(false);
   editingSet    = signal<SetLog | null>(null);
+  completedSummary = signal<CompletedWorkoutSummary | null>(null);
+  pendingUndo = signal<ActiveUndoAction | null>(null);
+
+  private undoTimerId: ReturnType<typeof setTimeout> | null = null;
+  private xpSyncFallbackTimerId: ReturnType<typeof setTimeout> | null = null;
+  private undoSeq = 0;
+
+  summaryRankState = computed<ComputedRankState>(() => {
+    const summary = this.completedSummary();
+    const award = this.syncQueue.lastWorkoutXpAward();
+    if (summary && award && award.workoutLogId === summary.workoutId) {
+      return computeRankState(award.xpTotal);
+    }
+    return computeRankState(this.rankSvc.athleteRank()?.xpTotal ?? 0);
+  });
   
   private readonly realtimeResilience = inject(RealtimeResilienceService);
   readonly realtimeStatus = signal<'CONNECTED' | 'RECONNECTING' | 'DISCONNECTED'>('CONNECTED');
@@ -613,6 +661,34 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
           }
         }
       }, 100);
+    });
+
+    // Sincronizar confirmación de XP del servidor o caída a offline en el resumen final
+    effect(() => {
+      const summary = this.completedSummary();
+      if (!summary) return;
+
+      const award = this.syncQueue.lastWorkoutXpAward();
+      if (award && award.workoutLogId === summary.workoutId) {
+        this.clearXpSyncFallbackTimer();
+        if (summary.xpStatus !== 'confirmed' || summary.awardedXp !== award.awardedXp) {
+          this.completedSummary.set({
+            ...summary,
+            xpStatus: 'confirmed',
+            awardedXp: award.awardedXp,
+          });
+        }
+        return;
+      }
+
+      if (!this.syncQueue.isOnline() && summary.xpStatus === 'syncing') {
+        this.clearXpSyncFallbackTimer();
+        this.completedSummary.set({
+          ...summary,
+          xpStatus: 'pending',
+          awardedXp: null,
+        });
+      }
     });
 
     // Sincronizar notas locales desde la sesión recuperada
@@ -770,6 +846,9 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
       console.log('[TodayWorkout] Rutina activa cargada:', assigned?.id);
 
       await this.workoutStore.loadHistory(clientId);
+      if (!this.rankSvc.athleteRank()) {
+        void this.rankSvc.load(clientId).catch(() => {});
+      }
 
       if (assigned) {
         const completedDays = await this.clientRoutineSvc.getCompletedDays(clientId, assigned.routineId, assigned.startDate);
@@ -837,6 +916,8 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.clearUndoTimer();
+    this.clearXpSyncFallbackTimer();
     this.wakeLock.release(); // Fallback de seguridad al desmontar
     this.timer.stop();
     this.completedDaysHandle?.destroy();
@@ -972,8 +1053,9 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
     const exercise = state.exercise;
     const isWarmup = Boolean(set.isWarmup);
     console.log('[TodayWorkout] Recibida serie para:', exercise.name, set);
+    let createdSet: SetLog | null = null;
     try {
-      await this.workoutStore.logSet({
+      createdSet = await this.workoutStore.logSet({
         ...set,
         catalogExerciseId: set.catalogExerciseId ?? exercise.catalogExerciseId ?? null,
         isWarmup,
@@ -1000,6 +1082,7 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
       throw err;
     }
 
+    let startedTimer = false;
     if (!isWarmup) {
       this.haptic.trigger('success'); // Feedback físico al completar serie efectiva
 
@@ -1013,7 +1096,20 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
       // El descanso se inicia en series efectivas para mantener el ritmo
       if (exercise.restSeconds > 0) {
         this.timer.start(exercise.restSeconds);
+        startedTimer = true;
       }
+    }
+
+    if (createdSet) {
+      this.showUndoBar({
+        key: ++this.undoSeq,
+        kind: 'logged',
+        setId: createdSet.id,
+        set: createdSet,
+        startedTimer,
+        label: isWarmup ? 'Calentamiento registrado' : 'Serie registrada',
+        detail: `${exercise.name} · ${createdSet.weightKg} kg × ${createdSet.repsDone}`,
+      });
     }
 
     // Telemetry
@@ -1073,13 +1169,69 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
 
   deleteSet(set: SetLog): void {
     console.log('[TodayWorkout] Ejecutando deleteSet para ID:', set.id);
-    this.workoutStore.removeSet(set.id);
+    const result = this.workoutStore.removeSet(set.id);
     this.editingSet.set(null);
     this.haptic.trigger('heavy');
+
+    if (result) {
+      this.showUndoBar({
+        key: ++this.undoSeq,
+        kind: 'deleted',
+        setId: result.removed.id,
+        set: result.removed,
+        index: result.index,
+        label: 'Serie eliminada',
+        detail: `${result.removed.exerciseName} · ${result.removed.weightKg} kg × ${result.removed.repsDone}`,
+      });
+    }
+  }
+
+  undoLastSetAction(): void {
+    const action = this.pendingUndo();
+    this.clearUndoTimer();
+    this.pendingUndo.set(null);
+    if (!action) return;
+
+    if (action.kind === 'logged') {
+      this.workoutStore.removeSet(action.setId);
+      if (action.startedTimer) {
+        this.timer.stop();
+      }
+    } else {
+      this.workoutStore.restoreSet(action.set, action.index);
+    }
+
+    this.haptic.trigger('light');
+  }
+
+  private showUndoBar(action: ActiveUndoAction): void {
+    this.clearUndoTimer();
+    this.pendingUndo.set(action);
+    this.undoTimerId = setTimeout(() => {
+      this.pendingUndo.set(null);
+      this.undoTimerId = null;
+    }, 5000);
+  }
+
+  private clearUndoTimer(): void {
+    if (this.undoTimerId !== null) {
+      clearTimeout(this.undoTimerId);
+      this.undoTimerId = null;
+    }
+  }
+
+  private clearXpSyncFallbackTimer(): void {
+    if (this.xpSyncFallbackTimerId !== null) {
+      clearTimeout(this.xpSyncFallbackTimerId);
+      this.xpSyncFallbackTimerId = null;
+    }
   }
 
   async completeWorkout(): Promise<void> {
     const label = this.todayDay()?.label || 'Entrenamiento';
+    this.clearUndoTimer();
+    this.pendingUndo.set(null);
+    this.timer.stop();
     this.haptic.trigger('complete');
     
     // Antes de finalizar, para cada ejercicio que tenga una nota pero 0 series completadas,
@@ -1122,9 +1274,48 @@ export class TodayWorkoutComponent implements OnInit, OnDestroy {
       total_volume: this.totalVolume()
     });
 
-    await this.workoutStore.completeWorkout(label);
+    const summary = await this.workoutStore.completeWorkout(label);
     this.wakeLock.release(); // Liberamos batería intencionadamente
-    this.router.navigate(['/client/progress']);
+
+    if (summary) {
+      this.completedSummary.set(summary);
+      if (summary.xpStatus === 'syncing') {
+        this.clearXpSyncFallbackTimer();
+        this.xpSyncFallbackTimerId = setTimeout(() => {
+          const cur = this.completedSummary();
+          if (cur && cur.workoutId === summary.workoutId && cur.xpStatus === 'syncing') {
+            this.completedSummary.set({
+              ...cur,
+              xpStatus: 'pending',
+              awardedXp: null,
+            });
+          }
+          this.xpSyncFallbackTimerId = null;
+        }, 4500);
+      }
+      if (typeof window !== 'undefined') {
+        const scrollToTop = () => {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+          let node: HTMLElement | null = document.querySelector('.workout-screen');
+          while (node) {
+            if (node.scrollTop > 0) {
+              node.scrollTop = 0;
+            }
+            node = node.parentElement;
+          }
+          document.querySelectorAll('main, .workout-content').forEach((el) => {
+            if (el.scrollTop > 0) el.scrollTop = 0;
+          });
+        };
+        scrollToTop();
+        requestAnimationFrame(scrollToTop);
+        setTimeout(scrollToTop, 60);
+      }
+    } else {
+      this.router.navigate(['/client/progress']);
+    }
   }
 
   toggleFeeling(exerciseId: string, type: 'like' | 'dislike'): void {
