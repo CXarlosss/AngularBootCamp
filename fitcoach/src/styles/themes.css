@@ -88,6 +88,8 @@ html[data-ui-theme='retro'] .rewards-screen,
 html[data-ui-theme='retro'] .editor-screen,
 html[data-ui-theme='retro'] .history-page,
 html[data-ui-theme='retro'] .progress-screen,
+html[data-ui-theme='retro'] .clients-page,
+html[data-ui-theme='retro'] .detail-screen,
 html[data-ui-theme='clasico'] fc-client-layout,
 html[data-ui-theme='clasico'] fc-coach-layout,
 html[data-ui-theme='clasico'] .app-layout,
@@ -99,6 +101,8 @@ html[data-ui-theme='clasico'] .rewards-screen,
 html[data-ui-theme='clasico'] .editor-screen,
 html[data-ui-theme='clasico'] .history-page,
 html[data-ui-theme='clasico'] .progress-screen,
+html[data-ui-theme='clasico'] .clients-page,
+html[data-ui-theme='clasico'] .detail-screen,
 html[data-ui-theme='dragon'] fc-client-layout,
 html[data-ui-theme='dragon'] fc-coach-layout,
 html[data-ui-theme='dragon'] .app-layout,
@@ -109,7 +113,9 @@ html[data-ui-theme='dragon'] .rank-page,
 html[data-ui-theme='dragon'] .rewards-screen,
 html[data-ui-theme='dragon'] .editor-screen,
 html[data-ui-theme='dragon'] .history-page,
-html[data-ui-theme='dragon'] .progress-screen {
+html[data-ui-theme='dragon'] .progress-screen,
+html[data-ui-theme='dragon'] .clients-page,
+html[data-ui-theme='dragon'] .detail-screen {
   background: transparent !important;
 }
 
@@ -283,8 +289,19 @@ html[data-ui-theme='retro'] .reward-card.is-locked {
 
 html[data-ui-theme='retro'] .hero-xp-pill,
 html[data-ui-theme='retro'] .header-edit-btn,
-html[data-ui-theme='retro'] .editor-cta {
+html[data-ui-theme='retro'] .editor-cta,
+html[data-ui-theme='retro'] .invite-kpi {
   border-color: #FFD166;
+}
+
+html[data-ui-theme='retro'] .kpi-code {
+  color: #FFD166;
+}
+
+html[data-ui-theme='retro'] .page-title,
+html[data-ui-theme='retro'] .progress-title,
+html[data-ui-theme='retro'] .dash-greeting {
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.7);
 }
 
 html[data-ui-theme='retro'] .tab-btn.active,
@@ -404,6 +421,7 @@ html[data-ui-theme='clasico'] body {
   --badge-warning-text: #6B4D0E;
   --badge-danger-bg:    #FBE9E7;
   --badge-danger-text:  #8A241C;
+  --danger:             #B91C1C; /* ~6.4:1 sobre #FFFDF7 (AA) */
   --badge-info-bg:      #EAEFF7;
   --badge-info-text:    #1F2A44;
 
@@ -507,7 +525,8 @@ html[data-ui-theme='clasico'] .reward-card.is-locked {
 
 html[data-ui-theme='clasico'] .hero-xp-pill,
 html[data-ui-theme='clasico'] .header-edit-btn,
-html[data-ui-theme='clasico'] .editor-cta {
+html[data-ui-theme='clasico'] .editor-cta,
+html[data-ui-theme='clasico'] .invite-kpi {
   border-color: #B89B5E;
 }
 
@@ -691,8 +710,15 @@ html[data-ui-theme='dragon'] .reward-card.is-locked {
 
 html[data-ui-theme='dragon'] .hero-xp-pill,
 html[data-ui-theme='dragon'] .header-edit-btn,
-html[data-ui-theme='dragon'] .editor-cta {
+html[data-ui-theme='dragon'] .editor-cta,
+html[data-ui-theme='dragon'] .invite-kpi {
   border-color: rgba(212, 160, 67, 0.72);
+}
+
+html[data-ui-theme='dragon'] .page-title,
+html[data-ui-theme='dragon'] .progress-title,
+html[data-ui-theme='dragon'] .dash-greeting {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 
 html[data-ui-theme='dragon'] .tab-btn.active,
