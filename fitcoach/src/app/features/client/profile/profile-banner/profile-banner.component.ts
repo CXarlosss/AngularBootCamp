@@ -27,7 +27,7 @@ import {
 
       <!-- Capa de textura (solo si no hay banner preset o si aplica patrón) -->
       @if (!activeBannerVisual() && patternClass()) {
-        <div class="banner-pattern" [class]="patternClass()" aria-hidden="true"></div>
+        <div [class]="'banner-pattern ' + patternClass()" aria-hidden="true"></div>
       }
 
       <!-- Gradiente oscuro inferior para contraste AA de textos -->
@@ -171,7 +171,7 @@ import {
     .banner-pattern {
       position: absolute;
       inset: 0;
-      opacity: 0.42;
+      opacity: 0.9;
       pointer-events: none;
       z-index: 1;
     }
@@ -317,19 +317,6 @@ import {
     @media (prefers-reduced-motion: reduce) {
       .banner-shine { animation: none !important; display: none; }
     }
-
-    /* ── Patrones Legado retrocompatibles ── */
-    .pat-marble { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 1px, transparent 1px 10px); }
-    .pat-stone  { background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 1px, transparent 1px 6px); }
-    .pat-waves  { background-image: repeating-linear-gradient(-45deg, transparent 0 5px, rgba(255,255,255,.12) 5px 6px); }
-    .pat-dots   { background-image: radial-gradient(circle, rgba(255,255,255,.22) 1.5px, transparent 1.5px); background-size: 10px 10px; }
-    .pat-stars  { background-image: radial-gradient(circle, rgba(255,255,255,.28) 1px, transparent 1px); background-size: 16px 16px; }
-    .pat-diag   { background-image: repeating-linear-gradient(60deg, rgba(255,255,255,.1) 0 1px, transparent 1px 12px); }
-    .pat-bigdots { background-image: radial-gradient(circle, rgba(255,255,255,.2) 3px, transparent 3px); background-size: 18px 18px; }
-    .pat-diamond { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 1px, transparent 1px 14px), repeating-linear-gradient(-45deg, rgba(255,255,255,.08) 0 1px, transparent 1px 14px); }
-    .pat-fire   { background-image: radial-gradient(ellipse at 20% 100%, rgba(255,80,0,.45) 0%, transparent 45%), radial-gradient(ellipse at 80% 100%, rgba(220,38,38,.45) 0%, transparent 45%); }
-    .pat-hex    { background-image: linear-gradient(120deg, rgba(255,255,255,.08) 25%, transparent 25%), linear-gradient(60deg, rgba(255,255,255,.08) 25%, transparent 25%); background-size: 16px 27px; }
-    .pat-circuit { background-image: repeating-linear-gradient(0deg, rgba(29,158,117,.16) 0 1px, transparent 1px 20px), repeating-linear-gradient(90deg, rgba(29,158,117,.16) 0 1px, transparent 1px 20px); }
   `],
 })
 export class ProfileBannerComponent {

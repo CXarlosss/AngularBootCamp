@@ -168,7 +168,7 @@ const SLOT_LABELS: Record<RewardCatalogEntry['slot'], string> = {
                         class="thumb-fill"
                         [style.background]="colorGradient(progression.equipped().color)"
                       >
-                        <div class="thumb-tex" [class]="textureClass(item.id)"></div>
+                        <div [class]="'thumb-tex ' + textureClass(item.id)"></div>
                       </div>
                     }
                     @case ('frame') {

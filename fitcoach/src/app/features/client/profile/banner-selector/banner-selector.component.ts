@@ -183,7 +183,7 @@ interface TabDef {
                     [style.background]="colorGradient(selectedColor())"
                   >
                     @if (!item.isClearOption) {
-                      <div class="thumb-tex-layer" [class]="textureClass(item.id)"></div>
+                      <div [class]="'thumb-tex-layer ' + textureClass(item.id)"></div>
                     }
                   </div>
                 }
@@ -204,7 +204,7 @@ interface TabDef {
                       [style.background]="colorGradient(selectedColor())"
                     >
                       @if (selectedTexture()) {
-                        <div class="thumb-tex-layer" [class]="textureClass(selectedTexture())"></div>
+                        <div [class]="'thumb-tex-layer ' + textureClass(selectedTexture())"></div>
                       }
                     </div>
                   } @else {

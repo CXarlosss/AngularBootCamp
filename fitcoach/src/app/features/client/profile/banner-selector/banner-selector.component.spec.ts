@@ -13,8 +13,10 @@ import { SupabaseService } from '../../../../core/supabase.service';
 import { OfflineStorageService } from '../../../../core/services/offline-storage.service';
 import { SyncQueueService } from '../../../../core/services/sync-queue.service';
 import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.component';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { COSMETIC_CATALOG } from '../../../../core/progression/progression.catalog';
-import { formatLegacyCosmeticName } from '../../../../core/progression/cosmetic-visuals';
+import { formatLegacyCosmeticName, resolveTextureClass } from '../../../../core/progression/cosmetic-visuals';
 import { BANNER_COLORS, BANNER_PATTERNS } from '../profile-banner/banner.types';
 import { FRAME_CATALOG } from '../frame-catalog';
 import { FRAME_DEFS } from '../../../../shared/components/avatar-frame/avatar-frame.types';
@@ -406,6 +408,115 @@ describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
       expect(entry.name).not.toBe(entry.id);
       expect(entry.name).not.toMatch(/^[a-z0-9]+_[a-z0-9_]+$/);
     }
+  });
+
+  it('every official and legacy texture resolves to a CSS class with a real background-image rule in cosmetics.css', () => {
+    const cosmeticsCss = readFileSync(
+      resolve(process.cwd(), 'src/styles/cosmetics.css'),
+      'utf-8'
+    );
+
+    const officialTextureIds = COSMETIC_CATALOG
+      .filter((c) => c.slot === 'texture')
+      .map((c) => c.id);
+    const legacyTextureIds = BANNER_PATTERNS
+      .filter((p) => p.id !== 'p0')
+      .map((p) => p.id);
+
+    expect(officialTextureIds.length).toBe(7);
+    expect(legacyTextureIds.length).toBe(19);
+
+    for (const id of [...officialTextureIds, ...legacyTextureIds]) {
+      const cls = resolveTextureClass(id);
+      expect(cls, `Texture ${id} debe resolver a una clase CSS`).toBeTruthy();
+
+      const ruleMatch = cosmeticsCss.match(
+        new RegExp(`\\.${cls}\\s*\\{([^}]*)\\}`)
+      );
+      expect(
+        ruleMatch,
+        `Falta la regla global .${cls} en src/styles/cosmetics.css para la textura ${id}`
+      ).not.toBeNull();
+      expect(
+        ruleMatch![1],
+        `La regla .${cls} debe definir background-image`
+      ).toContain('background-image');
+    }
+  });
+
+  it('selecting official, legacy, and clear textures updates the live banner preview immediately even when a banner preset was active', async () => {
+    mockSb.rpc.mockImplementation((fn: string) => {
+      if (fn === 'get_progression_snapshot') {
+        return Promise.resolve({
+          data: {
+            rank: { xpTotal: 9750, rankLevel: 3, rankDivision: 3, rankId: 'sargento', daysXp: 180, setsXp: 520, progressXp: 9050 },
+            equipped: {
+              color: 'color_bronce',
+              texture: null,
+              frame: 'none',
+              banner: 'banner_forja',
+              title: null,
+              legacyColor: 'c2',
+              legacyPattern: 'p1',
+            },
+            unlocks: [
+              { cosmeticId: 'color_bronce', slot: 'color', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'texture_malla', slot: 'texture', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'texture_cuero', slot: 'texture', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'banner_forja', slot: 'banner', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'p_mesh', slot: 'legacy_banner', unlockSource: 'legacy_import', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'p_zigzag', slot: 'legacy_banner', unlockSource: 'legacy_import', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'p_cube', slot: 'legacy_banner', unlockSource: 'legacy_import', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+            ],
+            unseenUnlocks: [],
+            migrationSummaryPending: false,
+            migrationUnlocks: [],
+          },
+          error: null,
+        });
+      }
+      return Promise.resolve({ data: null, error: null });
+    });
+
+    const fixture = TestBed.createComponent(BannerSelectorComponent);
+    await fixture.componentInstance.ngOnInit();
+    fixture.componentInstance.activeTab.set('texture');
+    fixture.detectChanges();
+
+    // Con sistema nuevo activo y texture=null, NO debe resucitar legacyPattern='p1'
+    expect(progression.equipped().texture).toBeNull();
+
+    const el: HTMLElement = fixture.nativeElement;
+    const clickTextureById = (id: string) => {
+      const item = fixture.componentInstance.activeItems().find((i) => i.id === id);
+      expect(item, `Textura ${id} debe existir en la pestaña Textura`).toBeDefined();
+      fixture.componentInstance.selectItem(item!);
+      fixture.detectChanges();
+    };
+
+    // Seleccionar textura oficial (Cuero) desactiva banner_forja y aplica banner-pattern + fc-tex-cuero
+    clickTextureById('texture_cuero');
+    expect(fixture.componentInstance.selectedBanner()).toBeNull();
+    let layer = el.querySelector('.sticky-preview .banner-pattern');
+    expect(layer).not.toBeNull();
+    expect(layer!.classList.contains('fc-tex-cuero')).toBe(true);
+
+    // Seleccionar texturas legado que antes no tenían CSS (ZigZag, Cubo 3D, Malla clásica)
+    for (const [id, expectedCls] of [
+      ['p_mesh', 'pat-mesh'],
+      ['p_zigzag', 'pat-zigzag'],
+      ['p_cube', 'pat-cube'],
+    ] as const) {
+      clickTextureById(id);
+      layer = el.querySelector('.sticky-preview .banner-pattern');
+      expect(layer, `Vista previa debe aplicar .banner-pattern para ${id}`).not.toBeNull();
+      expect(layer!.classList.contains(expectedCls)).toBe(true);
+    }
+
+    // Seleccionar "Sin textura" elimina la capa de textura de la vista previa
+    clickTextureById('none');
+    expect(fixture.componentInstance.selectedTexture()).toBeNull();
+    expect(el.querySelector('.sticky-preview .banner-pattern')).toBeNull();
   });
 });
 

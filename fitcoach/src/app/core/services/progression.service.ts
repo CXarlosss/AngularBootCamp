@@ -712,6 +712,9 @@ export class ProgressionService {
 
   private normalizeEquipped(raw?: Partial<EquippedCosmetics> | null): EquippedCosmetics {
     if (!raw) return { ...DEFAULT_EQUIPPED };
+    const hasNewSystemChoice = Boolean(
+      (raw.color && raw.color !== 'color_gris_acero') || raw.texture || raw.banner
+    );
     const color =
       raw.color && raw.color !== 'color_gris_acero'
         ? raw.color
@@ -719,7 +722,11 @@ export class ProgressionService {
           ? raw.legacyColor
           : raw.color || 'color_gris_acero';
     const texture =
-      raw.texture ?? (raw.legacyPattern && raw.legacyPattern !== 'p0' ? raw.legacyPattern : null);
+      raw.texture !== undefined && raw.texture !== null
+        ? raw.texture
+        : !hasNewSystemChoice && raw.legacyPattern && raw.legacyPattern !== 'p0'
+          ? raw.legacyPattern
+          : null;
 
     return {
       color,

@@ -160,7 +160,7 @@ const SLOT_LABELS: Record<CosmeticSlot, string> = {
                         }
                         @case ('texture') {
                           <span class="swatch-fill" [style.background]="colorGradient(progression.equipped().color)">
-                            <span class="swatch-tex" [class]="textureClass(rew.id)"></span>
+                            <span [class]="'swatch-tex ' + textureClass(rew.id)"></span>
                           </span>
                         }
                         @case ('frame') {
@@ -217,7 +217,7 @@ const SLOT_LABELS: Record<CosmeticSlot, string> = {
                     }
                     @case ('texture') {
                       <div class="rew-fill" [style.background]="colorGradient(progression.equipped().color)">
-                        <div class="rew-tex" [class]="textureClass(reward.id)"></div>
+                        <div [class]="'rew-tex ' + textureClass(reward.id)"></div>
                       </div>
                     }
                     @case ('frame') {
