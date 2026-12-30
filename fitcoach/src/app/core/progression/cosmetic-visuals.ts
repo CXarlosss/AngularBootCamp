@@ -243,6 +243,12 @@ export function resolveTextureClass(textureId: string | null | undefined): strin
 export function resolveFrameVisual(frameId: string | null | undefined): { cssClass: string; previewGradient: string } {
   if (!frameId || frameId === 'none') return FRAME_VISUALS['none'];
   if (FRAME_VISUALS[frameId]) return FRAME_VISUALS[frameId];
+  if (frameId === 'rank') {
+    return {
+      cssClass: 'fc-frame-rank-legacy',
+      previewGradient: 'linear-gradient(135deg, #CBD5E1, #10B981, #F59E0B)',
+    };
+  }
   const legacy = FRAME_CATALOG.find((f) => f.id === frameId);
   if (legacy) {
     return { cssClass: legacy.cssClass, previewGradient: legacy.previewGradient };
@@ -258,7 +264,14 @@ export function resolveBannerVisual(bannerId: string | null | undefined): Banner
   return BANNER_VISUALS[bannerId] ?? null;
 }
 
-const LEGACY_COACH_FRAME_NAMES: Record<string, string> = {
+const LEGACY_FRAME_NAMES: Record<string, string> = {
+  rank: 'Marco de rango',
+  rank_0: 'Marco Recluta clásico',
+  rank_1: 'Marco Bronce clásico',
+  rank_2: 'Marco Plata clásico',
+  rank_3: 'Marco Esmeralda clásico',
+  rank_4: 'Marco Dorado clásico',
+  rank_5: 'Marco Zeus clásico',
   fav_coach: 'Favorito del Coach',
   mvp_month: 'MVP del Mes',
   fire_soul: 'Alma de Fuego',
@@ -266,6 +279,26 @@ const LEGACY_COACH_FRAME_NAMES: Record<string, string> = {
   pr_10: 'Récord Olímpico',
   coach_star: 'Estrella del Coach',
 };
+
+const SLOT_FALLBACK_PREFIX: Record<'color' | 'texture' | 'frame' | 'banner', string> = {
+  color: 'Color clásico',
+  texture: 'Textura clásica',
+  frame: 'Marco clásico',
+  banner: 'Banner clásico',
+};
+
+/**
+ * Garantiza un nombre legible en español para cualquier cosmético legado
+ * sin alterar nunca su ID interno en BD.
+ */
+export function formatLegacyCosmeticName(
+  id: string,
+  slot: 'color' | 'texture' | 'frame' | 'banner'
+): string {
+  const known = getLegacyCosmeticMeta(id);
+  if (known) return known.name;
+  return SLOT_FALLBACK_PREFIX[slot];
+}
 
 export function getLegacyCosmeticMeta(
   id: string
@@ -279,8 +312,8 @@ export function getLegacyCosmeticMeta(
   const frame = FRAME_CATALOG.find((f) => f.id === id);
   if (frame && frame.id !== 'none') return { name: frame.name, editorSlot: 'frame' };
 
-  if (LEGACY_COACH_FRAME_NAMES[id]) {
-    return { name: LEGACY_COACH_FRAME_NAMES[id], editorSlot: 'frame' };
+  if (LEGACY_FRAME_NAMES[id]) {
+    return { name: LEGACY_FRAME_NAMES[id], editorSlot: 'frame' };
   }
 
   return null;

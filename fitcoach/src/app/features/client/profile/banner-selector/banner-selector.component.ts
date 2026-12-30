@@ -118,118 +118,170 @@ interface TabDef {
         </div>
       </nav>
 
-      <!-- Rejilla de 2 columnas -->
+      <!-- Rejilla de 2 columnas separada en «Tus rangos» y «Legado» -->
       <section
         class="editor-grid-wrap"
         role="tabpanel"
         [attr.aria-labelledby]="'editor-tab-' + activeTab()"
       >
-        <div class="cosmetic-grid">
-          @for (item of activeItems(); track item.id) {
-            <button
-              type="button"
-              class="cosmetic-card"
-              [class.is-selected]="isItemSelected(item)"
-              [class.is-equipped]="isItemEquipped(item)"
-              [class.is-locked]="!item.unlocked"
-              [attr.aria-pressed]="isItemSelected(item) ? 'true' : 'false'"
-              (click)="selectItem(item)"
+        <div class="cosmetic-section" aria-labelledby="section-heading-ranks">
+          <div class="section-group-header">
+            <h2 id="section-heading-ranks" class="section-group-title font-display">Tus rangos</h2>
+            <span class="section-group-count font-display tabular-nums">
+              {{ tabCountLabel(activeTab()) }}
+            </span>
+          </div>
+
+          <div class="cosmetic-grid">
+            @for (item of rankItems(); track item.id) {
+              <ng-container *ngTemplateOutlet="cosmeticCardTpl; context: { $implicit: item }" />
+            }
+          </div>
+        </div>
+
+        @if (legacyItems().length > 0) {
+          <div class="cosmetic-section legacy-section" aria-labelledby="section-heading-legacy">
+            <div class="section-group-header">
+              <h2 id="section-heading-legacy" class="section-group-title font-display">Legado</h2>
+              <span class="section-group-count legacy-count font-display tabular-nums">
+                {{ legacyItems().length }}
+              </span>
+            </div>
+
+            <div class="cosmetic-grid">
+              @for (item of legacyItems(); track item.id) {
+                <ng-container *ngTemplateOutlet="cosmeticCardTpl; context: { $implicit: item }" />
+              }
+            </div>
+          </div>
+        }
+
+        <ng-template #cosmeticCardTpl let-item>
+          <button
+            type="button"
+            class="cosmetic-card"
+            [class.is-selected]="isItemSelected(item)"
+            [class.is-equipped]="isItemEquipped(item)"
+            [class.is-preview]="isItemPreview(item)"
+            [class.is-locked]="!item.unlocked"
+            [attr.aria-pressed]="isItemSelected(item) ? 'true' : 'false'"
+            (click)="selectItem(item)"
+          >
+            <!-- Miniatura visual CSS/SVG por slot -->
+            <div
+              class="card-thumb"
+              [class.is-frame-thumb]="item.slot === 'frame'"
+              aria-hidden="true"
             >
-              <!-- Miniatura visual CSS/SVG por slot -->
-              <div class="card-thumb" aria-hidden="true">
-                @switch (item.slot) {
-                  @case ('color') {
-                    <div class="thumb-swatch" [style.background]="colorGradient(item.id)"></div>
-                  }
-                  @case ('texture') {
+              @switch (item.slot) {
+                @case ('color') {
+                  <div class="thumb-swatch" [style.background]="colorGradient(item.id)"></div>
+                }
+                @case ('texture') {
+                  <div
+                    class="thumb-swatch thumb-texture"
+                    [style.background]="colorGradient(selectedColor())"
+                  >
+                    @if (!item.isClearOption) {
+                      <div class="thumb-tex-layer" [class]="textureClass(item.id)"></div>
+                    }
+                  </div>
+                }
+                @case ('frame') {
+                  <div class="thumb-frame-stage">
                     <div
-                      class="thumb-swatch thumb-texture"
+                      class="avatar-frame-wrapper frame-lg"
+                      [class]="frameClass(item.id)"
+                    >
+                      <div class="thumb-avatar-circle font-display">{{ initials() }}</div>
+                    </div>
+                  </div>
+                }
+                @case ('banner') {
+                  @if (item.isClearOption) {
+                    <div
+                      class="thumb-swatch thumb-banner"
                       [style.background]="colorGradient(selectedColor())"
                     >
-                      @if (!item.isClearOption) {
-                        <div class="thumb-tex-layer" [class]="textureClass(item.id)"></div>
+                      @if (selectedTexture()) {
+                        <div class="thumb-tex-layer" [class]="textureClass(selectedTexture())"></div>
                       }
                     </div>
-                  }
-                  @case ('frame') {
-                    <div class="thumb-frame-stage">
-                      <div class="avatar-frame-wrapper" [class]="frameClass(item.id)">
-                        <div class="thumb-avatar-circle font-display">{{ initials() }}</div>
-                      </div>
-                    </div>
-                  }
-                  @case ('banner') {
-                    @if (item.isClearOption) {
-                      <div
-                        class="thumb-swatch thumb-banner"
-                        [style.background]="colorGradient(selectedColor())"
-                      >
-                        @if (selectedTexture()) {
-                          <div class="thumb-tex-layer" [class]="textureClass(selectedTexture())"></div>
-                        }
-                      </div>
-                    } @else {
-                      <div
-                        class="thumb-swatch thumb-banner"
-                        [class]="bannerClass(item.id)"
-                        [style.background]="bannerBackground(item.id)"
-                      ></div>
-                    }
+                  } @else {
+                    <div
+                      class="thumb-swatch thumb-banner"
+                      [class]="bannerClass(item.id)"
+                      [style.background]="bannerBackground(item.id)"
+                    ></div>
                   }
                 }
+              }
 
-                @if (!item.unlocked) {
-                  <span class="thumb-badge lock">
-                    <fc-icon name="lock" [size]="13"></fc-icon>
+              @if (!item.unlocked) {
+                <span class="thumb-badge lock">
+                  <fc-icon name="lock" [size]="13"></fc-icon>
+                </span>
+              } @else if (isItemEquipped(item)) {
+                <span class="thumb-badge check">
+                  <fc-icon name="check" [size]="13"></fc-icon>
+                </span>
+              } @else if (isItemPreview(item)) {
+                <span class="thumb-badge preview">
+                  <fc-icon name="eye" [size]="13"></fc-icon>
+                </span>
+              }
+            </div>
+
+            <!-- Identidad del cosmético -->
+            <div class="card-meta">
+              <div class="card-name-row">
+                <span class="card-name font-display">{{ item.name }}</span>
+              </div>
+
+              <div class="card-pills">
+                @if (item.isLegacy) {
+                  <span class="meta-pill legacy">Legado</span>
+                } @else if (!item.isClearOption) {
+                  <span class="meta-pill" [class]="'meta-pill fc-rarity-' + item.rarity">
+                    {{ rarityLabel(item.rarity) }}
                   </span>
-                } @else if (isItemSelected(item)) {
-                  <span class="thumb-badge check">
-                    <fc-icon name="check" [size]="13"></fc-icon>
+                }
+
+                @if (collectionName(item.collectionId); as colName) {
+                  <span
+                    class="meta-pill collection"
+                    [style.border-color]="collectionAccent(item.collectionId)"
+                  >
+                    {{ colName }}
                   </span>
                 }
               </div>
 
-              <!-- Identidad del cosmético -->
-              <div class="card-meta">
-                <div class="card-name-row">
-                  <span class="card-name font-display">{{ item.name }}</span>
-                </div>
-
-                <div class="card-pills">
-                  @if (item.isLegacy) {
-                    <span class="meta-pill legacy">Legado</span>
-                  } @else if (!item.isClearOption) {
-                    <span class="meta-pill" [class]="'meta-pill fc-rarity-' + item.rarity">
-                      {{ rarityLabel(item.rarity) }}
-                    </span>
-                  }
-
-                  @if (collectionName(item.collectionId); as colName) {
-                    <span
-                      class="meta-pill collection"
-                      [style.border-color]="collectionAccent(item.collectionId)"
-                    >
-                      {{ colName }}
-                    </span>
-                  }
-                </div>
-
-                @if (!item.unlocked) {
-                  <p class="card-req">
-                    <fc-icon name="lock" [size]="11" aria-hidden="true"></fc-icon>
-                    <span>{{ item.requirementLabel }}</span>
+              @if (!item.unlocked) {
+                @if (isItemPreview(item)) {
+                  <p class="card-state preview">
+                    <fc-icon name="eye" [size]="12" aria-hidden="true"></fc-icon>
+                    <span>Vista previa</span>
                   </p>
-                } @else if (isItemEquipped(item)) {
-                  <p class="card-state equipped">Equipado</p>
-                } @else if (isItemSelected(item)) {
-                  <p class="card-state selected">Seleccionado</p>
-                } @else {
-                  <p class="card-state">Disponible</p>
                 }
-              </div>
-            </button>
-          }
-        </div>
+                <p class="card-req">
+                  <fc-icon name="lock" [size]="11" aria-hidden="true"></fc-icon>
+                  <span>{{ item.requirementLabel }}</span>
+                </p>
+              } @else if (isItemEquipped(item)) {
+                <p class="card-state equipped">
+                  <fc-icon name="check" [size]="12" aria-hidden="true"></fc-icon>
+                  <span>Equipado</span>
+                </p>
+              } @else if (isItemPreview(item)) {
+                <p class="card-state preview">
+                  <fc-icon name="eye" [size]="12" aria-hidden="true"></fc-icon>
+                  <span>Vista previa</span>
+                </p>
+              }
+            </div>
+          </button>
+        </ng-template>
       </section>
 
       <!-- Barra fija inferior con botón único «Guardar y equipar» -->
@@ -289,6 +341,14 @@ export class BannerSelectorComponent implements OnInit {
 
   readonly activeItems = computed<EditorCosmeticItem[]>(() =>
     this.progression.getItemsForTab(this.activeTab())
+  );
+
+  readonly rankItems = computed<EditorCosmeticItem[]>(() =>
+    this.activeItems().filter((i) => !i.isLegacy)
+  );
+
+  readonly legacyItems = computed<EditorCosmeticItem[]>(() =>
+    this.activeItems().filter((i) => i.isLegacy)
   );
 
   readonly isDirty = computed(() => {
@@ -395,8 +455,14 @@ export class BannerSelectorComponent implements OnInit {
     }
   }
 
+  isItemPreview(item: EditorCosmeticItem): boolean {
+    return this.isItemSelected(item) && !this.isItemEquipped(item);
+  }
+
   tabCountLabel(tab: EditorTab): string {
-    const list = this.progression.getItemsForTab(tab).filter((i) => !i.isClearOption);
+    const list = this.progression
+      .getItemsForTab(tab)
+      .filter((i) => !i.isClearOption && !i.isLegacy);
     const unlocked = list.filter((i) => i.unlocked).length;
     return `${unlocked}/${list.length}`;
   }

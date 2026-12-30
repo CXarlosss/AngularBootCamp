@@ -107,6 +107,12 @@
   box-shadow: 0 0 16px rgba(240, 171, 252, 0.6), 0 0 26px rgba(16, 185, 129, 0.45);
 }
 
+/* Marco legado 'rank' (Marco de rango clásico) */
+.avatar-frame-wrapper.fc-frame-rank-legacy::before {
+  background: conic-gradient(from 180deg, #CBD5E1 0deg 110deg, #10B981 110deg 220deg, #F59E0B 220deg 320deg, #CBD5E1 320deg 360deg);
+  box-shadow: 0 0 0 1px rgba(248, 250, 252, 0.3), 0 0 12px rgba(16, 185, 129, 0.45);
+}
+
 /* ── OVERLAYS DE BANNERS NOMBRADOS Y COLECCIONES ──────────────────────────── */
 .fc-ban-primer-paso::before {
   background-image: linear-gradient(120deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 18px);

@@ -275,10 +275,20 @@ html[data-ui-theme='retro'] .uc-modal {
 }
 
 html[data-ui-theme='retro'] .rank-tile.is-active,
-html[data-ui-theme='retro'] .cosmetic-card.is-selected,
+html[data-ui-theme='retro'] .cosmetic-card.is-equipped,
 html[data-ui-theme='retro'] .reward-card.is-equipped {
   border: 4px solid #FF6B6B;
   box-shadow: 6px 6px 0px #000000;
+}
+
+html[data-ui-theme='retro'] .cosmetic-card.is-preview {
+  border: 4px solid #7CE8FF;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+html[data-ui-theme='retro'] .thumb-badge.preview {
+  background: #7CE8FF;
+  color: #1F0F2E;
 }
 
 html[data-ui-theme='retro'] .cosmetic-card.is-locked,
@@ -512,10 +522,20 @@ html[data-ui-theme='clasico'] .uc-modal {
 }
 
 html[data-ui-theme='clasico'] .rank-tile.is-active,
-html[data-ui-theme='clasico'] .cosmetic-card.is-selected,
+html[data-ui-theme='clasico'] .cosmetic-card.is-equipped,
 html[data-ui-theme='clasico'] .reward-card.is-equipped {
   border: 2px solid #7A5A14;
   box-shadow: var(--shadow-md);
+}
+
+html[data-ui-theme='clasico'] .cosmetic-card.is-preview {
+  border: 2px solid #1F2A44;
+  box-shadow: var(--shadow-md);
+}
+
+html[data-ui-theme='clasico'] .thumb-badge.preview {
+  background: #1F2A44;
+  color: #FFFDF7;
 }
 
 html[data-ui-theme='clasico'] .cosmetic-card.is-locked,
@@ -697,10 +717,20 @@ html[data-ui-theme='dragon'] .uc-modal {
   box-shadow: var(--shadow-md);
 }
 
-html[data-ui-theme='dragon'] .cosmetic-card.is-selected,
+html[data-ui-theme='dragon'] .cosmetic-card.is-equipped,
 html[data-ui-theme='dragon'] .reward-card.is-equipped {
   border: 3px double #F5B959;
   box-shadow: 0 0 16px rgba(234, 88, 12, 0.32), var(--shadow-md);
+}
+
+html[data-ui-theme='dragon'] .cosmetic-card.is-preview {
+  border: 3px double #EA580C;
+  box-shadow: 0 0 16px rgba(234, 88, 12, 0.42), var(--shadow-md);
+}
+
+html[data-ui-theme='dragon'] .thumb-badge.preview {
+  background: #EA580C;
+  color: #FFF7ED;
 }
 
 html[data-ui-theme='dragon'] .cosmetic-card.is-locked,

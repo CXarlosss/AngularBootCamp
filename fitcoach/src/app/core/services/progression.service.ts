@@ -5,7 +5,7 @@ import { RankService } from './rank.service';
 import { OfflineStorageService } from './offline-storage.service';
 import { SyncQueueService } from './sync-queue.service';
 import { COSMETIC_CATALOG } from '../progression/progression.catalog';
-import { getLegacyCosmeticMeta } from '../progression/cosmetic-visuals';
+import { formatLegacyCosmeticName, getLegacyCosmeticMeta } from '../progression/cosmetic-visuals';
 import {
   CollectionId,
   CosmeticRarity,
@@ -184,7 +184,7 @@ export class ProgressionService {
       items.push({
         id: u.cosmeticId,
         slot: tab,
-        name: meta?.name ?? u.cosmeticId,
+        name: formatLegacyCosmeticName(u.cosmeticId, tab),
         rarity: 'common',
         unlocked: true,
         isLegacy: true,
@@ -303,7 +303,7 @@ export class ProgressionService {
       entries.push({
         id: u.cosmeticId,
         slot: inferredSlot,
-        name: meta?.name ?? u.cosmeticId,
+        name: formatLegacyCosmeticName(u.cosmeticId, inferredSlot),
         rarity: 'common',
         sourceType: 'legacy',
         collectionId: null,

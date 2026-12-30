@@ -13,6 +13,11 @@ import { SupabaseService } from '../../../../core/supabase.service';
 import { OfflineStorageService } from '../../../../core/services/offline-storage.service';
 import { SyncQueueService } from '../../../../core/services/sync-queue.service';
 import { FcIconComponent } from '../../../../shared/components/icon/fc-icon.component';
+import { COSMETIC_CATALOG } from '../../../../core/progression/progression.catalog';
+import { formatLegacyCosmeticName } from '../../../../core/progression/cosmetic-visuals';
+import { BANNER_COLORS, BANNER_PATTERNS } from '../profile-banner/banner.types';
+import { FRAME_CATALOG } from '../frame-catalog';
+import { FRAME_DEFS } from '../../../../shared/components/avatar-frame/avatar-frame.types';
 
 describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
   let progression: ProgressionService;
@@ -284,6 +289,123 @@ describe('BannerSelectorComponent (/client/profile/banner — Editor)', () => {
     expect(fixture.componentInstance.activeTab()).toBe('frame');
     expect(fixture.nativeElement.textContent).toContain('Plata');
     expect(fixture.nativeElement.textContent).toContain('Legado');
+  });
+
+  it('separates items into "Tus rangos" and "Legado", omits "Disponible", distinguishes "Equipado" from "Vista previa", and keeps official tab counts', async () => {
+    const fixture = TestBed.createComponent(BannerSelectorComponent);
+    await fixture.componentInstance.ngOnInit();
+    fixture.detectChanges();
+
+    const el: HTMLElement = fixture.nativeElement;
+
+    // 1. Secciones separadas «Tus rangos» y «Legado»
+    const sectionTitles = Array.from(el.querySelectorAll('.section-group-title')).map((n) =>
+      n.textContent?.trim()
+    );
+    expect(sectionTitles).toEqual(['Tus rangos', 'Legado']);
+
+    // 2. El contador de la pestaña Color solo cuenta ítems oficiales (2/7), sin mezclar legado (c2)
+    expect(fixture.componentInstance.tabCountLabel('color')).toBe('2/7');
+    expect(el.querySelector('.legacy-count')?.textContent?.trim()).toBe('1');
+
+    // 3. Nunca aparece «Disponible»
+    expect(el.textContent).not.toContain('Disponible');
+
+    // 4. Gris acero está «Equipado»; al pulsar Verde oliva, Verde oliva muestra «Vista previa» y Gris acero sigue «Equipado»
+    const cards = () => Array.from(el.querySelectorAll('button.cosmetic-card')) as HTMLButtonElement[];
+    const gris = cards().find((b) => b.textContent?.includes('Gris acero'))!;
+    const oliva = cards().find((b) => b.textContent?.includes('Verde oliva'))!;
+
+    expect(gris.textContent).toContain('Equipado');
+    expect(oliva.textContent).not.toContain('Equipado');
+    expect(oliva.textContent).not.toContain('Vista previa');
+
+    oliva.click();
+    fixture.detectChanges();
+
+    expect(gris.textContent).toContain('Equipado');
+    expect(oliva.textContent).toContain('Vista previa');
+    expect(oliva.classList.contains('is-preview')).toBe(true);
+    expect(gris.classList.contains('is-equipped')).toBe(true);
+  });
+
+  it('never displays raw internal IDs (including legacy frame "rank") while preserving internal IDs, and renders enlarged frame thumbs', async () => {
+    mockSb.rpc.mockImplementation((fn: string) => {
+      if (fn === 'get_progression_snapshot') {
+        return Promise.resolve({
+          data: {
+            rank: { xpTotal: 2200, rankLevel: 1, rankDivision: 2, rankId: 'soldado', daysXp: 120, setsXp: 480, progressXp: 1600 },
+            equipped: { color: 'color_gris_acero', texture: null, frame: 'rank', banner: null, title: null },
+            unlocks: [
+              { cosmeticId: 'color_gris_acero', slot: 'color', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'frame_chapa', slot: 'frame', unlockSource: 'rank', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'rank', slot: 'legacy_frame', unlockSource: 'legacy_import', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'rank_3', slot: 'legacy_frame', unlockSource: 'legacy_import', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+              { cosmeticId: 'unknown_raw_frame_id', slot: 'legacy_frame', unlockSource: 'legacy_import', unlockedAt: '2026-01-01', seenAt: '2026-01-01' },
+            ],
+            unseenUnlocks: [],
+            migrationSummaryPending: false,
+            migrationUnlocks: [],
+          },
+          error: null,
+        });
+      }
+      return Promise.resolve({ data: null, error: null });
+    });
+
+    const fixture = TestBed.createComponent(BannerSelectorComponent);
+    await fixture.componentInstance.ngOnInit();
+    fixture.componentInstance.activeTab.set('frame');
+    fixture.detectChanges();
+
+    const frameItems = progression.getItemsForTab('frame');
+    const rankFrame = frameItems.find((i) => i.id === 'rank');
+    expect(rankFrame).toBeDefined();
+    expect(rankFrame!.id).toBe('rank');
+    expect(rankFrame!.name).toBe('Marco de rango');
+    expect(rankFrame!.isLegacy).toBe(true);
+
+    // Ninguna tarjeta renderizada muestra su ID interno crudo
+    const renderedNames = Array.from(fixture.nativeElement.querySelectorAll('.card-name')).map(
+      (n: any) => n.textContent?.trim()
+    );
+    expect(renderedNames).toContain('Marco de rango');
+    expect(renderedNames).not.toContain('rank');
+    expect(renderedNames).not.toContain('rank_3');
+    expect(renderedNames).not.toContain('unknown_raw_frame_id');
+
+    // Miniaturas de marcos agrandadas con clase frame-lg
+    const frameThumbs = fixture.nativeElement.querySelectorAll('.card-thumb.is-frame-thumb .avatar-frame-wrapper.frame-lg');
+    expect(frameThumbs.length).toBeGreaterThanOrEqual(frameItems.length);
+
+    // Guardia exhaustiva sobre TODOS los catálogos oficiales, legado y desconocidos
+    const allKnownIds: Array<{ id: string; slot: 'color' | 'texture' | 'frame' | 'banner'; name: string }> = [
+      ...COSMETIC_CATALOG.filter((c) => c.slot !== 'title').map((c) => ({
+        id: c.id,
+        slot: c.slot as 'color' | 'texture' | 'frame' | 'banner',
+        name: c.name,
+      })),
+      ...BANNER_COLORS.map((c) => ({ id: c.id, slot: 'color' as const, name: formatLegacyCosmeticName(c.id, 'color') })),
+      ...BANNER_PATTERNS.filter((p) => p.id !== 'p0').map((p) => ({
+        id: p.id,
+        slot: 'texture' as const,
+        name: formatLegacyCosmeticName(p.id, 'texture'),
+      })),
+      ...FRAME_CATALOG.filter((f) => f.id !== 'none').map((f) => ({
+        id: f.id,
+        slot: 'frame' as const,
+        name: formatLegacyCosmeticName(f.id, 'frame'),
+      })),
+      ...FRAME_DEFS.map((f) => ({ id: f.id, slot: 'frame' as const, name: formatLegacyCosmeticName(f.id, 'frame') })),
+      { id: 'rank', slot: 'frame', name: formatLegacyCosmeticName('rank', 'frame') },
+      { id: 'raw_internal_id', slot: 'frame', name: formatLegacyCosmeticName('raw_internal_id', 'frame') },
+    ];
+
+    for (const entry of allKnownIds) {
+      expect(entry.name.trim().length).toBeGreaterThan(2);
+      expect(entry.name).not.toBe(entry.id);
+      expect(entry.name).not.toMatch(/^[a-z0-9]+_[a-z0-9_]+$/);
+    }
   });
 });
 

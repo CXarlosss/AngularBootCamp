@@ -169,9 +169,55 @@
 
 .tab-btn.active .tab-count { color: var(--cyan-text); }
 
-/* ── Rejilla de 2 columnas ── */
+/* ── Rejilla de 2 columnas separada en «Tus rangos» y «Legado» ── */
 .editor-grid-wrap {
   padding: var(--space-2) var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.cosmetic-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.legacy-section {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.section-group-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section-group-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+
+  &.legacy-count {
+    background: var(--legacy-pill-bg);
+    color: var(--legacy-pill-text);
+    border-color: var(--legacy-pill-border);
+  }
 }
 
 .cosmetic-grid {
@@ -196,9 +242,14 @@
   min-width: 0;
   transition: border-color var(--duration-fast) ease, transform var(--duration-fast) ease;
 
-  &.is-selected {
+  &.is-equipped {
     border-color: #10B981;
     box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.45), var(--shadow-sm);
+  }
+
+  &.is-preview {
+    border-color: var(--cyan-text, #22D3EE);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cyan-text, #22D3EE) 45%, transparent), var(--shadow-sm);
   }
 
   &.is-locked {
@@ -217,6 +268,10 @@
   overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--border-subtle);
+
+  &.is-frame-thumb {
+    height: 118px;
+  }
 }
 
 .thumb-swatch {
@@ -248,8 +303,9 @@
 }
 
 .thumb-frame-stage .avatar-frame-wrapper {
-  width: 44px;
-  height: 44px;
+  width: 72px;
+  height: 72px;
+  --frame-size-lg: 8px;
   isolation: isolate;
 }
 
@@ -261,7 +317,7 @@
   border-radius: 50%;
   background: #18181B;
   color: #F8FAFC;
-  font-size: 0.875rem;
+  font-size: 1.15rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -280,7 +336,12 @@
   justify-content: center;
   z-index: 2;
   &.check { background: #10B981; color: #09090B; }
+  &.preview { background: var(--cyan-text, #22D3EE); color: #09090B; }
   &.lock { background: rgba(9, 9, 11, 0.86); color: #CBD5E1; border: 1px solid var(--border); }
+}
+
+:host-context([data-theme='light']) .thumb-badge.preview {
+  color: #FFFFFF;
 }
 
 .card-meta {
@@ -338,11 +399,14 @@
 
 .card-state {
   margin: auto 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-subtle);
-  &.equipped { color: var(--accent-text); font-weight: 700; }
-  &.selected { color: var(--cyan-text); font-weight: 700; }
+  &.equipped { color: var(--accent-text); }
+  &.preview { color: var(--cyan-text); }
 }
 
 /* ── Botón único fijo inferior «Guardar y equipar» ── */
