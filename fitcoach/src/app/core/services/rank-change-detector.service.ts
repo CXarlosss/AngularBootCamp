@@ -20,6 +20,7 @@ export class RankChangeDetectorService {
   private readonly syncQueue = inject(SyncQueueService);
 
   private initialized = false;
+  private initializedUserId: string | null = null;
   private lastAwardHandled: WorkoutXpAwardResult | null = null;
 
   constructor() {
@@ -38,11 +39,19 @@ export class RankChangeDetectorService {
    * - Un ÚNICO modal de Ascenso agrupado si existen desbloqueos reales sin ver.
    * Sin sprint17a no inventa modales ni desbloqueos.
    */
-  async initialize(): Promise<void> {
-    if (this.initialized) return;
+  async initialize(userId?: string): Promise<void> {
+    const resolvedId = userId ?? null;
+    if (this.initialized && (!resolvedId || this.initializedUserId === resolvedId)) {
+      return;
+    }
+    if (this.initialized && resolvedId && this.initializedUserId !== resolvedId) {
+      this.celebration.resetSessionGuards();
+      this.lastAwardHandled = null;
+    }
     this.initialized = true;
+    this.initializedUserId = resolvedId;
 
-    await this.progression.load();
+    await this.progression.load(resolvedId ?? undefined);
     this.evaluateServerSnapshot();
   }
 
@@ -191,6 +200,7 @@ export class RankChangeDetectorService {
 
   reset(): void {
     this.initialized = false;
+    this.initializedUserId = null;
     this.lastAwardHandled = null;
     this.celebration.resetSessionGuards();
   }

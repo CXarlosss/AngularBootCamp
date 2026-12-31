@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, effect, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterOutlet, RouterModule } from '@angular/router';
 import { UnreadMessagesService } from '../messages/unread-messages.service';
@@ -391,18 +391,33 @@ export class ClientLayoutComponent implements OnInit, OnDestroy {
   private notifSvc = inject(NotificationService);
   private rankDetector = inject(RankChangeDetectorService);
   unlockSvc = inject(UnlockCelebrationService);
+  private initializedForUserId: string | null = null;
 
-  async ngOnInit() {
+  constructor() {
+    effect(() => {
+      const userId = this.auth.profile()?.id ?? this.auth.user()?.id ?? null;
+      if (!userId || userId === this.initializedForUserId) return;
+      this.initializedForUserId = userId;
+      void this.bootstrapSession(userId);
+    });
+  }
+
+  ngOnInit(): void {
     this.unlockSvc.restorePending();
-    const userId = this.auth.profile()?.id;
-    if (userId) {
-      this.unreadSvc.loadUnread(userId);
-      this.unreadSvc.subscribeRealtime(userId);
-      
-      await this.notifSvc.load();
-      this.notifSvc.subscribe();
-      this.rankDetector.initialize();
+    const userId = this.auth.profile()?.id ?? this.auth.user()?.id ?? null;
+    if (userId && userId !== this.initializedForUserId) {
+      this.initializedForUserId = userId;
+      void this.bootstrapSession(userId);
     }
+  }
+
+  private async bootstrapSession(userId: string): Promise<void> {
+    this.unreadSvc.loadUnread(userId);
+    this.unreadSvc.subscribeRealtime(userId);
+
+    await this.notifSvc.load();
+    this.notifSvc.subscribe();
+    await this.rankDetector.initialize(userId);
   }
 
   triggerHapticFeedback() {
@@ -414,5 +429,7 @@ export class ClientLayoutComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.unreadSvc.unsubscribe();
     this.notifSvc.unsubscribe();
+    this.rankDetector.reset();
+    this.initializedForUserId = null;
   }
 }

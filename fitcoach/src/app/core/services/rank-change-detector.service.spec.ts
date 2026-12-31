@@ -139,5 +139,19 @@ describe('RankChangeDetectorService (Fase 4 — sin cascadas)', () => {
 
     expect(celebration.activeUnlock()).toBeNull();
   });
+
+  it('reloads progression when switching user accounts via initialize(userId)', async () => {
+    const progression = TestBed.inject(ProgressionService);
+    const loadSpy = vi.spyOn(progression, 'load');
+
+    await detector.initialize('user-a');
+    await detector.initialize('user-a');
+    expect(loadSpy).toHaveBeenCalledTimes(1);
+    expect(loadSpy).toHaveBeenCalledWith('user-a');
+
+    await detector.initialize('user-b');
+    expect(loadSpy).toHaveBeenCalledTimes(2);
+    expect(loadSpy).toHaveBeenLastCalledWith('user-b');
+  });
 });
 

@@ -15,6 +15,7 @@ import { RankCardComponent }    from '../../../shared/components/rank-card/rank-
 import { AvatarFrameComponent } from '../../../shared/components/avatar-frame/avatar-frame.component';
 import { InitialsPipe }         from '../../../shared/pipes/initials.pipe';
 import { RankService }          from '../../../core/services/rank.service';
+import { ProgressionService }   from '../../../core/services/progression.service';
 import { RouterModule }         from '@angular/router';
 import { BANNER_COLORS, BANNER_PATTERNS } from '../profile/profile-banner/banner.types';
 import { ProfileBannerComponent } from '../profile/profile-banner/profile-banner.component';
@@ -193,6 +194,7 @@ export class ClientDashboardComponent implements OnInit {
   workoutStore = inject(WorkoutStore);
   profileSvc = inject(ProfileService);
   rankSvc = inject(RankService);
+  progressionSvc = inject(ProgressionService);
   private clientRoutineSvc = inject(ClientRoutineService);
   private fcm = inject(FcmService);
 
@@ -303,7 +305,8 @@ export class ClientDashboardComponent implements OnInit {
       const [assigned] = await Promise.all([
         this.clientRoutineSvc.getActiveRoutine(clientId),
         this.workoutStore.loadHistory(clientId),
-        this.profileSvc.load()
+        this.profileSvc.load(),
+        this.progressionSvc.load(clientId)
       ]);
       
       this.routine.set(assigned);
